@@ -50,13 +50,24 @@ const font = {
     range: undefined,
 } as const;
 
+/** Long enough for every attempt to time out and every retry to wait. Advancing
+ *  a fixed span rather than running every timer, since the suite is unisolated:
+ *  a repeating timer another file left behind made `runAllTimersAsync` abort
+ *  after 10,000 timers. */
+const settle = () =>
+    vi.advanceTimersByTimeAsync(
+        NetworkRetryDelaysMs.reduce((total, delay) => total + delay, 0) +
+            (NetworkRetryDelaysMs.length + 1) * 20000 +
+            30000,
+    );
+
 test('a dropped font download is retried', async () => {
     vi.useFakeTimers();
     const { loads, deleted } = stubFonts(1);
     const fonts = new FontManager();
     const load = fonts.loadFace('Titan One');
     expect(fonts.isFaceLoading('Titan One')).toBe(true);
-    await vi.runAllTimersAsync();
+    await settle();
     await load;
     expect(loads()).toBe(2);
     // The failed face is removed so it can't shadow the one that loaded.
@@ -70,7 +81,7 @@ test('a font that never loads gives up without throwing', async () => {
     const { loads } = stubFonts(Infinity);
     const fonts = new FontManager();
     const load = fonts.loadFont(font);
-    await vi.runAllTimersAsync();
+    await settle();
     await expect(load).resolves.toBe(false);
     expect(loads()).toBe(NetworkRetryDelaysMs.length + 1);
 });
@@ -82,12 +93,12 @@ test('asking for a face again while it loads starts no second download', async (
     // A stage asks on every evaluation.
     const first = fonts.loadFace('Titan One');
     void fonts.loadFace('Titan One');
-    await vi.runAllTimersAsync();
+    await settle();
     await first;
     expect(loads()).toBe(NetworkRetryDelaysMs.length + 1);
     // And having given up, asking again doesn't start over.
     void fonts.loadFace('Titan One');
-    await vi.runAllTimersAsync();
+    await settle();
     expect(loads()).toBe(NetworkRetryDelaysMs.length + 1);
 });
 
@@ -97,7 +108,7 @@ test('a face that gives up says so, so what waits for it can stop', async () => 
     const fonts = new FontManager();
     const generation = get(fontsLoadedGeneration);
     const load = fonts.loadFace('Titan One');
-    await vi.runAllTimersAsync();
+    await settle();
     await load;
     expect(fonts.facesLoaded.get('Titan One')).toBe('failed');
     expect(get(fontsLoadedGeneration)).toBeGreaterThan(generation);
@@ -112,11 +123,11 @@ test('coming back online asks again for a face that gave up', async () => {
             online.push(handler),
     });
     const fonts = new FontManager();
-    await Promise.all([fonts.loadFace('Titan One'), vi.runAllTimersAsync()]);
+    await Promise.all([fonts.loadFace('Titan One'), settle()]);
     expect(fonts.facesLoaded.get('Titan One')).toBe('failed');
     for (const handler of online) handler();
     const again = fonts.loadFace('Titan One');
-    await vi.runAllTimersAsync();
+    await settle();
     await again;
     expect(loads()).toBe(NetworkRetryDelaysMs.length + 2);
     expect(fonts.facesLoaded.get('Titan One')).toBe('loaded');

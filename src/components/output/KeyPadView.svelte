@@ -153,7 +153,10 @@
             action={() => tap(key)}
             >{#if text !== undefined}{text}{:else}{@const does =
                     action(key)}<span class="caption">{caption(key)}</span
-                >{#if does !== undefined}<span class="action">{does}</span
+                >{#if does !== undefined}<!-- The space keeps the key's
+                    accessible name from running its two lines together
+                    ("Enternew game"). -->{' '}<span
+                        class="action">{does}</span
                     >{/if}{/if}</Button
         >
     {/snippet}
@@ -305,7 +308,16 @@
         display: block;
     }
 
+    /* As wide as its longest word, so "new game" wraps under its key rather
+       than widening it: wider keys stop fitting beside the arrows on a phone,
+       and the pad grows to four rows over the stage. */
     .action {
+        inline-size: min-content;
+        margin-inline: auto;
+        /* Button keeps its label on one line; this line is allowed to wrap
+           between words. A long single word (intercambiar) still widens its
+           key, since a key broken mid-word is harder to read than a third row. */
+        white-space: normal;
         font-size: var(--wordplay-small-font-size);
         line-height: 1.1;
     }
