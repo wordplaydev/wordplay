@@ -601,6 +601,9 @@
     }
 
     header {
+        /* The localization banner is rigid (flex-shrink: 0), so uncapped it took half of a
+           720px window and squeezed the project below it to a sliver; past this it scrolls. */
+        max-block-size: 40dvh;
         border-bottom-left-radius: var(--wordplay-border-radius);
         border-bottom-right-radius: var(--wordplay-border-radius);
         border-bottom: var(--wordplay-border-color) solid
