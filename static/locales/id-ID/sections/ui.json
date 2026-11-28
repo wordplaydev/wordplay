@@ -1149,7 +1149,8 @@
             },
             "keypad": {
                 "label": "$~Kunci yang dipakai proyek ini",
-                "any": "$~Ketuk untuk bermain"
+                "any": "$~Ketuk untuk bermain",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom panggung $percent persen",

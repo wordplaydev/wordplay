@@ -38,10 +38,33 @@
         analysis.kind === 'specific' ? layoutKeyPad(analysis.keys) : [],
     );
 
+    /** Arrows already say what they do by pointing, and four keys all labeled
+     *  with the one function that moves would add nothing. */
+    const Arrows = new Set(['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown']);
+
+    /** What the project's code says this key does, as words, if it says. */
+    function action(key: string): string | undefined {
+        if (analysis.kind !== 'specific' || Arrows.has(key)) return undefined;
+        const fun = analysis.actions.get(key);
+        return fun === undefined
+            ? undefined
+            : $locales.getDescriptiveName(fun.names);
+    }
+
     function label(key: string): string {
-        return key === ' '
-            ? $locales.getPrimaryPlainText((l) => l.ui.output.keypad.any)
-            : localizeKeyName(key, $locales);
+        const name =
+            key === ' '
+                ? $locales.getPrimaryPlainText((l) => l.ui.output.keypad.any)
+                : localizeKeyName(key, $locales);
+        const does = action(key);
+        return does === undefined
+            ? name
+            : $locales
+                  .concretize((l) => l.ui.output.keypad.action, {
+                      key: localizeKeyName(key, $locales),
+                      action: does,
+                  })
+                  .toText();
     }
 
     /** Arrows read better as the direction they point than as their name. */
@@ -127,7 +150,11 @@
             tip={() => label(key)}
             onPress={(event) => down(event, key)}
             onRelease={up}
-            action={() => tap(key)}>{text ?? caption(key)}</Button
+            action={() => tap(key)}
+            >{#if text !== undefined}{text}{:else}{@const does =
+                    action(key)}<span class="caption">{caption(key)}</span
+                >{#if does !== undefined}<span class="action">{does}</span
+                    >{/if}{/if}</Button
         >
     {/snippet}
 
@@ -269,6 +296,18 @@
         touch-action: none;
         user-select: none;
         -webkit-user-select: none;
+    }
+
+    /* The key stays the thing to find at a glance; what it does is a smaller
+       line beneath, so a pad of labeled keys keeps the shape of a keyboard. */
+    .caption,
+    .action {
+        display: block;
+    }
+
+    .action {
+        font-size: var(--wordplay-small-font-size);
+        line-height: 1.1;
     }
 
     .key-pad :global(button.key.wide) {

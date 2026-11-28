@@ -29,8 +29,8 @@ mundoAtrás: 4
 
 ¶El centro de una celda en metros. La mitad desplaza x hacia atrás porque una frase se coloca por su borde izquierdo.¶
 ƒ enX(c2•#) ((c2 - 0.5) · 1m)
-ƒ enY(c3•#) ((c3 - caídaAlSuelo) · 1m)
-ƒ enZ(c4•#) ((c4 - mundoAtrás) · 1m)
+ƒ enY(c2•#) ((c2 - caídaAlSuelo) · 1m)
+ƒ enZ(c2•#) ((c2 - mundoAtrás) · 1m)
 
 ¶Cuánto tiempo se queda levantado el martillo, y cuántos cuadros te quedas en el aire después de un salto. Esa pausa es lo que hace útil saltar: sin ella, un salto duraría un solo cuadro, demasiado poco para presionar una flecha, golpear o aterrizar sobre un bloque.¶
 ticksDeBalanceo: 2
@@ -46,10 +46,10 @@ alcance: 1
 •bloque(x2•# y2•# z2•# tipo2•"")
 
 ¶Una pieza que se soltó y cae rodando al suelo. Recuerda la celda de la que se rompió, así que su primer cuadro se dibuja arriba, donde estaba el bloque, y todos los cuadros siguientes se dibujan donde aterrizó. La suavización de la propia frase hace el vuelo. El id existe solo para darle un nombre propio en el escenario, porque dos piezas pueden caer en una misma celda.¶
-•objeto2(id2•# x3•# z3•# desdeX•# desdeY•# desdeZ•# tipo3•"" edad•#)
+•objeto2(id2•# x2•# z2•# desdeX•# desdeY•# desdeZ•# tipo2•"" edad•#)
 
 ¶Todo el juego en un solo valor: la fase (1 = título, 2 = jugando, 3 = ganaste), dónde estás y hacia dónde te moviste por última vez, cuánto tiempo puedes quedarte en el aire en un salto, tus bolsillos y qué material colocarías, cuánto golpe le queda al martillo, el id de la siguiente pieza suelta, la estructura que debes igualar y todo lo que hay en el mundo.¶
-•juego(fase•# x4•# y3•# z4•# mirandoAX•# mirandoAZ•# colgar•# madera•# ladrillo•# seleccionado•"" balanceo•# siguienteID•# meta•[bloque] bloques•[bloque] objetos•[objeto2])
+•juego(fase•# x2•# y2•# z2•# mirandoAX•# mirandoAZ•# colgar•# madera•# ladrillo•# seleccionado•"" balanceo•# siguienteID•# meta•[bloque] bloques•[bloque] objetos•[objeto2])
 
 ¶Un árbol son tres cubos apilados y una roca son dos. No son un solo objeto cada uno, sino varios bloques en una columna, así que cada pieza hay que quitarla a martillazos por separado. Ambos ocupan una sola columna de ancho, y eso permite que al aparecer se prometa que dos bloques nunca comparten una celda.¶
 formaDeÁrbol: [
@@ -64,10 +64,10 @@ formaDeRoca: [bloque(0 0 0 '🪨') bloque(0 1 0 '🪨')]
 	)
 
 ¶En qué se convierte una pieza rota.¶
-ƒ productoDe(tipo4•"") tipo4 ???
+ƒ productoDe(tipo2•"") tipo2 ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		tipo4
+		tipo2
 
 ¶Una estructura nueva para igualar: dos torres, cada una de uno a tres bloques de alto, en un par aleatorio de las columnas del centro, en la fila trasera del campo. Esas columnas del centro son justo aquellas donde nunca aparecen recursos, así que una torre nunca puede caer dentro de un árbol. Cada columna es sólida desde el suelo, porque al apilar siempre se cae sobre la parte de arriba de una columna. No hay forma de hacer un bloque flotante, así que no hay forma de pedir uno. Seis bloques es el tope, que es lo que da un campo de tres rocas en ladrillo, así que hasta una estructura toda de ladrillo se puede construir.¶
 ƒ generarMeta() (
@@ -75,12 +75,12 @@ formaDeRoca: [bloque(0 0 0 '🪨') bloque(0 1 0 '🪨')]
 		par: [:-1 ‥ 1].mezclado().subsecuencia(1 2)
 		par.combinar(
 			[]
-			ƒ(estructura•[bloque] cx2•#)
+			ƒ(estructura•[bloque] cx•#)
 				estructura.adjuntar(
 					(Azar(1 2) → []).traducir(
 						ƒ(nivel•#)
 							bloque(
-								cx2
+								cx
 								(nivel - 1)
 								profundidad2
 								['🪵' '🧱'].azar()
@@ -91,18 +91,18 @@ formaDeRoca: [bloque(0 0 0 '🪨') bloque(0 1 0 '🪨')]
 	)
 
 ¶Si una celda está dentro del campo o no.¶
-ƒ dentroLímites(cx3•# cz2•#) ((mínX ‥ máxX) ∋ cx3) & ((mínZ ‥ máxZ) ∋ cz2)
+ƒ dentroLímites(cx•# cz•#) ((mínX ‥ máxX) ∋ cx) & ((mínZ ‥ máxZ) ∋ cz)
 
 ¶Qué tan alta es una columna. Cada columna es sólida desde el suelo: las formas crecen así, apilar agrega por arriba y martillar quita por arriba. Por eso, con solo contar los bloques de una columna se obtiene su altura y también la primera celda libre encima de ella.¶
-ƒ alturaColumna(bloques2•[bloque] cx4•# cz3•#) bloques2.filtro(
-		ƒ(b3•bloque) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ alturaColumna(bloques•[bloque] cx•# cz•#) bloques.filtro(
+		ƒ(b2•bloque) (b2.x2 = cx) & (b2.z2 = cz)
 	).longitud(
 	)
 
 ¶Si una celda exacta contiene un tipo exacto de bloque. Hacer la pregunta de esta manera, contando coincidencias en lugar de buscar un bloque que quizá no esté, evita tener que cargar y desenvolver un quizá-un-bloque.¶
-ƒ contenidoCelda(bloques3•[bloque] cx5•# cy•# cz4•# tipo5•"")
-	bloques3.filtro(
-		ƒ(b4•bloque) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.tipo2 = tipo5)
+ƒ contenidoCelda(bloques•[bloque] cx•# cy•# cz•# tipo2•"")
+	bloques.filtro(
+		ƒ(b2•bloque) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.tipo2 = tipo2)
 	).longitud(
 	) > 0
 
@@ -112,21 +112,21 @@ crearColumnas: [-4 -3 -2 2 3 4]
 ƒ crearMundo()
 	crearColumnas.mezclado().combinar(
 		[]
-		ƒ(campo•[bloque] cx6•# índice2•#)
+		ƒ(campo•[bloque] cx•# índice2•#)
 			campo.adjuntar(
 				formaEn(
 					((índice2 ≤ 3) ? formaDeÁrbol formaDeRoca)
-					cx6
+					cx
 					Azar(mínZ máxZ)
 				)
 			)
 	)
 
 ¶Qué bloques de la meta todavía no has igualado. Este es todo el ciclo de retroalimentación: las torres tenues se disuelven un bloque a la vez mientras construyes. También es la razón por la que un bloque tenue y uno real nunca comparten una celda, y eso importa, porque el escenario ordena solo por profundidad y dos cosas a la misma profundidad serían un volado.¶
-ƒ metaPendiente(bloques4•[bloque] meta2•[bloque])
-	meta2.filtro(
+ƒ metaPendiente(bloques•[bloque] meta•[bloque])
+	meta.filtro(
 		ƒ(m•bloque) ~contenidoCelda(
-				bloques4
+				bloques
 				m.x2
 				m.y2
 				m.z2
@@ -135,61 +135,61 @@ crearColumnas: [-4 -3 -2 2 3 4]
 	)
 
 ¶Ganas cuando cada bloque de la estructura está igualado. Todo lo demás que dejaste tirado es asunto tuyo, como escalones que construiste para subir o una pila que nunca usaste, así que no hay que recoger nada para terminar. Una celda de la meta pide un material exacto, así que un árbol que casualmente esté en el lugar correcto no la puede cumplir.¶
-ƒ metaCumplida(bloques5•[bloque] meta3•[bloque]) metaPendiente(
-		bloques5
-		meta3
+ƒ metaCumplida(bloques•[bloque] meta•[bloque]) metaPendiente(
+		bloques
+		meta
 	).longitud(
 	) = 0
 
 ¶Da un paso. Siempre te giras hacia donde intentaste ir, incluso cuando el paso falla, así que caminar contra algo es la forma de ponerte frente a ello. Solo entras a una celda cuya pila no sea más alta que la altura en la que ya estás. Caminar nunca sube, porque un paso que subiera te llevaría encima de lo mismo que intentabas martillar. Salta con j para quedar arriba de un bloque y luego camina sobre él.¶
 ƒ mover(juego2•juego dx•# dz•#) (
 		mirado: (juego2.mirandoAX:dx).mirandoAZ:dz
-		objetivoX: juego2.x4 + dx
-		objetivoZ: juego2.z4 + dz
+		objetivoX: juego2.x2 + dx
+		objetivoZ: juego2.z2 + dz
 		~dentroLímites(objetivoX objetivoZ) ? mirado (
 				altura2: alturaColumna(
 						mirado.bloques
 						objetivoX
 						objetivoZ
 					)
-				(altura2 ≤ juego2.y3) ? ((mirado.x4:objetivoX).z4:objetivoZ) mirado
+				(altura2 ≤ juego2.y2) ? ((mirado.x2:objetivoX).z2:objetivoZ) mirado
 			)
 	)
 
 ¶Salta, pero solo desde algo sobre lo que estés parada. Preguntar si estás encima de tu propio apoyo es la prueba que importa: que se acabe el tiempo en el aire no es lo mismo que haber aterrizado. Un salto que solo se negara mientras dura ese tiempo podría relanzarse a medio camino de la caída, y otra vez en el descenso, y así subirías por el cielo una celda a la vez. Así llegas a todo lo que está fuera del alcance del brazo sin construir antes un escalón.¶
-ƒ saltar(juego3•juego)
-	(juego3.y3 > alturaColumna(
-				juego3.bloques
-				juego3.x4
-				juego3.z4
-			)) ? juego3
-		((juego3.y3:(juego3.y3 + 1).mínimo(máxY)).colgar:ticksDePausa)
+ƒ saltar(juego2•juego)
+	(juego2.y2 > alturaColumna(
+				juego2.bloques
+				juego2.x2
+				juego2.z2
+			)) ? juego2
+		((juego2.y2:(juego2.y2 + 1).mínimo(máxY)).colgar:ticksDePausa)
 
 ¶Golpea lo que tengas enfrente. Solo se quita la pieza de arriba de esa columna, por eso un árbol necesita tres golpes. Así nunca queda una pieza flotando y nada tiene que caer. Solo puedes alcanzar un bloque que esté un nivel arriba de donde pisas, así que una copa fuera de tu alcance no se quita; sube más y golpea otra vez. La pieza suelta rueda una celda más allá, lejos de ti, a menos que esa celda esté fuera del campo o ya esté ocupada; en ese caso cae donde estaba. El martillo se prepara aunque no le des a nada, así que un golpe fallido también cuenta.¶
-ƒ golpe(juego4•juego) (
-		objetivoX2: juego4.x4 + juego4.mirandoAX
-		objetivoZ2: juego4.z4 + juego4.mirandoAZ
+ƒ golpe(juego2•juego) (
+		objetivoX: juego2.x2 + juego2.mirandoAX
+		objetivoZ: juego2.z2 + juego2.mirandoAZ
 		cimaY: alturaColumna(
-				juego4.bloques
-				objetivoX2
-				objetivoZ2
+				juego2.bloques
+				objetivoX
+				objetivoZ
 			) - 1
 		¶Convertir la celda de destino directamente en la pieza que daría evita cargar con un quizás-un-bloque: una columna vacía se convierte simplemente en nada.¶
-		producto: (cimaY > (juego4.y3 + alcance)) ? '' juego4.bloques.filtro(
-					ƒ(b5•bloque) (b5.x2 = objetivoX2) & (b5.y2 = cimaY) & (b5.z2 = objetivoZ2)
+		producto: (cimaY > (juego2.y2 + alcance)) ? '' juego2.bloques.filtro(
+					ƒ(b2•bloque) (b2.x2 = objetivoX) & (b2.y2 = cimaY) & (b2.z2 = objetivoZ)
 				).combinar(
 					''
-					ƒ(hastaahora•"" b6•bloque) hastaahora + productoDe(
-								b6.tipo2
+					ƒ(hastaahora•"" b2•bloque) hastaahora + productoDe(
+								b2.tipo2
 							)
 				)
-		balanceado: juego4.balanceo:ticksDeBalanceo
+		balanceado: juego2.balanceo:ticksDeBalanceo
 		(producto = '') ? balanceado (
 				restante: balanceado.bloques.filtro(
-						ƒ(b7•bloque) ~((b7.x2 = objetivoX2) & (b7.y2 = cimaY) & (b7.z2 = objetivoZ2))
+						ƒ(b2•bloque) ~((b2.x2 = objetivoX) & (b2.y2 = cimaY) & (b2.z2 = objetivoZ))
 					)
-				aterrizajeX: objetivoX2 + juego4.mirandoAX
-				aterrizajeZ: objetivoZ2 + juego4.mirandoAZ
+				aterrizajeX: objetivoX + juego2.mirandoAX
+				aterrizajeZ: objetivoZ + juego2.mirandoAZ
 				libre: dentroLímites(aterrizajeX aterrizajeZ) & (alturaColumna(
 								restante
 								aterrizajeX
@@ -198,11 +198,11 @@ crearColumnas: [-4 -3 -2 2 3 4]
 				soltado: balanceado.objetos.agregar(
 						objeto2(
 							balanceado.siguienteID
-							(libre ? aterrizajeX objetivoX2)
-							(libre ? aterrizajeZ objetivoZ2)
-							objetivoX2
+							(libre ? aterrizajeX objetivoX)
+							(libre ? aterrizajeZ objetivoZ)
+							objetivoX
 							cimaY
-							objetivoZ2
+							objetivoZ
 							producto
 							0
 						)
@@ -212,52 +212,54 @@ crearColumnas: [-4 -3 -2 2 3 4]
 	)
 
 ¶Apila uno de tus bloques sobre la columna que tienes enfrente, si te sobra alguno y hay espacio arriba. Aquí no se revisa el alcance: esto solo se ejecuta cuando la pila está a la altura de tus pies o más abajo, así que el bloque nuevo siempre cae al alcance de tu brazo.¶
-ƒ colocar(juego5•juego) (
-		objetivoX3: juego5.x4 + juego5.mirandoAX
-		objetivoZ3: juego5.z4 + juego5.mirandoAZ
-		altura3: alturaColumna(
-				juego5.bloques
-				objetivoX3
-				objetivoZ3
+ƒ colocar(juego2•juego) (
+		objetivoX: juego2.x2 + juego2.mirandoAX
+		objetivoZ: juego2.z2 + juego2.mirandoAZ
+		altura2: alturaColumna(
+				juego2.bloques
+				objetivoX
+				objetivoZ
 			)
-		reserva: (juego5.seleccionado = '🪵') ? juego5.madera juego5.ladrillo
-		(~dentroLímites(objetivoX3 objetivoZ3) | (reserva = 0) | (altura3 > máxY)) ? juego5 (
-				gastado: (juego5.seleccionado = '🪵') ? (juego5.madera:(juego5.madera - 1)) (juego5.ladrillo:(juego5.ladrillo - 1))
-				gastado.bloques:juego5.bloques.agregar(
+		reserva: (juego2.seleccionado = '🪵') ? juego2.madera juego2.ladrillo
+		(~dentroLímites(objetivoX objetivoZ) | (reserva = 0) | (altura2 > máxY)) ? juego2 (
+				gastado: (juego2.seleccionado = '🪵') ? (juego2.madera:(juego2.madera - 1)) (juego2.ladrillo:(juego2.ladrillo - 1))
+				gastado.bloques:juego2.bloques.agregar(
 					bloque(
-						objetivoX3
-						altura3
-						objetivoZ3
-						juego5.seleccionado
+						objetivoX
+						altura2
+						objetivoZ
+						juego2.seleccionado
 					)
 				)
 			)
 	)
 
 ¶Si la barra espaciadora construiría en lugar de romper. Lo decide la pila de enfrente: si está a la altura de tus pies o más abajo, apilas otro bloque encima; si está más arriba, le quitas el bloque de arriba. Una sola tecla hace las dos cosas, y el cursor muestra cuál. Para construir hacia arriba tienes que ir subiendo, para eso sirve el salto, y siempre puedes recuperar algo que pusiste en el lugar equivocado parándote al mismo nivel.¶
-ƒ construyendo(juego6•juego)
+ƒ construyendo(juego2•juego)
 	alturaColumna(
-		juego6.bloques
-		(juego6.x4 + juego6.mirandoAX)
-		(juego6.z4 + juego6.mirandoAZ)
-	) ≤ juego6.y3
+		juego2.bloques
+		(juego2.x2 + juego2.mirandoAX)
+		(juego2.z2 + juego2.mirandoAZ)
+	) ≤ juego2.y2
 
-ƒ acto(juego7•juego) construyendo(juego7) ? colocar(juego7) golpe(
-			juego7
+ƒ usar(juego2•juego) construyendo(juego2) ? colocar(juego2) golpe(
+			juego2
 		)
 
 ¶Cambiar el material que apilarías.¶
-ƒ alternar(juego8•juego) juego8.seleccionado:((juego8.seleccionado = '🪵') ? '🧱' '🪵')
+ƒ intercambiar(juego2•juego) juego2.seleccionado:((juego2.seleccionado = '🪵') ? '🧱' '🪵')
 
 ¶Una tecla presionada durante el juego. Aquí la tecla llega como texto simple, en lugar de compararse dentro de la reacción, así las pruebas ∆ de la reacción miran directamente el flujo.¶
-ƒ aplicarPulsaciónDeTecla(juego9•juego llave2•"")
-	(llave2 = 'FlechaIzquierda') ? mover(juego9 -1 0)
-		((llave2 = 'FlechaDerecha') ? mover(juego9 1 0)
-				((llave2 = 'FlechaArriba') ? mover(juego9 0 1)
-						((llave2 = 'FlechaAbajo') ? mover(juego9 0 -1)
-								((llave2 = 'Espacio') ? acto(juego9)
-										((llave2 = 'Shift') ? alternar(juego9)
-												((llave2 = 'j') ? saltar(juego9) juego9))))))
+ƒ aplicarPulsaciónDeTecla(juego2•juego llave2•"")
+	(llave2 = 'FlechaIzquierda') ? mover(juego2 -1 0)
+		((llave2 = 'FlechaDerecha') ? mover(juego2 1 0)
+				((llave2 = 'FlechaArriba') ? mover(juego2 0 1)
+						((llave2 = 'FlechaAbajo') ? mover(juego2 0 -1)
+								((llave2 = 'Espacio') ? usar(juego2)
+										((llave2 = 'Shift') ? intercambiar(
+													juego2
+												)
+												((llave2 = 'j') ? saltar(juego2) juego2))))))
 
 ¶¡Una ronda nueva!¶
 ƒ juegoNuevo() juego(
@@ -279,57 +281,57 @@ crearColumnas: [-4 -3 -2 2 3 4]
 	)
 
 ¶Un cuadro: envejece las piezas sueltas para que aterricen, floten y luego caigan sobre lo que haya debajo de ti, recoge lo que esté en tu celda, deja que el martillo regrese a su lugar y revisa las torres.¶
-ƒ avanzarMundo(juego10•juego) (
-		envejecido: juego10.objetos.traducir(
+ƒ avanzarMundo(juego2•juego) (
+		envejecido: juego2.objetos.traducir(
 				ƒ(i•objeto2) (i.edad = 0) ? (i.edad:1) i
 			)
 		dePie: alturaColumna(
-				juego10.bloques
-				juego10.x4
-				juego10.z4
+				juego2.bloques
+				juego2.x2
+				juego2.z2
 			)
-		siguienteColgada: (juego10.colgar > 0) ? (juego10.colgar - 1) 0
-		siguienteY: ((juego10.colgar = 0) & (juego10.y3 > dePie)) ? (juego10.y3 - 1) juego10.y3
+		siguienteColgada: (juego2.colgar > 0) ? (juego2.colgar - 1) 0
+		siguienteY: ((juego2.colgar = 0) & (juego2.y2 > dePie)) ? (juego2.y2 - 1) juego2.y2
 		¶Siempre estás a la altura de la columna donde te paras, y también lo que está ahí, así que basta con compartir una celda para recoger algo.¶
 		bajoLosPies: envejecido.filtro(
-				ƒ(i2•objeto2) (i2.x3 = juego10.x4) & (i2.z3 = juego10.z4) & (i2.edad > 0)
+				ƒ(i•objeto2) (i.x2 = juego2.x2) & (i.z2 = juego2.z2) & (i.edad > 0)
 			)
 		guardado: envejecido.filtro(
-				ƒ(i3•objeto2) ~((i3.x3 = juego10.x4) & (i3.z3 = juego10.z4) & (i3.edad > 0))
+				ƒ(i•objeto2) ~((i.x2 = juego2.x2) & (i.z2 = juego2.z2) & (i.edad > 0))
 			)
 		consiguióMadera: bajoLosPies.filtro(
-				ƒ(i4•objeto2) i4.tipo3 = '🪵'
+				ƒ(i•objeto2) i.tipo2 = '🪵'
 			).longitud(
 			)
 		consiguióLadrillo: bajoLosPies.filtro(
-				ƒ(i5•objeto2) i5.tipo3 = '🧱'
+				ƒ(i•objeto2) i.tipo2 = '🧱'
 			).longitud(
 			)
 		juego(
-			(metaCumplida(juego10.bloques juego10.meta) ? 3 juego10.fase)
-			juego10.x4
+			(metaCumplida(juego2.bloques juego2.meta) ? 3 juego2.fase)
+			juego2.x2
 			siguienteY
-			juego10.z4
-			juego10.mirandoAX
-			juego10.mirandoAZ
+			juego2.z2
+			juego2.mirandoAX
+			juego2.mirandoAZ
 			siguienteColgada
-			(juego10.madera + consiguióMadera)
-			(juego10.ladrillo + consiguióLadrillo)
-			juego10.seleccionado
-			((juego10.balanceo > 0) ? (juego10.balanceo - 1) 0)
-			juego10.siguienteID
-			juego10.meta
-			juego10.bloques
+			(juego2.madera + consiguióMadera)
+			(juego2.ladrillo + consiguióLadrillo)
+			juego2.seleccionado
+			((juego2.balanceo > 0) ? (juego2.balanceo - 1) 0)
+			juego2.siguienteID
+			juego2.meta
+			juego2.bloques
 			guardado
 		)
 	)
 
-llave3: Tecla()
+llave2: Tecla()
 tic: Tiempo(150ms)
 tocar: Botón()
 
-¶El latido, impulsado por tres entradas. Mientras juegas, un tic hace avanzar el mundo, las teclas hacen todo lo demás y un clic da un golpe. Desde el título o la pantalla de victoria, Enter o un clic comienza una ronda nueva.¶
-juego11•juego: juego(
+¶El latido, impulsado por tres entradas. Mientras juegas, un tic hace avanzar el mundo, las teclas hacen todo lo demás y un clic da un golpe. Desde el título o la pantalla de victoria, solo /Enter/ empieza una ronda nueva: un toque pensado para otra cosa no debería borrar las instrucciones antes de que alguien las lea.¶
+juego2•juego: juego(
 		1
 		0
 		0
@@ -346,16 +348,15 @@ juego11•juego: juego(
 		crearMundo()
 		[]
 	)
-	… (∆ tic | ∆ llave3 | ∆ tocar) …
-		(juego11.fase = 2)
-		? (∆ tic ? avanzarMundo(juego11)
-					(∆ llave3 ? aplicarPulsaciónDeTecla(
-								juego11
-								llave3
-							) acto(juego11)))
-			(∆ tic ? juego11
-					(∆ llave3 ? ((llave3 = 'Enter') ? juegoNuevo() juego11)
-							(∆ tocar ? juegoNuevo() juego11)))
+	… (∆ tic | ∆ llave2 | ∆ tocar) …
+		(juego2.fase = 2)
+		? (∆ tic ? avanzarMundo(juego2)
+					(∆ llave2 ? aplicarPulsaciónDeTecla(
+								juego2
+								llave2
+							) usar(juego2)))
+			(∆ tic ? juego2
+					(∆ llave2 ? ((llave2 = 'Enter') ? juegoNuevo() juego2) juego2))
 
 ¶Todo en el mundo se dibuja sin suavizado, así que un paso ocurre en el cuadro en que presionas la tecla, sin deslizarse después de ti, y cada pieza lleva un nombre construido a partir de su celda. El nombre es lo importante: el escenario distingue las salidas por su nombre, y una lista sin nombres se distingue por posición, así que romper un bloque del medio de una pila le daría a cada bloque de arriba la identidad de su vecino y los haría deslizarse un lugar hacia abajo.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -364,66 +365,62 @@ standing on it.¶
 tamañoDeTeja: 0.8m
 
 filasDeSuelo: [:0 ‥ 4].filtro(
-		ƒ(fila2•#) fila2 ≥ (juego11.z4 - dibujarDetrás)
+		ƒ(fila2•#) fila2 ≥ (juego2.z2 - dibujarDetrás)
 	).traducir(
-		ƒ(fila3•#)
+		ƒ(fila2•#)
 			Frase(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				tamañoDeTeja
 				duración: 0s
-				nombre: "g\fila3\"
-				lugar: Lugar(enX(mínX) enY(-1) enZ(fila3))
+				nombre: "g\fila2\"
+				lugar: Lugar(enX(mínX) enY(-1) enZ(fila2))
 			)
 	)
 
-vistasDeBloques: juego11.bloques.filtro(
-		ƒ(b8•bloque) b8.z2 ≥ (juego11.z4 - dibujarDetrás)
+vistasDeBloques: juego2.bloques.filtro(
+		ƒ(b2•bloque) b2.z2 ≥ (juego2.z2 - dibujarDetrás)
 	).traducir(
-		ƒ(b9•bloque)
+		ƒ(b2•bloque)
 			Frase(
-				b9.tipo2
+				b2.tipo2
 				1m
 				duración: 0s
-				nombre: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				lugar: Lugar(enX(b9.x2) enY(b9.y2) enZ(b9.z2))
+				nombre: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				lugar: Lugar(enX(b2.x2) enY(b2.y2) enZ(b2.z2))
 			)
 	)
 
 ¶Las torres que quieres lograr, atenuadas, y solo las partes que todavía no has construido.¶
-vistasFantasma: metaPendiente(juego11.bloques juego11.meta).filtro(
-		ƒ(m2•bloque) m2.z2 ≥ (juego11.z4 - dibujarDetrás)
+vistasFantasma: metaPendiente(juego2.bloques juego2.meta).filtro(
+		ƒ(m•bloque) m.z2 ≥ (juego2.z2 - dibujarDetrás)
 	).traducir(
-		ƒ(m3•bloque)
+		ƒ(m•bloque)
 			Frase(
-				m3.tipo2
+				m.tipo2
 				1m
 				duración: 0s
 				opacidad: 35%
-				nombre: "h\m3.x2\,\m3.y2\,\m3.z2\"
-				lugar: Lugar(enX(m3.x2) enY(m3.y2) enZ(m3.z2))
+				nombre: "h\m.x2\,\m.y2\,\m.z2\"
+				lugar: Lugar(enX(m.x2) enY(m.y2) enZ(m.z2))
 			)
 	)
 
 ¶Una pieza suelta. Es lo único en el escenario que se suaviza en lugar de saltar de golpe: su primer cuadro está arriba, donde se rompió el bloque, y los demás están donde aterrizó, y el suavizado entre ellos es la caída rodando.¶
-vistasDeObjetos: juego11.objetos.filtro(
-		ƒ(i6•objeto2) i6.z3 ≥ (juego11.z4 - dibujarDetrás)
+vistasDeObjetos: juego2.objetos.filtro(
+		ƒ(i•objeto2) i.z2 ≥ (juego2.z2 - dibujarDetrás)
 	).traducir(
-		ƒ(i7•objeto2)
+		ƒ(i•objeto2)
 			Frase(
-				i7.tipo3
+				i.tipo2
 				0.6m
 				duración: 0.3s
-				nombre: "i\i7.id2\"
-				lugar: (i7.edad = 0)
-				? Lugar(
-						enX(i7.desdeX)
-						enY(i7.desdeY)
-						enZ(i7.desdeZ)
-					)
+				nombre: "i\i.id2\"
+				lugar: (i.edad = 0)
+				? Lugar(enX(i.desdeX) enY(i.desdeY) enZ(i.desdeZ))
 					Lugar(
-						enX(i7.x3)
-						enY(alturaColumna(juego11.bloques i7.x3 i7.z3))
-						enZ(i7.z3)
+						enX(i.x2)
+						enY(alturaColumna(juego2.bloques i.x2 i.z2))
+						enZ(i.z2)
 					)
 			)
 	)
@@ -434,28 +431,24 @@ vistaDeJugadora: Frase(
 		1.1m
 		duración: 0.14s
 		nombre: 'jugador'
-		escala: ((juego11.colgar > 0) ? 1.08 1)
-		voltearx: juego11.mirandoAX > 0
+		escala: ((juego2.colgar > 0) ? 1.08 1)
+		voltearx: juego2.mirandoAX > 0
 		lugar: Lugar(
-			enX(juego11.x4)
-			enY(juego11.y3)
-			enZ(juego11.z4)
+			enX(juego2.x2)
+			enY(juego2.y2)
+			enZ(juego2.z2)
 		)
 	)
 
 ¶El cursor flota sobre la celda donde caerá tu próxima acción: el espacio libre encima de la pila que tienes enfrente. Un golpe rompe el bloque que está justo debajo y una pila llena la celda que marca, así que nunca hay duda de qué vas a romper ni dónde irá un bloque. Flota un poco arriba de esa celda para que se vea cuando la celda está justo frente a ti y tu propio cuerpo la taparía. Se echa hacia atrás en cuanto golpeas y regresa solo suavemente, lo que ocurre exactamente en el golpe y no se repite en bucle. Se oculta cuando miras hacia afuera del borde del campo, porque ahí no hay nada que hacer.¶
-objetivoX4: juego11.x4 + juego11.mirandoAX
-objetivoZ4: juego11.z4 + juego11.mirandoAZ
-destinoY: alturaColumna(
-		juego11.bloques
-		objetivoX4
-		objetivoZ4
-	)
+objetivoX: juego2.x2 + juego2.mirandoAX
+objetivoZ: juego2.z2 + juego2.mirandoAZ
+destinoY: alturaColumna(juego2.bloques objetivoX objetivoZ)
 
 ¶Cuál de los dos trabajos haría la barra espaciadora en la columna de enfrente, y si lograría algo: romper necesita que la parte de arriba esté al alcance, y construir necesita que te quede algo del material elegido en los bolsillos. El cursor se desvanece cada vez que la respuesta es no, así que un bolsillo vacío se ve igual que una cima fuera de alcance, y no como una pulsación que no hace nada en silencio.¶
-construcciónAquí: destinoY ≤ juego11.y3
-alAlcance: (destinoY - 1) ≤ (juego11.y3 + alcance)
-existenciasAquí: (juego11.seleccionado = '🪵') ? juego11.madera juego11.ladrillo
+construcciónAquí: destinoY ≤ juego2.y2
+alAlcance: (destinoY - 1) ≤ (juego2.y2 + alcance)
+existenciasAquí: (juego2.seleccionado = '🪵') ? juego2.madera juego2.ladrillo
 puedeActuar: construcciónAquí ? (existenciasAquí > 0) alAlcance
 
 vistaDelCursor: Frase(
@@ -463,74 +456,77 @@ vistaDelCursor: Frase(
 		0.85m
 		duración: 0.12s
 		nombre: 'cursor'
-		rotación: ((juego11.balanceo > 0) ? -55° 0°)
+		rotación: ((juego2.balanceo > 0) ? -55° 0°)
 		opacidad: (puedeActuar ? 100% 30%)
 		lugar: Lugar(
-			enX(objetivoX4)
+			enX(objetivoX)
 			enY(destinoY + 0.55)
-			enZ(objetivoZ4)
+			enZ(objetivoZ)
 		)
 	)
 
-listaDeCursores: dentroLímites(objetivoX4 objetivoZ4) ? [
+listaDeCursores: dentroLímites(objetivoX objetivoZ) ? [
 			vistaDelCursor
 		] []
 
-¶Los bolsillos y el material actual, fijos y planos en la pantalla para que la profundidad nunca los encoja.¶
+¶Los bolsillos y el material actual, fijos y planos sobre la pantalla para que la profundidad nunca los haga más pequeños. La superposición no cambia de escala con el escenario, así que esto queda cerca del centro y de la parte de arriba, y no en una esquina, donde el escenario más angosto de un teléfono o una tableta lo cortaría. Su fondo lo mantiene legible sobre los árboles.¶
 pantallaDeDatos: [
 		Frase(
-			"🪵 \juego11.madera\   🧱 \juego11.ladrillo\   🔨 \juego11.seleccionado\"
+			"🪵 \juego2.madera\   🧱 \juego2.ladrillo\   🔨 \juego2.seleccionado\"
 			0.5m
-			lugar: Lugar(-6.6m 4.3m)
+			fondo: Color(90% 10 240°)
+			lugar: Lugar(-2.2m 3.2m)
 		)
 	]
 
-títuloDePantalla: (juego11.fase = 3) ? '🎉 ¡Lo construiste! 🎉' '🔨 BLOQUES DE CONSTRUCCIÓN 🔨'
-líneaDeInicio: (juego11.fase = 3) ? 'Presiona Enter o haz clic para construir otra vez' 'Presiona Enter o haz clic para comenzar'
+títuloDePantalla: (juego2.fase = 3) ? '🎉 ¡Lo construiste! 🎉' '🔨 BLOQUES DE CONSTRUCCIÓN 🔨'
+líneaDeInicio: (juego2.fase = 3) ? 'Presiona Enter para construir otra vez' 'Presiona Enter para comenzar'
 
-¶Las pantallas están planas encima de un campo lleno de árboles y figuras, así que el grupo trae su propio fondo opaco: las palabras oscuras sobre ramas y techos son difíciles de leer, y un panel sólido las mantiene legibles sin dejar de mostrar el mundo alrededor.¶
+¶Las pantallas quedan planas encima de un campo lleno de árboles y figuras, así que el panel trae su propio fondo opaco: las palabras oscuras sobre ramas y techos son difíciles de leer, y un panel sólido las mantiene legibles sin dejar de mostrar el mundo a su alrededor. La superposición no cambia de escala con el escenario, así que el panel se mantiene lo bastante compacto para una tableta, y un espaciador invisible colocado debajo lo levanta para librar las teclas que una pantalla táctil muestra en la parte de abajo. El espaciador es una barra alta y no un espacio, porque una frase mide tanto como la tinta de sus letras.¶
 vistaDePantalla: [
 		Grupo(
-			Pila()
+			Pila(relleno: 0m)
 			[
-				Frase(títuloDePantalla 1.1m nombre: 's1')
-				Frase(
-					'Las flechas te mueven · miras hacia donde caminaste'
-					0.5m
-					nombre: 's2'
+				Grupo(
+					Pila(relleno: 0.3m)
+					[
+						Frase(títuloDePantalla 0.8m nombre: 's1')
+						Frase(
+							'Las flechas te mueven · miras hacia donde caminaste'
+							0.4m
+							nombre: 's2'
+						)
+						Frase(
+							'El espacio actúa sobre el cursor: 🪏 rompe · 🔨 construye'
+							0.4m
+							nombre: 's3'
+						)
+						Frase(
+							'Shift cambia 🪵 🧱 · j salta hacia arriba para alcanzar'
+							0.4m
+							nombre: 's4'
+						)
+						Frase(
+							'Alcanza un bloque hacia arriba · iguala los bloques desvanecidos'
+							0.4m
+							nombre: 's5'
+						)
+						Frase(líneaDeInicio 0.55m nombre: 's6')
+					]
+					fondo: Color(90% 10 240°)
 				)
-				Frase(
-					'El espacio actúa sobre el cursor: 🪏 rompe · 🔨 construye'
-					0.5m
-					nombre: 's3'
-				)
-				Frase(
-					'Shift cambia 🪵 🧱 · j salta hacia arriba para alcanzar'
-					0.5m
-					nombre: 's4'
-				)
-				Frase(
-					'Alcanza un bloque hacia arriba · iguala los bloques desvanecidos'
-					0.5m
-					nombre: 's5'
-				)
-				Frase(líneaDeInicio 0.7m nombre: 's6')
+				Frase("|" 3m opacidad: 0% nombre: 's7')
 			]
-			fondo: Color(90% 10 240°)
 		)
 	]
 
 ¶La cámara mantiene una distancia fija detrás de ti en lugar de quedarse quieta, así que te ves del mismo tamaño en la pantalla sin importar cuánto avances, y el campo se desliza a tu lado, justo sobre tu hombro. También te sigue hacia los lados, así que al caminar hasta el borde del campo el mundo se desplaza y tú no te quedas fuera de él. La quinta parte de una celda es un pequeño ajuste de centrado: una figura se dibuja desde su borde izquierdo, que queda media celda más allá, y su glifo es un poco más ancho que la celda donde está.
 
 El escenario escala todo según su distancia a la cámara, y algo que está a una sola celda frente a la lente se ve ocho veces más grande que en la vida real. Por eso, a esta distancia, el mundo que está más de una fila detrás de ti simplemente no se dibuja. Las torres siempre están en la fila del fondo, la única fila que la distancia de dibujo nunca puede cortar, así que se ven desde cualquier lugar por donde puedas caminar.¶
-cámaraZ: ((juego11.z4 - mundoAtrás - cámaraAtrás) · 1m)
+cámaraZ: ((juego2.z2 - mundoAtrás - cámaraAtrás) · 1m)
 
 ¶La cámara va a la altura de lo que sea que tengas debajo, y no a la tuya. Así, al subir a una pila, la cámara sube contigo y te mantiene en cuadro, y un salto sigue viéndose como salto: durante uno te alejas de verdad de la cámara en lugar de arrastrarla contigo.¶
-cámaraY: (alturaColumna(
-			juego11.bloques
-			juego11.x4
-			juego11.z4
-		) · 1m)
+cámaraY: (alturaColumna(juego2.bloques juego2.x2 juego2.z2) · 1m)
 
 ¶El mundo se dibuja igual en todas las fases, así que las pantallas de título y de victoria muestran el campo exactamente como lo vas a jugar, y no una escena de menú aparte.¶
 capaDelMundo: [
@@ -542,27 +538,25 @@ capaDelMundo: [
 	]
 
 ¶Todo lo que te habla va en la capa superior del escenario, que está fija y plana en la pantalla, así que la cámara y la profundidad no la afectan. Poner las pantallas aquí y no en el mundo es lo que las mantiene legibles: cualquier cosa puesta en el mundo está a cierta profundidad, y las filas de suelo más cercanas a la cámara se dibujarían encima.¶
-capaSuperpuesta: (juego11.fase = 2) ? pantallaDeDatos vistaDePantalla
+capaSuperpuesta: (juego2.fase = 2) ? pantallaDeDatos vistaDePantalla
 
 ¶Una pieza que salió disparada sigue en su primer cuadro, que es el único cuadro que la distingue de las piezas que ya estaban en el suelo. Es la misma edad que usa el dibujo para decidir si la arranca en el lugar donde se rompió el bloque.¶
-rotoAhora: juego11.objetos.filtro(
-		ƒ(i8•objeto2) i8.edad = 0
-	)
+rotoAhora: juego2.objetos.filtro(ƒ(i•objeto2) i.edad = 0)
 
 ¶Si el martillo acaba de golpear. Solo romper lo prepara, así que esto es ⊥ cuando la pulsación apiló un bloque en lugar de romperlo.¶
-rompió: juego11.balanceo = ticksDeBalanceo
+rompió: juego2.balanceo = ticksDeBalanceo
 
 ¶Cómo sonó el golpe. La madera suena con un tom y la piedra con el bombo, para que un árbol y una roca no suenen igual, y un golpe que no tocó nada produce un tic suave: es mejor un fallo que se oye que uno que suena como si no hubiera pasado nada.
 
 El resto del tiempo está vacío, y eso es todo lo que hace falta: una nota que ya empezó suena hasta el final, así que el martillo resuena aunque esta lista quede vacía en el siguiente tic.¶
 notasDeGolpe: rompió
 	? ((rotoAhora.longitud() > 0) ? rotoAhora.traducir(
-					ƒ(i9•objeto2) (i9.tipo3 = '🪵') ? 5 1
+					ƒ(i•objeto2) (i.tipo2 = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶Solo la tecla que se presionó, y nada más. El martillo se queda amartillado hasta el siguiente tic. Sin esto, cualquier tecla presionada en ese momento haría sonar el golpe una segunda vez.¶
-balanceado2: ((∆ llave3) & (llave3 = 'Espacio')) | (∆ tocar)
+balanceado: ((∆ llave2) & (llave2 = 'Espacio')) | (∆ tocar)
 
 sonidoDeGolpe: Música(
 		Pista(
@@ -570,7 +564,7 @@ sonidoDeGolpe: Música(
 			instrumento: Instrumento.batería
 			bucle: ⊥
 		)
-		repetir: balanceado2
+		repetir: balanceado
 		nombre: 'golpe'
 	)
 
@@ -641,7 +635,7 @@ sonidoDeVictoria: Música(
 	)
 
 ¶Solo está en el escenario cuando ya ganaste, y una lista vacía se expande en nada.¶
-listaDeVictoria: (juego11.fase = 3) ? [sonidoDeVictoria] []
+listaDeVictoria: (juego2.fase = 3) ? [sonidoDeVictoria] []
 
 Escenario(
 	[
@@ -651,7 +645,7 @@ Escenario(
 		sonidoDeGolpe
 		:listaDeVictoria
 	]
-	lugar: Lugar(((juego11.x4 + 0.2) · 1m) cámaraY cámaraZ)
+	lugar: Lugar(((juego2.x2 + 0.2) · 1m) cámaraY cámaraZ)
 	fondo: Color(78% 18 240°)
 	color: Color(20% 0 0°)
 	superponer: capaSuperpuesta

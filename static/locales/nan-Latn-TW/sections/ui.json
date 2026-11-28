@@ -1382,7 +1382,8 @@
             },
             "keypad": {
                 "label": "$~Tsit ê tsuan-àn ēng-tio̍h ê kiān",
-                "any": "$~Tshuā tsit-ē, khai-sí pàng"
+                "any": "$~Tshuā tsit-ē, khai-sí pàng",
+                "action": "$~$key: $action"
             },
             "outline": {
                 "loading": "$~Teh tán jī-hîng ê hîng-tsōng, tsiah ē ū tōng-tsok…",

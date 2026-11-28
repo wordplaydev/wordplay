@@ -29,8 +29,8 @@ världBakåt: 4
 
 ¶Mitten av en ruta i meter. Halvan flyttar x bakåt eftersom en fras placeras efter sin vänstra kant.¶
 ƒ vidX(c2•#) ((c2 - 0.5) · 1m)
-ƒ vidY(c3•#) ((c3 - markfall) · 1m)
-ƒ vidZ(c4•#) ((c4 - världBakåt) · 1m)
+ƒ vidY(c2•#) ((c2 - markfall) · 1m)
+ƒ vidZ(c2•#) ((c2 - världBakåt) · 1m)
 
 ¶Hur länge hammaren hålls redo, och hur många bilder du hänger i luften efter ett hopp. Just hängandet gör hoppet användbart: utan det skulle ett hopp vara en enda bild, alldeles för kort för att trycka på en piltangent, slå eller landa på en kloss.¶
 svängtick: 2
@@ -46,10 +46,10 @@ räckvidd: 1
 •block(x2•# y2•# z2•# sorts•"")
 
 ¶En bit som har lossnat och ramlar mot marken. Den kommer ihåg cellen den bröts loss från, så dess första bildruta ritas där blocket stod och varje bildruta efter det ritas där den landade — frasens egen mjuka rörelse sköter flygningen. Id:t finns bara för att ge den ett eget namn på scenen, eftersom två bitar kan landa på samma cell.¶
-•föremål(id2•# x3•# z3•# frånX•# frånY•# frånZ•# sorts2•"" ålder•#)
+•föremål(id2•# x2•# z2•# frånX•# frånY•# frånZ•# sorts•"" ålder•#)
 
 ¶Hela spelet i ett värde: fasen (1 = titel, 2 = spelar, 3 = vunnit), var du står och åt vilket håll du senast rörde dig, hur länge du kan hänga kvar i ett hopp, dina fickor och vilket material du vill placera, hur mycket svingkraft som finns kvar i hammaren, id:t för nästa lösa bit, strukturen som ska matchas och allt i världen.¶
-•spel(fas•# x4•# y3•# z4•# vändMotX•# vändMotZ•# häng•# trä•# tegel•# vald•"" sving•# nästaID•# mål•[block] block2•[block] föremål2•[föremål])
+•spel(fas•# x2•# y2•# z2•# vändMotX•# vändMotZ•# häng•# trä•# tegel•# vald•"" sving•# nästaID•# mål•[block] block2•[block] föremål2•[föremål])
 
 ¶Ett träd är tre staplade kuber och en stenblock är två — inte ett objekt vardera, utan flera block i en kolumn, så varje bit måste hamras loss för sig. Båda är en kolumn breda, vilket gör att skapandet kan lova att inga två block någonsin delar en cell.¶
 trädform: [
@@ -64,10 +64,10 @@ stenblocksform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 	)
 
 ¶Vad en trasig bit förvandlas till.¶
-ƒ produktAv(sorts3•"") sorts3 ???
+ƒ produktAv(sorts•"") sorts ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		sorts3
+		sorts
 
 ¶En ny struktur att matcha: två torn, vart och ett ett till tre block högt, i ett slumpmässigt par av de mellersta kolumnerna, på fältets bakre rad. Just de mellersta kolumnerna är de där resurser aldrig skapas, så ett torn kan aldrig hamna inuti ett träd. Varje kolumn är solid från marken och uppåt, eftersom stapling alltid läggs ovanpå en kolumns topp — det går inte att göra ett svävande block, så det går inte heller att be om ett. Sex block är taket, vilket är vad ett fält med tre stenblock ger i tegel, så även en struktur helt av tegel går att bygga.¶
 ƒ skapaMål() (
@@ -75,12 +75,12 @@ stenblocksform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 		par2: [:-1 ‥ 1].blandade().efterföljande(1 2)
 		par2.kombinera(
 			[]
-			ƒ(struktur•[block] cx2•#)
+			ƒ(struktur•[block] cx•#)
 				struktur.medLista(
 					(Slumpmässig(1 2) → []).omvandla(
 						ƒ(nivå•#)
 							block(
-								cx2
+								cx
 								(nivå - 1)
 								djup2
 								['🪵' '🧱'].slumpmässig()
@@ -91,18 +91,18 @@ stenblocksform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 	)
 
 ¶Om en cell överhuvudtaget finns på fältet.¶
-ƒ inomGränser(cx3•# cz2•#) ((minX ‥ maxX) ∋ cx3) & ((minZ ‥ maxZ) ∋ cz2)
+ƒ inomGränser(cx•# cz•#) ((minX ‥ maxX) ∋ cx) & ((minZ ‥ maxZ) ∋ cz)
 
 ¶Hur hög en kolumn är. Varje kolumn är solid från marken och uppåt — former växer så, stapling lägger till överst och hamring tar från toppen — så att helt enkelt räkna en kolumns block ger både dess höjd och den första lediga cellen ovanför.¶
-ƒ kolumnHöjd(block3•[block] cx4•# cz3•#) block3.filtrera(
-		ƒ(b3•block) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ kolumnHöjd(block2•[block] cx•# cz•#) block2.filtrera(
+		ƒ(b2•block) (b2.x2 = cx) & (b2.z2 = cz)
 	).längd(
 	)
 
 ¶Om en exakt cell innehåller exakt en sorts block. Genom att ställa frågan så — att räkna träffar i stället för att hämta ett block som kanske inte finns — slipper man bära runt på ett kanske-block och packa upp det.¶
-ƒ cellInnehåller(block4•[block] cx5•# cy•# cz4•# sorts4•"")
-	block4.filtrera(
-		ƒ(b4•block) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.sorts = sorts4)
+ƒ cellInnehåller(block2•[block] cx•# cy•# cz•# sorts•"")
+	block2.filtrera(
+		ƒ(b2•block) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.sorts = sorts)
 	).längd(
 	) > 0
 
@@ -112,21 +112,21 @@ skapaKolumner: [-4 -3 -2 2 3 4]
 ƒ skapaVärld()
 	skapaKolumner.blandade().kombinera(
 		[]
-		ƒ(fält•[block] cx6•# index2•#)
+		ƒ(fält•[block] cx•# index2•#)
 			fält.medLista(
 				formVid(
 					((index2 ≤ 3) ? trädform stenblocksform)
-					cx6
+					cx
 					Slumpmässig(minZ maxZ)
 				)
 			)
 	)
 
 ¶Vilka målblock du ännu inte har matchat. Detta är hela återkopplingen: de bleka tornen löses upp ett block i taget medan du bygger, och det är också skälet till att ett bleket block och ett riktigt aldrig delar en cell — vilket spelar roll, eftersom scenen sorterar enbart på djup och två saker på samma djup skulle bli ett slag i luften.¶
-ƒ ouppnåttMål(block5•[block] mål2•[block])
-	mål2.filtrera(
+ƒ ouppnåttMål(block2•[block] mål•[block])
+	mål.filtrera(
 		ƒ(g•block) ~cellInnehåller(
-				block5
+				block2
 				g.x2
 				g.y2
 				g.z2
@@ -135,49 +135,49 @@ skapaKolumner: [-4 -3 -2 2 3 4]
 	)
 
 ¶Du har vunnit när varje block i strukturen är matchat. Allt annat du lämnat kvar är din sak — trappsteg du byggde för att klättra, en hög du aldrig använde — så ingenting behöver städas bort för att bli klar. En målcell kräver ett exakt material, så ett träd som råkar stå på rätt plats kan inte uppfylla den.¶
-ƒ målUppnått(block6•[block] mål3•[block]) ouppnåttMål(
-		block6
-		mål3
+ƒ målUppnått(block2•[block] mål•[block]) ouppnåttMål(
+		block2
+		mål
 	).längd(
 	) = 0
 
 ¶Ta ett steg. Du vänder dig alltid mot det håll du försökte gå, även när själva steget misslyckas, så att gå in i något är hur du ställer dig rakt mot det. Du kan bara kliva in i en cell vars stapel inte är högre än den höjd du redan står på — att gå klättrar aldrig, eftersom ett steg som klättrade skulle bära dig upp på just det du försökte hamra. Hoppa med j för att komma över ett block och gå sedan upp på det.¶
 ƒ flytta(spel2•spel dx•# dz•#) (
 		vänd2: (spel2.vändMotX:dx).vändMotZ:dz
-		målX: spel2.x4 + dx
-		målZ: spel2.z4 + dz
+		målX: spel2.x2 + dx
+		målZ: spel2.z2 + dz
 		~inomGränser(målX målZ) ? vänd2 (
 				höjd2: kolumnHöjd(vänd2.block2 målX målZ)
-				(höjd2 ≤ spel2.y3) ? ((vänd2.x4:målX).z4:målZ) vänd2
+				(höjd2 ≤ spel2.y2) ? ((vänd2.x2:målX).z2:målZ) vänd2
 			)
 	)
 
 ¶Hoppa, men bara från något du står på. Att fråga om du är ovanför ditt eget fotfäste är det test som räknas: att svävtiden tar slut är inte samma sak som att ha landat, så ett hopp som bara nekades medan svävtiden varade kunde startas om mitt i fallet, och igen på vägen ner därifrån — och du skulle klättra uppför himlen en cell i taget. Så här kommer du åt allt som är högre än du når utan att först bygga ett trappsteg.¶
-ƒ hoppa(spel3•spel)
-	(spel3.y3 > kolumnHöjd(spel3.block2 spel3.x4 spel3.z4)) ? spel3
-		((spel3.y3:(spel3.y3 + 1).min(maxY)).häng:hängtick)
+ƒ hoppa(spel2•spel)
+	(spel2.y2 > kolumnHöjd(spel2.block2 spel2.x2 spel2.z2)) ? spel2
+		((spel2.y2:(spel2.y2 + 1).min(maxY)).häng:hängtick)
 
 ¶Svinga mot det som finns framför dig. Bara den översta biten i kolumnen lossnar, och därför krävs det tre slag för att fälla ett träd. Det betyder också att en bit aldrig kan hänga i luften, så ingenting behöver falla. Du kan bara nå ett block som ligger ett steg över din egen fotfäste, så en trädkrona utom räckhåll lossnar helt enkelt inte. Kom högre upp och svinga igen. Den lösa biten rullar en cell längre bort, bort från dig, såvida cellen inte ligger utanför fältet eller redan är upptagen. Då landar den där den stod. Hammaren spänns oavsett om du träffar eller inte, så en miss räknas också som ett svingslag.¶
-ƒ träff(spel4•spel) (
-		målX2: spel4.x4 + spel4.vändMotX
-		målZ2: spel4.z4 + spel4.vändMotZ
-		toppY: kolumnHöjd(spel4.block2 målX2 målZ2) - 1
+ƒ träff(spel2•spel) (
+		målX: spel2.x2 + spel2.vändMotX
+		målZ: spel2.z2 + spel2.vändMotZ
+		toppY: kolumnHöjd(spel2.block2 målX målZ) - 1
 		¶Genom att vika in målcellen direkt i biten den ger undviker vi att bära runt på ett kanske-block. En tom kolumn viks helt enkelt till ingenting.¶
-		produkt: (toppY > (spel4.y3 + räckvidd)) ? '' spel4.block2.filtrera(
-					ƒ(b5•block) (b5.x2 = målX2) & (b5.y2 = toppY) & (b5.z2 = målZ2)
+		produkt: (toppY > (spel2.y2 + räckvidd)) ? '' spel2.block2.filtrera(
+					ƒ(b2•block) (b2.x2 = målX) & (b2.y2 = toppY) & (b2.z2 = målZ)
 				).kombinera(
 					''
-					ƒ(hittills•"" b6•block) hittills + produktAv(
-								b6.sorts
+					ƒ(hittills•"" b2•block) hittills + produktAv(
+								b2.sorts
 							)
 				)
-		svängde: spel4.sving:svängtick
+		svängde: spel2.sving:svängtick
 		(produkt = '') ? svängde (
 				återstående: svängde.block2.filtrera(
-						ƒ(b7•block) ~((b7.x2 = målX2) & (b7.y2 = toppY) & (b7.z2 = målZ2))
+						ƒ(b2•block) ~((b2.x2 = målX) & (b2.y2 = toppY) & (b2.z2 = målZ))
 					)
-				landaX: målX2 + spel4.vändMotX
-				landaZ: målZ2 + spel4.vändMotZ
+				landaX: målX + spel2.vändMotX
+				landaZ: målZ + spel2.vändMotZ
 				rensa2: inomGränser(landaX landaZ) & (kolumnHöjd(
 								återstående
 								landaX
@@ -186,11 +186,11 @@ skapaKolumner: [-4 -3 -2 2 3 4]
 				tappade: svängde.föremål2.med(
 						föremål(
 							svängde.nästaID
-							(rensa2 ? landaX målX2)
-							(rensa2 ? landaZ målZ2)
-							målX2
+							(rensa2 ? landaX målX)
+							(rensa2 ? landaZ målZ)
+							målX
 							toppY
-							målZ2
+							målZ
 							produkt
 							0
 						)
@@ -200,43 +200,43 @@ skapaKolumner: [-4 -3 -2 2 3 4]
 	)
 
 ¶Stapla ett av dina block ovanpå kolumnen framför dig, om du har ett över och det finns plats ovanför. Räckvidden kontrolleras inte här. Detta körs bara när högen är i höjd med eller under dina fötter, så det nya blocket landar alltid inom armlängd.¶
-ƒ placera(spel5•spel) (
-		målX3: spel5.x4 + spel5.vändMotX
-		målZ3: spel5.z4 + spel5.vändMotZ
-		höjd3: kolumnHöjd(spel5.block2 målX3 målZ3)
-		lager: (spel5.vald = '🪵') ? spel5.trä spel5.tegel
-		(~inomGränser(målX3 målZ3) | (lager = 0) | (höjd3 > maxY)) ? spel5 (
-				använde: (spel5.vald = '🪵') ? (spel5.trä:(spel5.trä - 1)) (spel5.tegel:(spel5.tegel - 1))
-				använde.block2:spel5.block2.med(
-					block(målX3 höjd3 målZ3 spel5.vald)
+ƒ placera(spel2•spel) (
+		målX: spel2.x2 + spel2.vändMotX
+		målZ: spel2.z2 + spel2.vändMotZ
+		höjd2: kolumnHöjd(spel2.block2 målX målZ)
+		lager: (spel2.vald = '🪵') ? spel2.trä spel2.tegel
+		(~inomGränser(målX målZ) | (lager = 0) | (höjd2 > maxY)) ? spel2 (
+				använde: (spel2.vald = '🪵') ? (spel2.trä:(spel2.trä - 1)) (spel2.tegel:(spel2.tegel - 1))
+				använde.block2:spel2.block2.med(
+					block(målX höjd2 målZ spel2.vald)
 				)
 			)
 	)
 
 ¶Om mellanslag skulle bygga i stället för att bryta. Högen framför dig avgör: i höjd med eller under dina fötter staplar du ett block till på den, och ovanför dem slår du bort dess topp. En enda tangent gör båda sakerna, och markören visar vilken. Att bygga uppåt betyder alltså att klättra medan du bygger, och det är det hoppet är till för. Du kan alltid ta tillbaka något du lagt på fel plats genom att stå i samma höjd som det.¶
-ƒ bygger(spel6•spel)
+ƒ bygger(spel2•spel)
 	kolumnHöjd(
-		spel6.block2
-		(spel6.x4 + spel6.vändMotX)
-		(spel6.z4 + spel6.vändMotZ)
-	) ≤ spel6.y3
+		spel2.block2
+		(spel2.x2 + spel2.vändMotX)
+		(spel2.z2 + spel2.vändMotZ)
+	) ≤ spel2.y2
 
-ƒ agera(spel7•spel) bygger(spel7) ? placera(spel7) träff(
-			spel7
+ƒ använd(spel2•spel) bygger(spel2) ? placera(spel2) träff(
+			spel2
 		)
 
 ¶Byt vilket material du vill stapla.¶
-ƒ växla(spel8•spel) spel8.vald:((spel8.vald = '🪵') ? '🧱' '🪵')
+ƒ byt(spel2•spel) spel2.vald:((spel2.vald = '🪵') ? '🧱' '🪵')
 
 ¶Ett tangenttryck under spelet. Tangenten kommer hit som vanlig text i stället för att jämföras inuti reaktionen, så att reaktionens ∆-tester håller blicken på själva strömmen.¶
-ƒ tillämpaTangenttryck(spel9•spel nyckel3•"")
-	(nyckel3 = 'Pil vänster') ? flytta(spel9 -1 0)
-		((nyckel3 = 'Pil Höger') ? flytta(spel9 1 0)
-				((nyckel3 = 'Pil upp') ? flytta(spel9 0 1)
-						((nyckel3 = 'Pil ner') ? flytta(spel9 0 -1)
-								((nyckel3 = 'Utrymme') ? agera(spel9)
-										((nyckel3 = 'Flytta') ? växla(spel9)
-												((nyckel3 = 'j') ? hoppa(spel9) spel9))))))
+ƒ tillämpaTangenttryck(spel2•spel nyckel3•"")
+	(nyckel3 = 'Pil vänster') ? flytta(spel2 -1 0)
+		((nyckel3 = 'Pil Höger') ? flytta(spel2 1 0)
+				((nyckel3 = 'Pil upp') ? flytta(spel2 0 1)
+						((nyckel3 = 'Pil ner') ? flytta(spel2 0 -1)
+								((nyckel3 = 'Utrymme') ? använd(spel2)
+										((nyckel3 = 'Flytta') ? byt(spel2)
+												((nyckel3 = 'j') ? hoppa(spel2) spel2))))))
 
 ¶En ny omgång.¶
 ƒ nyttSpel() spel(
@@ -258,53 +258,53 @@ skapaKolumner: [-4 -3 -2 2 3 4]
 	)
 
 ¶En bildruta: åldra de lösa bitarna så att de landar, hänger kvar och sedan faller ner på toppen av det du står över, plocka upp allt som ligger på din cell, låt hammaren falla tillbaka och kontrollera tornen.¶
-ƒ låtVärldenGåVidare(spel10•spel) (
-		åldrades: spel10.föremål2.omvandla(
+ƒ låtVärldenGåVidare(spel2•spel) (
+		åldrades: spel2.föremål2.omvandla(
 				ƒ(i•föremål) (i.ålder = 0) ? (i.ålder:1) i
 			)
-		stående: kolumnHöjd(spel10.block2 spel10.x4 spel10.z4)
-		nästaHängning: (spel10.häng > 0) ? (spel10.häng - 1) 0
-		nästaY: ((spel10.häng = 0) & (spel10.y3 > stående)) ? (spel10.y3 - 1) spel10.y3
+		stående: kolumnHöjd(spel2.block2 spel2.x2 spel2.z2)
+		nästaHängning: (spel2.häng > 0) ? (spel2.häng - 1) 0
+		nästaY: ((spel2.häng = 0) & (spel2.y2 > stående)) ? (spel2.y2 - 1) spel2.y2
 		¶Du befinner dig alltid på höjden av kolumnen du står på, och det gör också allt som ligger där, så det räcker att dela en cell för att plocka upp något.¶
 		underFötterna: åldrades.filtrera(
-				ƒ(i2•föremål) (i2.x3 = spel10.x4) & (i2.z3 = spel10.z4) & (i2.ålder > 0)
+				ƒ(i•föremål) (i.x2 = spel2.x2) & (i.z2 = spel2.z2) & (i.ålder > 0)
 			)
 		behöll: åldrades.filtrera(
-				ƒ(i3•föremål) ~((i3.x3 = spel10.x4) & (i3.z3 = spel10.z4) & (i3.ålder > 0))
+				ƒ(i•föremål) ~((i.x2 = spel2.x2) & (i.z2 = spel2.z2) & (i.ålder > 0))
 			)
 		fickTrä: underFötterna.filtrera(
-				ƒ(i4•föremål) i4.sorts2 = '🪵'
+				ƒ(i•föremål) i.sorts = '🪵'
 			).längd(
 			)
 		fickTegel: underFötterna.filtrera(
-				ƒ(i5•föremål) i5.sorts2 = '🧱'
+				ƒ(i•föremål) i.sorts = '🧱'
 			).längd(
 			)
 		spel(
-			(målUppnått(spel10.block2 spel10.mål) ? 3 spel10.fas)
-			spel10.x4
+			(målUppnått(spel2.block2 spel2.mål) ? 3 spel2.fas)
+			spel2.x2
 			nästaY
-			spel10.z4
-			spel10.vändMotX
-			spel10.vändMotZ
+			spel2.z2
+			spel2.vändMotX
+			spel2.vändMotZ
 			nästaHängning
-			(spel10.trä + fickTrä)
-			(spel10.tegel + fickTegel)
-			spel10.vald
-			((spel10.sving > 0) ? (spel10.sving - 1) 0)
-			spel10.nästaID
-			spel10.mål
-			spel10.block2
+			(spel2.trä + fickTrä)
+			(spel2.tegel + fickTegel)
+			spel2.vald
+			((spel2.sving > 0) ? (spel2.sving - 1) 0)
+			spel2.nästaID
+			spel2.mål
+			spel2.block2
 			behöll
 		)
 	)
 
-nyckel4: Tangent()
+nyckel3: Tangent()
 tick: Tid(150ms)
 tryck: Knapp()
 
-¶Hjärtslaget, styrt av tre indata. Medan du spelar flyttar en tick fram världen, tangenterna gör allt annat och ett klick svingar. Från titelskärmen eller vinstskärmen startar Enter eller ett klick en ny omgång.¶
-spel11•spel: spel(
+¶Hjärtslaget styrs av tre indata. Medan man spelar flyttar en tick världen framåt, tangenterna gör allt annat och ett klick svingar. Från titelskärmen eller vinstskärmen startar bara /Enter/ en ny runda. Ett tryck som var tänkt för något annat ska inte svepa bort instruktionerna innan någon har läst dem.¶
+spel2•spel: spel(
 		1
 		0
 		0
@@ -321,16 +321,15 @@ spel11•spel: spel(
 		skapaVärld()
 		[]
 	)
-	… (∆ tick | ∆ nyckel4 | ∆ tryck) …
-		(spel11.fas = 2)
-		? (∆ tick ? låtVärldenGåVidare(spel11)
-					(∆ nyckel4 ? tillämpaTangenttryck(spel11 nyckel4) agera(
-								spel11
+	… (∆ tick | ∆ nyckel3 | ∆ tryck) …
+		(spel2.fas = 2)
+		? (∆ tick ? låtVärldenGåVidare(spel2)
+					(∆ nyckel3 ? tillämpaTangenttryck(spel2 nyckel3) använd(
+								spel2
 							)))
-			(∆ tick ? spel11
-					(∆ nyckel4 ? ((nyckel4 = 'Skriva in') ? nyttSpel(
-									) spel11)
-							(∆ tryck ? nyttSpel() spel11)))
+			(∆ tick ? spel2
+					(∆ nyckel3 ? ((nyckel3 = 'Skriva in') ? nyttSpel(
+									) spel2) spel2))
 
 ¶Allt i världen ritas utan mjuk övergång, så ett steg landar på den bildruta där du trycker i stället för att glida efter dig, och varje bit har ett namn som byggs av dess cell. Namnet är det viktiga: scenen skiljer utdata åt med hjälp av namn, och en lista utan namn skiljs åt efter plats. Om du bröt ett block mitt i en stapel skulle varje block ovanför få sin grannes identitet och alla skulle börja glida ner ett steg.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -339,66 +338,62 @@ standing on it.¶
 rutstorlek: 0.8m
 
 markrader: [:0 ‥ 4].filtrera(
-		ƒ(rad•#) rad ≥ (spel11.z4 - ritaBakom)
+		ƒ(rad•#) rad ≥ (spel2.z2 - ritaBakom)
 	).omvandla(
-		ƒ(rad2•#)
+		ƒ(rad•#)
 			Fras(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				rutstorlek
 				varaktighet: 0s
-				namn: "g\rad2\"
-				plats: Plats(vidX(minX) vidY(-1) vidZ(rad2))
+				namn: "g\rad\"
+				plats: Plats(vidX(minX) vidY(-1) vidZ(rad))
 			)
 	)
 
-blockvyer: spel11.block2.filtrera(
-		ƒ(b8•block) b8.z2 ≥ (spel11.z4 - ritaBakom)
+blockvyer: spel2.block2.filtrera(
+		ƒ(b2•block) b2.z2 ≥ (spel2.z2 - ritaBakom)
 	).omvandla(
-		ƒ(b9•block)
+		ƒ(b2•block)
 			Fras(
-				b9.sorts
+				b2.sorts
 				1m
 				varaktighet: 0s
-				namn: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				plats: Plats(vidX(b9.x2) vidY(b9.y2) vidZ(b9.z2))
+				namn: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				plats: Plats(vidX(b2.x2) vidY(b2.y2) vidZ(b2.z2))
 			)
 	)
 
 ¶Tornen du siktar på, bleka, och bara de delar du inte har byggt än.¶
-spökvyer: ouppnåttMål(spel11.block2 spel11.mål).filtrera(
-		ƒ(g2•block) g2.z2 ≥ (spel11.z4 - ritaBakom)
+spökvyer: ouppnåttMål(spel2.block2 spel2.mål).filtrera(
+		ƒ(g•block) g.z2 ≥ (spel2.z2 - ritaBakom)
 	).omvandla(
-		ƒ(g3•block)
+		ƒ(g•block)
 			Fras(
-				g3.sorts
+				g.sorts
 				1m
 				varaktighet: 0s
 				opacitet: 35%
-				namn: "h\g3.x2\,\g3.y2\,\g3.z2\"
-				plats: Plats(vidX(g3.x2) vidY(g3.y2) vidZ(g3.z2))
+				namn: "h\g.x2\,\g.y2\,\g.z2\"
+				plats: Plats(vidX(g.x2) vidY(g.y2) vidZ(g.z2))
 			)
 	)
 
 ¶En lös bit. Det här är det enda på scenen som mjukt glider i stället för att hoppa till. Dess första bildruta ligger där blocket gick sönder och resten ligger där det landade, och den mjuka övergången däremellan är tumlandet.¶
-föremålsvyer: spel11.föremål2.filtrera(
-		ƒ(i6•föremål) i6.z3 ≥ (spel11.z4 - ritaBakom)
+föremålsvyer: spel2.föremål2.filtrera(
+		ƒ(i•föremål) i.z2 ≥ (spel2.z2 - ritaBakom)
 	).omvandla(
-		ƒ(i7•föremål)
+		ƒ(i•föremål)
 			Fras(
-				i7.sorts2
+				i.sorts
 				0.6m
 				varaktighet: 0.3s
-				namn: "i\i7.id2\"
-				plats: (i7.ålder = 0)
-				? Plats(
-						vidX(i7.frånX)
-						vidY(i7.frånY)
-						vidZ(i7.frånZ)
-					)
+				namn: "i\i.id2\"
+				plats: (i.ålder = 0)
+				? Plats(vidX(i.frånX) vidY(i.frånY) vidZ(i.frånZ))
 					Plats(
-						vidX(i7.x3)
-						vidY(kolumnHöjd(spel11.block2 i7.x3 i7.z3))
-						vidZ(i7.z3)
+						vidX(i.x2)
+						vidY(kolumnHöjd(spel2.block2 i.x2 i.z2))
+						vidZ(i.z2)
 					)
 			)
 	)
@@ -409,24 +404,24 @@ spelarvy: Fras(
 		1.1m
 		varaktighet: 0.14s
 		namn: 'spelare'
-		skala: ((spel11.häng > 0) ? 1.08 1)
-		flipx: spel11.vändMotX > 0
+		skala: ((spel2.häng > 0) ? 1.08 1)
+		flipx: spel2.vändMotX > 0
 		plats: Plats(
-			vidX(spel11.x4)
-			vidY(spel11.y3)
-			vidZ(spel11.z4)
+			vidX(spel2.x2)
+			vidY(spel2.y2)
+			vidZ(spel2.z2)
 		)
 	)
 
 ¶Markören svävar över cellen där din nästa handling landar, den lediga platsen överst på stapeln du vänder dig mot. Ett slag bryter blocket precis under den och en stapling fyller cellen den markerar, så det finns aldrig någon tvekan om vad du håller på att bryta eller var ett block hamnar. Den svävar lite ovanför cellen så att den syns även när cellen ligger rakt framför dig och din egen kropp annars skulle skymma den. Den spänns bakåt i samma stund som du svingar och glider hem av sig själv, vilket sker exakt vid träffen i stället för att upprepas. Den döljs när du vänder dig mot fältets kant, eftersom det inte finns något att agera på där.¶
-målX4: spel11.x4 + spel11.vändMotX
-målZ4: spel11.z4 + spel11.vändMotZ
-targetY: kolumnHöjd(spel11.block2 målX4 målZ4)
+målX: spel2.x2 + spel2.vändMotX
+målZ: spel2.z2 + spel2.vändMotZ
+targetY: kolumnHöjd(spel2.block2 målX målZ)
 
 ¶Vilket av de två jobben mellanslagstangenten skulle göra med kolumnen framför dig, och om det skulle leda till något: att bryta kräver att toppen är inom räckhåll, och att bygga kräver att du har något kvar av det valda materialet i fickorna. Markören bleknar när svaret är nej, så en tom ficka ser likadan ut som en topp utom räckhåll, i stället för ett tryck som tyst inte gör något.¶
-byggnadHär: targetY ≤ spel11.y3
-inomRäckhåll: (targetY - 1) ≤ (spel11.y3 + räckvidd)
-lagerHär: (spel11.vald = '🪵') ? spel11.trä spel11.tegel
+byggnadHär: targetY ≤ spel2.y2
+inomRäckhåll: (targetY - 1) ≤ (spel2.y2 + räckvidd)
+lagerHär: (spel2.vald = '🪵') ? spel2.trä spel2.tegel
 kanAgera: byggnadHär ? (lagerHär > 0) inomRäckhåll
 
 markörvy: Fras(
@@ -434,68 +429,75 @@ markörvy: Fras(
 		0.85m
 		varaktighet: 0.12s
 		namn: 'markör'
-		rotation: ((spel11.sving > 0) ? -55° 0°)
+		rotation: ((spel2.sving > 0) ? -55° 0°)
 		opacitet: (kanAgera ? 100% 30%)
 		plats: Plats(
-			vidX(målX4)
+			vidX(målX)
 			vidY(targetY + 0.55)
-			vidZ(målZ4)
+			vidZ(målZ)
 		)
 	)
 
-markörlista: inomGränser(målX4 målZ4) ? [markörvy] []
+markörlista: inomGränser(målX målZ) ? [markörvy] []
 
-¶Fickor och aktuellt material, fastlåsta platt mot skärmen så att djupet aldrig gör dem mindre.¶
+¶Fickor och aktuellt material, fastlåsta platt mot skärmen så att djupet aldrig gör dem mindre. Överlägget skalas inte med scenen. Därför ligger detta nära mitten och toppen i stället för i ett hörn, där en mobils eller surfplattas smalare scen skulle skära av det. Bakgrunden gör att det går att läsa över träden.¶
 hud: [
 		Fras(
-			"🪵 \spel11.trä\   🧱 \spel11.tegel\   🔨 \spel11.vald\"
+			"🪵 \spel2.trä\   🧱 \spel2.tegel\   🔨 \spel2.vald\"
 			0.5m
-			plats: Plats(-6.6m 4.3m)
+			bakgrund: Färg(90% 10 240°)
+			plats: Plats(-2.2m 3.2m)
 		)
 	]
 
-skärmrubrik: (spel11.fas = 3) ? '🎉 Du byggde det! 🎉' '🔨 BYGGKLOSSAR 🔨'
-startlinje: (spel11.fas = 3) ? 'Tryck på Enter eller klicka för att bygga igen' 'Tryck på Enter eller klicka för att börja'
+skärmrubrik: (spel2.fas = 3) ? '🎉 Du byggde det! 🎉' '🔨 BYGGKLOSSAR 🔨'
+startlinje: (spel2.fas = 3) ? 'Tryck på Enter för att bygga igen' 'Tryck på Enter för att börja'
 
-¶Skärmarna ligger platt ovanpå ett fält fullt av träd och figurer, så gruppen har en egen ogenomskinlig bakgrund. Mörk text över grenar och hustak är svår att läsa, och en solid panel gör den läsbar men låter ändå världen synas runt omkring.¶
+¶Skärmarna ligger platt ovanpå ett fält fullt av träd och figurer. Därför har panelen en egen ogenomskinlig bakgrund, eftersom mörka ord över grenar och hustak är svåra att läsa. En solid panel gör dem läsbara och låter ändå världen synas runt omkring. Överlägget skalas inte med scenen, så panelen hålls tillräckligt liten för en surfplatta. En osynlig distansbit under den lyfter upp den från de tangenter som en pekskärm visar längst ner. Distansbiten är ett högt streck och inte ett mellanslag, eftersom en fras bara är lika hög som bokstävernas bläck.¶
 skärmvy: [
 		Grupp(
-			Stack()
+			Stack(stoppning: 0m)
 			[
-				Fras(skärmrubrik 1.1m namn: 's1')
-				Fras(
-					'Piltangenterna går · du tittar åt det håll du gick'
-					0.5m
-					namn: 's2'
+				Grupp(
+					Stack(stoppning: 0.3m)
+					[
+						Fras(skärmrubrik 0.8m namn: 's1')
+						Fras(
+							'Piltangenterna går · du tittar åt det håll du gick'
+							0.4m
+							namn: 's2'
+						)
+						Fras(
+							'Mellanslag verkar på markören: 🪏 bryter · 🔨 bygger'
+							0.4m
+							namn: 's3'
+						)
+						Fras(
+							'Skift byter 🪵 🧱 · j hoppar upp för att nå'
+							0.4m
+							namn: 's4'
+						)
+						Fras(
+							'Nå ett block högre upp · matcha de bleka blocken'
+							0.4m
+							namn: 's5'
+						)
+						Fras(startlinje 0.55m namn: 's6')
+					]
+					bakgrund: Färg(90% 10 240°)
 				)
-				Fras(
-					'Mellanslag verkar på markören: 🪏 bryter · 🔨 bygger'
-					0.5m
-					namn: 's3'
-				)
-				Fras(
-					'Skift byter 🪵 🧱 · j hoppar upp för att nå'
-					0.5m
-					namn: 's4'
-				)
-				Fras(
-					'Nå ett block högre upp · matcha de bleka blocken'
-					0.5m
-					namn: 's5'
-				)
-				Fras(startlinje 0.7m namn: 's6')
+				Fras("|" 3m opacitet: 0% namn: 's7')
 			]
-			bakgrund: Färg(90% 10 240°)
 		)
 	]
 
 ¶Kameran håller ett fast avstånd bakom dig i stället för att stå still. Därför förblir du lika stor på skärmen hur långt in du än går, och fältet glider förbi dig, rakt över din axel. Den följer dig också i sidled, så när du går till fältets kant glider världen åt sidan i stället för att du hamnar utanför den. En femtedels ruta är en centreringsknuff: en figur ritas från sin vänstra kant, som ligger en halv ruta över, och dess tecken är lite bredare än rutan den står i.
 
 Scenen skalar allt efter dess avstånd från kameran, och något som är en enda ruta framför linsen ritas åtta gånger så stort som i verkligheten. På det här avståndet ritas därför inte världen mer än en rad bakom dig. Tornen står alltid på bakre raden, den enda raden som ritavståndet aldrig kan skära bort, så de syns från överallt där du kan gå.¶
-cameraZ: ((spel11.z4 - världBakåt - kameraBakåt) · 1m)
+cameraZ: ((spel2.z2 - världBakåt - kameraBakåt) · 1m)
 
 ¶Kameran följer höjden på det du står på i stället för din egen höjd. När du klättrar upp på en hög följer kameran med upp och håller dig i bild, medan ett hopp ändå ser ut som ett hopp: under ett hopp stiger du verkligen bort från kameran i stället för att dra med den.¶
-cameraY: (kolumnHöjd(spel11.block2 spel11.x4 spel11.z4) · 1m)
+cameraY: (kolumnHöjd(spel2.block2 spel2.x2 spel2.z2) · 1m)
 
 ¶Världen ritas likadant i varje fas, så titelskärmen och vinstskärmen visar fältet precis som du kommer att spela det, i stället för en separat menyscen.¶
 världslager: [
@@ -507,31 +509,29 @@ världslager: [
 	]
 
 ¶Allt som pratar med dig ligger i scenens överlägg, som är fastlåst platt mot skärmen och därför inte påverkas av kameran eller av djup. Att lägga skärmarna här i stället för i världen gör dem läsbara: allt som placeras i världen ligger på något djup, och marken närmare kameran skulle ritas ovanpå det.¶
-överlagringslager: (spel11.fas = 2) ? hud skärmvy
+överlagringslager: (spel2.fas = 2) ? hud skärmvy
 
 ¶En bit som slagits loss är fortfarande på sin första bildruta, den enda bildrutan som skiljer den från bitarna som redan ligger omkring. Det är samma ålder som ritningen använder för att avgöra om den ska starta där blocket gick sönder.¶
-trasigNu: spel11.föremål2.filtrera(
-		ƒ(i8•föremål) i8.ålder = 0
-	)
+trasigNu: spel2.föremål2.filtrera(ƒ(i•föremål) i.ålder = 0)
 
 ¶Om hammaren precis svängdes. Bara när man bryter spänns den, så det här är ⊥ för ett tryck som i stället staplade ett block.¶
-gickSönder: spel11.sving = svängtick
+gickSönder: spel2.sving = svängtick
 
 ¶Hur svinget lät. Trä dunkar med en tom och sten med stortrumman, så ett träd och en stenbumling låter olika, och ett sving som inte träffade något får ett lätt tick. Ett bom som man hör är bättre än ett bom som låter som om ingenting hände.
 
 Tom resten av tiden, och det är allt som behövs: en ton som har börjat spelas klingar ut, så hammaren ringer ut även om den här listan blir tom redan vid nästa tick.¶
 träffnoter: gickSönder
 	? ((trasigNu.längd() > 0) ? trasigNu.omvandla(
-					ƒ(i9•föremål) (i9.sorts2 = '🪵') ? 5 1
+					ƒ(i•föremål) (i.sorts = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶Trycket som slog, och bara det trycket. Hammaren förblir spänd till nästa tick, så utan detta skulle varje tangent som trycks ned under den tiden spela slaget en gång till.¶
-svängde2: ((∆ nyckel4) & (nyckel4 = 'Utrymme')) | (∆ tryck)
+svängde: ((∆ nyckel3) & (nyckel3 = 'Utrymme')) | (∆ tryck)
 
 träffljud: Musik(
 		Spår(träffnoter instrument: Instrument.trummor loop: ⊥)
-		spelaom: svängde2
+		spelaom: svängde
 		namn: 'träff'
 	)
 
@@ -602,11 +602,11 @@ vinstljud: Musik(
 	)
 
 ¶Den finns bara på scenen när du har vunnit, och en tom lista sprids till ingenting.¶
-vinstlista: (spel11.fas = 3) ? [vinstljud] []
+vinstlista: (spel2.fas = 3) ? [vinstljud] []
 
 Estrad(
 	[:markrader :världslager stämning träffljud :vinstlista]
-	plats: Plats(((spel11.x4 + 0.2) · 1m) cameraY cameraZ)
+	plats: Plats(((spel2.x2 + 0.2) · 1m) cameraY cameraZ)
 	bakgrund: Färg(78% 18 240°)
 	färg: Färg(20% 0 0°)
 	överlagring: överlagringslager

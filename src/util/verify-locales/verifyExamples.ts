@@ -43,6 +43,11 @@ import {
 } from '#util/verify-locales/protect.ts';
 import { localeExamplesMayHaveChanged } from '#util/verify-locales/exampleFreshness.ts';
 import { retargetSerializedExample } from '#util/verify-locales/retargetExampleNames.ts';
+import {
+    previousMasterOf,
+    recoverExampleTranslations,
+    reusingTranslator,
+} from '#util/verify-locales/reuseExampleTranslations.ts';
 import type Translator from '#util/verify-locales/Translator.ts';
 import writeFormatted from '#util/verify-locales/writeFormatted.ts';
 import fs from 'fs';
@@ -410,6 +415,34 @@ async function translateExampleFile(
             : result.map((text) => text ?? undefined);
     };
 
+    // A copy that diverged only because its master was edited still holds a
+    // translation of everything the edit left alone, so only the rest is
+    // bought. Naming a file under override still means buying it whole.
+    const masterPath = path.join(ExamplesRoot, filename);
+    const previous =
+        divergent && !isNewFile && !(override && named)
+            ? previousMasterOf(masterPath, targetPath)
+            : undefined;
+    const recovered =
+        previous === undefined
+            ? undefined
+            : await recoverExampleTranslations(
+                  id,
+                  previous,
+                  targetText,
+                  sourceLocale,
+                  targetLocale,
+                  localeText,
+              );
+    const translate =
+        recovered === undefined
+            ? raw
+            : reusingTranslator(recovered.units, raw, (count) =>
+                  log.good(
+                      `Reusing ${filename}'s existing translation; ${count} changed string(s) to translate.`,
+                  ),
+              );
+
     // Filled in by the reporter below; three distinct failures shared one
     // message before, so a refusal said nothing about which had happened.
     let reason = 'translation failed';
@@ -417,12 +450,13 @@ async function translateExampleFile(
         project,
         sourceLocale,
         targetLocale,
-        raw,
+        translate,
         localeText,
         /* replace */ true,
         {
             preserveTagged: true,
             validate: true,
+            settledNames: recovered?.names,
             report: (why) => {
                 reason = why;
             },
@@ -463,14 +497,23 @@ async function translateExampleFile(
         }
     }
 
-    const name = await localizedExampleName(
-        log,
-        master.name,
-        targetLocale,
-        backendTargetLocale,
-        backend,
-        localeText,
-    );
+    // The shipped copy's name still stands if the master's name didn't change.
+    const keptName =
+        previous !== undefined &&
+        recovered !== undefined &&
+        parseSerializedProject(previous, id).name === master.name
+            ? parseSerializedProject(targetText, id).name
+            : undefined;
+    const name =
+        keptName ??
+        (await localizedExampleName(
+            log,
+            master.name,
+            targetLocale,
+            backendTargetLocale,
+            backend,
+            localeText,
+        ));
 
     await writeFormatted(
         targetPath,

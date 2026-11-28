@@ -1373,7 +1373,8 @@
             },
             "keypad": {
                 "label": "Keys this project uses",
-                "any": "Tap to play"
+                "any": "Tap to play",
+                "action": "$key: $action"
             }
         },
         "timeline": {

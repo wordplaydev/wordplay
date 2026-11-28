@@ -1374,7 +1374,8 @@
             },
             "keypad": {
                 "label": "$~Is mansooba ki istemaal hone wali kunjiyan",
-                "any": "$~Chalane ke liye tap karein"
+                "any": "$~Chalane ke liye tap karein",
+                "action": "$~$key: $action"
             },
             "outline": {
                 "loading": "$~Kuch bhi hilne se pehle huroof ki shaklon ka intezaar hai…",

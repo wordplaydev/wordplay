@@ -896,7 +896,8 @@
             },
             "keypad": {
                 "label": "$~Bu projenin kullandığı anahtarlar",
-                "any": "$~Oynamak için dokun"
+                "any": "$~Oynamak için dokun",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~sahne yakınlaştırması yüzde $percent",

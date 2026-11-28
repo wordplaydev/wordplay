@@ -1149,7 +1149,8 @@
             },
             "keypad": {
                 "label": "$~Các chìa khóa mà dự án này sử dụng",
-                "any": "$~Chạm để chơi"
+                "any": "$~Chạm để chơi",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~thu phóng sân khấu $percent phần trăm",

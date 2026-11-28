@@ -867,7 +867,8 @@
             },
             "keypad": {
                 "label": "$~這個工程使用的鑰匙",
-                "any": "$~點一下開始玩"
+                "any": "$~點一下開始玩",
+                "action": "$~$key：$action"
             },
             "announce": {
                 "zoom": "$~舞台縮放 $percent 百分比",

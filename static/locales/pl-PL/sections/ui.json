@@ -891,7 +891,8 @@
             },
             "keypad": {
                 "label": "$~Klawisze, których używa ten projekt",
-                "any": "$~Dotknij, aby zagrać"
+                "any": "$~Dotknij, aby zagrać",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~powiększenie sceny $percent procent",

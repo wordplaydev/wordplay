@@ -29,8 +29,8 @@ kameraZTyłu: 3
 
 ¶Środek komórki w metrach. Połowa przesuwa x z powrotem, bo fraza jest ustawiana według lewej krawędzi.¶
 ƒ wX(c2•#) ((c2 - 0.5) · 1m)
-ƒ wY(c3•#) ((c3 - spadekGruntu) · 1m)
-ƒ wZ(c4•#) ((c4 - światZTyłu) · 1m)
+ƒ wY(c2•#) ((c2 - spadekGruntu) · 1m)
+ƒ wZ(c2•#) ((c2 - światZTyłu) · 1m)
 
 ¶Jak długo młotek pozostaje uniesiony i ile klatek wisisz w powietrzu po skoku. To zawieszenie sprawia, że skakanie jest użyteczne. Bez niego skok trwałby jedną klatkę. To za krótko, by nacisnąć strzałkę, uderzyć albo wylądować na klocku.¶
 tyknięciaZamachu: 2
@@ -46,10 +46,10 @@ zasięg: 1
 •blok(x2•# y2•# z2•# rodzaj2•"")
 
 ¶Kawałek, który się oderwał i spada na ziemię. Pamięta komórkę, z której się wyłamał. Jego pierwsza klatka rysuje się tam, gdzie był blok, a każda następna — tam, gdzie wylądował. Lot zapewnia płynność samej frazy. Identyfikator służy tylko do tego, by kawałek miał własną nazwę na scenie, bo dwa kawałki mogą wylądować w jednej komórce.¶
-•przedmiot2(identyfikator•# x3•# z3•# odX•# odY•# odZ•# rodzaj3•"" wiek•#)
+•przedmiot2(identyfikator•# x2•# z2•# odX•# odY•# odZ•# rodzaj2•"" wiek•#)
 
 ¶Cała gra w jednej wartości: etap (1 = tytuł, 2 = gra, 3 = wygrana), miejsce, w którym stoisz, i kierunek ostatniego ruchu, jak długo możesz unosić się w skoku, twoje kieszenie i materiał, który chcesz położyć, ile jeszcze zamachów ma młotek, identyfikator następnego luźnego kawałka, budowla do odtworzenia oraz wszystko, co jest w świecie.¶
-•gra(faza•# x4•# y3•# z4•# zwrotWStronęX•# zwrotWStronęZ•# wiszenie•# drewno•# cegła•# zaznaczone•"" wahanie•# następnyIdentyfikator•# cel•[blok] bloki•[blok] przedmioty•[przedmiot2])
+•gra(faza•# x2•# y2•# z2•# zwrotWStronęX•# zwrotWStronęZ•# wiszenie•# drewno•# cegła•# zaznaczone•"" wahanie•# następnyIdentyfikator•# cel•[blok] bloki•[blok] przedmioty•[przedmiot2])
 
 ¶Drzewo to trzy ułożone sześciany, a głaz to dwa. To nie jest jeden obiekt, tylko kilka bloków w kolumnie, więc każdy kawałek trzeba odbić osobno. Oba mają szerokość jednej kolumny, dzięki czemu losowanie gwarantuje, że żadne dwa bloki nie zajmą tej samej komórki.¶
 kształtDrzewa: [
@@ -64,10 +64,10 @@ kształtGłazu: [blok(0 0 0 '🪨') blok(0 1 0 '🪨')]
 	)
 
 ¶W co zamienia się odłamany kawałek.¶
-ƒ iloczyn(rodzaj4•"") rodzaj4 ???
+ƒ iloczyn(rodzaj2•"") rodzaj2 ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		rodzaj4
+		rodzaj2
 
 ¶Nowa budowla do odtworzenia: dwie wieże, każda o wysokości od jednego do trzech bloków, w losowej parze środkowych kolumn, w tylnym rzędzie pola. Te środkowe kolumny to dokładnie te, w których nigdy nie pojawiają się surowce, więc wieża nigdy nie wyląduje w drzewie. Każda kolumna jest pełna od ziemi w górę, bo układanie zawsze kładzie blok na szczycie kolumny. Nie da się zrobić wiszącego bloku, więc nie da się też o niego poprosić. Sześć bloków to maksimum, bo tyle cegieł dają trzy głazy, więc nawet budowla w całości z cegieł da się zbudować.¶
 ƒ utwórzCel() (
@@ -75,12 +75,12 @@ kształtGłazu: [blok(0 0 0 '🪨') blok(0 1 0 '🪨')]
 		para2: [:-1 ‥ 1].przetasowany().podsekwencja(1 2)
 		para2.połącz(
 			[]
-			ƒ(struktura•[blok] cx2•#)
+			ƒ(struktura•[blok] cx•#)
 				struktura.zListą(
 					(Losowy(1 2) → []).przekształć(
 						ƒ(poziom•#)
 							blok(
-								cx2
+								cx
 								(poziom - 1)
 								głębokość2
 								['🪵' '🧱'].losowy()
@@ -91,18 +91,18 @@ kształtGłazu: [blok(0 0 0 '🪨') blok(0 1 0 '🪨')]
 	)
 
 ¶Czy komórka w ogóle leży na polu.¶
-ƒ wgranicach(cx3•# cz2•#) ((minX ‥ maksX) ∋ cx3) & ((minZ ‥ maksZ) ∋ cz2)
+ƒ wgranicach(cx•# cz•#) ((minX ‥ maksX) ∋ cx) & ((minZ ‥ maksZ) ∋ cz)
 
 ¶Jak wysoka jest kolumna. Każda kolumna jest pełna od ziemi w górę: kształty rosną w ten sposób, układanie dodaje bloki na szczycie, a odbijanie zabiera je ze szczytu. Dlatego samo policzenie bloków w kolumnie daje jej wysokość i pierwszą wolną komórkę nad nią.¶
-ƒ wysokośćkolumny(bloki2•[blok] cx4•# cz3•#) bloki2.filtr(
-		ƒ(b3•blok) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ wysokośćkolumny(bloki•[blok] cx•# cz•#) bloki.filtr(
+		ƒ(b2•blok) (b2.x2 = cx) & (b2.z2 = cz)
 	).długość(
 	)
 
 ¶Czy jedna dokładnie określona komórka zawiera dokładnie określony rodzaj bloku. Zadanie pytania w ten sposób, przez liczenie dopasowań zamiast pobierania bloku, którego może tam nie być, sprawia, że nie trzeba nosić ze sobą i rozpakowywać czegoś, co może być blokiem.¶
-ƒ komórkazawiera(bloki3•[blok] cx5•# cy•# cz4•# rodzaj5•"")
-	bloki3.filtr(
-		ƒ(b4•blok) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.rodzaj2 = rodzaj5)
+ƒ komórkazawiera(bloki•[blok] cx•# cy•# cz•# rodzaj2•"")
+	bloki.filtr(
+		ƒ(b2•blok) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.rodzaj2 = rodzaj2)
 	).długość(
 	) > 0
 
@@ -112,21 +112,21 @@ twórzkolumny: [-4 -3 -2 2 3 4]
 ƒ twórzświat()
 	twórzkolumny.przetasowany().połącz(
 		[]
-		ƒ(pole•[blok] cx6•# indeks2•#)
+		ƒ(pole•[blok] cx•# indeks2•#)
 			pole.zListą(
 				kształtWMiejscu(
 					((indeks2 ≤ 3) ? kształtDrzewa kształtGłazu)
-					cx6
+					cx
 					Losowy(minZ maksZ)
 				)
 			)
 	)
 
 ¶Które bloki celu nie zostały jeszcze dopasowane. To cała pętla informacji zwrotnej: wyblakłe wieże znikają blok po bloku, gdy budujesz. Dzięki temu wyblakły blok i prawdziwy blok nigdy nie zajmują tej samej komórki. To ważne, bo scena układa elementy tylko według głębokości, a dwa elementy na tej samej głębokości to rzut monetą.¶
-ƒ niespełnionycel(bloki4•[blok] cel2•[blok])
-	cel2.filtr(
+ƒ niespełnionycel(bloki•[blok] cel•[blok])
+	cel.filtr(
 		ƒ(c5•blok) ~komórkazawiera(
-				bloki4
+				bloki
 				c5.x2
 				c5.y2
 				c5.z2
@@ -135,53 +135,53 @@ twórzkolumny: [-4 -3 -2 2 3 4]
 	)
 
 ¶Wygrywasz, gdy każdy blok budowli jest dopasowany. Wszystko inne, co zostawisz, to twoja sprawa: schody zbudowane do wspinaczki czy stos, którego nie użyłeś. Nic nie trzeba sprzątać, żeby skończyć. Komórka celu wymaga dokładnie jednego materiału, więc drzewo, które przypadkiem stoi w dobrym miejscu, jej nie spełni.¶
-ƒ celspełniony(bloki5•[blok] cel3•[blok]) niespełnionycel(
-		bloki5
-		cel3
+ƒ celspełniony(bloki•[blok] cel•[blok]) niespełnionycel(
+		bloki
+		cel
 	).długość(
 	) = 0
 
 ¶Zrób krok. Zawsze odwracasz się w stronę, w którą próbowałeś iść, nawet gdy sam krok się nie uda, więc wejście w coś to sposób, by stanąć do tego przodem. Wchodzisz tylko do komórki, której stos nie jest wyższy niż wysokość, na której już jesteś. Chodzenie nigdy nie wspina, bo krok, który wspina, przeniósłby cię na górę rzeczy, którą chciałeś odbić młotkiem. Podskocz klawiszem j, by znaleźć się nad blokiem, a potem wejdź na niego.¶
 ƒ ruch2(gra2•gra dx•# dz•#) (
 		zwrócony: (gra2.zwrotWStronęX:dx).zwrotWStronęZ:dz
-		celx: gra2.x4 + dx
-		celz: gra2.z4 + dz
+		celx: gra2.x2 + dx
+		celz: gra2.z2 + dz
 		~wgranicach(celx celz) ? zwrócony (
 				wysokość2: wysokośćkolumny(
 						zwrócony.bloki
 						celx
 						celz
 					)
-				(wysokość2 ≤ gra2.y3) ? ((zwrócony.x4:celx).z4:celz) zwrócony
+				(wysokość2 ≤ gra2.y2) ? ((zwrócony.x2:celx).z2:celz) zwrócony
 			)
 	)
 
 ¶Podskocz, ale tylko z czegoś, na czym stoisz. Ważne jest sprawdzenie, czy jesteś nad własnym podłożem. Skończenie się unoszenia to nie to samo co wylądowanie. Gdyby skok był blokowany tylko podczas unoszenia, można by go powtórzyć w połowie upadku, a potem znowu w drodze w dół, i wspinać się po niebie komórka po komórce. W ten sposób dosięgniesz wszystkiego, co jest poza zasięgiem ręki, bez budowania stopnia.¶
-ƒ skok(gra3•gra)
-	(gra3.y3 > wysokośćkolumny(gra3.bloki gra3.x4 gra3.z4)) ? gra3
-		((gra3.y3:(gra3.y3 + 1).min(maksY)).wiszenie:tyknięciaZawisu)
+ƒ skok(gra2•gra)
+	(gra2.y2 > wysokośćkolumny(gra2.bloki gra2.x2 gra2.z2)) ? gra2
+		((gra2.y2:(gra2.y2 + 1).min(maksY)).wiszenie:tyknięciaZawisu)
 
 ¶Uderz w to, co jest przed tobą. Odpada tylko górny element kolumny, dlatego drzewo wymaga trzech uderzeń. Dzięki temu nigdy nie zostawisz elementu wiszącego w powietrzu, więc nic nie musi spadać. Dosięgniesz tylko bloku o jeden wyżej niż to, na czym stoisz. Korona poza zasięgiem po prostu nie odpadnie: wejdź wyżej i uderz jeszcze raz. Luźny element toczy się o jedną komórkę dalej, od ciebie, chyba że ta komórka jest poza polem albo zajęta. Wtedy spada tam, gdzie stał. Młot się zamachuje niezależnie od tego, czy trafisz, więc pudło też jest zamachem.¶
-ƒ trafienie(gra4•gra) (
-		celx2: gra4.x4 + gra4.zwrotWStronęX
-		celz2: gra4.z4 + gra4.zwrotWStronęZ
-		górney: wysokośćkolumny(gra4.bloki celx2 celz2) - 1
+ƒ trafienie(gra2•gra) (
+		celx: gra2.x2 + gra2.zwrotWStronęX
+		celz: gra2.z2 + gra2.zwrotWStronęZ
+		górney: wysokośćkolumny(gra2.bloki celx celz) - 1
 		¶Wrzucenie docelowej komórki prosto w element, który by dała, pozwala uniknąć noszenia ze sobą może-bloku: pusta kolumna po prostu zamienia się w nic.¶
-		iloczyn2: (górney > (gra4.y3 + zasięg)) ? '' gra4.bloki.filtr(
-					ƒ(b5•blok) (b5.x2 = celx2) & (b5.y2 = górney) & (b5.z2 = celz2)
+		iloczyn2: (górney > (gra2.y2 + zasięg)) ? '' gra2.bloki.filtr(
+					ƒ(b2•blok) (b2.x2 = celx) & (b2.y2 = górney) & (b2.z2 = celz)
 				).połącz(
 					''
-					ƒ(dotychczas•"" b6•blok) dotychczas + iloczyn(
-								b6.rodzaj2
+					ƒ(dotychczas•"" b2•blok) dotychczas + iloczyn(
+								b2.rodzaj2
 							)
 				)
-		zamachnąłSię: gra4.wahanie:tyknięciaZamachu
+		zamachnąłSię: gra2.wahanie:tyknięciaZamachu
 		(iloczyn2 = '') ? zamachnąłSię (
 				pozostało: zamachnąłSię.bloki.filtr(
-						ƒ(b7•blok) ~((b7.x2 = celx2) & (b7.y2 = górney) & (b7.z2 = celz2))
+						ƒ(b2•blok) ~((b2.x2 = celx) & (b2.y2 = górney) & (b2.z2 = celz))
 					)
-				lądX: celx2 + gra4.zwrotWStronęX
-				lądZ: celz2 + gra4.zwrotWStronęZ
+				lądX: celx + gra2.zwrotWStronęX
+				lądZ: celz + gra2.zwrotWStronęZ
 				wyczyść: wgranicach(lądX lądZ) & (wysokośćkolumny(
 								pozostało
 								lądX
@@ -190,11 +190,11 @@ twórzkolumny: [-4 -3 -2 2 3 4]
 				upuszczono: zamachnąłSię.przedmioty.z(
 						przedmiot2(
 							zamachnąłSię.następnyIdentyfikator
-							(wyczyść ? lądX celx2)
-							(wyczyść ? lądZ celz2)
-							celx2
+							(wyczyść ? lądX celx)
+							(wyczyść ? lądZ celz)
+							celx
 							górney
-							celz2
+							celz
 							iloczyn2
 							0
 						)
@@ -204,43 +204,43 @@ twórzkolumny: [-4 -3 -2 2 3 4]
 	)
 
 ¶Połóż jeden ze swoich bloków na kolumnie przed tobą, jeśli masz zapasowy i jest nad nią miejsce. Zasięg nie jest tu sprawdzany: to działa tylko wtedy, gdy stos jest na wysokości twoich stóp albo niżej, więc nowy blok zawsze ląduje w zasięgu ręki.¶
-ƒ połóż(gra5•gra) (
-		celx3: gra5.x4 + gra5.zwrotWStronęX
-		celz3: gra5.z4 + gra5.zwrotWStronęZ
-		wysokość3: wysokośćkolumny(gra5.bloki celx3 celz3)
-		zapas: (gra5.zaznaczone = '🪵') ? gra5.drewno gra5.cegła
-		(~wgranicach(celx3 celz3) | (zapas = 0) | (wysokość3 > maksY)) ? gra5 (
-				wydano: (gra5.zaznaczone = '🪵') ? (gra5.drewno:(gra5.drewno - 1)) (gra5.cegła:(gra5.cegła - 1))
-				wydano.bloki:gra5.bloki.z(
-					blok(celx3 wysokość3 celz3 gra5.zaznaczone)
+ƒ połóż(gra2•gra) (
+		celx: gra2.x2 + gra2.zwrotWStronęX
+		celz: gra2.z2 + gra2.zwrotWStronęZ
+		wysokość2: wysokośćkolumny(gra2.bloki celx celz)
+		zapas: (gra2.zaznaczone = '🪵') ? gra2.drewno gra2.cegła
+		(~wgranicach(celx celz) | (zapas = 0) | (wysokość2 > maksY)) ? gra2 (
+				wydano: (gra2.zaznaczone = '🪵') ? (gra2.drewno:(gra2.drewno - 1)) (gra2.cegła:(gra2.cegła - 1))
+				wydano.bloki:gra2.bloki.z(
+					blok(celx wysokość2 celz gra2.zaznaczone)
 				)
 			)
 	)
 
 ¶Czy spacja zbuduje, a nie zburzy. Decyduje stos przed tobą: jeśli jest na wysokości stóp albo niżej, kładziesz na nim kolejny blok, a jeśli wyżej, zbijasz jego górę. Jeden klawisz robi obie rzeczy, a kursor pokazuje która. Budowanie w górę oznacza więc wspinanie się w trakcie, do czego służy podskok. Błędnie położoną rzecz zawsze możesz odebrać, stając na tej samej wysokości.¶
-ƒ budowanie(gra6•gra)
+ƒ budowanie(gra2•gra)
 	wysokośćkolumny(
-		gra6.bloki
-		(gra6.x4 + gra6.zwrotWStronęX)
-		(gra6.z4 + gra6.zwrotWStronęZ)
-	) ≤ gra6.y3
+		gra2.bloki
+		(gra2.x2 + gra2.zwrotWStronęX)
+		(gra2.z2 + gra2.zwrotWStronęZ)
+	) ≤ gra2.y2
 
-ƒ działaj(gra7•gra) budowanie(gra7) ? połóż(gra7) trafienie(
-			gra7
+ƒ użyj(gra2•gra) budowanie(gra2) ? połóż(gra2) trafienie(
+			gra2
 		)
 
 ¶Zmień materiał, który chcesz układać.¶
-ƒ przełącz(gra8•gra) gra8.zaznaczone:((gra8.zaznaczone = '🪵') ? '🧱' '🪵')
+ƒ zamień2(gra2•gra) gra2.zaznaczone:((gra2.zaznaczone = '🪵') ? '🧱' '🪵')
 
 ¶Naciśnięcie klawisza podczas gry. Klawisz przychodzi tu jako zwykły tekst, a nie jest porównywany w reakcji, dzięki czemu testy ∆ w reakcji patrzą na sam strumień.¶
-ƒ zastosujNaciśnięcieKlawisza(gra9•gra klucz•"")
-	(klucz = 'Strzałka w lewo') ? ruch2(gra9 -1 0)
-		((klucz = 'Strzałka w prawo') ? ruch2(gra9 1 0)
-				((klucz = 'Strzałka w górę') ? ruch2(gra9 0 1)
-						((klucz = 'Strzałka w dół') ? ruch2(gra9 0 -1)
-								((klucz = 'Przestrzeń') ? działaj(gra9)
-										((klucz = 'Zmiana') ? przełącz(gra9)
-												((klucz = 'j') ? skok(gra9) gra9))))))
+ƒ zastosujNaciśnięcieKlawisza(gra2•gra klucz•"")
+	(klucz = 'Strzałka w lewo') ? ruch2(gra2 -1 0)
+		((klucz = 'Strzałka w prawo') ? ruch2(gra2 1 0)
+				((klucz = 'Strzałka w górę') ? ruch2(gra2 0 1)
+						((klucz = 'Strzałka w dół') ? ruch2(gra2 0 -1)
+								((klucz = 'Przestrzeń') ? użyj(gra2)
+										((klucz = 'Zmiana') ? zamień2(gra2)
+												((klucz = 'j') ? skok(gra2) gra2))))))
 
 ¶Nowa runda.¶
 ƒ nowaGra() gra(
@@ -262,53 +262,53 @@ twórzkolumny: [-4 -3 -2 2 3 4]
 	)
 
 ¶Jedna klatka: postarzaj luźne elementy, aby wylądowały, zawisły, a potem spadły na szczyt tego, nad czym stoisz. Zbierz wszystko, co leży na twojej komórce, pozwól młotowi opaść i sprawdź wieże.¶
-ƒ przesuńŚwiat(gra10•gra) (
-		zestarzałSię: gra10.przedmioty.przekształć(
+ƒ przesuńŚwiat(gra2•gra) (
+		zestarzałSię: gra2.przedmioty.przekształć(
 				ƒ(i2•przedmiot2) (i2.wiek = 0) ? (i2.wiek:1) i2
 			)
-		stoi: wysokośćkolumny(gra10.bloki gra10.x4 gra10.z4)
-		następneZawieszenie: (gra10.wiszenie > 0) ? (gra10.wiszenie - 1) 0
-		następneY: ((gra10.wiszenie = 0) & (gra10.y3 > stoi)) ? (gra10.y3 - 1) gra10.y3
+		stoi: wysokośćkolumny(gra2.bloki gra2.x2 gra2.z2)
+		następneZawieszenie: (gra2.wiszenie > 0) ? (gra2.wiszenie - 1) 0
+		następneY: ((gra2.wiszenie = 0) & (gra2.y2 > stoi)) ? (gra2.y2 - 1) gra2.y2
 		¶Zawsze jesteś na wysokości kolumny, na której stoisz, i wszystko, co tam leży, też. Aby coś podnieść, wystarczy być w tej samej komórce.¶
 		podStopami: zestarzałSię.filtr(
-				ƒ(i3•przedmiot2) (i3.x3 = gra10.x4) & (i3.z3 = gra10.z4) & (i3.wiek > 0)
+				ƒ(i2•przedmiot2) (i2.x2 = gra2.x2) & (i2.z2 = gra2.z2) & (i2.wiek > 0)
 			)
 		zachowano: zestarzałSię.filtr(
-				ƒ(i4•przedmiot2) ~((i4.x3 = gra10.x4) & (i4.z3 = gra10.z4) & (i4.wiek > 0))
+				ƒ(i2•przedmiot2) ~((i2.x2 = gra2.x2) & (i2.z2 = gra2.z2) & (i2.wiek > 0))
 			)
 		zdobytoDrewno: podStopami.filtr(
-				ƒ(i5•przedmiot2) i5.rodzaj3 = '🪵'
+				ƒ(i2•przedmiot2) i2.rodzaj2 = '🪵'
 			).długość(
 			)
 		zdobytoCegłę: podStopami.filtr(
-				ƒ(i6•przedmiot2) i6.rodzaj3 = '🧱'
+				ƒ(i2•przedmiot2) i2.rodzaj2 = '🧱'
 			).długość(
 			)
 		gra(
-			(celspełniony(gra10.bloki gra10.cel) ? 3 gra10.faza)
-			gra10.x4
+			(celspełniony(gra2.bloki gra2.cel) ? 3 gra2.faza)
+			gra2.x2
 			następneY
-			gra10.z4
-			gra10.zwrotWStronęX
-			gra10.zwrotWStronęZ
+			gra2.z2
+			gra2.zwrotWStronęX
+			gra2.zwrotWStronęZ
 			następneZawieszenie
-			(gra10.drewno + zdobytoDrewno)
-			(gra10.cegła + zdobytoCegłę)
-			gra10.zaznaczone
-			((gra10.wahanie > 0) ? (gra10.wahanie - 1) 0)
-			gra10.następnyIdentyfikator
-			gra10.cel
-			gra10.bloki
+			(gra2.drewno + zdobytoDrewno)
+			(gra2.cegła + zdobytoCegłę)
+			gra2.zaznaczone
+			((gra2.wahanie > 0) ? (gra2.wahanie - 1) 0)
+			gra2.następnyIdentyfikator
+			gra2.cel
+			gra2.bloki
 			zachowano
 		)
 	)
 
-klucz2: Klawisz()
+klucz: Klawisz()
 tik: Czas(150ms)
 dotknij: Przycisk()
 
-¶Bicie serca, sterowane trzema wejściami. Podczas gry tik porusza świat, klawisze robią całą resztę, a kliknięcie uderza. Z ekranu tytułowego lub ekranu wygranej Enter albo kliknięcie zaczyna nową rundę.¶
-gra11•gra: gra(
+¶Bicie serca, napędzane przez trzy dane wejściowe. Podczas gry tik przesuwa świat do przodu, klawisze robią całą resztę, a kliknięcie powoduje zamach. Z ekranu tytułowego lub ekranu zwycięstwa tylko /Enter/ zaczyna nową rundę: dotknięcie zrobione w innym celu nie powinno usunąć instrukcji, zanim ktokolwiek je przeczyta.¶
+gra2•gra: gra(
 		1
 		0
 		0
@@ -325,16 +325,15 @@ gra11•gra: gra(
 		twórzświat()
 		[]
 	)
-	… (∆ tik | ∆ klucz2 | ∆ dotknij) …
-		(gra11.faza = 2)
-		? (∆ tik ? przesuńŚwiat(gra11)
-					(∆ klucz2 ? zastosujNaciśnięcieKlawisza(
-								gra11
-								klucz2
-							) działaj(gra11)))
-			(∆ tik ? gra11
-					(∆ klucz2 ? ((klucz2 = 'Wchodzić') ? nowaGra() gra11)
-							(∆ dotknij ? nowaGra() gra11)))
+	… (∆ tik | ∆ klucz | ∆ dotknij) …
+		(gra2.faza = 2)
+		? (∆ tik ? przesuńŚwiat(gra2)
+					(∆ klucz ? zastosujNaciśnięcieKlawisza(
+								gra2
+								klucz
+							) użyj(gra2)))
+			(∆ tik ? gra2
+					(∆ klucz ? ((klucz = 'Wchodzić') ? nowaGra() gra2) gra2))
 
 ¶Wszystko w świecie jest rysowane bez płynnego przejścia, więc krok następuje w klatce, w której naciśniesz klawisz, a nie sunie za tobą. Każdy element ma nazwę zbudowaną z jego komórki. Nazwa jest ważna: scena rozróżnia wyniki po nazwach, a lista bez nazw jest rozróżniana po położeniu. Zbicie bloku ze środka stosu dałoby więc każdemu blokowi nad nim tożsamość sąsiada i wszystkie zsunęłyby się o jedno miejsce.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -343,62 +342,62 @@ standing on it.¶
 rozmiarKafelka: 0.8m
 
 wierszeZiemi: [:0 ‥ 4].filtr(
-		ƒ(wiersz•#) wiersz ≥ (gra11.z4 - rysujZTyłu)
+		ƒ(wiersz•#) wiersz ≥ (gra2.z2 - rysujZTyłu)
 	).przekształć(
-		ƒ(wiersz2•#)
+		ƒ(wiersz•#)
 			Fraza(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				rozmiarKafelka
 				czastrwania: 0s
-				nazwa: "g\wiersz2\"
-				miejsce: Miejsce(wX(minX) wY(-1) wZ(wiersz2))
+				nazwa: "g\wiersz\"
+				miejsce: Miejsce(wX(minX) wY(-1) wZ(wiersz))
 			)
 	)
 
-widokiBloków: gra11.bloki.filtr(
-		ƒ(b8•blok) b8.z2 ≥ (gra11.z4 - rysujZTyłu)
+widokiBloków: gra2.bloki.filtr(
+		ƒ(b2•blok) b2.z2 ≥ (gra2.z2 - rysujZTyłu)
 	).przekształć(
-		ƒ(b9•blok)
+		ƒ(b2•blok)
 			Fraza(
-				b9.rodzaj2
+				b2.rodzaj2
 				1m
 				czastrwania: 0s
-				nazwa: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				miejsce: Miejsce(wX(b9.x2) wY(b9.y2) wZ(b9.z2))
+				nazwa: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				miejsce: Miejsce(wX(b2.x2) wY(b2.y2) wZ(b2.z2))
 			)
 	)
 
 ¶Wieże, do których dążysz, wyblakłe, i tylko te części, których jeszcze nie zbudowałeś.¶
-widokiDuchów: niespełnionycel(gra11.bloki gra11.cel).filtr(
-		ƒ(c6•blok) c6.z2 ≥ (gra11.z4 - rysujZTyłu)
+widokiDuchów: niespełnionycel(gra2.bloki gra2.cel).filtr(
+		ƒ(c5•blok) c5.z2 ≥ (gra2.z2 - rysujZTyłu)
 	).przekształć(
-		ƒ(c7•blok)
+		ƒ(c5•blok)
 			Fraza(
-				c7.rodzaj2
+				c5.rodzaj2
 				1m
 				czastrwania: 0s
 				nieprzezroczystość: 35%
-				nazwa: "h\c7.x2\,\c7.y2\,\c7.z2\"
-				miejsce: Miejsce(wX(c7.x2) wY(c7.y2) wZ(c7.z2))
+				nazwa: "h\c5.x2\,\c5.y2\,\c5.z2\"
+				miejsce: Miejsce(wX(c5.x2) wY(c5.y2) wZ(c5.z2))
 			)
 	)
 
 ¶Luźny element. To jedyna rzecz na scenie, która płynnie się porusza, a nie skacze. Jej pierwsza klatka jest tam, gdzie blok się rozbił, a reszta tam, gdzie wylądował. Płynne przejście pomiędzy to toczenie.¶
-widokiPrzedmiotów: gra11.przedmioty.filtr(
-		ƒ(i7•przedmiot2) i7.z3 ≥ (gra11.z4 - rysujZTyłu)
+widokiPrzedmiotów: gra2.przedmioty.filtr(
+		ƒ(i2•przedmiot2) i2.z2 ≥ (gra2.z2 - rysujZTyłu)
 	).przekształć(
-		ƒ(i8•przedmiot2)
+		ƒ(i2•przedmiot2)
 			Fraza(
-				i8.rodzaj3
+				i2.rodzaj2
 				0.6m
 				czastrwania: 0.3s
-				nazwa: "i\i8.identyfikator\"
-				miejsce: (i8.wiek = 0)
-				? Miejsce(wX(i8.odX) wY(i8.odY) wZ(i8.odZ))
+				nazwa: "i\i2.identyfikator\"
+				miejsce: (i2.wiek = 0)
+				? Miejsce(wX(i2.odX) wY(i2.odY) wZ(i2.odZ))
 					Miejsce(
-						wX(i8.x3)
-						wY(wysokośćkolumny(gra11.bloki i8.x3 i8.z3))
-						wZ(i8.z3)
+						wX(i2.x2)
+						wY(wysokośćkolumny(gra2.bloki i2.x2 i2.z2))
+						wZ(i2.z2)
 					)
 			)
 	)
@@ -409,24 +408,20 @@ widokGracza: Fraza(
 		1.1m
 		czastrwania: 0.14s
 		nazwa: 'gracz'
-		skala: ((gra11.wiszenie > 0) ? 1.08 1)
-		flipx: gra11.zwrotWStronęX > 0
-		miejsce: Miejsce(
-			wX(gra11.x4)
-			wY(gra11.y3)
-			wZ(gra11.z4)
-		)
+		skala: ((gra2.wiszenie > 0) ? 1.08 1)
+		flipx: gra2.zwrotWStronęX > 0
+		miejsce: Miejsce(wX(gra2.x2) wY(gra2.y2) wZ(gra2.z2))
 	)
 
 ¶Kursor unosi się nad komórką, na której wyląduje twoja następna akcja: wolne miejsce na szczycie stosu, do którego jesteś zwrócony. Uderzenie zbija blok tuż pod nim, a układanie wypełnia komórkę, którą wskazuje, więc nigdy nie ma wątpliwości, co zaraz zbijesz ani gdzie trafi blok. Unosi się trochę nad komórką, aby był widoczny, gdy komórka jest tuż przed tobą, a twoje ciało by ją zasłaniało. Odchyla się w chwili uderzenia i sam płynnie wraca, co dzieje się dokładnie w momencie trafienia, a nie w pętli. Chowa się, gdy patrzysz poza brzeg pola, bo nie ma tam na co działać.¶
-celx4: gra11.x4 + gra11.zwrotWStronęX
-celz4: gra11.z4 + gra11.zwrotWStronęZ
-celY: wysokośćkolumny(gra11.bloki celx4 celz4)
+celx: gra2.x2 + gra2.zwrotWStronęX
+celz: gra2.z2 + gra2.zwrotWStronęZ
+celY: wysokośćkolumny(gra2.bloki celx celz)
 
 ¶Która z dwóch czynności wykona spacja na kolumnie przed tobą i czy w ogóle się uda: do rozbijania trzeba dosięgnąć wierzchołka, a do budowania trzeba mieć w kieszeniach wybrany materiał. Kursor blednie za każdym razem, gdy odpowiedź brzmi „nie”. Dzięki temu puste kieszenie wyglądają tak samo jak zbyt wysoko położony wierzchołek, a naciśnięcie klawisza nie kończy się po cichu niczym.¶
-budowlaTutaj: celY ≤ gra11.y3
-wZasięgu: (celY - 1) ≤ (gra11.y3 + zasięg)
-zapasTutaj: (gra11.zaznaczone = '🪵') ? gra11.drewno gra11.cegła
+budowlaTutaj: celY ≤ gra2.y2
+wZasięgu: (celY - 1) ≤ (gra2.y2 + zasięg)
+zapasTutaj: (gra2.zaznaczone = '🪵') ? gra2.drewno gra2.cegła
 możeDziałać: budowlaTutaj ? (zapasTutaj > 0) wZasięgu
 
 widokKursora: Fraza(
@@ -434,68 +429,75 @@ widokKursora: Fraza(
 		0.85m
 		czastrwania: 0.12s
 		nazwa: 'kursor'
-		obrót: ((gra11.wahanie > 0) ? -55° 0°)
+		obrót: ((gra2.wahanie > 0) ? -55° 0°)
 		nieprzezroczystość: (możeDziałać ? 100% 30%)
 		miejsce: Miejsce(
-			wX(celx4)
+			wX(celx)
 			wY(celY + 0.55)
-			wZ(celz4)
+			wZ(celz)
 		)
 	)
 
-listaKursora: wgranicach(celx4 celz4) ? [widokKursora] []
+listaKursora: wgranicach(celx celz) ? [widokKursora] []
 
-¶Kieszenie i bieżący materiał, przypięte płasko do ekranu, żeby głębia ich nie zmniejszała.¶
+¶Kieszenie i aktualny materiał, przypięte płasko do ekranu, żeby głębia ich nie zmniejszała. Nakładka nie skaluje się razem ze sceną, więc ten element jest blisko środka i góry, a nie w rogu, gdzie węższa scena telefonu lub tabletu by go ucięła. Jego tło sprawia, że jest czytelny na tle drzew.¶
 wyświetlacz: [
 		Fraza(
-			"🪵 \gra11.drewno\   🧱 \gra11.cegła\   🔨 \gra11.zaznaczone\"
+			"🪵 \gra2.drewno\   🧱 \gra2.cegła\   🔨 \gra2.zaznaczone\"
 			0.5m
-			miejsce: Miejsce(-6.6m 4.3m)
+			tło: Kolor(90% 10 240°)
+			miejsce: Miejsce(-2.2m 3.2m)
 		)
 	]
 
-tytułEkranu: (gra11.faza = 3) ? '🎉 Udało się! 🎉' '🔨 KLOCKI DO BUDOWANIA 🔨'
-liniaStartu: (gra11.faza = 3) ? 'Naciśnij /Enter/ albo kliknij, aby zbudować jeszcze raz' 'Naciśnij /Enter/ albo kliknij, aby zacząć'
+tytułEkranu: (gra2.faza = 3) ? '🎉 Udało się! 🎉' '🔨 KLOCKI DO BUDOWANIA 🔨'
+liniaStartu: (gra2.faza = 3) ? 'Naciśnij Enter, aby zbudować jeszcze raz' 'Naciśnij Enter, aby zacząć'
 
-¶Ekrany leżą płasko nad polem pełnym drzew i postaci, dlatego grupa ma własne nieprzezroczyste tło. Ciemne słowa na tle gałęzi i dachów trudno czytać, a pełny panel sprawia, że są czytelne, a świat nadal widać dookoła.¶
+¶Ekrany leżą płasko na polu pełnym drzew i postaci, więc panel ma własne, nieprzezroczyste tło. Ciemne słowa na tle gałęzi i dachów trudno czytać, a pełny panel utrzymuje je czytelne i nadal pokazuje świat dookoła. Nakładka nie skaluje się razem ze sceną, więc panel jest na tyle mały, że mieści się na tablecie. Niewidoczna podkładka ułożona pod nim unosi go nad klawisze, które ekran dotykowy pokazuje na dole. Podkładka to wysoki pasek, a nie spacja, ponieważ fraza jest tak wysoka jak tusz jej liter.¶
 widokEkranu: [
 		Grupa(
-			Stos()
+			Stos(wyściółka: 0m)
 			[
-				Fraza(tytułEkranu 1.1m nazwa: 's1')
-				Fraza(
-					'Strzałki prowadzą cię · patrzysz w stronę, w którą szedłeś'
-					0.5m
-					nazwa: 's2'
+				Grupa(
+					Stos(wyściółka: 0.3m)
+					[
+						Fraza(tytułEkranu 0.8m nazwa: 's1')
+						Fraza(
+							'Strzałki prowadzą cię · patrzysz w stronę, w którą szedłeś'
+							0.4m
+							nazwa: 's2'
+						)
+						Fraza(
+							'Spacja działa na kursor: 🪏 rozbija · 🔨 buduje'
+							0.4m
+							nazwa: 's3'
+						)
+						Fraza(
+							'/Shift/ zamienia 🪵 🧱 · /j/ skacze w górę, żeby dosięgnąć'
+							0.4m
+							nazwa: 's4'
+						)
+						Fraza(
+							'Dosięgnij o jeden klocek wyżej · dopasuj blade klocki'
+							0.4m
+							nazwa: 's5'
+						)
+						Fraza(liniaStartu 0.55m nazwa: 's6')
+					]
+					tło: Kolor(90% 10 240°)
 				)
-				Fraza(
-					'Spacja działa na kursor: 🪏 rozbija · 🔨 buduje'
-					0.5m
-					nazwa: 's3'
-				)
-				Fraza(
-					'/Shift/ zamienia 🪵 🧱 · /j/ skacze w górę, żeby dosięgnąć'
-					0.5m
-					nazwa: 's4'
-				)
-				Fraza(
-					'Dosięgnij o jeden klocek wyżej · dopasuj blade klocki'
-					0.5m
-					nazwa: 's5'
-				)
-				Fraza(liniaStartu 0.7m nazwa: 's6')
+				Fraza("|" 3m nieprzezroczystość: 0% nazwa: 's7')
 			]
-			tło: Kolor(90% 10 240°)
 		)
 	]
 
 ¶Kamera trzyma stałą odległość za tobą i nie stoi w miejscu. Dzięki temu zawsze masz ten sam rozmiar na ekranie, choćby daleko wszedł w głąb, a pole przesuwa się obok ciebie, tuż nad twoim ramieniem. Kamera śledzi cię też na boki, więc gdy dojdziesz do krawędzi pola, świat przesuwa się, a ty nie wypadasz poza niego. Piąta część komórki to poprawka do wyśrodkowania: postać jest rysowana od lewej krawędzi, która leży pół komórki dalej, a jej znak jest trochę szerszy niż komórka, w której stoi.
 
 Scena skaluje wszystko według odległości od kamery, a coś, co leży jedną komórkę przed obiektywem, jest rysowane osiem razy większe niż w życiu. Dlatego przy takim zasięgu świat dalej niż rząd za tobą po prostu nie jest rysowany. Wieże zawsze stoją w tylnym rzędzie, którego odległość rysowania nigdy nie ucina, więc widać je z każdego miejsca, do którego możesz dojść.¶
-kameraZ: ((gra11.z4 - światZTyłu - kameraZTyłu) · 1m)
+kameraZ: ((gra2.z2 - światZTyłu - kameraZTyłu) · 1m)
 
 ¶Kamera jedzie na wysokości tego, nad czym stoisz, a nie na twojej własnej. Gdy wejdziesz na stos, kamera unosi się razem z tobą i nie tracisz kadru, a skok nadal wygląda jak skok: podczas niego naprawdę oddalasz się od kamery, zamiast ciągnąć ją za sobą.¶
-kameraY: (wysokośćkolumny(gra11.bloki gra11.x4 gra11.z4) · 1m)
+kameraY: (wysokośćkolumny(gra2.bloki gra2.x2 gra2.z2) · 1m)
 
 ¶Świat jest rysowany tak samo w każdej fazie, więc ekrany tytułowy i zwycięstwa pokazują pole dokładnie takie, jakie zobaczysz w grze, a nie osobną scenę menu.¶
 warstwaŚwiata: [
@@ -507,27 +509,27 @@ warstwaŚwiata: [
 	]
 
 ¶Wszystko, co do ciebie mówi, jedzie w nakładce sceny, która jest przypięta płasko do ekranu, więc kamera i głębia jej nie dotyczą. Umieszczenie ekranów tutaj, a nie w świecie, sprawia, że są czytelne: wszystko, co leży w świecie, ma jakąś głębię, a rzędy ziemi bliższe kamerze zostałyby narysowane na wierzchu.¶
-warstwaNakładki: (gra11.faza = 2) ? wyświetlacz widokEkranu
+warstwaNakładki: (gra2.faza = 2) ? wyświetlacz widokEkranu
 
 ¶Wybity element jest jeszcze w swojej pierwszej klatce, a tylko ta klatka odróżnia go od elementów, które już leżą wokół. To ten sam wiek, według którego rysowanie decyduje, czy uruchomić go w miejscu, gdzie klocek się rozbił.¶
-zepsuteTeraz: gra11.przedmioty.filtr(
-		ƒ(i9•przedmiot2) i9.wiek = 0
+zepsuteTeraz: gra2.przedmioty.filtr(
+		ƒ(i2•przedmiot2) i2.wiek = 0
 	)
 
 ¶Czy młot właśnie się zamachnął. Tylko rozbijanie go napina, więc przy naciśnięciu, które zamiast tego ułożyło klocek, jest to ⊥.¶
-zepsuł: gra11.wahanie = tyknięciaZamachu
+zepsuł: gra2.wahanie = tyknięciaZamachu
 
 ¶Jak brzmiał zamach. Drewno stuka tomem, a kamień basowym bębnem, więc drzewo i głaz brzmią inaczej, a zamach, który w nic nie trafił, daje lekkie tyknięcie. Pudło, które słychać, jest lepsze niż pudło, po którym wygląda, jakby nic się nie stało.
 
 Przez resztę czasu jest puste i to wystarczy: rozpoczęta nuta gra do końca, więc młot dzwoni, mimo że ta lista robi się pusta już w następnym takcie.¶
 nutyUderzenia: zepsuł
 	? ((zepsuteTeraz.długość() > 0) ? zepsuteTeraz.przekształć(
-					ƒ(i10•przedmiot2) (i10.rodzaj3 = '🪵') ? 5 1
+					ƒ(i2•przedmiot2) (i2.rodzaj2 = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶Tylko to naciśnięcie, które się zamachnęło. Młotek zostaje naciągnięty do następnego tyknięcia, więc bez tego każdy klawisz naciśnięty w tym czasie zagrałby uderzenie jeszcze raz.¶
-zamachnąłSię2: ((∆ klucz2) & (klucz2 = 'Przestrzeń')) | (∆ dotknij)
+zamachnąłSię: ((∆ klucz) & (klucz = 'Przestrzeń')) | (∆ dotknij)
 
 dźwiękUderzenia: Muzyka(
 		Ścieżka(
@@ -535,7 +537,7 @@ dźwiękUderzenia: Muzyka(
 			instrument: Instrument.perkusja
 			pętla: ⊥
 		)
-		powtórka: zamachnąłSię2
+		powtórka: zamachnąłSię
 		nazwa: 'trafienie'
 	)
 
@@ -606,7 +608,7 @@ dźwiękWygranej: Muzyka(
 	)
 
 ¶Jest na scenie dopiero wtedy, gdy wygrasz, a pusta lista rozwija się w nic.¶
-listaWygranych: (gra11.faza = 3) ? [dźwiękWygranej] []
+listaWygranych: (gra2.faza = 3) ? [dźwiękWygranej] []
 
 Scena(
 	[
@@ -616,7 +618,7 @@ Scena(
 		dźwiękUderzenia
 		:listaWygranych
 	]
-	miejsce: Miejsce(((gra11.x4 + 0.2) · 1m) kameraY kameraZ)
+	miejsce: Miejsce(((gra2.x2 + 0.2) · 1m) kameraY kameraZ)
 	tło: Kolor(78% 18 240°)
 	kolor: Kolor(20% 0 0°)
 	nakładka: warstwaNakładki

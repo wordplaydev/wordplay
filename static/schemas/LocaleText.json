@@ -22947,6 +22947,10 @@
                                     "additionalProperties": false,
                                     "description": "The buttons offered on a touch screen in place of the on-screen keyboard, for a project that responds to a known set of keys",
                                     "properties": {
+                                        "action": {
+                                            "$ref": "#/definitions/Template%3C%5B%22key%22%2C%22action%22%5D%3E",
+                                            "description": "[plain] Accessible name of a key whose purpose was found in the project's code; $key is the key's name, $action the name of the project's function it runs (e.g. \"j: jump\")"
+                                        },
                                         "any": {
                                             "description": "[plain] Label for the single button shown when a project responds to any key",
                                             "type": "string"
@@ -22956,7 +22960,7 @@
                                             "type": "string"
                                         }
                                     },
-                                    "required": ["label", "any"],
+                                    "required": ["label", "any", "action"],
                                     "type": "object"
                                 },
                                 "label": {
@@ -32821,6 +32825,9 @@
             "type": "string"
         },
         "Template<[\"jumping\"]>": {
+            "type": "string"
+        },
+        "Template<[\"key\",\"action\"]>": {
             "type": "string"
         },
         "Template<[\"key\",\"value\"]>": {

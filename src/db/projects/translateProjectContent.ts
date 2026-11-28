@@ -325,6 +325,12 @@ export default async function translateProjectContent(
          *  content (a French word in a French-teaching example) that must ship
          *  verbatim in every locale (#1310). */
         preserveTagged?: boolean;
+        /** Names whose translation is already decided, keyed by the source
+         *  name: written exactly as given, never re-cased or suffixed, and
+         *  reserved before any other name is chosen. A localized example's
+         *  shipped names are finished identifiers, and passing one back through
+         *  the casing and collision rules changes it (`mínX` became `mínx`). */
+        settledNames?: ReadonlyMap<string, string> | undefined;
         /** Translate a name even when it carries a language tag, while
          *  `preserveTagged` still protects tagged *text*. A published kit needs
          *  exactly this split: `MissingShareLanguages` requires every top-level
@@ -821,10 +827,24 @@ export default async function translateProjectContent(
          * before any pass rewrites the tree.
          */
         const unrespelled = new Set<Names>();
+        const settledNames = options?.settledNames;
+        if (settledNames !== undefined)
+            for (const { original } of bindsToTranslate) {
+                const settled =
+                    original === undefined
+                        ? undefined
+                        : settledNames.get(original);
+                if (settled !== undefined) existingNames.add(settled);
+            }
         for (const bindToTranslate of bindsToTranslate) {
             const { names, original } = bindToTranslate;
             // If we already have a translation, use it.
             let translation = bindToTranslate.translation;
+            const settled =
+                translation === undefined && original !== undefined
+                    ? settledNames?.get(original)
+                    : undefined;
+            if (settled !== undefined) translation = settled;
             // If we don't, and there was an original text, and we have some translations, then use the translation.
             if (translation === undefined && original !== undefined) {
                 const translated = translationFor(
