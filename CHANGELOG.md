@@ -8,6 +8,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ### Fixed
 
+- 🌐 In localization mode, the banner at the top of the page now scrolls instead of growing, so the project below it stays usable on short screens.
 - 🧲 We fixed text that collides by its shape acting like a box after a dropped connection: the stage now waits for its letters and tries the download again.
 
 ## 0.43.0 - 2026-11-21
