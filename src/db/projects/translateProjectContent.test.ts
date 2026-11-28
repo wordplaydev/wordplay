@@ -900,3 +900,30 @@ test("a type's translated name keeps its capital", async () => {
     expect(out).toContain('Elección/es');
     expect(out).toContain('elección/es');
 });
+
+test('a text literal loses italics its English never had, and a doc keeps them', async () => {
+    if (en === undefined || es === undefined) throw new Error('bad locale');
+    // #1522: the model wraps key names in markup italics, which a text literal
+    // shows as slashes on stage.
+    const source = new Source(
+        'start',
+        '¶Press Enter to begin.¶\nhint: "Press Enter"\nhint',
+    );
+    const project = Project.make(null, 'test', source, [], DefaultLocale);
+
+    const result = await translateProjectContent(
+        project,
+        en,
+        es,
+        fakeTranslator({
+            'Press Enter': 'Presiona /Enter/',
+            'Press Enter to begin.': 'Presiona /Enter/ para empezar.',
+        }),
+        undefined,
+        true,
+    );
+
+    const out = result?.getSources()[0]?.toWordplay() ?? '';
+    expect(out).toContain("'Presiona Enter'");
+    expect(out).toContain('Presiona /Enter/ para empezar.');
+});
