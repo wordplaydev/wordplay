@@ -34,6 +34,7 @@ import {
     softBreaksToSpaces,
     type RawTranslator,
 } from '#db/translateMarkup.ts';
+import { withoutAddedItalics } from '#db/projects/addedItalics.ts';
 import {
     getComparedTextValues,
     shouldTranslateText,
@@ -1017,11 +1018,17 @@ export default async function translateProjectContent(
                     // in the target language already, its bucket failed, or
                     // there was no text to send.
                     if (original === undefined) return [target, target];
-                    const translated = translationFor(
+                    const answer = translationFor(
                         textToTranslate.from,
                         original,
                     );
-                    if (translated === undefined) return [target, target];
+                    if (answer === undefined) return [target, target];
+                    // A text literal is plain text, so italics the model
+                    // carried over from markup would show as slashes (#1522).
+                    const translated =
+                        target instanceof TextLiteral
+                            ? withoutAddedItalics(original, answer)
+                            : answer;
 
                     // A translation that unbalances a delimiter or leaves a text
                     // literal open breaks the program around it, so keep the

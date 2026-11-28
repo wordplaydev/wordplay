@@ -473,7 +473,7 @@ widokEkranu: [
 							nazwa: 's3'
 						)
 						Fraza(
-							'/Shift/ zamienia 🪵 🧱 · /j/ skacze w górę, żeby dosięgnąć'
+							'Shift zamienia 🪵 🧱 · j skacze w górę, żeby dosięgnąć'
 							0.4m
 							nazwa: 's4'
 						)
