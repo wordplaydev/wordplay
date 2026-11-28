@@ -876,7 +876,8 @@
             },
             "keypad": {
                 "label": "$~Schlüssel, die dieses Projekt verwendet",
-                "any": "$~Tippe zum Spielen"
+                "any": "$~Tippe zum Spielen",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~Bühnenzoom $percent Prozent",

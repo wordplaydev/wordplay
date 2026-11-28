@@ -891,7 +891,8 @@
             },
             "keypad": {
                 "label": "$~このプロジェクトが使うキー",
-                "any": "$~タップして再生"
+                "any": "$~タップして再生",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~ステージのズーム $percentパーセント",

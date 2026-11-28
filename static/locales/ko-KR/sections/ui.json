@@ -867,7 +867,8 @@
             },
             "keypad": {
                 "label": "$~이 프로젝트가 사용하는 키",
-                "any": "$~눌러서 재생하기"
+                "any": "$~눌러서 재생하기",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~무대 확대 $percent 퍼센트",

@@ -1154,7 +1154,8 @@
             },
             "keypad": {
                 "label": "$~Mga susi na ginagamit ng proyektong ito",
-                "any": "$~Pindutin para maglaro"
+                "any": "$~Pindutin para maglaro",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~stage zoom $percent porsyento",

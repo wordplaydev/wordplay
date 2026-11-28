@@ -1592,6 +1592,8 @@ type UITexts = {
             label: string;
             /** [plain] Label for the single button shown when a project responds to any key */
             any: string;
+            /** [plain] Accessible name of a key whose purpose was found in the project's code; $key is the key's name, $action the name of the project's function it runs (e.g. "j: jump") */
+            action: Template<['key', 'action']>;
         };
     };
     /** The documentation browser */

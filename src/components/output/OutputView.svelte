@@ -1145,7 +1145,11 @@
             : keyAnalysis.kind !== 'unbounded'
               ? keyAnalysis
               : keyAnalysis.keys.size > 0
-                ? ({ kind: 'specific', keys: keyAnalysis.keys } as const)
+                ? ({
+                      kind: 'specific',
+                      keys: keyAnalysis.keys,
+                      actions: keyAnalysis.actions,
+                  } as const)
                 : undefined,
     );
 

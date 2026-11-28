@@ -29,8 +29,8 @@ weltZurück: 4
 
 ¶Die Mitte einer Zelle in Metern. Die Hälfte verschiebt x zurück, weil eine Phrase an ihrer linken Kante platziert wird.¶
 ƒ beiX(c2•#) ((c2 - 0.5) · 1m)
-ƒ beiY(c3•#) ((c3 - bodenabfall) · 1m)
-ƒ beiZ(c4•#) ((c4 - weltZurück) · 1m)
+ƒ beiY(c2•#) ((c2 - bodenabfall) · 1m)
+ƒ beiZ(c2•#) ((c2 - weltZurück) · 1m)
 
 ¶Wie lange der Hammer gespannt bleibt und wie viele Bilder du nach einem Hüpfer in der Luft hängst. Das Hängen macht das Springen erst brauchbar: Ohne es dauerte ein Hüpfer nur ein einziges Bild. Das wäre viel zu kurz, um eine Pfeiltaste zu drücken, zuzuschlagen oder auf einem Block zu landen.¶
 schwungtakte: 2
@@ -46,10 +46,10 @@ reichweite: 1
 •block(x2•# y2•# z2•# typ•"")
 
 ¶Ein Stück, das sich gelöst hat und zu Boden fällt. Es merkt sich die Zelle, aus der es herausgebrochen ist. Sein erstes Bild wird dort gezeichnet, wo der Block war, und jedes weitere Bild dort, wo es gelandet ist. Das Fliegen erledigt die Beschleunigungskurve der Phrase. Die ID gibt dem Stück einen eigenen Namen auf der Bühne, denn zwei Stücke können in derselben Zelle landen.¶
-•gegenstand(id2•# x3•# z3•# vonX•# vonY•# vonZ•# typ2•"" alter•#)
+•gegenstand(id2•# x2•# z2•# vonX•# vonY•# vonZ•# typ•"" alter•#)
 
 ¶Das ganze Spiel in einem Wert: die Phase (1 = Titel, 2 = Spiel läuft, 3 = gewonnen), wo du stehst und in welche Richtung du dich zuletzt bewegt hast, wie lange du in einem Sprung schweben kannst, deine Taschen und welches Material du setzen würdest, wie viel Schwung der Hammer noch hat, die ID für das nächste lose Stück, die Struktur zum Nachbauen und alles in der Welt.¶
-•spiel(phase•# x4•# y3•# z4•# inRichtungX•# inRichtungZ•# hängen•# holz•# ziegel•# ausgewählt•"" schwingen2•# nächsteID•# ziel•[block] blöcke•[block] gegenstände•[gegenstand])
+•spiel(phase•# x2•# y2•# z2•# inRichtungX•# inRichtungZ•# hängen•# holz•# ziegel•# ausgewählt•"" schwingen2•# nächsteID•# ziel•[block] blöcke•[block] gegenstände•[gegenstand])
 
 ¶Ein Baum besteht aus drei gestapelten Würfeln und ein Felsen aus zwei. Es ist nicht je ein Objekt, sondern mehrere Blöcke in einer Säule. Deshalb muss jedes Stück einzeln abgeschlagen werden. Beide sind eine Spalte breit. So kann beim Erzeugen versprochen werden, dass sich nie zwei Blöcke eine Zelle teilen.¶
 baumform: [
@@ -64,10 +64,10 @@ felsbrockenform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 	)
 
 ¶Was aus einem zerbrochenen Stück wird.¶
-ƒ produktVon(typ3•"") typ3 ???
+ƒ produktVon(typ•"") typ ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		typ3
+		typ
 
 ¶Eine neue Struktur zum Nachbauen: zwei Türme, jeweils ein bis drei Blöcke hoch, in einem zufälligen Paar der mittleren Spalten, in der hintersten Reihe des Feldes. In diesen mittleren Spalten entstehen nie Rohstoffe, deshalb kann ein Turm nie in einem Baum landen. Jede Spalte ist vom Boden aus durchgehend gefüllt, denn Stapeln legt immer auf das obere Ende einer Spalte. Man kann keinen schwebenden Block machen, also kann man auch keinen verlangen. Sechs Blöcke sind die Obergrenze. So viel Ziegel ergeben drei Felsen auf einem Feld, deshalb lässt sich selbst eine Struktur nur aus Ziegeln bauen.¶
 ƒ zielErzeugen() (
@@ -75,12 +75,12 @@ felsbrockenform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 		paar: [:-1 ‥ 1].gemischt().Folge(1 2)
 		paar.kombinieren(
 			[]
-			ƒ(struktur•[block] cx2•#)
+			ƒ(struktur•[block] cx•#)
 				struktur.mitListe(
 					(Zufällig(1 2) → []).übersetzen(
 						ƒ(level•#)
 							block(
-								cx2
+								cx
 								(level - 1)
 								tiefe
 								['🪵' '🧱'].zufällig()
@@ -91,18 +91,18 @@ felsbrockenform: [block(0 0 0 '🪨') block(0 1 0 '🪨')]
 	)
 
 ¶Ob eine Zelle überhaupt auf dem Feld liegt.¶
-ƒ inGrenzen(cx3•# cz2•#) ((minX ‥ maxX) ∋ cx3) & ((minZ ‥ maxZ) ∋ cz2)
+ƒ inGrenzen(cx•# cz•#) ((minX ‥ maxX) ∋ cx) & ((minZ ‥ maxZ) ∋ cz)
 
 ¶Wie hoch eine Spalte ist. Jede Spalte ist vom Boden aus durchgehend gefüllt. Formen wachsen so, Stapeln fügt oben etwas hinzu, und Hämmern nimmt oben etwas weg. Wenn man also die Blöcke einer Spalte zählt, erhält man ihre Höhe und zugleich die erste freie Zelle darüber.¶
-ƒ spaltenhöhe(blöcke2•[block] cx4•# cz3•#) blöcke2.Filter(
-		ƒ(b3•block) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ spaltenhöhe(blöcke•[block] cx•# cz•#) blöcke.Filter(
+		ƒ(b2•block) (b2.x2 = cx) & (b2.z2 = cz)
 	).Länge(
 	)
 
 ¶Ob eine bestimmte Zelle eine bestimmte Art von Block enthält. Man stellt die Frage so, dass man Treffer zählt, statt einen Block zu holen, der vielleicht gar nicht da ist. So muss man kein „vielleicht ein Block“ herumtragen und auspacken.¶
-ƒ zelleEnthält(blöcke3•[block] cx5•# cy•# cz4•# typ4•"")
-	blöcke3.Filter(
-		ƒ(b4•block) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.typ = typ4)
+ƒ zelleEnthält(blöcke•[block] cx•# cy•# cz•# typ•"")
+	blöcke.Filter(
+		ƒ(b2•block) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.typ = typ)
 	).Länge(
 	) > 0
 
@@ -112,68 +112,68 @@ spaltenErzeugen: [-4 -3 -2 2 3 4]
 ƒ weltErzeugen()
 	spaltenErzeugen.gemischt().kombinieren(
 		[]
-		ƒ(feld•[block] cx6•# index2•#)
+		ƒ(feld•[block] cx•# index2•#)
 			feld.mitListe(
 				formBei(
 					((index2 ≤ 3) ? baumform felsbrockenform)
-					cx6
+					cx
 					Zufällig(minZ maxZ)
 				)
 			)
 	)
 
 ¶Welche Zielblöcke du noch nicht nachgebaut hast. Das ist die ganze Rückmeldung: Die blassen Türme lösen sich beim Bauen Block für Block auf. Außerdem sorgt das dafür, dass sich ein blasser Block und ein echter nie eine Zelle teilen. Das ist wichtig, denn die Bühne sortiert nur nach Tiefe, und zwei Dinge in gleicher Tiefe wären Glückssache.¶
-ƒ unerfülltesZiel(blöcke4•[block] ziel2•[block])
-	ziel2.Filter(
-		ƒ(g•block) ~zelleEnthält(blöcke4 g.x2 g.y2 g.z2 g.typ)
+ƒ unerfülltesZiel(blöcke•[block] ziel•[block])
+	ziel.Filter(
+		ƒ(g•block) ~zelleEnthält(blöcke g.x2 g.y2 g.z2 g.typ)
 	)
 
 ¶Du hast gewonnen, sobald jeder Block der Struktur nachgebaut ist. Alles andere, was du liegen lässt, ist deine Sache, zum Beispiel Stufen zum Hinaufklettern oder ein Haufen, den du nie gebraucht hast. Man muss also nichts aufräumen, um fertig zu werden. Eine Zielzelle verlangt genau ein Material. Ein Baum, der zufällig am richtigen Ort steht, zählt also nicht.¶
-ƒ zielErreicht(blöcke5•[block] ziel3•[block]) unerfülltesZiel(
-		blöcke5
-		ziel3
+ƒ zielErreicht(blöcke•[block] ziel•[block]) unerfülltesZiel(
+		blöcke
+		ziel
 	).Länge(
 	) = 0
 
 ¶Mach einen Schritt. Du drehst dich immer in die Richtung, in die du gehen wolltest, auch wenn der Schritt misslingt. So drehst du dich zu etwas hin, indem du dagegenläufst. Du betrittst nur eine Zelle, deren Stapel nicht höher ist als deine aktuelle Höhe. Gehen klettert nie, denn ein kletternder Schritt würde dich genau auf das Ding tragen, das du hämmern wolltest. Hüpfe mit j über einen Block und geh dann darauf.¶
 ƒ bewegen(spiel2•spiel dx•# dz•#) (
 		zugewandt: (spiel2.inRichtungX:dx).inRichtungZ:dz
-		zielX: spiel2.x4 + dx
-		zielZ: spiel2.z4 + dz
+		zielX: spiel2.x2 + dx
+		zielZ: spiel2.z2 + dz
 		~inGrenzen(zielX zielZ) ? zugewandt (
 				höhe: spaltenhöhe(zugewandt.blöcke zielX zielZ)
-				(höhe ≤ spiel2.y3) ? ((zugewandt.x4:zielX).z4:zielZ) zugewandt
+				(höhe ≤ spiel2.y2) ? ((zugewandt.x2:zielX).z2:zielZ) zugewandt
 			)
 	)
 
 ¶Hüpfe, aber nur von etwas ab, auf dem du stehst. Entscheidend ist die Frage, ob du über deinem eigenen Stand bist. Dass die Schwebezeit abgelaufen ist, heißt nicht, dass du gelandet bist. Ein Hüpfen, das nur während der Schwebezeit verweigert wird, könnte mitten im Fall erneut starten, und beim Fallen danach noch einmal. So würdest du Zelle für Zelle in den Himmel klettern. So kommst du an alles, was außer Reichweite liegt, ohne zuerst eine Stufe zu bauen.¶
-ƒ springen(spiel3•spiel)
-	(spiel3.y3 > spaltenhöhe(
-				spiel3.blöcke
-				spiel3.x4
-				spiel3.z4
-			)) ? spiel3
-		((spiel3.y3:(spiel3.y3 + 1).Minimum(maxY)).hängen:haltetakte)
+ƒ springen(spiel2•spiel)
+	(spiel2.y2 > spaltenhöhe(
+				spiel2.blöcke
+				spiel2.x2
+				spiel2.z2
+			)) ? spiel2
+		((spiel2.y2:(spiel2.y2 + 1).Minimum(maxY)).hängen:haltetakte)
 
 ¶Schlage auf alles, was vor dir ist. Nur das oberste Stück dieser Säule löst sich. Deshalb braucht ein Baum drei Schläge. So bleibt nie ein Stück in der Luft hängen, und nichts muss herunterfallen. Du kannst nur einen Block erreichen, der einen höher liegt als dein Standort. Eine Krone außer Reichweite löst sich also nicht. Steig höher und schlage noch einmal. Das lose Stück kullert eine Zelle weiter, weg von dir. Ist diese Zelle außerhalb des Feldes oder schon besetzt, fällt es dort herunter, wo es stand. Der Hammer holt aus, egal ob du triffst. Auch ein Fehlschlag zählt als Schlag.¶
-ƒ treffer(spiel4•spiel) (
-		zielX2: spiel4.x4 + spiel4.inRichtungX
-		zielZ2: spiel4.z4 + spiel4.inRichtungZ
-		oberesY: spaltenhöhe(spiel4.blöcke zielX2 zielZ2) - 1
+ƒ treffer(spiel2•spiel) (
+		zielX: spiel2.x2 + spiel2.inRichtungX
+		zielZ: spiel2.z2 + spiel2.inRichtungZ
+		oberesY: spaltenhöhe(spiel2.blöcke zielX zielZ) - 1
 		¶Wenn du die Zielzelle direkt in das Stück faltest, das sie ergibt, musst du kein „vielleicht ein Block“ herumtragen. Eine leere Säule wird einfach zu nichts.¶
-		produkt: (oberesY > (spiel4.y3 + reichweite)) ? '' spiel4.blöcke.Filter(
-					ƒ(b5•block) (b5.x2 = zielX2) & (b5.y2 = oberesY) & (b5.z2 = zielZ2)
+		produkt: (oberesY > (spiel2.y2 + reichweite)) ? '' spiel2.blöcke.Filter(
+					ƒ(b2•block) (b2.x2 = zielX) & (b2.y2 = oberesY) & (b2.z2 = zielZ)
 				).kombinieren(
 					''
-					ƒ(bisher•"" b6•block) bisher + produktVon(b6.typ)
+					ƒ(bisher•"" b2•block) bisher + produktVon(b2.typ)
 				)
-		geschwungen: spiel4.schwingen2:schwungtakte
+		geschwungen: spiel2.schwingen2:schwungtakte
 		(produkt = '') ? geschwungen (
 				übrig: geschwungen.blöcke.Filter(
-						ƒ(b7•block) ~((b7.x2 = zielX2) & (b7.y2 = oberesY) & (b7.z2 = zielZ2))
+						ƒ(b2•block) ~((b2.x2 = zielX) & (b2.y2 = oberesY) & (b2.z2 = zielZ))
 					)
-				landungX: zielX2 + spiel4.inRichtungX
-				landungZ: zielZ2 + spiel4.inRichtungZ
+				landungX: zielX + spiel2.inRichtungX
+				landungZ: zielZ + spiel2.inRichtungZ
 				leeren: inGrenzen(landungX landungZ) & (spaltenhöhe(
 								übrig
 								landungX
@@ -182,11 +182,11 @@ spaltenErzeugen: [-4 -3 -2 2 3 4]
 				fallenGelassen: geschwungen.gegenstände.mit(
 						gegenstand(
 							geschwungen.nächsteID
-							(leeren ? landungX zielX2)
-							(leeren ? landungZ zielZ2)
-							zielX2
+							(leeren ? landungX zielX)
+							(leeren ? landungZ zielZ)
+							zielX
 							oberesY
-							zielZ2
+							zielZ
 							produkt
 							0
 						)
@@ -196,61 +196,61 @@ spaltenErzeugen: [-4 -3 -2 2 3 4]
 	)
 
 ¶Stapele einen deiner Blöcke auf die Säule vor dir, wenn du einen übrig hast und oben Platz ist. Die Reichweite wird hier nicht geprüft. Das läuft nur, wenn der Stapel auf Höhe deiner Füße oder darunter liegt. Der neue Block landet also immer in Reichweite.¶
-ƒ platzieren(spiel5•spiel) (
-		zielX3: spiel5.x4 + spiel5.inRichtungX
-		zielZ3: spiel5.z4 + spiel5.inRichtungZ
-		höhe2: spaltenhöhe(spiel5.blöcke zielX3 zielZ3)
-		vorrat: (spiel5.ausgewählt = '🪵') ? spiel5.holz spiel5.ziegel
-		(~inGrenzen(zielX3 zielZ3) | (vorrat = 0) | (höhe2 > maxY)) ? spiel5 (
-				ausgegeben: (spiel5.ausgewählt = '🪵') ? (spiel5.holz:(spiel5.holz - 1)) (spiel5.ziegel:(spiel5.ziegel - 1))
-				ausgegeben.blöcke:spiel5.blöcke.mit(
-					block(zielX3 höhe2 zielZ3 spiel5.ausgewählt)
+ƒ platzieren(spiel2•spiel) (
+		zielX: spiel2.x2 + spiel2.inRichtungX
+		zielZ: spiel2.z2 + spiel2.inRichtungZ
+		höhe: spaltenhöhe(spiel2.blöcke zielX zielZ)
+		vorrat: (spiel2.ausgewählt = '🪵') ? spiel2.holz spiel2.ziegel
+		(~inGrenzen(zielX zielZ) | (vorrat = 0) | (höhe > maxY)) ? spiel2 (
+				ausgegeben: (spiel2.ausgewählt = '🪵') ? (spiel2.holz:(spiel2.holz - 1)) (spiel2.ziegel:(spiel2.ziegel - 1))
+				ausgegeben.blöcke:spiel2.blöcke.mit(
+					block(zielX höhe zielZ spiel2.ausgewählt)
 				)
 			)
 	)
 
 ¶Ob die Leertaste baut statt abzubrechen. Der Stapel vor dir entscheidet: Liegt er auf Höhe deiner Füße oder darunter, stapelst du einen weiteren Block darauf. Liegt er darüber, schlägst du seine Spitze ab. Eine Taste macht beides, und der Cursor zeigt, was passiert. Um nach oben zu bauen, musst du also beim Bauen klettern. Dafür ist der Hüpfer da. Etwas, das du an die falsche Stelle gelegt hast, kannst du zurückholen, indem du dich auf dieselbe Höhe stellst.¶
-ƒ gebäude(spiel6•spiel)
+ƒ gebäude(spiel2•spiel)
 	spaltenhöhe(
-		spiel6.blöcke
-		(spiel6.x4 + spiel6.inRichtungX)
-		(spiel6.z4 + spiel6.inRichtungZ)
-	) ≤ spiel6.y3
+		spiel2.blöcke
+		(spiel2.x2 + spiel2.inRichtungX)
+		(spiel2.z2 + spiel2.inRichtungZ)
+	) ≤ spiel2.y2
 
-ƒ handeln(spiel7•spiel) gebäude(spiel7) ? platzieren(
-			spiel7
-		) treffer(spiel7)
+ƒ benutzen(spiel2•spiel) gebäude(spiel2) ? platzieren(
+			spiel2
+		) treffer(spiel2)
 
 ¶Wechsle das Material, das du stapeln willst.¶
-ƒ umschalten(spiel8•spiel) spiel8.ausgewählt:((spiel8.ausgewählt = '🪵') ? '🧱' '🪵')
+ƒ tauschen(spiel2•spiel) spiel2.ausgewählt:((spiel2.ausgewählt = '🪵') ? '🧱' '🪵')
 
 ¶Ein Tastendruck während des Spiels. Die Taste kommt hier als einfacher Text an und wird nicht in der Reaktion verglichen. So prüfen die ∆-Tests der Reaktion weiter den Datenstrom selbst.¶
-ƒ tastendruckAnwenden(spiel9•spiel schlüssel3•"")
-	(schlüssel3 = 'Pfeil nach links') ? bewegen(spiel9 -1 0)
+ƒ tastendruckAnwenden(spiel2•spiel schlüssel3•"")
+	(schlüssel3 = 'Pfeil nach links') ? bewegen(spiel2 -1 0)
 		((schlüssel3 = 'Pfeil nach rechts') ? bewegen(
-					spiel9
+					spiel2
 					1
 					0
 				)
 				((schlüssel3 = 'Pfeil nach oben') ? bewegen(
-							spiel9
+							spiel2
 							0
 							1
 						)
 						((schlüssel3 = 'Pfeil nach unten') ? bewegen(
-									spiel9
+									spiel2
 									0
 									-1
 								)
-								((schlüssel3 = 'Leertaste') ? handeln(
-											spiel9
+								((schlüssel3 = 'Leertaste') ? benutzen(
+											spiel2
 										)
-										((schlüssel3 = 'Umschalt') ? umschalten(
-													spiel9
+										((schlüssel3 = 'Umschalt') ? tauschen(
+													spiel2
 												)
 												((schlüssel3 = 'j') ? springen(
-															spiel9
-														) spiel9))))))
+															spiel2
+														) spiel2))))))
 
 ¶Eine neue Runde.¶
 ƒ neuesSpiel() spiel(
@@ -272,57 +272,53 @@ spaltenErzeugen: [-4 -3 -2 2 3 4]
 	)
 
 ¶Ein Bild: Lasse die losen Stücke altern, damit sie landen, kurz schweben und dann auf die Spitze dessen fallen, worüber du stehst. Sammle alles auf deiner Zelle ein, lass den Hammer zurückfallen und prüfe die Türme.¶
-ƒ weltVoranbringen(spiel10•spiel) (
-		gealtert: spiel10.gegenstände.übersetzen(
+ƒ weltVoranbringen(spiel2•spiel) (
+		gealtert: spiel2.gegenstände.übersetzen(
 				ƒ(i•gegenstand) (i.alter = 0) ? (i.alter:1) i
 			)
-		stehend: spaltenhöhe(
-				spiel10.blöcke
-				spiel10.x4
-				spiel10.z4
-			)
-		nächstesHängen: (spiel10.hängen > 0) ? (spiel10.hängen - 1) 0
-		nächstesY: ((spiel10.hängen = 0) & (spiel10.y3 > stehend)) ? (spiel10.y3 - 1) spiel10.y3
+		stehend: spaltenhöhe(spiel2.blöcke spiel2.x2 spiel2.z2)
+		nächstesHängen: (spiel2.hängen > 0) ? (spiel2.hängen - 1) 0
+		nächstesY: ((spiel2.hängen = 0) & (spiel2.y2 > stehend)) ? (spiel2.y2 - 1) spiel2.y2
 		¶Du bist immer auf der Höhe der Säule, auf der du stehst, und alles, was dort liegt, auch. Es reicht also, dieselbe Zelle zu teilen, um etwas aufzuheben.¶
 		unterDenFüßen: gealtert.Filter(
-				ƒ(i2•gegenstand) (i2.x3 = spiel10.x4) & (i2.z3 = spiel10.z4) & (i2.alter > 0)
+				ƒ(i•gegenstand) (i.x2 = spiel2.x2) & (i.z2 = spiel2.z2) & (i.alter > 0)
 			)
 		behalten: gealtert.Filter(
-				ƒ(i3•gegenstand) ~((i3.x3 = spiel10.x4) & (i3.z3 = spiel10.z4) & (i3.alter > 0))
+				ƒ(i•gegenstand) ~((i.x2 = spiel2.x2) & (i.z2 = spiel2.z2) & (i.alter > 0))
 			)
 		holzBekommen: unterDenFüßen.Filter(
-				ƒ(i4•gegenstand) i4.typ2 = '🪵'
+				ƒ(i•gegenstand) i.typ = '🪵'
 			).Länge(
 			)
 		ziegelBekommen: unterDenFüßen.Filter(
-				ƒ(i5•gegenstand) i5.typ2 = '🧱'
+				ƒ(i•gegenstand) i.typ = '🧱'
 			).Länge(
 			)
 		spiel(
-			(zielErreicht(spiel10.blöcke spiel10.ziel) ? 3 spiel10.phase)
-			spiel10.x4
+			(zielErreicht(spiel2.blöcke spiel2.ziel) ? 3 spiel2.phase)
+			spiel2.x2
 			nächstesY
-			spiel10.z4
-			spiel10.inRichtungX
-			spiel10.inRichtungZ
+			spiel2.z2
+			spiel2.inRichtungX
+			spiel2.inRichtungZ
 			nächstesHängen
-			(spiel10.holz + holzBekommen)
-			(spiel10.ziegel + ziegelBekommen)
-			spiel10.ausgewählt
-			((spiel10.schwingen2 > 0) ? (spiel10.schwingen2 - 1) 0)
-			spiel10.nächsteID
-			spiel10.ziel
-			spiel10.blöcke
+			(spiel2.holz + holzBekommen)
+			(spiel2.ziegel + ziegelBekommen)
+			spiel2.ausgewählt
+			((spiel2.schwingen2 > 0) ? (spiel2.schwingen2 - 1) 0)
+			spiel2.nächsteID
+			spiel2.ziel
+			spiel2.blöcke
 			behalten
 		)
 	)
 
-schlüssel4: Tastaturtaste()
+schlüssel3: Tastaturtaste()
 tick: Zeit(150ms)
 tippen: Taste()
 
-¶Der Herzschlag, angetrieben von drei Eingaben. Während des Spiels bringt ein Takt die Welt voran, die Tasten erledigen alles andere, und ein Klick schlägt zu. Vom Titel oder vom Gewinnbildschirm startet /Enter/ oder ein Klick eine neue Runde.¶
-spiel11•spiel: spiel(
+¶Der Herzschlag, angetrieben von drei Eingaben. Während des Spiels bringt ein Tick die Welt voran, die Tasten erledigen alles andere, und ein Klick schwingt. Vom Titel oder vom Gewinnbildschirm aus startet nur /Enter/ eine neue Runde: Ein Tippen, das für etwas anderes gedacht war, soll die Anleitung nicht wegwischen, bevor sie jemand gelesen hat.¶
+spiel2•spiel: spiel(
 		1
 		0
 		0
@@ -339,17 +335,16 @@ spiel11•spiel: spiel(
 		weltErzeugen()
 		[]
 	)
-	… (∆ tick | ∆ schlüssel4 | ∆ tippen) …
-		(spiel11.phase = 2)
-		? (∆ tick ? weltVoranbringen(spiel11)
-					(∆ schlüssel4 ? tastendruckAnwenden(
-								spiel11
-								schlüssel4
-							) handeln(spiel11)))
-			(∆ tick ? spiel11
-					(∆ schlüssel4 ? ((schlüssel4 = 'Eingabe') ? neuesSpiel(
-									) spiel11)
-							(∆ tippen ? neuesSpiel() spiel11)))
+	… (∆ tick | ∆ schlüssel3 | ∆ tippen) …
+		(spiel2.phase = 2)
+		? (∆ tick ? weltVoranbringen(spiel2)
+					(∆ schlüssel3 ? tastendruckAnwenden(
+								spiel2
+								schlüssel3
+							) benutzen(spiel2)))
+			(∆ tick ? spiel2
+					(∆ schlüssel3 ? ((schlüssel3 = 'Eingabe') ? neuesSpiel(
+									) spiel2) spiel2))
 
 ¶Alles in der Welt wird ohne Beschleunigungskurve gezeichnet. Ein Schritt landet also genau in dem Bild, in dem du die Taste drückst, und gleitet nicht hinterher. Jedes Stück trägt einen Namen, der aus seiner Zelle gebildet wird. Der Name ist wichtig: Die Bühne unterscheidet Ausgaben am Namen. Eine Liste ohne Namen wird an der Position unterschieden. Würdest du einen Block aus der Mitte eines Stapels herausbrechen, bekäme jeder Block darüber die Identität seines Nachbarn, und alle würden einen Platz nach unten rutschen.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -358,65 +353,65 @@ standing on it.¶
 kachelgröße: 0.8m
 
 bodenreihen: [:0 ‥ 4].Filter(
-		ƒ(reihe•#) reihe ≥ (spiel11.z4 - dahinterZeichnen)
+		ƒ(reihe•#) reihe ≥ (spiel2.z2 - dahinterZeichnen)
 	).übersetzen(
-		ƒ(reihe2•#)
+		ƒ(reihe•#)
 			Phrase(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				kachelgröße
 				Dauer: 0s
-				Name: "g\reihe2\"
-				Ort: Ort(beiX(minX) beiY(-1) beiZ(reihe2))
+				Name: "g\reihe\"
+				Ort: Ort(beiX(minX) beiY(-1) beiZ(reihe))
 			)
 	)
 
-blockansichten: spiel11.blöcke.Filter(
-		ƒ(b8•block) b8.z2 ≥ (spiel11.z4 - dahinterZeichnen)
+blockansichten: spiel2.blöcke.Filter(
+		ƒ(b2•block) b2.z2 ≥ (spiel2.z2 - dahinterZeichnen)
 	).übersetzen(
-		ƒ(b9•block)
+		ƒ(b2•block)
 			Phrase(
-				b9.typ
+				b2.typ
 				1m
 				Dauer: 0s
-				Name: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				Ort: Ort(beiX(b9.x2) beiY(b9.y2) beiZ(b9.z2))
+				Name: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				Ort: Ort(beiX(b2.x2) beiY(b2.y2) beiZ(b2.z2))
 			)
 	)
 
 ¶Die Türme, die du erreichen willst, verblasst und nur die Teile, die du noch nicht gebaut hast.¶
 geisteransichten: unerfülltesZiel(
-		spiel11.blöcke
-		spiel11.ziel
+		spiel2.blöcke
+		spiel2.ziel
 	).Filter(
-		ƒ(g2•block) g2.z2 ≥ (spiel11.z4 - dahinterZeichnen)
+		ƒ(g•block) g.z2 ≥ (spiel2.z2 - dahinterZeichnen)
 	).übersetzen(
-		ƒ(g3•block)
+		ƒ(g•block)
 			Phrase(
-				g3.typ
+				g.typ
 				1m
 				Dauer: 0s
 				Opazität: 35%
-				Name: "h\g3.x2\,\g3.y2\,\g3.z2\"
-				Ort: Ort(beiX(g3.x2) beiY(g3.y2) beiZ(g3.z2))
+				Name: "h\g.x2\,\g.y2\,\g.z2\"
+				Ort: Ort(beiX(g.x2) beiY(g.y2) beiZ(g.z2))
 			)
 	)
 
 ¶Ein loses Stück. Es ist das Einzige auf der Bühne, das sanft gleitet statt zu springen. Sein erstes Bild liegt oben, wo der Block abbrach, die übrigen liegen dort, wo er landete, und das Gleiten dazwischen ist das Kullern.¶
-objektansichten: spiel11.gegenstände.Filter(
-		ƒ(i6•gegenstand) i6.z3 ≥ (spiel11.z4 - dahinterZeichnen)
+objektansichten: spiel2.gegenstände.Filter(
+		ƒ(i•gegenstand) i.z2 ≥ (spiel2.z2 - dahinterZeichnen)
 	).übersetzen(
-		ƒ(i7•gegenstand)
+		ƒ(i•gegenstand)
 			Phrase(
-				i7.typ2
+				i.typ
 				0.6m
 				Dauer: 0.3s
-				Name: "i\i7.id2\"
-				Ort: (i7.alter = 0)
-				? Ort(beiX(i7.vonX) beiY(i7.vonY) beiZ(i7.vonZ))
+				Name: "i\i.id2\"
+				Ort: (i.alter = 0)
+				? Ort(beiX(i.vonX) beiY(i.vonY) beiZ(i.vonZ))
 					Ort(
-						beiX(i7.x3)
-						beiY(spaltenhöhe(spiel11.blöcke i7.x3 i7.z3))
-						beiZ(i7.z3)
+						beiX(i.x2)
+						beiY(spaltenhöhe(spiel2.blöcke i.x2 i.z2))
+						beiZ(i.z2)
 					)
 			)
 	)
@@ -427,24 +422,24 @@ spieleransicht: Phrase(
 		1.1m
 		Dauer: 0.14s
 		Name: 'Spieler'
-		Skala: ((spiel11.hängen > 0) ? 1.08 1)
-		flipx: spiel11.inRichtungX > 0
+		Skala: ((spiel2.hängen > 0) ? 1.08 1)
+		flipx: spiel2.inRichtungX > 0
 		Ort: Ort(
-			beiX(spiel11.x4)
-			beiY(spiel11.y3)
-			beiZ(spiel11.z4)
+			beiX(spiel2.x2)
+			beiY(spiel2.y2)
+			beiZ(spiel2.z2)
 		)
 	)
 
 ¶Der Cursor schwebt über der Zelle, auf der deine nächste Aktion landet. Das ist der freie Platz oben auf dem Stapel, dem du zugewandt bist. Ein Schlag zerbricht den Block direkt darunter, und ein Stapeln füllt die markierte Zelle. Du fragst dich also nie, was du gleich zerbrichst oder wohin ein Block kommt. Er schwebt etwas über dieser Zelle. So bleibt er sichtbar, auch wenn die Zelle direkt vor dir liegt und dein eigener Körper sie sonst verdecken würde. Er holt in dem Moment aus, in dem du schlägst, und gleitet von selbst zurück. Das löst genau beim Treffer aus und läuft nicht in einer Schleife. Er verschwindet, wenn du zum Rand des Feldes schaust, denn dort gibt es nichts, worauf du etwas tun könntest.¶
-zielX4: spiel11.x4 + spiel11.inRichtungX
-zielZ4: spiel11.z4 + spiel11.inRichtungZ
-targetY: spaltenhöhe(spiel11.blöcke zielX4 zielZ4)
+zielX: spiel2.x2 + spiel2.inRichtungX
+zielZ: spiel2.z2 + spiel2.inRichtungZ
+targetY: spaltenhöhe(spiel2.blöcke zielX zielZ)
 
 ¶Welche der zwei Aufgaben die Leertaste an der Säule vor dir ausführen würde und ob dabei etwas passiert: Zum Abbauen muss die Spitze in Reichweite sein. Zum Bauen muss noch etwas vom gewählten Material in deinen Taschen sein. Der Cursor verblasst immer dann, wenn die Antwort nein ist. So sieht eine leere Tasche genauso aus wie eine unerreichbare Spitze, und kein Tastendruck bleibt einfach wirkungslos.¶
-gebäudeHier: targetY ≤ spiel11.y3
-inReichweite: (targetY - 1) ≤ (spiel11.y3 + reichweite)
-vorratHier: (spiel11.ausgewählt = '🪵') ? spiel11.holz spiel11.ziegel
+gebäudeHier: targetY ≤ spiel2.y2
+inReichweite: (targetY - 1) ≤ (spiel2.y2 + reichweite)
+vorratHier: (spiel2.ausgewählt = '🪵') ? spiel2.holz spiel2.ziegel
 kannHandeln: gebäudeHier ? (vorratHier > 0) inReichweite
 
 cursoransicht: Phrase(
@@ -452,68 +447,71 @@ cursoransicht: Phrase(
 		0.85m
 		Dauer: 0.12s
 		Name: 'Cursor'
-		Drehung: ((spiel11.schwingen2 > 0) ? -55° 0°)
+		Drehung: ((spiel2.schwingen2 > 0) ? -55° 0°)
 		Opazität: (kannHandeln ? 100% 30%)
-		Ort: Ort(
-			beiX(zielX4)
-			beiY(targetY + 0.55)
-			beiZ(zielZ4)
-		)
+		Ort: Ort(beiX(zielX) beiY(targetY + 0.55) beiZ(zielZ))
 	)
 
-cursorliste: inGrenzen(zielX4 zielZ4) ? [cursoransicht] []
+cursorliste: inGrenzen(zielX zielZ) ? [cursoransicht] []
 
-¶Taschen und aktuelles Material, flach an den Bildschirm geheftet, damit die Tiefe sie nie kleiner macht.¶
+¶Taschen und aktuelles Material, flach an den Bildschirm geheftet, damit die Tiefe sie nie kleiner macht. Die Einblendung wird nicht mit der Bühne skaliert. Deshalb sitzt sie eher in der Mitte und oben als in einer Ecke, wo sie bei der schmaleren Bühne eines Handys oder Tablets abgeschnitten würde. Ihr Hintergrund hält sie über den Bäumen gut lesbar.¶
 statusanzeige: [
 		Phrase(
-			"🪵 \spiel11.holz\   🧱 \spiel11.ziegel\   🔨 \spiel11.ausgewählt\"
+			"🪵 \spiel2.holz\   🧱 \spiel2.ziegel\   🔨 \spiel2.ausgewählt\"
 			0.5m
-			Ort: Ort(-6.6m 4.3m)
+			Hintergrund: Farbe(90% 10 240°)
+			Ort: Ort(-2.2m 3.2m)
 		)
 	]
 
-bildschirmtitel: (spiel11.phase = 3) ? '🎉 Du hast es gebaut! 🎉' '🔨 BAUKLÖTZE 🔨'
-startzeile: (spiel11.phase = 3) ? 'Drücke die Eingabetaste oder klicke, um nochmal zu bauen' 'Drücke die Eingabetaste oder klicke, um zu starten'
+bildschirmtitel: (spiel2.phase = 3) ? '🎉 Du hast es gebaut! 🎉' '🔨 BAUKLÖTZE 🔨'
+startzeile: (spiel2.phase = 3) ? 'Drücke Enter, um noch einmal zu bauen' 'Drücke Enter, um zu starten'
 
-¶Die Bildschirme liegen flach über einem Feld voller Bäume und Figuren. Darum hat die Gruppe einen eigenen undurchsichtigen Hintergrund. Dunkle Wörter über Ästen und Dächern sind schwer zu lesen. Ein fester Kasten hält sie lesbar, und die Welt bleibt trotzdem ringsherum sichtbar.¶
+¶Die Bildschirme liegen flach über einem Feld voller Bäume und Figuren. Darum hat das Feld seinen eigenen undurchsichtigen Hintergrund. Dunkle Wörter über Ästen und Dächern sind schwer zu lesen. Ein fester Hintergrund hält sie lesbar und lässt trotzdem die Welt rundherum sichtbar. Die Einblendung wird nicht mit der Bühne skaliert. Deshalb bleibt das Feld klein genug für ein Tablet. Ein unsichtbarer Abstandshalter darunter hebt es über die Tasten, die ein Touchscreen unten anzeigt. Der Abstandshalter ist ein hoher Balken und kein Leerzeichen, weil ein Satz so hoch ist wie die Tinte seiner Buchstaben.¶
 bildschirmansicht: [
 		Gruppe(
-			Stapel()
+			Stapel(Polsterung: 0m)
 			[
-				Phrase(bildschirmtitel 1.1m Name: 's1')
-				Phrase(
-					'Pfeiltasten: laufen · du schaust in deine Laufrichtung'
-					0.5m
-					Name: 's2'
+				Gruppe(
+					Stapel(Polsterung: 0.3m)
+					[
+						Phrase(bildschirmtitel 0.8m Name: 's1')
+						Phrase(
+							'Pfeiltasten: laufen · du schaust in deine Laufrichtung'
+							0.4m
+							Name: 's2'
+						)
+						Phrase(
+							'Die Leertaste wirkt auf den Cursor: 🪏 baut ab · 🔨 baut auf'
+							0.4m
+							Name: 's3'
+						)
+						Phrase(
+							'Umschalt wechselt 🪵 🧱 · j springt hoch, um etwas zu erreichen'
+							0.4m
+							Name: 's4'
+						)
+						Phrase(
+							'Erreiche einen Block weiter oben · passe die verblassten Blöcke an'
+							0.4m
+							Name: 's5'
+						)
+						Phrase(startzeile 0.55m Name: 's6')
+					]
+					Hintergrund: Farbe(90% 10 240°)
 				)
-				Phrase(
-					'Die Leertaste wirkt auf den Cursor: 🪏 baut ab · 🔨 baut auf'
-					0.5m
-					Name: 's3'
-				)
-				Phrase(
-					'Umschalt wechselt 🪵 🧱 · j springt hoch, um etwas zu erreichen'
-					0.5m
-					Name: 's4'
-				)
-				Phrase(
-					'Erreiche einen Block weiter oben · passe die verblassten Blöcke an'
-					0.5m
-					Name: 's5'
-				)
-				Phrase(startzeile 0.7m Name: 's6')
+				Phrase("|" 3m Opazität: 0% Name: 's7')
 			]
-			Hintergrund: Farbe(90% 10 240°)
 		)
 	]
 
 ¶Die Kamera bleibt in festem Abstand hinter dir und steht nicht still. So bleibst du auf dem Bildschirm gleich groß, egal wie weit du hineinläufst, und das Feld gleitet direkt über deine Schulter an dir vorbei. Sie folgt dir auch zur Seite. Wenn du zum Rand des Feldes läufst, gleitet die Welt vorbei, und du landest nicht neben dem Feld. Das Fünftel einer Zelle ist ein Ausgleich zur Mitte: Eine Figur wird von ihrer linken Kante aus gezeichnet, die eine halbe Zelle weiter links liegt, und ihr Zeichen ist etwas breiter als die Zelle, in der sie steht.
 
 Die Bühne skaliert alles nach seinem Abstand zur Kamera. Etwas, das eine einzige Zelle vor der Linse liegt, wird achtmal so groß wie in Wirklichkeit gezeichnet. Darum wird in dieser Entfernung alles, was mehr als eine Reihe hinter dir liegt, einfach nicht gezeichnet. Die Türme stehen immer in der hintersten Reihe. Diese Reihe kann die Sichtweite nie abschneiden, also bleiben sie von überall sichtbar, wo du hinlaufen kannst.¶
-cameraZ: ((spiel11.z4 - weltZurück - kameraZurück) · 1m)
+cameraZ: ((spiel2.z2 - weltZurück - kameraZurück) · 1m)
 
 ¶Die Kamera fährt auf der Höhe dessen, worauf du stehst, und nicht auf deiner eigenen. Wenn du auf einen Stapel steigst, steigt die Kamera mit und hält dich im Bild. Ein Sprung bleibt trotzdem ein Sprung: Dabei steigst du wirklich von der Kamera weg, statt sie mitzuziehen.¶
-cameraY: (spaltenhöhe(spiel11.blöcke spiel11.x4 spiel11.z4) · 1m)
+cameraY: (spaltenhöhe(spiel2.blöcke spiel2.x2 spiel2.z2) · 1m)
 
 ¶Die Welt wird in jeder Phase gleich gezeichnet. Der Titel- und der Gewinnbildschirm zeigen das Feld also genau so, wie du es spielen wirst, und nicht als eigene Menüszene.¶
 weltebene: [
@@ -525,27 +523,27 @@ weltebene: [
 	]
 
 ¶Alles, was mit dir spricht, liegt im Overlay der Bühne. Es ist flach an den Bildschirm geheftet und wird deshalb weder von der Kamera noch von der Tiefe beeinflusst. Die Bildschirme dort statt in der Welt zu platzieren, hält sie lesbar: Alles in der Welt liegt in einer bestimmten Tiefe, und die Bodenreihen näher an der Kamera würden darüber gezeichnet.¶
-überlagerungsebene: (spiel11.phase = 2) ? statusanzeige bildschirmansicht
+überlagerungsebene: (spiel2.phase = 2) ? statusanzeige bildschirmansicht
 
 ¶Ein losgeschlagenes Stück ist noch in seinem ersten Bild. Nur dieses eine Bild unterscheidet es von den Stücken, die schon herumliegen. Mit demselben Alter entscheidet auch das Zeichnen, ob es dort startet, wo der Block zerbrochen ist.¶
-jetztKaputt: spiel11.gegenstände.Filter(
-		ƒ(i8•gegenstand) i8.alter = 0
+jetztKaputt: spiel2.gegenstände.Filter(
+		ƒ(i•gegenstand) i.alter = 0
 	)
 
 ¶Ob der Hammer gerade geschwungen wurde. Nur das Abbauen spannt ihn. Darum ist es ⊥ bei einem Tastendruck, der stattdessen einen Block gestapelt hat.¶
-gingKaputt: spiel11.schwingen2 = schwungtakte
+gingKaputt: spiel2.schwingen2 = schwungtakte
 
 ¶Wie der Schlag geklungen hat. Holz klopft mit einer Tom und Stein mit der Basstrommel, damit ein Baum und ein Felsbrocken nicht gleich klingen. Ein Schlag, der nichts getroffen hat, bekommt ein leichtes Ticken. Ein Fehlschlag, den man hört, ist besser als einer, der klingt, als wäre nichts passiert.
 
 Zu allen anderen Zeiten ist es leer. Mehr braucht es nicht: Eine begonnene Note spielt bis zum Ende, der Hammer klingt also nach, obwohl diese Liste schon im nächsten Takt leer ist.¶
 hitNotes: gingKaputt
 	? ((jetztKaputt.Länge() > 0) ? jetztKaputt.übersetzen(
-					ƒ(i9•gegenstand) (i9.typ2 = '🪵') ? 5 1
+					ƒ(i•gegenstand) (i.typ = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶Nur der Tastendruck, der zugeschlagen hat, und kein anderer. Der Hammer bleibt bis zum nächsten Takt gespannt. Ohne diese Regel würde jede Taste, die in diesem Zeitfenster gedrückt wird, den Schlag ein zweites Mal erklingen lassen.¶
-geschwungen2: ((∆ schlüssel4) & (schlüssel4 = 'Leertaste')) | (∆ tippen)
+geschwungen: ((∆ schlüssel3) & (schlüssel3 = 'Leertaste')) | (∆ tippen)
 
 hitSound: Musik(
 		Spur(
@@ -553,8 +551,8 @@ hitSound: Musik(
 			Instrument: Instrument.Schlagzeug
 			Schleife: ⊥
 		)
-		Wiederholen: geschwungen2
-		Name: 'Treffer'
+		Wiederholen: geschwungen
+		Name: 'treffer'
 	)
 
 ¶Ein Ort zum Wohlfühlen, während du arbeitest: eine langsame Melodie auf einer Flöte, ein Glöckchen, das ab und zu antwortet, und ein tiefer Dauerton darunter. Die Melodie ist pentatonisch, weil sich ihre Töne nie aneinander stören. So führt die Schleife nie zu einem bestimmten Ziel und klingt neben dem Hammerschlag nie falsch. Sie ist sechzehn statt acht Schläge lang und kommt deshalb erst nach einer Weile wieder von vorn.¶
@@ -624,11 +622,11 @@ siegeslaut: Musik(
 	)
 
 ¶Es ist erst auf der Bühne, wenn du gewonnen hast. Eine leere Liste ergibt nichts.¶
-siegesliste: (spiel11.phase = 3) ? [siegeslaut] []
+siegesliste: (spiel2.phase = 3) ? [siegeslaut] []
 
 Bühne(
 	[:bodenreihen :weltebene atmosphäre hitSound :siegesliste]
-	Ort: Ort(((spiel11.x4 + 0.2) · 1m) cameraY cameraZ)
+	Ort: Ort(((spiel2.x2 + 0.2) · 1m) cameraY cameraZ)
 	Hintergrund: Farbe(78% 18 240°)
 	Farbe: Farbe(20% 0 0°)
 	überlagern: überlagerungsebene

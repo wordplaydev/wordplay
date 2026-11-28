@@ -896,7 +896,8 @@
             },
             "keypad": {
                 "label": "$~Tangenter som detta projekt använder",
-                "any": "$~Tryck för att spela"
+                "any": "$~Tryck för att spela",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~scenens zoom $percent procent",

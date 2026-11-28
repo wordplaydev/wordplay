@@ -1147,7 +1147,8 @@
             },
             "keypad": {
                 "label": "$~Teclas que este projeto usa",
-                "any": "$~Toca para jogar"
+                "any": "$~Toca para jogar",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom do palco $percent por cento",

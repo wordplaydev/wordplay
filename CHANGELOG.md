@@ -6,7 +6,13 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## 0.43.1 - 2026-11-28
 
+### Changed
+
+- ⌨️ On a touch screen, the keys shown under a stage now say what each one does, using the names of the functions in your code.
+
 ### Fixed
+
+- 📱 We fixed the Building Blocks example on tablets: what you're carrying stays on screen, the instructions sit above the keys, and a stray tap no longer skips them.
 
 - 🌐 In localization mode, the banner at the top of the page now scrolls instead of growing, so the project below it stays usable on short screens.
 - 🧲 We fixed text that collides by its shape acting like a box after a dropped connection: the stage now waits for its letters and tries the download again.

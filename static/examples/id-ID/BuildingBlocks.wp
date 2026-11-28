@@ -29,8 +29,8 @@ duniaBelakang: 4
 
 ¶Titik tengah sebuah sel dalam meter. Setengahnya menggeser x kembali karena sebuah frasa diletakkan dari tepi kirinya.¶
 ƒ diX(c2•#) ((c2 - 0.5) · 1m)
-ƒ diY(c3•#) ((c3 - jatuhTanah) · 1m)
-ƒ diZ(c4•#) ((c4 - duniaBelakang) · 1m)
+ƒ diY(c2•#) ((c2 - jatuhTanah) · 1m)
+ƒ diZ(c2•#) ((c2 - duniaBelakang) · 1m)
 
 ¶Berapa lama palu tetap terangkat, dan berapa banyak bingkai kamu melayang di udara setelah melompat. Waktu melayang inilah yang membuat melompat berguna. Tanpanya, lompatan hanya berlangsung satu bingkai, terlalu singkat untuk menekan panah, mengayun, atau mendarat di atas blok.¶
 detakAyun: 2
@@ -46,10 +46,10 @@ jangkauan: 1
 •balok(x2•# y2•# z2•# jenis2•"")
 
 ¶Sebuah kepingan yang terlepas dan jatuh berguling ke tanah. Kepingan ini ingat sel tempat ia terlepas, jadi bingkai pertamanya digambar di atas, tempat blok itu berada, dan setiap bingkai sesudahnya digambar di tempat ia mendarat. Pelonggaran gerak milik frasa itu sendiri yang membuatnya terbang. Id hanya ada untuk memberi kepingan itu nama sendiri di panggung, karena dua kepingan bisa mendarat di satu sel.¶
-•benda(id2•# x3•# z3•# dariX•# dariY•# dariZ•# jenis3•"" usia•#)
+•benda(id2•# x2•# z2•# dariX•# dariY•# dariZ•# jenis2•"" usia•#)
 
 ¶Seluruh permainan dalam satu nilai: fase (1 = judul, 2 = bermain, 3 = menang), tempat kamu berdiri dan arah terakhir kamu bergerak, berapa lama kamu bisa melayang saat melompat, kantongmu dan bahan yang akan kamu letakkan, sisa ayunan palu, id untuk kepingan lepas berikutnya, struktur yang harus ditiru, dan semua yang ada di dunia.¶
-•permainan(fase•# x4•# y3•# z4•# menghadapX•# menghadapZ•# gantung•# kayu•# bata•# terpilih•"" ayun2•# idBerikutnya•# tujuan•[balok] blok•[balok] benda2•[benda])
+•permainan(fase•# x2•# y2•# z2•# menghadapX•# menghadapZ•# gantung•# kayu•# bata•# terpilih•"" ayun2•# idBerikutnya•# tujuan•[balok] blok•[balok] benda2•[benda])
 
 ¶Pohon adalah tiga kubus yang ditumpuk dan batu besar adalah dua kubus. Masing-masing bukan satu benda, tetapi beberapa blok dalam satu kolom, jadi setiap kepingan harus dipalu lepas satu per satu. Keduanya selebar satu kolom, sehingga saat muncul dijamin tidak ada dua blok yang berbagi satu sel.¶
 bentukPohon: [
@@ -64,10 +64,10 @@ bentukBatuBesar: [balok(0 0 0 '🪨') balok(0 1 0 '🪨')]
 	)
 
 ¶Apa yang terjadi pada kepingan yang pecah.¶
-ƒ hasilKali(jenis4•"") jenis4 ???
+ƒ hasilKali(jenis2•"") jenis2 ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		jenis4
+		jenis2
 
 ¶Struktur baru yang harus ditiru: dua menara, masing-masing setinggi satu sampai tiga blok, di sepasang kolom tengah yang dipilih acak, pada baris belakang lapangan. Kolom-kolom tengah itu persis kolom tempat sumber daya tidak pernah muncul, jadi menara tidak akan pernah berada di dalam pohon. Setiap kolom padat dari tanah ke atas, karena tumpukan selalu jatuh di atas kolom. Tidak ada cara membuat blok yang melayang, jadi tidak ada cara memintanya. Enam blok adalah batas atasnya, yaitu jumlah bata yang dihasilkan lapangan berisi tiga batu besar, jadi bahkan struktur yang seluruhnya bata pun bisa dibangun.¶
 ƒ munculkanTujuan() (
@@ -75,12 +75,12 @@ bentukBatuBesar: [balok(0 0 0 '🪨') balok(0 1 0 '🪨')]
 		pasangan2: [:-1 ‥ 1].diacak().suburutan(1 2)
 		pasangan2.gabungan(
 			[]
-			ƒ(struktur•[balok] cx2•#)
+			ƒ(struktur•[balok] cx•#)
 				struktur.denganDaftar(
 					(Acak(1 2) → []).petakan(
 						ƒ(tingkat•#)
 							balok(
-								cx2
+								cx
 								(tingkat - 1)
 								kedalaman2
 								['🪵' '🧱'].acak()
@@ -91,18 +91,18 @@ bentukBatuBesar: [balok(0 0 0 '🪨') balok(0 1 0 '🪨')]
 	)
 
 ¶Apakah sebuah sel berada di dalam lapangan atau tidak.¶
-ƒ dalamBatas(cx3•# cz2•#) ((xMin ‥ xMaks) ∋ cx3) & ((zMin ‥ zMaks) ∋ cz2)
+ƒ dalamBatas(cx•# cz•#) ((xMin ‥ xMaks) ∋ cx) & ((zMin ‥ zMaks) ∋ cz)
 
 ¶Seberapa tinggi sebuah kolom. Setiap kolom padat dari tanah ke atas. Bentuk tumbuh dengan cara itu, tumpukan menambah di bagian atas, dan palu mengambil dari bagian atas. Jadi dengan menghitung blok dalam kolom, kamu mendapat tinggi kolom dan sel kosong pertama di atasnya.¶
-ƒ tinggiKolom(blok2•[balok] cx4•# cz3•#) blok2.menyaring(
-		ƒ(b3•balok) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ tinggiKolom(blok•[balok] cx•# cz•#) blok.menyaring(
+		ƒ(b2•balok) (b2.x2 = cx) & (b2.z2 = cz)
 	).panjang(
 	)
 
 ¶Apakah satu sel tertentu berisi satu jenis blok tertentu. Dengan bertanya seperti ini, yaitu menghitung yang cocok dan bukan mengambil blok yang mungkin tidak ada, kita tidak perlu membawa-bawa nilai yang mungkin berisi blok lalu membukanya.¶
-ƒ isiSel(blok3•[balok] cx5•# cy•# cz4•# jenis5•"")
-	blok3.menyaring(
-		ƒ(b4•balok) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.jenis2 = jenis5)
+ƒ isiSel(blok•[balok] cx•# cy•# cz•# jenis2•"")
+	blok.menyaring(
+		ƒ(b2•balok) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.jenis2 = jenis2)
 	).panjang(
 	) > 0
 
@@ -112,74 +112,74 @@ munculkanKolom: [-4 -3 -2 2 3 4]
 ƒ munculkanDunia()
 	munculkanKolom.diacak().gabungan(
 		[]
-		ƒ(bidang•[balok] cx6•# indeks2•#)
+		ƒ(bidang•[balok] cx•# indeks2•#)
 			bidang.denganDaftar(
 				bentukDi(
 					((indeks2 ≤ 3) ? bentukPohon bentukBatuBesar)
-					cx6
+					cx
 					Acak(zMin zMaks)
 				)
 			)
 	)
 
 ¶Blok tujuan mana yang belum kamu cocokkan. Inilah seluruh putaran umpan balik: menara pudar hilang satu blok demi satu blok saat kamu membangun. Ini juga alasan blok pudar dan blok nyata tidak pernah berbagi satu sel. Hal ini penting, karena panggung hanya mengurutkan berdasarkan kedalaman, dan dua benda pada kedalaman yang sama akan ditentukan dengan untung-untungan.¶
-ƒ tujuanBelumTercapai(blok4•[balok] tujuan2•[balok])
-	tujuan2.menyaring(
-		ƒ(g•balok) ~isiSel(blok4 g.x2 g.y2 g.z2 g.jenis2)
+ƒ tujuanBelumTercapai(blok•[balok] tujuan•[balok])
+	tujuan.menyaring(
+		ƒ(g•balok) ~isiSel(blok g.x2 g.y2 g.z2 g.jenis2)
 	)
 
 ¶Kamu menang saat setiap blok struktur sudah cocok. Apa pun yang kamu biarkan tergeletak adalah urusanmu, seperti tangga yang kamu bangun untuk memanjat atau tumpukan yang tidak pernah dipakai, jadi tidak ada yang perlu dibereskan untuk menyelesaikannya. Sel tujuan meminta satu bahan yang tepat, jadi pohon yang kebetulan berdiri di tempat yang benar tidak bisa memenuhinya.¶
-ƒ tujuanTercapai(blok5•[balok] tujuan3•[balok]) tujuanBelumTercapai(
-		blok5
-		tujuan3
+ƒ tujuanTercapai(blok•[balok] tujuan•[balok]) tujuanBelumTercapai(
+		blok
+		tujuan
 	).panjang(
 	) = 0
 
 ¶Melangkah. Kamu selalu menghadap ke arah yang ingin kamu tuju, bahkan saat langkahnya gagal, jadi berjalan menabrak sesuatu adalah cara kamu menghadapinya. Kamu hanya bisa masuk ke sel yang tumpukannya tidak lebih tinggi dari ketinggianmu sekarang. Berjalan tidak pernah memanjat, karena langkah yang memanjat akan membawamu ke atas benda yang justru ingin kamu palu. Lompatlah dengan j untuk naik ke atas blok, lalu berjalanlah ke atasnya.¶
 ƒ gerak(permainan2•permainan dx•# dz•#) (
 		menghadap: (permainan2.menghadapX:dx).menghadapZ:dz
-		targetX: permainan2.x4 + dx
-		targetZ: permainan2.z4 + dz
+		targetX: permainan2.x2 + dx
+		targetZ: permainan2.z2 + dz
 		~dalamBatas(targetX targetZ) ? menghadap (
 				tinggi2: tinggiKolom(
 						menghadap.blok
 						targetX
 						targetZ
 					)
-				(tinggi2 ≤ permainan2.y3) ? ((menghadap.x4:targetX).z4:targetZ) menghadap
+				(tinggi2 ≤ permainan2.y2) ? ((menghadap.x2:targetX).z2:targetZ) menghadap
 			)
 	)
 
 ¶Melompat, tetapi hanya dari sesuatu yang sedang kamu pijak. Memeriksa apakah kamu berada di atas pijakanmu sendiri adalah ujian yang penting. Waktu melayang habis tidak sama dengan sudah mendarat. Lompatan yang hanya menolak selama waktu melayang masih berlangsung bisa diulang di tengah jatuh, lalu diulang lagi saat turun dari situ, sehingga kamu memanjat langit satu sel demi satu sel. Dengan cara inilah kamu bisa menjangkau apa pun yang lebih tinggi dari jangkauan tanganmu tanpa membangun tangga dulu.¶
-ƒ lompat(permainan3•permainan)
-	(permainan3.y3 > tinggiKolom(
-				permainan3.blok
-				permainan3.x4
-				permainan3.z4
-			)) ? permainan3
-		((permainan3.y3:(permainan3.y3 + 1).minimal(yMaks)).gantung:detakGantung)
+ƒ lompat(permainan2•permainan)
+	(permainan2.y2 > tinggiKolom(
+				permainan2.blok
+				permainan2.x2
+				permainan2.z2
+			)) ? permainan2
+		((permainan2.y2:(permainan2.y2 + 1).minimal(yMaks)).gantung:detakGantung)
 
 ¶Ayunkan palu ke apa pun yang ada di depanmu. Hanya potongan paling atas dari kolom itu yang lepas, jadi sebuah pohon butuh tiga pukulan. Karena itu, tidak akan ada potongan yang melayang, jadi tidak ada yang perlu jatuh. Kamu hanya bisa menjangkau blok yang satu tingkat di atas pijakanmu. Jika puncaknya terlalu tinggi, ia tidak akan lepas. Naiklah lebih tinggi, lalu ayunkan lagi. Potongan yang lepas akan menggelinding satu sel lebih jauh, menjauhi kamu. Kalau sel itu di luar lapangan atau sudah terisi, potongan itu jatuh di tempatnya. Palu selalu terangkat, baik kena maupun tidak, jadi pukulan yang meleset tetap terayun.¶
-ƒ tabrak(permainan4•permainan) (
-		targetX2: permainan4.x4 + permainan4.menghadapX
-		targetZ2: permainan4.z4 + permainan4.menghadapZ
-		yAtas: tinggiKolom(permainan4.blok targetX2 targetZ2) - 1
+ƒ tabrak(permainan2•permainan) (
+		targetX: permainan2.x2 + permainan2.menghadapX
+		targetZ: permainan2.z2 + permainan2.menghadapZ
+		yAtas: tinggiKolom(permainan2.blok targetX targetZ) - 1
 		¶Dengan memasukkan sel target langsung ke potongan yang akan didapat, kita tidak perlu membawa nilai yang mungkin berupa blok atau mungkin tidak ada. Kolom yang kosong cukup menghasilkan kosong.¶
-		hasilKali2: (yAtas > (permainan4.y3 + jangkauan)) ? '' permainan4.blok.menyaring(
-					ƒ(b5•balok) (b5.x2 = targetX2) & (b5.y2 = yAtas) & (b5.z2 = targetZ2)
+		hasilKali2: (yAtas > (permainan2.y2 + jangkauan)) ? '' permainan2.blok.menyaring(
+					ƒ(b2•balok) (b2.x2 = targetX) & (b2.y2 = yAtas) & (b2.z2 = targetZ)
 				).gabungan(
 					''
-					ƒ(sejauhini•"" b6•balok) sejauhini + hasilKali(
-								b6.jenis2
+					ƒ(sejauhini•"" b2•balok) sejauhini + hasilKali(
+								b2.jenis2
 							)
 				)
-		berayun: permainan4.ayun2:detakAyun
+		berayun: permainan2.ayun2:detakAyun
 		(hasilKali2 = '') ? berayun (
 				tersisa: berayun.blok.menyaring(
-						ƒ(b7•balok) ~((b7.x2 = targetX2) & (b7.y2 = yAtas) & (b7.z2 = targetZ2))
+						ƒ(b2•balok) ~((b2.x2 = targetX) & (b2.y2 = yAtas) & (b2.z2 = targetZ))
 					)
-				mendaratX: targetX2 + permainan4.menghadapX
-				mendaratZ: targetZ2 + permainan4.menghadapZ
+				mendaratX: targetX + permainan2.menghadapX
+				mendaratZ: targetZ + permainan2.menghadapZ
 				bersihkan: dalamBatas(mendaratX mendaratZ) & (tinggiKolom(
 								tersisa
 								mendaratX
@@ -188,11 +188,11 @@ munculkanKolom: [-4 -3 -2 2 3 4]
 				dijatuhkan: berayun.benda2.dengan(
 						benda(
 							berayun.idBerikutnya
-							(bersihkan ? mendaratX targetX2)
-							(bersihkan ? mendaratZ targetZ2)
-							targetX2
+							(bersihkan ? mendaratX targetX)
+							(bersihkan ? mendaratZ targetZ)
+							targetX
 							yAtas
-							targetZ2
+							targetZ
 							hasilKali2
 							0
 						)
@@ -202,58 +202,53 @@ munculkanKolom: [-4 -3 -2 2 3 4]
 	)
 
 ¶Tumpuk satu blokmu di atas kolom di depanmu, jika kamu punya blok cadangan dan ada ruang di atasnya. Jangkauan tidak dicek di sini. Bagian ini hanya berjalan saat tumpukan setinggi atau lebih rendah dari kakimu, jadi blok baru selalu jatuh dalam jangkauan tanganmu.¶
-ƒ letakkan(permainan5•permainan) (
-		targetX3: permainan5.x4 + permainan5.menghadapX
-		targetZ3: permainan5.z4 + permainan5.menghadapZ
-		tinggi3: tinggiKolom(permainan5.blok targetX3 targetZ3)
-		persediaan: (permainan5.terpilih = '🪵') ? permainan5.kayu permainan5.bata
-		(~dalamBatas(targetX3 targetZ3) | (persediaan = 0) | (tinggi3 > yMaks)) ? permainan5 (
-				terpakai: (permainan5.terpilih = '🪵') ? (permainan5.kayu:(permainan5.kayu - 1)) (permainan5.bata:(permainan5.bata - 1))
-				terpakai.blok:permainan5.blok.dengan(
-					balok(
-						targetX3
-						tinggi3
-						targetZ3
-						permainan5.terpilih
-					)
+ƒ letakkan(permainan2•permainan) (
+		targetX: permainan2.x2 + permainan2.menghadapX
+		targetZ: permainan2.z2 + permainan2.menghadapZ
+		tinggi2: tinggiKolom(permainan2.blok targetX targetZ)
+		persediaan: (permainan2.terpilih = '🪵') ? permainan2.kayu permainan2.bata
+		(~dalamBatas(targetX targetZ) | (persediaan = 0) | (tinggi2 > yMaks)) ? permainan2 (
+				terpakai: (permainan2.terpilih = '🪵') ? (permainan2.kayu:(permainan2.kayu - 1)) (permainan2.bata:(permainan2.bata - 1))
+				terpakai.blok:permainan2.blok.dengan(
+					balok(targetX tinggi2 targetZ permainan2.terpilih)
 				)
 			)
 	)
 
 ¶Apakah tombol spasi akan membangun, bukan menghancurkan. Tumpukan di depanmu yang menentukan. Jika setinggi atau lebih rendah dari kakimu, kamu menumpuk blok lain di atasnya. Jika lebih tinggi dari kakimu, kamu memukul bagian atasnya hingga lepas. Satu tombol melakukan keduanya, dan kursor menunjukkan yang mana. Untuk membangun ke atas, kamu harus memanjat sambil jalan, dan itulah gunanya lompatan. Kamu juga selalu bisa mengambil kembali blok yang salah tempat dengan berdiri sejajar dengannya.¶
-ƒ membangun(permainan6•permainan)
+ƒ membangun(permainan2•permainan)
 	tinggiKolom(
-		permainan6.blok
-		(permainan6.x4 + permainan6.menghadapX)
-		(permainan6.z4 + permainan6.menghadapZ)
-	) ≤ permainan6.y3
+		permainan2.blok
+		(permainan2.x2 + permainan2.menghadapX)
+		(permainan2.z2 + permainan2.menghadapZ)
+	) ≤ permainan2.y2
 
-ƒ bertindak(permainan7•permainan) membangun(permainan7) ? letakkan(
-			permainan7
-		) tabrak(permainan7)
+ƒ gunakan(permainan2•permainan) membangun(permainan2) ? letakkan(
+			permainan2
+		) tabrak(permainan2)
 
 ¶Ganti bahan yang akan kamu tumpuk.¶
-ƒ alihkan(permainan8•permainan) permainan8.terpilih:((permainan8.terpilih = '🪵') ? '🧱' '🪵')
+ƒ tukar(permainan2•permainan) permainan2.terpilih:((permainan2.terpilih = '🪵') ? '🧱' '🪵')
 
 ¶Tekanan tombol saat bermain. Tombol datang sebagai teks biasa di sini, bukan dibandingkan di dalam reaksi. Dengan begitu, uji ∆ pada reaksi tetap memeriksa aliran itu sendiri.¶
-ƒ terapkanTekananTombol(permainan9•permainan kunci3•"")
-	(kunci3 = 'Panah Kiri') ? gerak(permainan9 -1 0)
-		((kunci3 = 'Panah Kanan') ? gerak(permainan9 1 0)
-				((kunci3 = 'Panah Atas') ? gerak(permainan9 0 1)
+ƒ terapkanTekananTombol(permainan2•permainan kunci3•"")
+	(kunci3 = 'Panah Kiri') ? gerak(permainan2 -1 0)
+		((kunci3 = 'Panah Kanan') ? gerak(permainan2 1 0)
+				((kunci3 = 'Panah Atas') ? gerak(permainan2 0 1)
 						((kunci3 = 'Panah Bawah') ? gerak(
-									permainan9
+									permainan2
 									0
 									-1
 								)
-								((kunci3 = 'Ruang angkasa') ? bertindak(
-											permainan9
+								((kunci3 = 'Ruang angkasa') ? gunakan(
+											permainan2
 										)
-										((kunci3 = 'Menggeser') ? alihkan(
-													permainan9
+										((kunci3 = 'Menggeser') ? tukar(
+													permainan2
 												)
 												((kunci3 = 'j') ? lompat(
-															permainan9
-														) permainan9))))))
+															permainan2
+														) permainan2))))))
 
 ¶Ronde baru.¶
 ƒ permainanBaru() permainan(
@@ -275,57 +270,57 @@ munculkanKolom: [-4 -3 -2 2 3 4]
 	)
 
 ¶Satu bingkai: potongan yang lepas bertambah umur agar mendarat, melayang, lalu jatuh ke puncak apa pun yang ada di bawahmu. Lalu ambil apa pun yang ada di selmu, biarkan palu turun kembali, dan periksa menaranya.¶
-ƒ majukanDunia(permainan10•permainan) (
-		menua: permainan10.benda2.petakan(
+ƒ majukanDunia(permainan2•permainan) (
+		menua: permainan2.benda2.petakan(
 				ƒ(i•benda) (i.usia = 0) ? (i.usia:1) i
 			)
 		berdiri: tinggiKolom(
-				permainan10.blok
-				permainan10.x4
-				permainan10.z4
+				permainan2.blok
+				permainan2.x2
+				permainan2.z2
 			)
-		gantungBerikutnya: (permainan10.gantung > 0) ? (permainan10.gantung - 1) 0
-		yBerikutnya: ((permainan10.gantung = 0) & (permainan10.y3 > berdiri)) ? (permainan10.y3 - 1) permainan10.y3
+		gantungBerikutnya: (permainan2.gantung > 0) ? (permainan2.gantung - 1) 0
+		yBerikutnya: ((permainan2.gantung = 0) & (permainan2.y2 > berdiri)) ? (permainan2.y2 - 1) permainan2.y2
 		¶Kamu selalu berada di ketinggian kolom tempatmu berdiri, begitu juga benda apa pun yang tergeletak di sana. Jadi berbagi sel saja sudah cukup untuk mengambil sesuatu.¶
 		diBawahKaki: menua.menyaring(
-				ƒ(i2•benda) (i2.x3 = permainan10.x4) & (i2.z3 = permainan10.z4) & (i2.usia > 0)
+				ƒ(i•benda) (i.x2 = permainan2.x2) & (i.z2 = permainan2.z2) & (i.usia > 0)
 			)
 		disimpan: menua.menyaring(
-				ƒ(i3•benda) ~((i3.x3 = permainan10.x4) & (i3.z3 = permainan10.z4) & (i3.usia > 0))
+				ƒ(i•benda) ~((i.x2 = permainan2.x2) & (i.z2 = permainan2.z2) & (i.usia > 0))
 			)
 		dapatKayu: diBawahKaki.menyaring(
-				ƒ(i4•benda) i4.jenis3 = '🪵'
+				ƒ(i•benda) i.jenis2 = '🪵'
 			).panjang(
 			)
 		dapatBata: diBawahKaki.menyaring(
-				ƒ(i5•benda) i5.jenis3 = '🧱'
+				ƒ(i•benda) i.jenis2 = '🧱'
 			).panjang(
 			)
 		permainan(
-			(tujuanTercapai(permainan10.blok permainan10.tujuan) ? 3 permainan10.fase)
-			permainan10.x4
+			(tujuanTercapai(permainan2.blok permainan2.tujuan) ? 3 permainan2.fase)
+			permainan2.x2
 			yBerikutnya
-			permainan10.z4
-			permainan10.menghadapX
-			permainan10.menghadapZ
+			permainan2.z2
+			permainan2.menghadapX
+			permainan2.menghadapZ
 			gantungBerikutnya
-			(permainan10.kayu + dapatKayu)
-			(permainan10.bata + dapatBata)
-			permainan10.terpilih
-			((permainan10.ayun2 > 0) ? (permainan10.ayun2 - 1) 0)
-			permainan10.idBerikutnya
-			permainan10.tujuan
-			permainan10.blok
+			(permainan2.kayu + dapatKayu)
+			(permainan2.bata + dapatBata)
+			permainan2.terpilih
+			((permainan2.ayun2 > 0) ? (permainan2.ayun2 - 1) 0)
+			permainan2.idBerikutnya
+			permainan2.tujuan
+			permainan2.blok
 			disimpan
 		)
 	)
 
-kunci4: Tuts()
+kunci3: Tuts()
 tik: Waktu(150ms)
 ketuk: Tombol()
 
-¶Detak jantung permainan, digerakkan oleh tiga masukan. Saat bermain, satu detak memajukan dunia, tombol melakukan hal lainnya, dan klik mengayunkan palu. Dari layar judul atau layar menang, Enter atau klik memulai ronde baru.¶
-permainan11•permainan: permainan(
+¶Detak jantung permainan, digerakkan oleh tiga masukan. Saat bermain, satu tik memajukan dunia, tombol melakukan semua hal lainnya, dan satu klik mengayunkan. Dari layar judul atau layar menang, hanya /Enter/ yang memulai ronde baru: ketukan yang dimaksudkan untuk hal lain tidak boleh menghapus petunjuk sebelum ada yang sempat membacanya.¶
+permainan2•permainan: permainan(
 		1
 		0
 		0
@@ -342,17 +337,16 @@ permainan11•permainan: permainan(
 		munculkanDunia()
 		[]
 	)
-	… (∆ tik | ∆ kunci4 | ∆ ketuk) …
-		(permainan11.fase = 2)
-		? (∆ tik ? majukanDunia(permainan11)
-					(∆ kunci4 ? terapkanTekananTombol(
-								permainan11
-								kunci4
-							) bertindak(permainan11)))
-			(∆ tik ? permainan11
-					(∆ kunci4 ? ((kunci4 = 'Memasuki') ? permainanBaru(
-									) permainan11)
-							(∆ ketuk ? permainanBaru() permainan11)))
+	… (∆ tik | ∆ kunci3 | ∆ ketuk) …
+		(permainan2.fase = 2)
+		? (∆ tik ? majukanDunia(permainan2)
+					(∆ kunci3 ? terapkanTekananTombol(
+								permainan2
+								kunci3
+							) gunakan(permainan2)))
+			(∆ tik ? permainan2
+					(∆ kunci3 ? ((kunci3 = 'Memasuki') ? permainanBaru(
+									) permainan2) permainan2))
 
 ¶Semua yang ada di dunia digambar tanpa pelonggaran gerak. Jadi satu langkah mendarat tepat pada bingkai saat kamu menekan tombol, tidak meluncur menyusulmu. Setiap potongan membawa nama yang dibuat dari selnya. Nama itu penting: panggung membedakan keluaran berdasarkan nama, dan daftar tanpa nama dibedakan berdasarkan posisi. Jadi memecahkan satu blok dari tengah tumpukan akan memberi setiap blok di atasnya identitas tetangganya, dan semuanya akan meluncur turun satu tempat.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -361,65 +355,65 @@ standing on it.¶
 ukuranPetak: 0.8m
 
 barisTanah: [:0 ‥ 4].menyaring(
-		ƒ(baris2•#) baris2 ≥ (permainan11.z4 - gambarBelakang)
+		ƒ(baris2•#) baris2 ≥ (permainan2.z2 - gambarBelakang)
 	).petakan(
-		ƒ(baris3•#)
+		ƒ(baris2•#)
 			Frasa(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				ukuranPetak
 				lamanya: 0s
-				nama: "g\baris3\"
-				tempat: Tempat(diX(xMin) diY(-1) diZ(baris3))
+				nama: "g\baris2\"
+				tempat: Tempat(diX(xMin) diY(-1) diZ(baris2))
 			)
 	)
 
-tampilanBalok: permainan11.blok.menyaring(
-		ƒ(b8•balok) b8.z2 ≥ (permainan11.z4 - gambarBelakang)
+tampilanBalok: permainan2.blok.menyaring(
+		ƒ(b2•balok) b2.z2 ≥ (permainan2.z2 - gambarBelakang)
 	).petakan(
-		ƒ(b9•balok)
+		ƒ(b2•balok)
 			Frasa(
-				b9.jenis2
+				b2.jenis2
 				1m
 				lamanya: 0s
-				nama: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				tempat: Tempat(diX(b9.x2) diY(b9.y2) diZ(b9.z2))
+				nama: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				tempat: Tempat(diX(b2.x2) diY(b2.y2) diZ(b2.z2))
 			)
 	)
 
 ¶Menara yang kamu tuju, dibuat pudar, dan hanya bagian yang belum kamu bangun.¶
 tampilanHantu: tujuanBelumTercapai(
-		permainan11.blok
-		permainan11.tujuan
+		permainan2.blok
+		permainan2.tujuan
 	).menyaring(
-		ƒ(g2•balok) g2.z2 ≥ (permainan11.z4 - gambarBelakang)
+		ƒ(g•balok) g.z2 ≥ (permainan2.z2 - gambarBelakang)
 	).petakan(
-		ƒ(g3•balok)
+		ƒ(g•balok)
 			Frasa(
-				g3.jenis2
+				g.jenis2
 				1m
 				lamanya: 0s
 				kegelapan: 35%
-				nama: "h\g3.x2\,\g3.y2\,\g3.z2\"
-				tempat: Tempat(diX(g3.x2) diY(g3.y2) diZ(g3.z2))
+				nama: "h\g.x2\,\g.y2\,\g.z2\"
+				tempat: Tempat(diX(g.x2) diY(g.y2) diZ(g.z2))
 			)
 	)
 
 ¶Sebuah potongan lepas. Ini satu-satunya benda di panggung yang bergerak halus, bukan langsung berpindah. Bingkai pertamanya ada di atas tempat blok pecah, sisanya ada di tempat ia mendarat, dan gerak halus di antaranya adalah gulingannya.¶
-tampilanBenda: permainan11.benda2.menyaring(
-		ƒ(i6•benda) i6.z3 ≥ (permainan11.z4 - gambarBelakang)
+tampilanBenda: permainan2.benda2.menyaring(
+		ƒ(i•benda) i.z2 ≥ (permainan2.z2 - gambarBelakang)
 	).petakan(
-		ƒ(i7•benda)
+		ƒ(i•benda)
 			Frasa(
-				i7.jenis3
+				i.jenis2
 				0.6m
 				lamanya: 0.3s
-				nama: "i\i7.id2\"
-				tempat: (i7.usia = 0)
-				? Tempat(diX(i7.dariX) diY(i7.dariY) diZ(i7.dariZ))
+				nama: "i\i.id2\"
+				tempat: (i.usia = 0)
+				? Tempat(diX(i.dariX) diY(i.dariY) diZ(i.dariZ))
 					Tempat(
-						diX(i7.x3)
-						diY(tinggiKolom(permainan11.blok i7.x3 i7.z3))
-						diZ(i7.z3)
+						diX(i.x2)
+						diY(tinggiKolom(permainan2.blok i.x2 i.z2))
+						diZ(i.z2)
 					)
 			)
 	)
@@ -430,24 +424,24 @@ tampilanPemain: Frasa(
 		1.1m
 		lamanya: 0.14s
 		nama: 'pemain'
-		skala: ((permainan11.gantung > 0) ? 1.08 1)
-		flipx: permainan11.menghadapX > 0
+		skala: ((permainan2.gantung > 0) ? 1.08 1)
+		flipx: permainan2.menghadapX > 0
 		tempat: Tempat(
-			diX(permainan11.x4)
-			diY(permainan11.y3)
-			diZ(permainan11.z4)
+			diX(permainan2.x2)
+			diY(permainan2.y2)
+			diZ(permainan2.z2)
 		)
 	)
 
 ¶Kursor melayang di atas sel tempat tindakanmu berikutnya mendarat, yaitu ruang kosong di atas tumpukan yang kamu hadapi. Ayunan memecahkan blok tepat di bawahnya, dan tumpukan mengisi sel yang ditandainya. Jadi kamu selalu tahu apa yang akan kamu pecahkan atau di mana blok akan jatuh. Kursor melayang sedikit di atas sel itu agar tetap terlihat saat sel itu tepat di depanmu dan tubuhmu akan menutupinya. Kursor terangkat ke belakang saat kamu mengayun dan kembali sendiri dengan halus, yang berjalan tepat saat pukulan kena, bukan berulang-ulang. Kursor menghilang saat kamu menghadap ke luar tepi lapangan, karena di sana tidak ada yang bisa dikenai tindakan.¶
-targetX4: permainan11.x4 + permainan11.menghadapX
-targetZ4: permainan11.z4 + permainan11.menghadapZ
-targetY: tinggiKolom(permainan11.blok targetX4 targetZ4)
+targetX: permainan2.x2 + permainan2.menghadapX
+targetZ: permainan2.z2 + permainan2.menghadapZ
+targetY: tinggiKolom(permainan2.blok targetX targetZ)
 
 ¶Dari dua tugas yang bisa dilakukan tombol spasi pada kolom di depan, mana yang akan dilakukan, dan apakah itu akan berhasil: membongkar butuh puncak kolom yang bisa dijangkau, dan membangun butuh bahan pilihan yang masih ada di sakumu. Kursor memudar setiap kali jawabannya tidak, jadi saku kosong terlihat sama dengan puncak yang tidak terjangkau, bukan tekanan tombol yang diam-diam tidak melakukan apa-apa.¶
-bangunanDiSini: targetY ≤ permainan11.y3
-dalamJangkauan: (targetY - 1) ≤ (permainan11.y3 + jangkauan)
-stokDiSini: (permainan11.terpilih = '🪵') ? permainan11.kayu permainan11.bata
+bangunanDiSini: targetY ≤ permainan2.y2
+dalamJangkauan: (targetY - 1) ≤ (permainan2.y2 + jangkauan)
+stokDiSini: (permainan2.terpilih = '🪵') ? permainan2.kayu permainan2.bata
 bisaBertindak: bangunanDiSini ? (stokDiSini > 0) dalamJangkauan
 
 tampilanKursor: Frasa(
@@ -455,73 +449,80 @@ tampilanKursor: Frasa(
 		0.85m
 		lamanya: 0.12s
 		nama: 'kursor'
-		rotasi: ((permainan11.ayun2 > 0) ? -55° 0°)
+		rotasi: ((permainan2.ayun2 > 0) ? -55° 0°)
 		kegelapan: (bisaBertindak ? 100% 30%)
 		tempat: Tempat(
-			diX(targetX4)
+			diX(targetX)
 			diY(targetY + 0.55)
-			diZ(targetZ4)
+			diZ(targetZ)
 		)
 	)
 
-daftarKursor: dalamBatas(targetX4 targetZ4) ? [
+daftarKursor: dalamBatas(targetX targetZ) ? [
 			tampilanKursor
 		] []
 
-¶Saku dan bahan saat ini, ditempel rata di layar agar kedalaman tidak pernah mengecilkannya.¶
+¶Kantong dan bahan saat ini, ditempel rata di layar supaya kedalaman tidak mengecilkannya. Lapisan ini tidak ikut berubah ukuran bersama panggung, jadi ia diletakkan dekat bagian tengah dan atas, bukan di sudut, karena panggung ponsel atau tablet yang lebih sempit akan memotongnya. Latar di belakangnya membuatnya tetap mudah dibaca di atas pepohonan.¶
 hud: [
 		Frasa(
-			"🪵 \permainan11.kayu\   🧱 \permainan11.bata\   🔨 \permainan11.terpilih\"
+			"🪵 \permainan2.kayu\   🧱 \permainan2.bata\   🔨 \permainan2.terpilih\"
 			0.5m
-			tempat: Tempat(-6.6m 4.3m)
+			latarbelakang: Warna(90% 10 240°)
+			tempat: Tempat(-2.2m 3.2m)
 		)
 	]
 
-judulLayar: (permainan11.fase = 3) ? '🎉 Kamu berhasil membangunnya! 🎉' '🔨 MEMBANGUN BLOK 🔨'
-garisAwal: (permainan11.fase = 3) ? 'Tekan Enter atau klik untuk membangun lagi' 'Tekan Enter atau klik untuk mulai'
+judulLayar: (permainan2.fase = 3) ? '🎉 Kamu berhasil membangunnya! 🎉' '🔨 MEMBANGUN BLOK 🔨'
+garisAwal: (permainan2.fase = 3) ? 'Tekan Enter untuk membangun lagi' 'Tekan Enter untuk mulai'
 
-¶Layar-layar itu terletak rata di atas ladang yang penuh pohon dan sosok, jadi kelompok ini membawa latar belakang yang pekat sendiri. Kata-kata gelap di atas dahan dan atap sulit dibaca, dan panel padat membuatnya tetap jelas sambil tetap memperlihatkan dunia di sekelilingnya.¶
+¶Layar-layar ini berada rata di atas ladang yang penuh pohon dan sosok, jadi panel membawa latarnya sendiri yang tidak tembus pandang. Kata-kata gelap di atas dahan dan atap sulit dibaca, dan panel yang pekat membuatnya tetap jelas sambil tetap menampakkan dunia di sekelilingnya. Lapisan ini tidak ikut berubah ukuran bersama panggung, jadi panel dibuat cukup ringkas untuk tablet. Sebuah pengisi ruang tak terlihat ditumpuk di bawahnya untuk mengangkatnya dari tombol-tombol yang ditampilkan layar sentuh di bagian bawah. Pengisi ruang itu berupa batang yang tinggi, bukan spasi, karena sebuah frasa hanya setinggi tinta huruf-hurufnya.¶
 tampilanLayar: [
 		Kelompok(
-			Tumpukan()
+			Tumpukan(lapisan: 0m)
 			[
-				Frasa(judulLayar 1.1m nama: 's1')
-				Frasa(
-					'Tombol panah untuk berjalan · kamu menghadap ke arah jalanmu'
-					0.5m
-					nama: 's2'
+				Kelompok(
+					Tumpukan(lapisan: 0.3m)
+					[
+						Frasa(judulLayar 0.8m nama: 's1')
+						Frasa(
+							'Tombol panah untuk berjalan · kamu menghadap ke arah jalanmu'
+							0.4m
+							nama: 's2'
+						)
+						Frasa(
+							'Spasi bekerja pada kursor: 🪏 membongkar · 🔨 membangun'
+							0.4m
+							nama: 's3'
+						)
+						Frasa(
+							'Shift menukar 🪵 🧱 · j melompat naik untuk menjangkau'
+							0.4m
+							nama: 's4'
+						)
+						Frasa(
+							'Jangkau satu blok ke atas · cocokkan blok yang memudar'
+							0.4m
+							nama: 's5'
+						)
+						Frasa(garisAwal 0.55m nama: 's6')
+					]
+					latarbelakang: Warna(90% 10 240°)
 				)
-				Frasa(
-					'Spasi bekerja pada kursor: 🪏 membongkar · 🔨 membangun'
-					0.5m
-					nama: 's3'
-				)
-				Frasa(
-					'Shift menukar 🪵 🧱 · j melompat naik untuk menjangkau'
-					0.5m
-					nama: 's4'
-				)
-				Frasa(
-					'Jangkau satu blok ke atas · cocokkan blok yang memudar'
-					0.5m
-					nama: 's5'
-				)
-				Frasa(garisAwal 0.7m nama: 's6')
+				Frasa("|" 3m kegelapan: 0% nama: 's7')
 			]
-			latarbelakang: Warna(90% 10 240°)
 		)
 	]
 
 ¶Kamera menjaga jarak tetap di belakangmu, tidak diam di tempat. Jadi ukuranmu di layar selalu sama sejauh apa pun kamu berjalan, dan ladang bergeser melewatimu, tepat di atas bahumu. Kamera juga mengikutimu ke samping, jadi berjalan ke tepi ladang menggeser dunia, bukan membuatmu keluar dari tepinya. Seperlima sel adalah dorongan kecil agar tepat di tengah: sosok digambar dari tepi kirinya, yang berada setengah sel di sebelah, dan hurufnya sedikit lebih lebar daripada sel tempatnya berdiri.
 
 Panggung mengubah ukuran semuanya menurut jaraknya dari kamera, dan sesuatu yang berjarak satu sel di depan lensa tampak delapan kali ukuran aslinya. Jadi pada jarak ini, dunia yang lebih dari satu baris di belakangmu tidak digambar. Menara selalu berdiri di baris paling belakang, satu-satunya baris yang tidak pernah terpotong oleh jarak gambar, jadi menara tetap terlihat dari mana pun kamu bisa berjalan.¶
-kameraZ: ((permainan11.z4 - duniaBelakang - kameraBelakang) · 1m)
+kameraZ: ((permainan2.z2 - duniaBelakang - kameraBelakang) · 1m)
 
 ¶Kamera berada pada ketinggian apa pun yang kamu pijak, bukan ketinggianmu sendiri. Jadi saat kamu naik ke atas tumpukan, kamera ikut naik dan kamu tetap terlihat, sementara lompatan tetap tampak seperti lompatan: saat melompat, kamu benar-benar naik menjauh dari kamera, bukan menariknya ikut.¶
 kameraY: (tinggiKolom(
-			permainan11.blok
-			permainan11.x4
-			permainan11.z4
+			permainan2.blok
+			permainan2.x2
+			permainan2.z2
 		) · 1m)
 
 ¶Dunia digambar sama di setiap tahap, jadi layar judul dan layar kemenangan menampilkan ladang persis seperti saat kamu memainkannya, bukan adegan menu yang terpisah.¶
@@ -534,27 +535,27 @@ lapisanDunia: [
 	]
 
 ¶Semua yang berbicara kepadamu berada di lapisan atas panggung, yang ditempel rata di layar sehingga tidak terpengaruh oleh kamera dan kedalaman. Menaruh layar di sini, bukan di dunia, membuatnya tetap mudah dibaca: apa pun yang ditaruh di dunia berada pada suatu kedalaman, dan baris tanah yang lebih dekat ke kamera akan digambar di atasnya.¶
-lapisanTindihan: (permainan11.fase = 2) ? hud tampilanLayar
+lapisanTindihan: (permainan2.fase = 2) ? hud tampilanLayar
 
 ¶Pecahan yang terlepas masih berada di bingkai pertamanya, yaitu satu-satunya bingkai yang membedakannya dari pecahan yang sudah tergeletak. Usianya sama dengan yang dipakai gambar untuk memutuskan apakah akan memulainya di tempat blok itu pecah.¶
-rusakSekarang: permainan11.benda2.menyaring(
-		ƒ(i8•benda) i8.usia = 0
+rusakSekarang: permainan2.benda2.menyaring(
+		ƒ(i•benda) i.usia = 0
 	)
 
 ¶Apakah palu baru saja diayunkan. Hanya membongkar yang mengangkat palu, jadi ini ⊥ untuk tekanan tombol yang menumpuk blok.¶
-rusak: permainan11.ayun2 = detakAyun
+rusak: permainan2.ayun2 = detakAyun
 
 ¶Bagaimana bunyi ayunan itu. Kayu berbunyi seperti tom dan batu seperti drum bas, jadi pohon dan batu besar tidak terdengar sama. Ayunan yang tidak mengenai apa-apa mendapat bunyi tik yang ringan, karena meleset yang bisa didengar lebih baik daripada meleset yang terdengar seperti tidak terjadi apa-apa.
 
 Kosong pada waktu lainnya, dan itu sudah cukup: nada yang sudah mulai akan dimainkan sampai habis, jadi palu tetap berdenting meskipun daftar ini kosong pada detik berikutnya.¶
 nadaPukulan: rusak
 	? ((rusakSekarang.panjang() > 0) ? rusakSekarang.petakan(
-					ƒ(i9•benda) (i9.jenis3 = '🪵') ? 5 1
+					ƒ(i•benda) (i.jenis2 = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶Tekanan yang mengayunkan palu, dan hanya tekanan itu. Palu tetap terangkat sampai tik berikutnya. Tanpa ini, tombol apa pun yang ditekan pada saat itu akan membunyikan pukulan untuk kedua kalinya.¶
-berayun2: ((∆ kunci4) & (kunci4 = 'Ruang angkasa')) | (∆ ketuk)
+berayun: ((∆ kunci3) & (kunci3 = 'Ruang angkasa')) | (∆ ketuk)
 
 bunyiPukulan: Musik(
 		Trek(
@@ -562,7 +563,7 @@ bunyiPukulan: Musik(
 			alatMusik: AlatMusik.drum
 			perulangan: ⊥
 		)
-		putarUlang: berayun2
+		putarUlang: berayun
 		nama: 'tabrak'
 	)
 
@@ -633,7 +634,7 @@ bunyiMenang: Musik(
 	)
 
 ¶Ini hanya ada di panggung setelah kamu menang, dan daftar kosong tidak menghasilkan apa-apa.¶
-daftarMenang: (permainan11.fase = 3) ? [bunyiMenang] []
+daftarMenang: (permainan2.fase = 3) ? [bunyiMenang] []
 
 Panggung(
 	[
@@ -644,7 +645,7 @@ Panggung(
 		:daftarMenang
 	]
 	tempat: Tempat(
-		((permainan11.x4 + 0.2) · 1m)
+		((permainan2.x2 + 0.2) · 1m)
 		kameraY
 		kameraZ
 	)

@@ -17,6 +17,8 @@ import type Context from '#nodes/Context.ts';
 import type Node from '#nodes/Node.ts';
 import Bind from '#nodes/Bind.ts';
 import BinaryEvaluate from '#nodes/BinaryEvaluate.ts';
+import Block from '#nodes/Block.ts';
+import Conditional from '#nodes/Conditional.ts';
 import Changed from '#nodes/Changed.ts';
 import Evaluate from '#nodes/Evaluate.ts';
 import FunctionDefinition from '#nodes/FunctionDefinition.ts';
@@ -30,9 +32,17 @@ import { EQUALS_SYMBOL, NOT_EQUALS_SYMBOL } from '#parser/Symbols.ts';
 import type Locales from '#locale/Locales.ts';
 import { canonicalizeKeyName } from '#input/Key/Key.ts';
 
+/**
+ * What pressing a key does, when the code says so plainly: the key's comparison
+ * is the condition of a conditional whose branch calls one of the creator's own
+ * functions. That function's name is the most honest label a key can carry, and
+ * it is already in the reader's language whenever the program is.
+ */
+export type KeyActions = Map<string, FunctionDefinition>;
+
 export type KeyAnalysis =
     /** The project responds to exactly these canonical keys. */
-    | { kind: 'specific'; keys: Set<string> }
+    | { kind: 'specific'; keys: Set<string>; actions: KeyActions }
     /** Key events matter, but the key itself is never inspected. */
     | { kind: 'any' }
     /**
@@ -42,7 +52,7 @@ export type KeyAnalysis =
      * index with the key, and offering the keys we did prove is far better than
      * offering none, as long as we don't also take the keyboard away.
      */
-    | { kind: 'unbounded'; keys: Set<string> };
+    | { kind: 'unbounded'; keys: Set<string>; actions: KeyActions };
 
 /**
  * More buttons than this would occlude the stage and shrink below a usable
@@ -66,6 +76,10 @@ const MaxDepth = 4;
 
 type Collector = {
     keys: Set<string>;
+    actions: KeyActions;
+    /** Keys whose comparisons lead to different functions. A wrong label is
+     *  worse than none, so these never get one, however many later agree. */
+    ambiguous: Set<string>;
     unbounded: boolean;
     /** Binds already followed, so a recursive function can't loop forever. */
     visited: Set<Bind>;
@@ -96,6 +110,8 @@ function compute(project: Project): KeyAnalysis {
     const keyBind = keyDefinition.inputs[0];
     const collector: Collector = {
         keys: new Set(),
+        actions: new Map(),
+        ambiguous: new Set(),
         unbounded: false,
         visited: new Set(),
     };
@@ -121,6 +137,7 @@ function compute(project: Project): KeyAnalysis {
             return {
                 kind: 'unbounded',
                 keys: bounded(collector.keys),
+                actions: collector.actions,
             };
     }
 
@@ -130,9 +147,9 @@ function compute(project: Project): KeyAnalysis {
     // More keys than fit is its own kind of unbounded, and the pad is exactly
     // what we can't offer, so report none rather than an arbitrary subset.
     if (collector.keys.size > MaxKeyPadKeys)
-        return { kind: 'unbounded', keys: new Set() };
+        return { kind: 'unbounded', keys: new Set(), actions: new Map() };
     return collector.keys.size > 0
-        ? { kind: 'specific', keys: collector.keys }
+        ? { kind: 'specific', keys: collector.keys, actions: collector.actions }
         : { kind: 'any' };
 }
 
@@ -153,6 +170,49 @@ function addLiteral(literal: TextLiteral, trace: Trace) {
         trace.collector.keys.add(
             canonicalizeKeyName(translation.getText(), trace.locales),
         );
+}
+
+/**
+ * If this key comparison decides a conditional whose branch calls one of the
+ * creator's functions, remember that function as what the key does.
+ */
+function addAction(
+    comparison: BinaryEvaluate,
+    literal: TextLiteral,
+    trace: Trace,
+) {
+    const { project, collector } = trace;
+    const root = project.getRoot(comparison);
+    if (root === undefined) return;
+    // Parentheses around the comparison are a block of one statement.
+    let condition: Node = comparison;
+    let parent = root.getParent(condition);
+    while (
+        parent instanceof Block &&
+        !parent.isRoot() &&
+        parent.statements.length === 1
+    ) {
+        condition = parent;
+        parent = root.getParent(condition);
+    }
+    if (!(parent instanceof Conditional) || parent.condition !== condition)
+        return;
+    const call = parent.yes;
+    if (!(call instanceof Evaluate)) return;
+    const fun = call.getFunction(project.getNodeContext(call));
+    // Only the creator's own functions are named for what this program does;
+    // a basis function's name describes the basis.
+    if (!(fun instanceof FunctionDefinition) || !project.contains(fun)) return;
+    for (const translation of literal.texts) {
+        const key = canonicalizeKeyName(translation.getText(), trace.locales);
+        if (collector.ambiguous.has(key)) continue;
+        const prior = collector.actions.get(key);
+        if (prior === undefined) collector.actions.set(key, fun);
+        else if (prior !== fun) {
+            collector.actions.delete(key);
+            collector.ambiguous.add(key);
+        }
+    }
 }
 
 /** Follow a value that holds a key to wherever it is inspected. */
@@ -187,7 +247,10 @@ function traceUse(node: Node, trace: Trace, depth: number) {
             return;
         }
         const other = parent.left === node ? parent.right : parent.left;
-        if (other instanceof TextLiteral) addLiteral(other, trace);
+        if (other instanceof TextLiteral) {
+            addLiteral(other, trace);
+            if (operator === EQUALS_SYMBOL) addAction(parent, other, trace);
+        }
         // Comparing against a structure's field bounds the key to whatever
         // that field is ever built with, which is how a project can keep its
         // keys in a table of data rather than in the comparison itself.

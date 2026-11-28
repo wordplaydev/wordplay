@@ -872,7 +872,8 @@
             },
             "keypad": {
                 "label": "$~Touches utilisées par ce projet",
-                "any": "$~Appuie pour jouer"
+                "any": "$~Appuie pour jouer",
+                "action": "$~$key : $action"
             },
             "announce": {
                 "zoom": "$~zoom de la scène $percent pour cent",

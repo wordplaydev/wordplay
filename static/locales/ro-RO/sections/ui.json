@@ -1149,7 +1149,8 @@
             },
             "keypad": {
                 "label": "$~Tastele pe care le folosește acest proiect",
-                "any": "$~Atinge pentru a reda"
+                "any": "$~Atinge pentru a reda",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom scenă $percent la sută",

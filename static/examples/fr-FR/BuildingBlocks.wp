@@ -29,8 +29,8 @@ reculDuMonde: 4
 
 ¶Le centre d'une cellule, en mètres. La moitié décale x vers l'arrière, car une phrase se place par son bord gauche.¶
 ƒ àX(c2•#) ((c2 - 0.5) · 1m)
-ƒ àY(c3•#) ((c3 - chuteAuSol) · 1m)
-ƒ àZ(c4•#) ((c4 - reculDuMonde) · 1m)
+ƒ àY(c2•#) ((c2 - chuteAuSol) · 1m)
+ƒ àZ(c2•#) ((c2 - reculDuMonde) · 1m)
 
 ¶La durée pendant laquelle le marteau reste levé, et le nombre d'images pendant lesquelles tu restes en l'air après un saut. Ce temps en l'air rend le saut utilisable : sans lui, un saut ne durerait qu'une image, bien trop court pour appuyer sur une flèche, frapper ou atterrir sur un bloc.¶
 ticksDeBalancement: 2
@@ -46,10 +46,10 @@ portée: 1
 •bloc(x2•# y2•# z2•# quel•"")
 
 ¶Un morceau détaché qui tombe vers le sol. Il se souvient de la cellule d'où il s'est détaché : sa première image est dessinée là où se trouvait le bloc, et chaque image suivante est dessinée là où il a atterri. C'est l'adoucissement de la phrase qui fait voler le morceau. L'identifiant sert seulement à lui donner son propre nom sur la scène, car deux morceaux peuvent atterrir sur la même cellule.¶
-•objet2(id2•# x3•# z3•# depuisX•# depuisY•# depuisZ•# quel2•"" âge•#)
+•objet2(id2•# x2•# z2•# depuisX•# depuisY•# depuisZ•# quel•"" âge•#)
 
 ¶Tout le jeu dans une seule valeur : la phase (1 = titre, 2 = en jeu, 3 = gagné), l'endroit où tu es et la direction de ton dernier mouvement, combien de temps tu peux rester en l'air pendant un saut, tes poches et le matériau que tu veux poser, l'élan qui reste au marteau, l'identifiant du prochain morceau détaché, la structure à reproduire, et tout ce qui se trouve dans le monde.¶
-•jeu(phase•# x4•# y3•# z4•# faceÀX•# faceÀZ•# suspendre•# bois•# brique•# sélectionné•"" balancer2•# idSuivant•# but•[bloc] blocs•[bloc] objets•[objet2])
+•jeu(phase•# x2•# y2•# z2•# faceÀX•# faceÀZ•# suspendre•# bois•# brique•# sélectionné•"" balancer2•# idSuivant•# but•[bloc] blocs•[bloc] objets•[objet2])
 
 ¶Un arbre est fait de trois cubes empilés et un rocher de deux. Ce n'est pas un seul objet, mais plusieurs blocs dans une colonne, donc chaque morceau doit être détaché au marteau séparément. Les deux occupent une colonne de large, ce qui permet à l'apparition de promettre que deux blocs ne partagent jamais la même cellule.¶
 formeDʼarbre: [
@@ -64,10 +64,10 @@ formeDeRocher: [bloc(0 0 0 '🪨') bloc(0 1 0 '🪨')]
 	)
 
 ¶Ce que devient un morceau cassé.¶
-ƒ produitDe(quel3•"") quel3 ???
+ƒ produitDe(quel•"") quel ???
 		'🌳': '🪵'
 		'🪨': '🧱'
-		quel3
+		quel
 
 ¶Une nouvelle structure à reproduire : deux tours, hautes chacune de un à trois blocs, dans deux colonnes du milieu choisies au hasard, sur la rangée du fond du terrain. Ces colonnes du milieu sont justement celles où les ressources n'apparaissent jamais, donc une tour ne peut jamais tomber dans un arbre. Chaque colonne est pleine depuis le sol, car l'empilement se fait toujours au sommet d'une colonne : on ne peut pas faire un bloc flottant, donc on ne peut pas en demander un. Six blocs est le maximum, ce que donne un terrain de trois rochers en briques, donc même une structure entièrement en briques peut être construite.¶
 ƒ créerUnBut() (
@@ -75,12 +75,12 @@ formeDeRocher: [bloc(0 0 0 '🪨') bloc(0 1 0 '🪨')]
 		paire2: [:-1 ‥ 1].mélangé().sousséquence(1 2)
 		paire2.combiné(
 			[]
-			ƒ(structure•[bloc] cx2•#)
+			ƒ(structure•[bloc] cx•#)
 				structure.avecListe(
 					(Aléatoire(1 2) → []).transformer(
 						ƒ(niveau•#)
 							bloc(
-								cx2
+								cx
 								(niveau - 1)
 								profondeur2
 								['🪵' '🧱'].aléatoire()
@@ -91,18 +91,18 @@ formeDeRocher: [bloc(0 0 0 '🪨') bloc(0 1 0 '🪨')]
 	)
 
 ¶Si une cellule est sur le terrain ou non.¶
-ƒ dansLesLimites(cx3•# cz2•#) ((xMin ‥ xMax) ∋ cx3) & ((zMin ‥ zMax) ∋ cz2)
+ƒ dansLesLimites(cx•# cz•#) ((xMin ‥ xMax) ∋ cx) & ((zMin ‥ zMax) ∋ cz)
 
 ¶La hauteur d'une colonne. Chaque colonne est pleine depuis le sol : les formes poussent ainsi, l'empilement ajoute au sommet et le martelage retire du sommet. Il suffit donc de compter les blocs d'une colonne pour connaître sa hauteur et la première cellule libre au-dessus.¶
-ƒ hauteurDeColonne(blocs2•[bloc] cx4•# cz3•#) blocs2.filtre(
-		ƒ(b3•bloc) (b3.x2 = cx4) & (b3.z2 = cz3)
+ƒ hauteurDeColonne(blocs•[bloc] cx•# cz•#) blocs.filtre(
+		ƒ(b2•bloc) (b2.x2 = cx) & (b2.z2 = cz)
 	).longueur(
 	)
 
 ¶Si une cellule précise contient un type de bloc précis. Poser la question ainsi, en comptant les correspondances plutôt qu'en cherchant un bloc qui n'existe peut-être pas, évite de devoir transporter et ouvrir un « peut-être un bloc ».¶
-ƒ contenuDeCellule(blocs3•[bloc] cx5•# cy•# cz4•# quel4•"")
-	blocs3.filtre(
-		ƒ(b4•bloc) (b4.x2 = cx5) & (b4.y2 = cy) & (b4.z2 = cz4) & (b4.quel = quel4)
+ƒ contenuDeCellule(blocs•[bloc] cx•# cy•# cz•# quel•"")
+	blocs.filtre(
+		ƒ(b2•bloc) (b2.x2 = cx) & (b2.y2 = cy) & (b2.z2 = cz) & (b2.quel = quel)
 	).longueur(
 	) > 0
 
@@ -112,76 +112,70 @@ créerLesColonnes: [-4 -3 -2 2 3 4]
 ƒ créerLeMonde()
 	créerLesColonnes.mélangé().combiné(
 		[]
-		ƒ(champ•[bloc] cx6•# indice2•#)
+		ƒ(champ•[bloc] cx•# indice2•#)
 			champ.avecListe(
 				formeÀ(
 					((indice2 ≤ 3) ? formeDʼarbre formeDeRocher)
-					cx6
+					cx
 					Aléatoire(zMin zMax)
 				)
 			)
 	)
 
 ¶Les blocs de l'objectif que tu n'as pas encore reproduits. C'est toute la boucle de retour : les tours pâles disparaissent bloc par bloc pendant que tu construis. C'est aussi la raison pour laquelle un bloc pâle et un vrai bloc ne partagent jamais une cellule. Cela compte, car la scène trie seulement par profondeur, et deux choses à la même profondeur dépendraient du hasard.¶
-ƒ objectifNonAtteint(blocs4•[bloc] but2•[bloc])
-	but2.filtre(
-		ƒ(g•bloc) ~contenuDeCellule(
-				blocs4
-				g.x2
-				g.y2
-				g.z2
-				g.quel
-			)
+ƒ objectifNonAtteint(blocs•[bloc] but•[bloc])
+	but.filtre(
+		ƒ(g•bloc) ~contenuDeCellule(blocs g.x2 g.y2 g.z2 g.quel)
 	)
 
 ¶Tu gagnes quand chaque bloc de la structure est reproduit. Tout le reste que tu laisses traîner te regarde : des marches construites pour grimper, un tas jamais utilisé. Rien n'a donc besoin d'être rangé pour finir. Une cellule d'objectif demande un matériau précis, donc un arbre qui se trouve au bon endroit ne peut pas la satisfaire.¶
-ƒ objectifAtteint(blocs5•[bloc] but3•[bloc]) objectifNonAtteint(
-		blocs5
-		but3
+ƒ objectifAtteint(blocs•[bloc] but•[bloc]) objectifNonAtteint(
+		blocs
+		but
 	).longueur(
 	) = 0
 
 ¶Fais un pas. Tu te tournes toujours vers l'endroit où tu as essayé d'aller, même si le pas échoue, donc marcher contre quelque chose sert à lui faire face. Tu entres seulement dans une cellule dont la pile n'est pas plus haute que ta hauteur actuelle : marcher ne fait jamais grimper, car un pas qui grimperait te mettrait au-dessus de ce que tu voulais frapper au marteau. Saute avec j pour te placer au-dessus d'un bloc, puis marche dessus.¶
 ƒ déplacer(jeu2•jeu dx•# dz•#) (
 		face2: (jeu2.faceÀX:dx).faceÀZ:dz
-		cibleX: jeu2.x4 + dx
-		cibleZ: jeu2.z4 + dz
+		cibleX: jeu2.x2 + dx
+		cibleZ: jeu2.z2 + dz
 		~dansLesLimites(cibleX cibleZ) ? face2 (
 				hauteur2: hauteurDeColonne(
 						face2.blocs
 						cibleX
 						cibleZ
 					)
-				(hauteur2 ≤ jeu2.y3) ? ((face2.x4:cibleX).z4:cibleZ) face2
+				(hauteur2 ≤ jeu2.y2) ? ((face2.x2:cibleX).z2:cibleZ) face2
 			)
 	)
 
 ¶Saute, mais seulement depuis quelque chose sur lequel tu te tiens. Demander si tu es au-dessus de ton propre appui est le test qui compte : la fin du temps en l'air n'est pas la même chose qu'avoir atterri. Un saut refusé seulement pendant ce temps en l'air pourrait être relancé en pleine chute, puis encore pendant la descente, et tu grimperais dans le ciel une cellule à la fois. C'est ainsi que tu atteins tout ce qui est hors de portée de bras sans construire d'abord une marche.¶
-ƒ saut(jeu3•jeu)
-	(jeu3.y3 > hauteurDeColonne(jeu3.blocs jeu3.x4 jeu3.z4)) ? jeu3
-		((jeu3.y3:(jeu3.y3 + 1).min(yMax)).suspendre:ticksDʼattente)
+ƒ saut(jeu2•jeu)
+	(jeu2.y2 > hauteurDeColonne(jeu2.blocs jeu2.x2 jeu2.z2)) ? jeu2
+		((jeu2.y2:(jeu2.y2 + 1).min(yMax)).suspendre:ticksDʼattente)
 
 ¶Frappe ce qui se trouve devant toi. Seul le morceau du haut de la colonne se détache, c'est pourquoi un arbre demande trois coups. Ainsi, tu ne peux jamais laisser un morceau flotter : rien n'a donc besoin de tomber. Tu ne peux atteindre qu'un bloc situé un cran au-dessus de ton propre appui. Une cime hors de portée ne se détache donc pas : monte plus haut et frappe de nouveau. Le morceau détaché roule d'une cellule plus loin, en s'éloignant de toi, sauf si cette cellule est hors du terrain ou déjà occupée : dans ce cas, il tombe là où il se trouvait. Le marteau se prépare que tu touches ou non, donc un coup manqué compte quand même.¶
-ƒ touche(jeu4•jeu) (
-		cibleX2: jeu4.x4 + jeu4.faceÀX
-		cibleZ2: jeu4.z4 + jeu4.faceÀZ
-		sommetY: hauteurDeColonne(jeu4.blocs cibleX2 cibleZ2) - 1
+ƒ touche(jeu2•jeu) (
+		cibleX: jeu2.x2 + jeu2.faceÀX
+		cibleZ: jeu2.z2 + jeu2.faceÀZ
+		sommetY: hauteurDeColonne(jeu2.blocs cibleX cibleZ) - 1
 		¶Replier directement la cellule visée dans le morceau qu'elle donnerait évite de transporter un « peut-être un bloc » : une colonne vide se replie simplement en rien.¶
-		produit: (sommetY > (jeu4.y3 + portée)) ? '' jeu4.blocs.filtre(
-					ƒ(b5•bloc) (b5.x2 = cibleX2) & (b5.y2 = sommetY) & (b5.z2 = cibleZ2)
+		produit: (sommetY > (jeu2.y2 + portée)) ? '' jeu2.blocs.filtre(
+					ƒ(b2•bloc) (b2.x2 = cibleX) & (b2.y2 = sommetY) & (b2.z2 = cibleZ)
 				).combiné(
 					''
-					ƒ(jusquʼici•"" b6•bloc) jusquʼici + produitDe(
-								b6.quel
+					ƒ(jusquʼici•"" b2•bloc) jusquʼici + produitDe(
+								b2.quel
 							)
 				)
-		balancé: jeu4.balancer2:ticksDeBalancement
+		balancé: jeu2.balancer2:ticksDeBalancement
 		(produit = '') ? balancé (
 				restant: balancé.blocs.filtre(
-						ƒ(b7•bloc) ~((b7.x2 = cibleX2) & (b7.y2 = sommetY) & (b7.z2 = cibleZ2))
+						ƒ(b2•bloc) ~((b2.x2 = cibleX) & (b2.y2 = sommetY) & (b2.z2 = cibleZ))
 					)
-				atterrissageX: cibleX2 + jeu4.faceÀX
-				atterrissageZ: cibleZ2 + jeu4.faceÀZ
+				atterrissageX: cibleX + jeu2.faceÀX
+				atterrissageZ: cibleZ + jeu2.faceÀZ
 				effacer: dansLesLimites(
 						atterrissageX
 						atterrissageZ
@@ -193,11 +187,11 @@ créerLesColonnes: [-4 -3 -2 2 3 4]
 				lâché: balancé.objets.avec(
 						objet2(
 							balancé.idSuivant
-							(effacer ? atterrissageX cibleX2)
-							(effacer ? atterrissageZ cibleZ2)
-							cibleX2
+							(effacer ? atterrissageX cibleX)
+							(effacer ? atterrissageZ cibleZ)
+							cibleX
 							sommetY
-							cibleZ2
+							cibleZ
 							produit
 							0
 						)
@@ -207,51 +201,51 @@ créerLesColonnes: [-4 -3 -2 2 3 4]
 	)
 
 ¶Empile un de tes blocs sur la colonne devant toi, si tu en as un de libre et s'il y a de la place au-dessus. La portée n'est pas vérifiée ici : cela ne s'exécute que lorsque la pile est au niveau de tes pieds ou plus bas, donc le nouveau bloc se pose toujours à portée de bras.¶
-ƒ placer(jeu5•jeu) (
-		cibleX3: jeu5.x4 + jeu5.faceÀX
-		cibleZ3: jeu5.z4 + jeu5.faceÀZ
-		hauteur3: hauteurDeColonne(jeu5.blocs cibleX3 cibleZ3)
-		réserve: (jeu5.sélectionné = '🪵') ? jeu5.bois jeu5.brique
-		(~dansLesLimites(cibleX3 cibleZ3) | (réserve = 0) | (hauteur3 > yMax)) ? jeu5 (
-				dépensé: (jeu5.sélectionné = '🪵') ? (jeu5.bois:(jeu5.bois - 1)) (jeu5.brique:(jeu5.brique - 1))
-				dépensé.blocs:jeu5.blocs.avec(
-					bloc(cibleX3 hauteur3 cibleZ3 jeu5.sélectionné)
+ƒ placer(jeu2•jeu) (
+		cibleX: jeu2.x2 + jeu2.faceÀX
+		cibleZ: jeu2.z2 + jeu2.faceÀZ
+		hauteur2: hauteurDeColonne(jeu2.blocs cibleX cibleZ)
+		réserve: (jeu2.sélectionné = '🪵') ? jeu2.bois jeu2.brique
+		(~dansLesLimites(cibleX cibleZ) | (réserve = 0) | (hauteur2 > yMax)) ? jeu2 (
+				dépensé: (jeu2.sélectionné = '🪵') ? (jeu2.bois:(jeu2.bois - 1)) (jeu2.brique:(jeu2.brique - 1))
+				dépensé.blocs:jeu2.blocs.avec(
+					bloc(cibleX hauteur2 cibleZ jeu2.sélectionné)
 				)
 			)
 	)
 
 ¶Indique si la barre d'espace construirait au lieu de casser. C'est la pile devant toi qui décide : au niveau de tes pieds ou plus bas, tu y empiles un autre bloc ; plus haut, tu fais tomber son sommet. Une seule touche fait les deux, et le curseur montre laquelle. Pour construire vers le haut, il faut donc monter au fur et à mesure, et c'est à cela que sert le saut. Tu peux toujours reprendre ce que tu as mal placé en te mettant au même niveau que lui.¶
-ƒ construction(jeu6•jeu)
+ƒ construction(jeu2•jeu)
 	hauteurDeColonne(
-		jeu6.blocs
-		(jeu6.x4 + jeu6.faceÀX)
-		(jeu6.z4 + jeu6.faceÀZ)
-	) ≤ jeu6.y3
+		jeu2.blocs
+		(jeu2.x2 + jeu2.faceÀX)
+		(jeu2.z2 + jeu2.faceÀZ)
+	) ≤ jeu2.y2
 
-ƒ agir(jeu7•jeu) construction(jeu7) ? placer(jeu7) touche(
-			jeu7
+ƒ utiliser(jeu2•jeu) construction(jeu2) ? placer(jeu2) touche(
+			jeu2
 		)
 
 ¶Change le matériau que tu empilerais.¶
-ƒ basculer(jeu8•jeu) jeu8.sélectionné:((jeu8.sélectionné = '🪵') ? '🧱' '🪵')
+ƒ échanger(jeu2•jeu) jeu2.sélectionné:((jeu2.sélectionné = '🪵') ? '🧱' '🪵')
 
 ¶Une pression de touche pendant le jeu. La touche arrive ici sous forme de simple texte, au lieu d'être comparée dans la réaction, ce qui garde les tests ∆ de la réaction tournés vers le flux lui-même.¶
-ƒ appliquerLʼappuiSurUneTouche(jeu9•jeu clé3•"")
-	(clé3 = 'Flèche gauche') ? déplacer(jeu9 -1 0)
-		((clé3 = 'Flèche droite') ? déplacer(jeu9 1 0)
+ƒ appliquerLʼappuiSurUneTouche(jeu2•jeu clé3•"")
+	(clé3 = 'Flèche gauche') ? déplacer(jeu2 -1 0)
+		((clé3 = 'Flèche droite') ? déplacer(jeu2 1 0)
 				((clé3 = 'Flèche vers le haut') ? déplacer(
-							jeu9
+							jeu2
 							0
 							1
 						)
 						((clé3 = 'Flèche vers le bas') ? déplacer(
-									jeu9
+									jeu2
 									0
 									-1
 								)
-								((clé3 = 'Espace') ? agir(jeu9)
-										((clé3 = 'Changement') ? basculer(jeu9)
-												((clé3 = 'j') ? saut(jeu9) jeu9))))))
+								((clé3 = 'Espace') ? utiliser(jeu2)
+										((clé3 = 'Changement') ? échanger(jeu2)
+												((clé3 = 'j') ? saut(jeu2) jeu2))))))
 
 ¶Une nouvelle manche.¶
 ƒ nouvellePartie() jeu(
@@ -273,53 +267,53 @@ créerLesColonnes: [-4 -3 -2 2 3 4]
 	)
 
 ¶Une image : fait vieillir les morceaux détachés pour qu'ils atterrissent, restent en l'air puis tombent au sommet de ce qui se trouve sous tes pieds, ramasse tout ce qui est sur ta cellule, laisse le marteau retomber et vérifie les tours.¶
-ƒ faireAvancerLeMonde(jeu10•jeu) (
-		vieilli: jeu10.objets.transformer(
+ƒ faireAvancerLeMonde(jeu2•jeu) (
+		vieilli: jeu2.objets.transformer(
 				ƒ(i•objet2) (i.âge = 0) ? (i.âge:1) i
 			)
-		debout: hauteurDeColonne(jeu10.blocs jeu10.x4 jeu10.z4)
-		prochainSuspendu: (jeu10.suspendre > 0) ? (jeu10.suspendre - 1) 0
-		prochainY: ((jeu10.suspendre = 0) & (jeu10.y3 > debout)) ? (jeu10.y3 - 1) jeu10.y3
+		debout: hauteurDeColonne(jeu2.blocs jeu2.x2 jeu2.z2)
+		prochainSuspendu: (jeu2.suspendre > 0) ? (jeu2.suspendre - 1) 0
+		prochainY: ((jeu2.suspendre = 0) & (jeu2.y2 > debout)) ? (jeu2.y2 - 1) jeu2.y2
 		¶Tu es toujours à la hauteur de la colonne sur laquelle tu te tiens, et tout ce qui s'y trouve aussi : partager une cellule suffit donc pour ramasser quelque chose.¶
 		sousLesPieds: vieilli.filtre(
-				ƒ(i2•objet2) (i2.x3 = jeu10.x4) & (i2.z3 = jeu10.z4) & (i2.âge > 0)
+				ƒ(i•objet2) (i.x2 = jeu2.x2) & (i.z2 = jeu2.z2) & (i.âge > 0)
 			)
 		gardé: vieilli.filtre(
-				ƒ(i3•objet2) ~((i3.x3 = jeu10.x4) & (i3.z3 = jeu10.z4) & (i3.âge > 0))
+				ƒ(i•objet2) ~((i.x2 = jeu2.x2) & (i.z2 = jeu2.z2) & (i.âge > 0))
 			)
 		aObtenuDuBois: sousLesPieds.filtre(
-				ƒ(i4•objet2) i4.quel2 = '🪵'
+				ƒ(i•objet2) i.quel = '🪵'
 			).longueur(
 			)
 		aObtenuDeLaBrique: sousLesPieds.filtre(
-				ƒ(i5•objet2) i5.quel2 = '🧱'
+				ƒ(i•objet2) i.quel = '🧱'
 			).longueur(
 			)
 		jeu(
-			(objectifAtteint(jeu10.blocs jeu10.but) ? 3 jeu10.phase)
-			jeu10.x4
+			(objectifAtteint(jeu2.blocs jeu2.but) ? 3 jeu2.phase)
+			jeu2.x2
 			prochainY
-			jeu10.z4
-			jeu10.faceÀX
-			jeu10.faceÀZ
+			jeu2.z2
+			jeu2.faceÀX
+			jeu2.faceÀZ
 			prochainSuspendu
-			(jeu10.bois + aObtenuDuBois)
-			(jeu10.brique + aObtenuDeLaBrique)
-			jeu10.sélectionné
-			((jeu10.balancer2 > 0) ? (jeu10.balancer2 - 1) 0)
-			jeu10.idSuivant
-			jeu10.but
-			jeu10.blocs
+			(jeu2.bois + aObtenuDuBois)
+			(jeu2.brique + aObtenuDeLaBrique)
+			jeu2.sélectionné
+			((jeu2.balancer2 > 0) ? (jeu2.balancer2 - 1) 0)
+			jeu2.idSuivant
+			jeu2.but
+			jeu2.blocs
 			gardé
 		)
 	)
 
-clé4: Touche()
+clé3: Touche()
 tic: Temps(150ms)
 toucher: Bouton()
 
-¶Le battement de cœur, piloté par trois entrées. Pendant le jeu, un tic fait avancer le monde, les touches font tout le reste et un clic frappe. Depuis le titre ou l'écran de victoire, Entrée ou un clic lance une nouvelle manche.¶
-jeu11•jeu: jeu(
+¶Le cœur du jeu, piloté par trois entrées. Pendant la partie, un tic fait avancer le monde, les touches font tout le reste, et un clic donne un coup. Depuis l'écran de titre ou l'écran de victoire, seule la touche Entrée lance une nouvelle partie : un toucher fait pour autre chose ne doit pas effacer les instructions avant que quelqu'un les ait lues.¶
+jeu2•jeu: jeu(
 		1
 		0
 		0
@@ -336,16 +330,14 @@ jeu11•jeu: jeu(
 		créerLeMonde()
 		[]
 	)
-	… (∆ tic | ∆ clé4 | ∆ toucher) …
-		(jeu11.phase = 2)
-		? (∆ tic ? faireAvancerLeMonde(jeu11)
-					(∆ clé4 ? appliquerLʼappuiSurUneTouche(
-								jeu11
-								clé4
-							) agir(jeu11)))
-			(∆ tic ? jeu11
-					(∆ clé4 ? ((clé4 = 'Entrer') ? nouvellePartie() jeu11)
-							(∆ toucher ? nouvellePartie() jeu11)))
+	… (∆ tic | ∆ clé3 | ∆ toucher) …
+		(jeu2.phase = 2)
+		? (∆ tic ? faireAvancerLeMonde(jeu2)
+					(∆ clé3 ? appliquerLʼappuiSurUneTouche(jeu2 clé3) utiliser(
+								jeu2
+							)))
+			(∆ tic ? jeu2
+					(∆ clé3 ? ((clé3 = 'Entrer') ? nouvellePartie() jeu2) jeu2))
 
 ¶Tout dans le monde est dessiné sans adoucissement : un pas arrive à l'image où tu appuies, au lieu de glisser derrière toi, et chaque morceau porte un nom construit à partir de sa cellule. Le nom est la partie importante : la scène distingue les sorties par leur nom, et une liste sans noms se distingue par la position. Si on cassait un bloc au milieu d'une pile, chaque bloc au-dessus prendrait l'identité de son voisin et tous glisseraient d'un cran vers le bas.¶
 ¶A green emoji is about a quarter wider than it is tall, so the tiles are sized
@@ -354,66 +346,62 @@ standing on it.¶
 tailleDeLaTuile: 0.8m
 
 rangéesDuSol: [:0 ‥ 4].filtre(
-		ƒ(rangée•#) rangée ≥ (jeu11.z4 - dessinerDerrière)
+		ƒ(rangée•#) rangée ≥ (jeu2.z2 - dessinerDerrière)
 	).transformer(
-		ƒ(rangée2•#)
+		ƒ(rangée•#)
 			Phrase(
 				"🟩🟩🟩🟩🟩🟩🟩🟩🟩"
 				tailleDeLaTuile
 				durée: 0s
-				nom: "g\rangée2\"
-				lieu: Lieu(àX(xMin) àY(-1) àZ(rangée2))
+				nom: "g\rangée\"
+				lieu: Lieu(àX(xMin) àY(-1) àZ(rangée))
 			)
 	)
 
-vuesDesBlocs: jeu11.blocs.filtre(
-		ƒ(b8•bloc) b8.z2 ≥ (jeu11.z4 - dessinerDerrière)
+vuesDesBlocs: jeu2.blocs.filtre(
+		ƒ(b2•bloc) b2.z2 ≥ (jeu2.z2 - dessinerDerrière)
 	).transformer(
-		ƒ(b9•bloc)
+		ƒ(b2•bloc)
 			Phrase(
-				b9.quel
+				b2.quel
 				1m
 				durée: 0s
-				nom: "b\b9.x2\,\b9.y2\,\b9.z2\"
-				lieu: Lieu(àX(b9.x2) àY(b9.y2) àZ(b9.z2))
+				nom: "b\b2.x2\,\b2.y2\,\b2.z2\"
+				lieu: Lieu(àX(b2.x2) àY(b2.y2) àZ(b2.z2))
 			)
 	)
 
 ¶Les tours que tu vises, estompées, avec seulement les parties que tu n'as pas encore construites.¶
-vuesDesFantômes: objectifNonAtteint(jeu11.blocs jeu11.but).filtre(
-		ƒ(g2•bloc) g2.z2 ≥ (jeu11.z4 - dessinerDerrière)
+vuesDesFantômes: objectifNonAtteint(jeu2.blocs jeu2.but).filtre(
+		ƒ(g•bloc) g.z2 ≥ (jeu2.z2 - dessinerDerrière)
 	).transformer(
-		ƒ(g3•bloc)
+		ƒ(g•bloc)
 			Phrase(
-				g3.quel
+				g.quel
 				1m
 				durée: 0s
 				opacité: 35%
-				nom: "h\g3.x2\,\g3.y2\,\g3.z2\"
-				lieu: Lieu(àX(g3.x2) àY(g3.y2) àZ(g3.z2))
+				nom: "h\g.x2\,\g.y2\,\g.z2\"
+				lieu: Lieu(àX(g.x2) àY(g.y2) àZ(g.z2))
 			)
 	)
 
 ¶Un morceau détaché. C'est la seule chose sur la scène qui s'adoucit au lieu de sauter : sa première image est en haut, là où le bloc s'est cassé, et les autres sont là où il a atterri. L'adoucissement entre les deux, c'est la culbute.¶
-vuesDesObjets: jeu11.objets.filtre(
-		ƒ(i6•objet2) i6.z3 ≥ (jeu11.z4 - dessinerDerrière)
+vuesDesObjets: jeu2.objets.filtre(
+		ƒ(i•objet2) i.z2 ≥ (jeu2.z2 - dessinerDerrière)
 	).transformer(
-		ƒ(i7•objet2)
+		ƒ(i•objet2)
 			Phrase(
-				i7.quel2
+				i.quel
 				0.6m
 				durée: 0.3s
-				nom: "i\i7.id2\"
-				lieu: (i7.âge = 0)
-				? Lieu(
-						àX(i7.depuisX)
-						àY(i7.depuisY)
-						àZ(i7.depuisZ)
-					)
+				nom: "i\i.id2\"
+				lieu: (i.âge = 0)
+				? Lieu(àX(i.depuisX) àY(i.depuisY) àZ(i.depuisZ))
 					Lieu(
-						àX(i7.x3)
-						àY(hauteurDeColonne(jeu11.blocs i7.x3 i7.z3))
-						àZ(i7.z3)
+						àX(i.x2)
+						àY(hauteurDeColonne(jeu2.blocs i.x2 i.z2))
+						àZ(i.z2)
 					)
 			)
 	)
@@ -424,20 +412,20 @@ vueDuJoueur: Phrase(
 		1.1m
 		durée: 0.14s
 		nom: 'joueur'
-		échelle: ((jeu11.suspendre > 0) ? 1.08 1)
-		flipx: jeu11.faceÀX > 0
-		lieu: Lieu(àX(jeu11.x4) àY(jeu11.y3) àZ(jeu11.z4))
+		échelle: ((jeu2.suspendre > 0) ? 1.08 1)
+		flipx: jeu2.faceÀX > 0
+		lieu: Lieu(àX(jeu2.x2) àY(jeu2.y2) àZ(jeu2.z2))
 	)
 
 ¶Le curseur flotte au-dessus de la cellule où ta prochaine action se produira : l'espace libre au sommet de la pile que tu regardes. Un coup casse le bloc juste en dessous, et un empilement remplit la cellule marquée : tu sais donc toujours ce que tu vas casser ou où ira un bloc. Il flotte un peu au-dessus de cette cellule pour rester visible quand elle est juste devant toi et que ton propre corps la cacherait. Il se replie en arrière dès que tu frappes et revient doucement tout seul, ce qui se déclenche exactement au moment du coup, sans boucle. Il se cache quand tu regardes hors du bord du terrain, car il n'y a rien à y faire.¶
-cibleX4: jeu11.x4 + jeu11.faceÀX
-cibleZ4: jeu11.z4 + jeu11.faceÀZ
-cibleY: hauteurDeColonne(jeu11.blocs cibleX4 cibleZ4)
+cibleX: jeu2.x2 + jeu2.faceÀX
+cibleZ: jeu2.z2 + jeu2.faceÀZ
+cibleY: hauteurDeColonne(jeu2.blocs cibleX cibleZ)
 
 ¶Laquelle des deux actions la barre d'espace ferait sur la colonne devant toi, et si elle aboutirait : casser demande que le sommet soit à portée, et construire demande qu'il te reste dans les poches de la matière choisie. Le curseur devient pâle quand la réponse est non. Ainsi, une poche vide se voit comme un sommet hors de portée, au lieu d'un appui qui ne fait rien en silence.¶
-constructionIci: cibleY ≤ jeu11.y3
-àPortée: (cibleY - 1) ≤ (jeu11.y3 + portée)
-réserveIci: (jeu11.sélectionné = '🪵') ? jeu11.bois jeu11.brique
+constructionIci: cibleY ≤ jeu2.y2
+àPortée: (cibleY - 1) ≤ (jeu2.y2 + portée)
+réserveIci: (jeu2.sélectionné = '🪵') ? jeu2.bois jeu2.brique
 peutAgir: constructionIci ? (réserveIci > 0) àPortée
 
 vueDuCurseur: Phrase(
@@ -445,70 +433,77 @@ vueDuCurseur: Phrase(
 		0.85m
 		durée: 0.12s
 		nom: 'curseur'
-		rotation: ((jeu11.balancer2 > 0) ? -55° 0°)
+		rotation: ((jeu2.balancer2 > 0) ? -55° 0°)
 		opacité: (peutAgir ? 100% 30%)
 		lieu: Lieu(
-			àX(cibleX4)
+			àX(cibleX)
 			àY(cibleY + 0.55)
-			àZ(cibleZ4)
+			àZ(cibleZ)
 		)
 	)
 
-listeDesCurseurs: dansLesLimites(cibleX4 cibleZ4) ? [
+listeDesCurseurs: dansLesLimites(cibleX cibleZ) ? [
 			vueDuCurseur
 		] []
 
-¶Les poches et la matière choisie, fixées à plat sur l'écran pour que la profondeur ne les rapetisse jamais.¶
+¶Les poches et le matériau actuel, fixés à plat sur l'écran pour que la profondeur ne les rapetisse jamais. La superposition ne change pas de taille avec la scène, donc cet élément se place près du milieu et du haut plutôt que dans un coin, où la scène plus étroite d'un téléphone ou d'une tablette le couperait. Son fond le garde lisible par-dessus les arbres.¶
 affichageTêteHaute: [
 		Phrase(
-			"🪵 \jeu11.bois\   🧱 \jeu11.brique\   🔨 \jeu11.sélectionné\"
+			"🪵 \jeu2.bois\   🧱 \jeu2.brique\   🔨 \jeu2.sélectionné\"
 			0.5m
-			lieu: Lieu(-6.6m 4.3m)
+			arrièreplan: Couleur(90% 10 240°)
+			lieu: Lieu(-2.2m 3.2m)
 		)
 	]
 
-titreDeLʼécran: (jeu11.phase = 3) ? '🎉 Tu as construit ! 🎉' '🔨 BLOCS À CONSTRUIRE 🔨'
-ligneDeDépart: (jeu11.phase = 3) ? 'Appuie sur Entrée ou clique pour construire encore' 'Appuie sur Entrée ou clique pour commencer'
+titreDeLʼécran: (jeu2.phase = 3) ? '🎉 Tu as construit ! 🎉' '🔨 BLOCS À CONSTRUIRE 🔨'
+ligneDeDépart: (jeu2.phase = 3) ? 'Appuie sur Entrée pour construire à nouveau' 'Appuie sur Entrée pour commencer'
 
-¶Les écrans sont posés à plat au-dessus d'un champ plein d'arbres et de personnages. Le groupe a donc son propre fond opaque : des mots sombres sur des branches et des toits sont difficiles à lire. Un panneau plein les garde lisibles, tout en laissant voir le monde autour.¶
+¶Les écrans sont posés à plat au-dessus d'un champ plein d'arbres et de personnages. Le panneau a donc son propre fond opaque : des mots sombres sur des branches et des toits sont difficiles à lire, et un panneau uni les garde lisibles tout en laissant voir le monde autour. La superposition ne change pas de taille avec la scène, donc le panneau reste assez compact pour une tablette. Un espaceur invisible, empilé sous lui, le soulève au-dessus des touches qu'un écran tactile affiche en bas. L'espaceur est une barre haute plutôt qu'une espace, parce qu'une phrase a la hauteur de l'encre de ses lettres.¶
 vueDeLʼécran: [
 		Groupe(
-			Pile()
+			Pile(rembourrage: 0m)
 			[
-				Phrase(titreDeLʼécran 1.1m nom: 's1')
-				Phrase(
-					'Les flèches te font marcher · tu regardes dans la direction où tu as marché'
-					0.5m
-					nom: 's2'
+				Groupe(
+					Pile(rembourrage: 0.3m)
+					[
+						Phrase(titreDeLʼécran 0.8m nom: 's1')
+						Phrase(
+							'Les flèches te font marcher · tu regardes dans la direction où tu as marché'
+							0.4m
+							nom: 's2'
+						)
+						Phrase(
+							'Espace agit sur le curseur : 🪏 casse · 🔨 construit'
+							0.4m
+							nom: 's3'
+						)
+						Phrase(
+							'Maj change 🪵 🧱 · j saute pour atteindre plus haut'
+							0.4m
+							nom: 's4'
+						)
+						Phrase(
+							'Atteins un bloc plus haut · imite les blocs pâles'
+							0.4m
+							nom: 's5'
+						)
+						Phrase(ligneDeDépart 0.55m nom: 's6')
+					]
+					arrièreplan: Couleur(90% 10 240°)
 				)
-				Phrase(
-					'Espace agit sur le curseur : 🪏 casse · 🔨 construit'
-					0.5m
-					nom: 's3'
-				)
-				Phrase(
-					'Maj change 🪵 🧱 · j saute pour atteindre plus haut'
-					0.5m
-					nom: 's4'
-				)
-				Phrase(
-					'Atteins un bloc plus haut · imite les blocs pâles'
-					0.5m
-					nom: 's5'
-				)
-				Phrase(ligneDeDépart 0.7m nom: 's6')
+				Phrase("|" 3m opacité: 0% nom: 's7')
 			]
-			arrièreplan: Couleur(90% 10 240°)
 		)
 	]
 
 ¶La caméra garde une distance fixe derrière toi au lieu de rester immobile. Tu restes donc de la même taille à l'écran, peu importe jusqu'où tu avances, et le champ glisse devant toi, juste par-dessus ton épaule. Elle te suit aussi sur les côtés : quand tu marches vers le bord du champ, le monde glisse au lieu de te laisser hors du champ. Le cinquième de cellule est un petit réglage de centrage : un personnage est dessiné à partir de son bord gauche, qui se trouve une demi-cellule plus loin, et son glyphe est un peu plus large que la cellule où il se tient.
 
 La scène agrandit tout selon la distance à la caméra, et une chose à une seule cellule devant l'objectif s'affiche huit fois plus grande que nature. À cette distance, le monde situé à plus d'une rangée derrière toi n'est tout simplement pas dessiné. Les tours se trouvent toujours sur la rangée du fond, la seule que la distance de dessin ne peut jamais couper. Elles restent donc visibles de partout où tu peux marcher.¶
-caméraZ: ((jeu11.z4 - reculDuMonde - reculDeLaCaméra) · 1m)
+caméraZ: ((jeu2.z2 - reculDuMonde - reculDeLaCaméra) · 1m)
 
 ¶La caméra se place à la hauteur de ce sur quoi tu te tiens, et non à ta propre hauteur. Quand tu montes sur une pile, la caméra monte avec toi et te garde dans le cadre, mais un saut reste un saut : pendant un saut, tu t'éloignes vraiment de la caméra au lieu de l'entraîner avec toi.¶
-caméraY: (hauteurDeColonne(jeu11.blocs jeu11.x4 jeu11.z4) · 1m)
+caméraY: (hauteurDeColonne(jeu2.blocs jeu2.x2 jeu2.z2) · 1m)
 
 ¶Le monde est dessiné de la même façon à chaque phase. Les écrans du titre et de la victoire montrent donc le champ exactement comme tu vas y jouer, au lieu d'une scène de menu séparée.¶
 coucheDuMonde: [
@@ -520,27 +515,25 @@ coucheDuMonde: [
 	]
 
 ¶Tout ce qui te parle se trouve dans la superposition de la scène. Elle est fixée à plat sur l'écran, donc la caméra et la profondeur n'ont aucun effet sur elle. Mettre les écrans ici plutôt que dans le monde les garde lisibles : tout ce qui est placé dans le monde se trouve à une certaine profondeur, et les rangées de sol plus proches de la caméra seraient dessinées par-dessus.¶
-coucheDeSuperposition: (jeu11.phase = 2) ? affichageTêteHaute vueDeLʼécran
+coucheDeSuperposition: (jeu2.phase = 2) ? affichageTêteHaute vueDeLʼécran
 
 ¶Un morceau détaché est encore à sa première image, la seule image qui le distingue des morceaux déjà posés par terre. C'est le même âge que le dessin utilise pour décider de le faire démarrer à l'endroit où le bloc s'est cassé.¶
-casséMaintenant: jeu11.objets.filtre(
-		ƒ(i8•objet2) i8.âge = 0
-	)
+casséMaintenant: jeu2.objets.filtre(ƒ(i•objet2) i.âge = 0)
 
 ¶Si le marteau vient de frapper. Seul casser l'arme, donc c'est ⊥ pour un appui qui a empilé un bloc à la place.¶
-cassé: jeu11.balancer2 = ticksDeBalancement
+cassé: jeu2.balancer2 = ticksDeBalancement
 
 ¶Le son de la frappe. Le bois résonne avec un tom et la pierre avec la grosse caisse, donc un arbre et un rocher ne sonnent pas pareil. Une frappe qui ne touche rien donne un léger tic : un raté qu'on entend vaut mieux qu'un raté qui fait croire que rien ne s'est passé.
 
 Vide le reste du temps, et cela suffit : une note commencée joue jusqu'à sa fin, donc le marteau résonne même si cette liste devient vide dès le tic suivant.¶
 notesDeCoup: cassé
 	? ((casséMaintenant.longueur() > 0) ? casséMaintenant.transformer(
-					ƒ(i9•objet2) (i9.quel2 = '🪵') ? 5 1
+					ƒ(i•objet2) (i.quel = '🪵') ? 5 1
 				) [3])
 		[]
 
 ¶L'appui qui a fait tomber le marteau, et seulement celui-là. Le marteau reste armé jusqu'au tic suivant. Sans cela, toute touche appuyée dans ce court moment ferait sonner le coup une deuxième fois.¶
-balancé2: ((∆ clé4) & (clé4 = 'Espace')) | (∆ toucher)
+balancé: ((∆ clé3) & (clé3 = 'Espace')) | (∆ toucher)
 
 sonDeCoup: Musique(
 		Piste(
@@ -548,7 +541,7 @@ sonDeCoup: Musique(
 			instrument: Instrument.batterie
 			boucle: ⊥
 		)
-		rejouer: balancé2
+		rejouer: balancé
 		nom: 'touche'
 	)
 
@@ -619,7 +612,7 @@ sonDeVictoire: Musique(
 	)
 
 ¶Il n'est sur la scène que lorsque tu as gagné, et une liste vide ne s'étale sur rien du tout.¶
-listeDeVictoire: (jeu11.phase = 3) ? [sonDeVictoire] []
+listeDeVictoire: (jeu2.phase = 3) ? [sonDeVictoire] []
 
 Scène(
 	[
@@ -629,7 +622,7 @@ Scène(
 		sonDeCoup
 		:listeDeVictoire
 	]
-	lieu: Lieu(((jeu11.x4 + 0.2) · 1m) caméraY caméraZ)
+	lieu: Lieu(((jeu2.x2 + 0.2) · 1m) caméraY caméraZ)
 	arrièreplan: Couleur(78% 18 240°)
 	couleur: Couleur(20% 0 0°)
 	superposition: coucheDeSuperposition
