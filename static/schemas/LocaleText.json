@@ -18386,6 +18386,10 @@
                                                     "$ref": "#/definitions/ConfirmText",
                                                     "description": "Delete"
                                                 },
+                                                "expand": {
+                                                    "description": "[plain] Tooltip and ARIA-label for the toggle that shows or hides one feedback entry's details and comments",
+                                                    "type": "string"
+                                                },
                                                 "like": {
                                                     "description": "[plain] Like feedback",
                                                     "type": "string"
@@ -18404,6 +18408,7 @@
                                                 "submit",
                                                 "delete",
                                                 "like",
+                                                "expand",
                                                 "close",
                                                 "comment"
                                             ],
@@ -24418,6 +24423,10 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "empty": {
+                                            "description": "[plain] Shown in place of the character list when the creator has made no characters yet",
+                                            "type": "string"
+                                        },
                                         "error": {
                                             "additionalProperties": false,
                                             "properties": {
@@ -24471,6 +24480,7 @@
                                         "button",
                                         "subheader",
                                         "unnamed",
+                                        "empty",
                                         "error"
                                     ],
                                     "type": "object"
@@ -32014,7 +32024,7 @@
                 },
                 "unmoderated": {
                     "$ref": "#/definitions/HeaderAndExplanationText",
-                    "description": "What to sa when content has not yet been moderated"
+                    "description": "What to say when content has not yet been moderated"
                 },
                 "warning": {
                     "$ref": "#/definitions/HeaderAndExplanationText",

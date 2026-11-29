@@ -1551,7 +1551,7 @@
                     "inputs": [
                         {
                             "doc": "$~Ang @FunctionDefinition na nagsasalin ng isa sa aking mga item sa bagong item na gusto mo.",
-                            "names": "$~itakda"
+                            "names": ["$~tagasalin", "itakda"]
                         }
                     ],
                     "translator": [

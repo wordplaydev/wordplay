@@ -627,7 +627,8 @@
                     "offline": "$~Guá-lán bô-hoat-tōo khì khuànn-tio̍h lí khǹg tī bāng-lōo-téng ê jī-hu̍t.",
                     "noauth": "$~Lí tio̍h-ài <teng-ji̍p@://login> tsiah khuànn-ē-tio̍h lí ê jī-hu̍t, mā ē-sái tshòng-tsō sin ê.",
                     "create": "$~Bô-hoat-tōo tshòng-tsō sin ê jī-hu̍t."
-                }
+                },
+                "empty": "$~Lí iáu-bē tsò tio̍h-ê jī-hu. Tsò tsi̍t-ê lâi ōe lí ka-tī ê emoji á-sī hû-hō, jiân-āu tī lí ê tsuan-àn lāi-té tō ē-sái iōng."
             },
             "character": {
                 "header": "$~Jī-hu̍t",

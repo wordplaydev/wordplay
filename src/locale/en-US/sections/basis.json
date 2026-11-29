@@ -1715,7 +1715,7 @@
                     "inputs": [
                         {
                             "doc": "The @FunctionDefinition that translates one of my items into the new item you want.",
-                            "names": "set"
+                            "names": ["translator", "set"]
                         }
                     ],
                     "translator": [

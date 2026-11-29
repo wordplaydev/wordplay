@@ -1542,7 +1542,7 @@
                     "inputs": [
                         {
                             "doc": "$~내 항목 중 하나를 원하는 새 항목으로 변환하는 @FunctionDefinition 입니다.",
-                            "names": "$~세트"
+                            "names": ["$~번역자", "세트"]
                         }
                     ],
                     "translator": [

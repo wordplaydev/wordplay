@@ -1859,7 +1859,8 @@
                     "comment": {
                         "label": "$~składać",
                         "tip": "$~wyślij komentarz do tej opinii."
-                    }
+                    },
+                    "expand": "$~pokaż lub ukryj szczegóły i komentarze do tej opinii"
                 },
                 "mode": {
                     "label": "$~opinia",

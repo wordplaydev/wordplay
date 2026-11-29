@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Wspólny"
                 },
-                "unnamed": "$~Znak bez nazwy"
+                "unnamed": "$~Znak bez nazwy",
+                "empty": "$~Nie stworzyłeś jeszcze żadnych znaków. Stwórz jeden, aby narysować własne emoji lub symbol, a potem użyj go w dowolnym ze swoich projektów."
             },
             "character": {
                 "header": "$~Charakter",

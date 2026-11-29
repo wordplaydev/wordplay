@@ -1,9 +1,6 @@
 <script lang="ts">
     import { getLocalizing, getTip } from '#components/project/Contexts.ts';
-    import {
-        canFocusTips,
-        canHoverTips,
-    } from '#components/widgets/tipTriggers.ts';
+    import { canHoverTips } from '#components/widgets/tipTriggers.ts';
     import { locales } from '#db/Database.ts';
     import { MACHINE_TRANSLATED_SYMBOL } from '#parser/Symbols.ts';
     import Emoji from '#components/app/Emoji.svelte';
@@ -32,13 +29,10 @@
 </script>
 
 <span
-    role="tooltip"
+    role="img"
     bind:this={annotation}
     aria-label={tip}
     class:wiggle={localize.on}
-    onfocus={(event) =>
-        canFocusTips(event.currentTarget) ? showTip() : undefined}
-    onblur={hideTip}
     onpointerenter={() => (canHoverTips() ? showTip() : undefined)}
     onpointerleave={hideTip}
     ><Emoji text={MACHINE_TRANSLATED_SYMBOL} color={false} /></span

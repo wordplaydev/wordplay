@@ -627,7 +627,8 @@
                     "offline": "$~Hum online mehfooz aapke kirdaar tak nahin pahunch sake.",
                     "noauth": "$~Apne kirdaar dekhne aur naye banane ke liye aapko <login karna hoga@://login>.",
                     "create": "$~Naya kirdaar nahin ban saka."
-                }
+                },
+                "empty": "$~aap ne abhi tak koi huroof nahin banaye. Apna emoji ya nishaan banane ke liye ek huroof banayein, phir usay apni kisi bhi mansooba mein istemaal karein."
             },
             "character": {
                 "header": "$~Kirdaar",

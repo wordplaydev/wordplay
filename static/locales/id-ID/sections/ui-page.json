@@ -623,7 +623,8 @@
                     "noauth": "$~Anda pasti<logged in@://login> untuk melihat karakter Anda dan membuat karakter baru.",
                     "create": "$~Tidak dapat membuat karakter baru."
                 },
-                "unnamed": "$~Karakter tanpa nama"
+                "unnamed": "$~Karakter tanpa nama",
+                "empty": "$~Kamu belum membuat karakter apa pun. Buat satu karakter untuk menggambar emoji atau simbolmu sendiri, lalu gunakan di proyek mana pun."
             },
             "character": {
                 "header": "$~Karakter",

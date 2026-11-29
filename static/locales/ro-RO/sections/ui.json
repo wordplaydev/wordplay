@@ -2163,7 +2163,8 @@
                     "comment": {
                         "label": "$~trimite",
                         "tip": "$~trimiteți un comentariu la acest feedback."
-                    }
+                    },
+                    "expand": "$~arată sau ascunde detaliile și comentariile acestui feedback"
                 },
                 "mode": {
                     "label": "$~feedback",

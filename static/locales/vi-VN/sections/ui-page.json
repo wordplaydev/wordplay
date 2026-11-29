@@ -512,7 +512,8 @@
                     "noauth": "$~Bạn phải <đăng nhập@://login> để xem các nhân vật của mình và tạo nhân vật mới.",
                     "create": "$~Không thể tạo nhân vật mới."
                 },
-                "unnamed": "$~Nhân vật chưa đặt tên"
+                "unnamed": "$~Nhân vật chưa đặt tên",
+                "empty": "$~Bạn chưa tạo ký tự nào. Hãy tạo một ký tự để vẽ biểu tượng cảm xúc hoặc ký hiệu của riêng bạn, rồi dùng nó trong bất kỳ dự án nào của bạn."
             },
             "character": {
                 "header": "$~Tính cách",

@@ -1546,7 +1546,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition, öğelerimden birini istediğiniz yeni öğeye dönüştüren fonksiyondur.",
-                            "names": "$~ayarlamak"
+                            "names": ["$~çevirmen", "ayarlamak"]
                         }
                     ],
                     "translator": [

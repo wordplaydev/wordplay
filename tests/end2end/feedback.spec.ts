@@ -7,6 +7,10 @@ import {
 } from '../helpers/firestore';
 import { uidForUsername } from '../helpers/loginNewContext';
 
+/** An entry's disclosure toggle, found by its English tip. */
+const EXPAND =
+    'button[aria-label="show or hide this feedback\'s details and comments"]';
+
 /**
  * E2E coverage for the granular feedback operations introduced to replace the
  * full-doc setDoc that was vulnerable to lost updates on concurrent votes and
@@ -68,9 +72,6 @@ test('voting on feedback atomically increments the votes counter', async ({
     // Scope the like click to the row whose title matches our seeded feedback;
     // other rows from prior tests may still be in the emulator.
     const row = page.locator('.feedback').filter({ hasText: title });
-    // Use the aria-label attribute directly rather than getByRole, because the
-    // row's header element is also role=button and its computed accessible
-    // name encompasses the like button's label, which would otherwise match.
     // The name ends with the tip, after the vote count the button shows.
     await row.locator('button[aria-label$="Like this feedback"]').click();
 
@@ -95,14 +96,13 @@ test('adding a comment on feedback appends to the comments array', async ({
 
     await openFeedbackDialog(page);
 
-    // Expand the row by focusing the .header (role=button) and pressing Enter.
-    // The header div has onkeydown for Enter; we can't reliably click it as a
-    // visible-text target because the title is rendered inside an input when
-    // the row is editable.
+    // Expand the row with its disclosure button, from the keyboard.
     const row = page.locator('.feedback').filter({ hasText: title });
-    const header = row.locator('.header');
-    await header.focus();
-    await header.press('Enter');
+    const toggle = row.locator(EXPAND);
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    await toggle.focus();
+    await toggle.press('Space');
+    await expect(toggle).toHaveAttribute('aria-expanded', 'true');
 
     const commentField = page.locator(`#new-comment-${feedbackId}`);
     await commentField.waitFor();
@@ -153,9 +153,7 @@ test('deleting a comment removes it from the comments array', async ({
     await openFeedbackDialog(page);
 
     const row = page.locator('.feedback').filter({ hasText: title });
-    const header = row.locator('.header');
-    await header.focus();
-    await header.press('Enter');
+    await row.locator(EXPAND).click();
 
     // The same tip ("Delete your feedback.") is used by BOTH the feedback's
     // own delete button (in the header) and the per-comment delete button.

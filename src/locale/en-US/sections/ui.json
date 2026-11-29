@@ -2330,6 +2330,7 @@
                         "prompt": "delete"
                     },
                     "like": "Like this feedback",
+                    "expand": "show or hide this feedback's details and comments",
                     "close": {
                         "label": "close",
                         "tip": "close this feedback as a moderator"

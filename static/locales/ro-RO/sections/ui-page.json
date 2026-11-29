@@ -620,7 +620,8 @@
                     "noauth": "$~Trebuie să fii<logged in@://login> să-ți vezi personajele și să creezi altele noi.",
                     "create": "$~Imposibil de creat un personaj nou."
                 },
-                "unnamed": "$~Caracter fără nume"
+                "unnamed": "$~Caracter fără nume",
+                "empty": "$~Nu ai creat încă niciun caracter. Creează unul ca să desenezi propriul emoji sau simbol, apoi folosește-l în oricare dintre proiectele tale."
             },
             "character": {
                 "header": "$~Caracter",
