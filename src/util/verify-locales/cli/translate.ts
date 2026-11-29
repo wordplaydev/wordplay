@@ -50,7 +50,9 @@ export function batchArguments(request: TranslateRequest): string[] {
 }
 
 /** Estimate a request, as printable lines, or an error. */
-export function estimateRequest(request: TranslateRequest): string[] | string {
+export function estimateRequest(
+    request: TranslateRequest,
+): { lines: string[]; empty: boolean } | string {
     const selection = parseCategorySelection(request.flags);
     if (typeof selection === 'string') return selection;
     const english = readEnglish();
@@ -60,17 +62,24 @@ export function estimateRequest(request: TranslateRequest): string[] | string {
     if (unknown.length > 0)
         return `No locale ${unknown.join(', ')}. Locales are: ${available.join(', ')}.`;
     const locales = request.locales.length > 0 ? request.locales : available;
-    return estimateLines(
-        locales.map((locale) =>
-            estimateLocale(
-                locale,
-                english.locale,
-                english.tutorials,
-                selection,
-                request.override,
-            ),
+    const estimates = locales.map((locale) =>
+        estimateLocale(
+            locale,
+            english.locale,
+            english.tutorials,
+            selection,
+            request.override,
         ),
     );
+    return {
+        lines: estimateLines(estimates),
+        // Nothing counted and nothing it can't count: a run would do nothing.
+        empty: estimates.every(
+            (e) =>
+                e.work.strings === 0 &&
+                e.categories.every((c) => c.unsized === undefined),
+        ),
+    };
 }
 
 export async function translate(
@@ -84,9 +93,18 @@ export async function translate(
         return 1;
     }
     log.print('header', 'What this would translate');
-    for (const line of estimate) log.print('note', line.trimStart(), 1);
+    for (const line of estimate.lines) log.print('note', line.trimStart(), 1);
     log.print('note', `Command: ${equivalentCommand(request)}`);
     if (options.dryRun) return 0;
+    if (estimate.empty) {
+        log.print(
+            'good',
+            request.override
+                ? 'Nothing to translate.'
+                : 'Nothing to translate. To redo machine translations ($~) anyway, add --override.',
+        );
+        return 0;
+    }
 
     if (!process.env.ANTHROPIC_API_KEY) {
         log.bad(

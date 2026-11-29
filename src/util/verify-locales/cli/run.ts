@@ -6,6 +6,7 @@ export const Scripts = {
     start: 'src/util/verify-locales/start.ts',
     batch: 'src/util/verify-locales/batch.ts',
     drift: 'src/util/verify-locales/driftCLI.ts',
+    l10n: 'src/util/verify-locales/cli/main.ts',
 };
 
 /** Run a verifier script with the terminal attached, resolving its exit code. */
