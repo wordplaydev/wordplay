@@ -110,6 +110,12 @@ import {
     runShards,
     shardLocales,
 } from '#util/verify-locales/parallelLocales.ts';
+import {
+    EventsEnvironment,
+    eventsRequested,
+    type FindingEvent,
+} from '#util/verify-locales/events.ts';
+import { summaryLines } from '#util/verify-locales/summary.ts';
 
 // We're we asked to translate? Let's see if there was a specific locale we're focusing on.
 const TranslationRequested =
@@ -308,9 +314,11 @@ async function handleLocale(
         ),
     );
     for (const [id, { word, locale: here, english }] of homographs)
-        localeLog.warning(
-            `The glossary word for "${id}" (${word}) appears in ${here} docs and scenes, against ${english} in en-US, so it is probably an everyday word here; it isn't linked automatically. Choose a word only the term means.`,
-        );
+        localeLog
+            .check('glossary-words')
+            .warning(
+                `The glossary word for "${id}" (${word}) appears in ${here} docs and scenes, against ${english} in en-US, so it is probably an everyday word here; it isn't linked automatically. Choose a word only the term means.`,
+            );
     const suppressed = new Set(homographs.keys());
 
     if (steps.locale) {
@@ -407,7 +415,7 @@ async function handleLocale(
         const category = mode === 'quick' ? 'quick' : 'tutorial';
         if (!(category === 'quick' ? steps.quick : steps.tutorial)) continue;
 
-        const modeLog = localeLog.scope(`${mode} tutorial`);
+        const modeLog = localeLog.scope(`${mode} tutorial`).check('tutorial');
 
         // Modes not in the translation pipeline are still verified, but never created or translated
         // for non-en-US locales (see TranslatedTutorialModes).
@@ -568,7 +576,7 @@ async function handleLocale(
     // is used in the lessons as much as in the documentation.
     if (locale !== SourceLocale && steps.glossaryUsage)
         checkGlossaryWordUsage(
-            localeLog.scope('Glossary'),
+            localeLog.scope('Glossary').check('glossary-words'),
             DefaultLocale,
             linkedLocale,
             collectLocaleText(linkedLocale, localeTutorials),
@@ -582,7 +590,7 @@ async function handleLocale(
     // is in scope, narrowed to any +howto:<id> targets).
     if (steps.howto)
         await verifyHowTo(
-            localeLog.scope('How-tos'),
+            localeLog.scope('How-tos').check('howto'),
             locale,
             localeText.language,
             localeText.regions,
@@ -600,7 +608,7 @@ async function handleLocale(
     // runs write it; verify reports a stale bundle instead of rewriting it.
     if (steps.howto)
         await buildHowToBundle(
-            localeLog.scope('How-to bundle'),
+            localeLog.scope('How-to bundle').check('artifacts'),
             locale,
             FixRequested || TranslationRequested,
             localeText,
@@ -612,7 +620,7 @@ async function handleLocale(
     // translate run doesn't silently buy 75 files for every draft locale.
     if (steps.example)
         await verifyExamples(
-            localeLog.scope('Examples'),
+            localeLog.scope('Examples').check('example'),
             locale,
             localeText.language,
             localeText.regions,
@@ -632,7 +640,7 @@ async function handleLocale(
     // name from other people's programs.
     if (steps.kit)
         await verifyKits(
-            localeLog.scope('Kits'),
+            localeLog.scope('Kits').check('kit'),
             locale,
             localeText.language,
             localeText.regions,
@@ -650,7 +658,7 @@ async function handleLocale(
     // page that grows by a few bullets a day affordable to keep in 29 languages.
     if (steps.changelog)
         await verifyChangelog(
-            localeLog.scope('Updates'),
+            localeLog.scope('Updates').check('changelog'),
             locale,
             localeText.language,
             localeText.regions,
@@ -682,7 +690,7 @@ async function handleLocale(
     // regenerating, which is deterministic and so always safe.
     if (steps.datetimes)
         await verifyDateTimes(
-            localeLog.scope('Date/time'),
+            localeLog.scope('Date/time').check('datetimes'),
             locale,
             FixRequested ||
                 (TranslationRequested && selection.isIncluded('datetimes')),
@@ -859,10 +867,13 @@ const translatedPaths = new Set<string>();
 // the error count below still makes the run exit non-zero.
 /** Errors the shard children reported, which the parent's own log never saw. */
 let shardErrors = 0;
+/** What the shard children found, for the summary; see events.ts. */
+const shardFindings: FindingEvent[] = [];
 
 /** Check one locale, keeping its revision for the artifact steps after the loop. */
 async function checkLocale(index: number, localeText: LocaleText) {
     const localeLog = log.scope(`Checking ${toLocaleString(localeText)}`);
+    log.setLocale(toLocaleString(localeText));
     try {
         allLocaleText[index] = await handleLocale(
             localeLog,
@@ -877,6 +888,7 @@ async function checkLocale(index: number, localeText: LocaleText) {
             `Failed: ${error instanceof Error ? (error.stack ?? error.message) : String(error)}`,
         );
     }
+    log.setLocale(undefined);
 }
 
 if (RunsShards) {
@@ -896,9 +908,17 @@ if (RunsShards) {
             [ShardOutVariable]: out,
             // A child's stdout is a pipe, so it can't decide for itself.
             ...(color ? { FORCE_COLOR: '1' } : { NO_COLOR: '1' }),
+            // Findings come back as events, so this parent can summarize them.
+            [EventsEnvironment]: '1',
         },
         emitter,
+        (event) => {
+            if (event.type === 'finding') shardFindings.push(event);
+            // Passed on, so whatever started this run sees them too.
+            else log.event(event);
+        },
     );
+    for (const finding of shardFindings) log.event(finding);
     const missing = emitter.drain();
     for (const [index, result] of results.entries()) {
         shardErrors += result.errors;
@@ -1004,7 +1024,7 @@ if (TranslationRequested && CrossLocaleSteps && translatedPaths.size > 0) {
 if (CrossLocaleSteps && steps.drift) {
     const base = getDriftBase();
     if (base !== undefined && sourceLocaleText !== undefined) {
-        const driftLog = log.scope('Drift from en-US');
+        const driftLog = log.scope('Drift from en-US').check('drift');
         const localeKinds = getCheckablePathKinds(sourceLocaleText);
         // Every tutorial mode, each with its own kinds map: the two tutorials
         // are different documents whose path ids collide, so one merged map
@@ -1082,7 +1102,7 @@ if (CrossLocaleSteps && steps.drift) {
 // full run; a focal run leaves the committed artifact alone.
 if (CrossLocaleSteps && steps.artifacts) {
     await generateNameIndex(
-        log.scope('Language name index'),
+        log.scope('Language name index').check('artifacts'),
         allLocaleText,
         FixRequested || TranslationRequested,
     );
@@ -1092,7 +1112,7 @@ if (CrossLocaleSteps && steps.artifacts) {
 // prompt can greet a visitor in their own language without fetching every locale (#1256).
 if (CrossLocaleSteps && steps.artifacts) {
     await generateChoosePrompts(
-        log.scope('Language prompts'),
+        log.scope('Language prompts').check('artifacts'),
         allLocaleText,
         FixRequested || TranslationRequested,
     );
@@ -1102,7 +1122,7 @@ if (CrossLocaleSteps && steps.artifacts) {
 // described in the language it was installed from (#564).
 if (CrossLocaleSteps && steps.artifacts) {
     await generateManifests(
-        log.scope('App manifests'),
+        log.scope('App manifests').check('artifacts'),
         allLocaleText,
         FixRequested || TranslationRequested,
     );
@@ -1213,6 +1233,7 @@ if (
     }
     localeText['$schema'] = '../../schemas/LocaleText.json';
 
+    log.setLocale(toLocaleString(localeText));
     await handleLocale(
         newLocaleLog,
         localeText,
@@ -1221,6 +1242,7 @@ if (
         globals,
         translatedPaths,
     );
+    log.setLocale(undefined);
 }
 
 // Report what the run consumed and roughly cost, so a change in the pipeline's
@@ -1240,6 +1262,16 @@ if (translator?.getUsage !== undefined) {
         console.log(`${UsageLineMarker}${JSON.stringify(usage)}`);
     }
 }
+
+// What the run found, grouped by check, and what to run next. A shard child or a run
+// another process started leaves this to its parent, which sees every child's findings.
+if (Shard === undefined && !eventsRequested())
+    for (const line of summaryLines([...log.findings, ...shardFindings], {
+        locales: Math.max(1, allLocaleText.length),
+        fixing: FixRequested || TranslationRequested,
+        width: process.stdout.columns || 100,
+    }))
+        log.print(line.kind, line.text, line.depth);
 
 // Exit non-zero if any errors were reported, so `verify` fails the run
 // (reporting every error first, rather than bailing on the first one).

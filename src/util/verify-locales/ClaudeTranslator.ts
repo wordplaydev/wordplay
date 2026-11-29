@@ -579,6 +579,15 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
         this.usageByModel.set(model, total);
     }
 
+    /** The run's spend so far, for a live board; prints nothing. */
+    private reportCost(log: Log): void {
+        const dollars = this.getUsage().reduce(
+            (sum, entry) => sum + (entry.cost ?? 0),
+            0,
+        );
+        log.event({ type: 'cost', dollars });
+    }
+
     getUsage(): TranslatorUsage[] {
         return [...this.usageByModel.entries()].map(([model, usage]) => ({
             model,
@@ -656,6 +665,8 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
                             log.say(
                                 `${done}/${pending.length} text segments, ${characters} chars in ${elapsed()}s`,
                             );
+                            log.progress(done, pending.length);
+                            this.reportCost(log);
                         } catch (error) {
                             failures++;
                             translated.push(...chunk.map(() => null));
