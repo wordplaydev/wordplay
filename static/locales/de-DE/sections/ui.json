@@ -1840,7 +1840,8 @@
                     "comment": {
                         "label": "$~einreichen",
                         "tip": "$~schicke einen Kommentar zu dieser Rückmeldung ab."
-                    }
+                    },
+                    "expand": "$~Details und Kommentare zu diesem Feedback ein- oder ausblenden"
                 },
                 "mode": {
                     "label": "$~Rückmeldung",

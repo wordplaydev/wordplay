@@ -637,10 +637,9 @@
         display: flex;
         flex-direction: row;
         gap: var(--wordplay-spacing);
-        /* `start`, not `normal` (= stretch): a stretched checkbox floats in the middle
-           of a rule that wraps. `Checkbox` sets its own `align-self` too, since it is
-           the one place that knows the box's size. */
-        align-items: start;
+        /* `first baseline`, not `normal` (= stretch): a stretched checkbox floats in the
+           middle of a rule that wraps, and the first line is the one the box belongs to. */
+        align-items: first baseline;
         font-size: medium;
     }
 

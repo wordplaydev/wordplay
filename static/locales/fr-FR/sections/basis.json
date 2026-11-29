@@ -1542,7 +1542,7 @@
                     "inputs": [
                         {
                             "doc": "$~La @FunctionDefinition qui traduit l'un de mes éléments dans le nouvel @element que vous souhaitez.",
-                            "names": "$~ensemble"
+                            "names": ["$~traducteur", "ensemble"]
                         }
                     ],
                     "translator": [

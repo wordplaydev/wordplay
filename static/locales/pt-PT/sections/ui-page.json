@@ -512,7 +512,8 @@
                     "noauth": "Precisa de estar <logado em@://login> para ver os seus personagens e criar novos.",
                     "create": "Não foi possível criar um novo personagem."
                 },
-                "unnamed": "$~Personagem sem nome"
+                "unnamed": "$~Personagem sem nome",
+                "empty": "$~Ainda não criou nenhum caráter. Crie um para desenhar o seu próprio emoji ou símbolo e depois use-o em qualquer um dos seus projetos."
             },
             "character": {
                 "header": "Personagem",

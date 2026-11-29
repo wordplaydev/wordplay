@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Delad"
                 },
-                "unnamed": "$~Namnlös figur"
+                "unnamed": "$~Namnlös figur",
+                "empty": "$~Du har inte gjort några tecken än. Skapa ett för att rita din egen emoji eller symbol. Sedan kan du använda den i alla dina projekt."
             },
             "character": {
                 "header": "$~Karaktär",

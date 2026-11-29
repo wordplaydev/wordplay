@@ -2160,7 +2160,8 @@
                     "comment": {
                         "label": "$~isumite",
                         "tip": "$~magsumite ng komento sa feedback na ito."
-                    }
+                    },
+                    "expand": "$~ipakita o itago ang mga detalye at komento ng feedback na ito"
                 },
                 "mode": {
                     "label": "$~puna",

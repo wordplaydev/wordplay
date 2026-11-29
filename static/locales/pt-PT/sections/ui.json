@@ -2148,7 +2148,8 @@
                     "comment": {
                         "label": "submeter",
                         "tip": "Envie os seus comentários sobre este feedback."
-                    }
+                    },
+                    "expand": "$~mostrar ou ocultar os detalhes e os comentários deste feedback"
                 },
                 "mode": {
                     "label": "feedback",

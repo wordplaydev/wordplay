@@ -9,9 +9,13 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 ### Changed
 
 - ⌨️ On a touch screen, the keys shown under a stage now say what each one does, using the names of the functions in your code.
+- ☑️ Checkboxes are bigger and easier to tap, and each one now lines up with the middle of its label.
+- 🎨 The [Characters](https://wordplay.dev/characters) page now tells you when you haven't made any characters yet.
+- 🌐 The function you give to a set's `translate` is now called `translator`, as it is for lists and maps, and its old name still works.
 
 ### Fixed
 
+- 💬 In the feedback list, an arrow button now opens and closes each entry, and screen readers say whether it is open.
 - 📱 We fixed the Building Blocks example on tablets: what you're carrying stays on screen, the instructions sit above the keys, and a stray tap no longer skips them.
 - 🌐 We removed stray slashes, like the ones in `/Enter/`, from the words on stage in some translated examples. (#1522)
 - 🌐 In localization mode, the banner at the top of the page now scrolls instead of growing, so the project below it stays usable on short screens.

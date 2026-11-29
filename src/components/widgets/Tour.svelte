@@ -366,7 +366,7 @@
     .cutout {
         position: fixed;
         background: transparent;
-        border-radius: 8px;
+        border-radius: var(--wordplay-border-radius);
         outline: 2px solid var(--wordplay-hover);
         box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.85);
         pointer-events: none;

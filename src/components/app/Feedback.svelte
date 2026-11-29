@@ -174,18 +174,15 @@
                 { day: 'numeric', month: 'short', year: 'numeric' },
             )}</Note
         >
-        <!-- On click, not pointerup: a pointerup alone also fires when a press
-             that began elsewhere is released over a header, as when choosing a
-             tab reflows the dialog under the pointer and opens an entry. -->
-        <div
-            role="button"
-            class="header"
-            tabindex="0"
-            onclick={() => (expanded[feed.id] = !expanded[feed.id])}
-            onkeydown={(event) =>
-                event.key === 'Enter' &&
-                (expanded[feed.id] = !expanded[feed.id])}
-        >
+        <!-- The header holds a title field and buttons of its own, so it can't
+             itself be a button; a separate disclosure toggles the entry. -->
+        <div class="header">
+            <Button
+                tip={(l) => l.ui.dialog.feedback.button.expand}
+                icon={expanded[feed.id] ? '▲' : '▼'}
+                expanded={expanded[feed.id] === true}
+                action={() => (expanded[feed.id] = !expanded[feed.id])}
+            ></Button>
             <Subheader>
                 {feed.type === 'defect' ? DEFECT_SYMBOL : IDEA_SYMBOL}
                 {#if feed.creator === $user?.uid || moderator}
@@ -579,7 +576,6 @@
         display: flex;
         align-items: baseline;
         gap: var(--wordplay-spacing);
-        cursor: pointer;
         border-radius: var(--wordplay-border-radius);
     }
     .tools {

@@ -12,7 +12,7 @@ export type ModerationTexts = {
     warning: HeaderAndExplanationText;
     /** What to say when content is blocked */
     blocked: HeaderAndExplanationText;
-    /** What to sa when content has not yet been moderated */
+    /** What to say when content has not yet been moderated */
     unmoderated: HeaderAndExplanationText;
     /** Moderation view text */
     moderate: HeaderAndExplanationText;
