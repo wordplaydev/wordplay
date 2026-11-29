@@ -46,7 +46,7 @@ import { must } from '#util/nullable.ts';
  * checks) are what make a cheaper model safe here: anything it garbles is
  * caught and retried on the repair model rather than shipped.
  */
-const DEFAULT_MODEL =
+export const DEFAULT_MODEL =
     process.env.WORDPLAY_TRANSLATOR_MODEL ?? 'claude-sonnet-5-5';
 /**
  * The stronger model, reserved for the work where a mistake is expensive or

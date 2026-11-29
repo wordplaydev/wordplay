@@ -20,6 +20,7 @@ import {
 } from '#util/verify-locales/cli/statusView.ts';
 import { checkArtifacts } from '#util/verify-locales/cli/artifacts.ts';
 import { getTranslatedLocales } from '#util/verify-locales/drift.ts';
+import { translate } from '#util/verify-locales/cli/translate.ts';
 
 const print = (lines: string[]) =>
     process.stdout.write(lines.join('\n') + '\n');
@@ -70,6 +71,26 @@ async function dispatch(invocation: Invocation, log: Log): Promise<number> {
                 ...positionals,
                 ...categoryFlags,
             ]);
+        case 'translate': {
+            const jobs = invocation.options.get('jobs');
+            if (jobs !== undefined && !(Number(jobs) >= 1)) {
+                log.bad(`--jobs needs a number of at least 1, not "${jobs}".`);
+                return 2;
+            }
+            return translate(
+                log,
+                {
+                    locales: positionals,
+                    flags: categoryFlags,
+                    override: invocation.options.has('override'),
+                    jobs: typeof jobs === 'string' ? Number(jobs) : undefined,
+                },
+                {
+                    dryRun: invocation.options.has('dry-run'),
+                    yes: invocation.options.has('yes'),
+                },
+            );
+        }
         case 'drift':
             return runScript(Scripts.drift, rest);
         default:

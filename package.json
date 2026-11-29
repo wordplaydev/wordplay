@@ -121,6 +121,7 @@
     "devDependencies": {
         "@axe-core/playwright": "^4",
         "@breezystack/lamejs": "^1.2.7",
+        "@clack/prompts": "^1.9.0",
         "@firebase/rules-unit-testing": "^6.0.0",
         "@google-cloud/translate": "^10.1.1",
         "@playwright/test": "^1",

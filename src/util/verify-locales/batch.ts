@@ -36,6 +36,13 @@ import {
     type TranslatorUsage,
 } from '#util/verify-locales/Translator.ts';
 import { must } from '#util/nullable.ts';
+import {
+    EventsEnvironment,
+    parseEventLine,
+    type FindingEvent,
+    type L10nEvent,
+} from '#util/verify-locales/events.ts';
+import { summaryLines } from '#util/verify-locales/summary.ts';
 
 /** Commands safe to batch — only ones that translate (per-locale, independent).
  *  verify/fix/ci do cross-locale work and stay on the serial `start.ts`. */
@@ -278,7 +285,46 @@ export function formatBlock(
     ];
 }
 
-export type LocaleState = { locale: string; latest: string };
+export type LocaleState = {
+    locale: string;
+    /** The child's most recent output line, shown when it reports no events. */
+    latest: string;
+    /** The unit of work under way, from the child's events. */
+    phase?: string;
+    done?: number | undefined;
+    total?: number | undefined;
+    /** What this locale has spent so far, in dollars. */
+    dollars?: number;
+};
+
+/** A fixed-width bar, ASCII where the board's symbols are. */
+export function progressBar(
+    done: number,
+    total: number,
+    width: number,
+    unicode: boolean,
+): string {
+    const filled =
+        total <= 0 ? 0 : Math.round((Math.min(done, total) / total) * width);
+    return unicode
+        ? '█'.repeat(filled) + '░'.repeat(width - filled)
+        : '[' + '#'.repeat(filled) + '.'.repeat(width - filled) + ']';
+}
+
+/** One running locale's line: its progress when it reported any, its last
+ *  line of output otherwise. */
+function stateLine(state: LocaleState, unicode: boolean): string {
+    const cost =
+        state.dollars === undefined || state.dollars === 0
+            ? ''
+            : `  $${state.dollars.toFixed(2)}`;
+    if (state.phase === undefined) return state.latest + cost;
+    const count =
+        state.done !== undefined && state.total !== undefined
+            ? `${progressBar(state.done, state.total, 12, unicode)} ${state.done}/${state.total}  `
+            : '';
+    return `${count}${state.phase}${cost}`;
+}
 
 /** The live board: one line per running locale showing its most recent output,
  *  plus a progress counter. Pure, so truncation and the counter are testable. */
@@ -288,15 +334,21 @@ export function boardLines(
     queued: number,
     elapsedMs: number,
     columns: number,
+    /** Spent so far across the whole batch, finished locales included. */
+    dollars = 0,
+    unicode = true,
 ): string[] {
     const width = Math.max(20, columns - 1);
     const pad = Math.max(0, ...running.map((r) => r.locale.length));
     return [
         ...running.map((r) =>
-            truncate(`${r.locale.padEnd(pad)}  ${r.latest}`, width),
+            truncate(
+                `${r.locale.padEnd(pad)}  ${stateLine(r, unicode)}`,
+                width,
+            ),
         ),
         truncate(
-            `${done} done · ${running.length} running · ${queued} queued · ${seconds(elapsedMs)}`,
+            `${done} done · ${running.length} running · ${queued} queued · ${seconds(elapsedMs)}${dollars > 0 ? ` · ≈$${dollars.toFixed(2)} so far` : ''}`,
             width,
         ),
     ];
@@ -314,6 +366,9 @@ class StatusBoard {
     readonly running = new Map<string, LocaleState>();
     done = 0;
     queued = 0;
+    /** The latest spend each locale reported, kept after it finishes. */
+    readonly spent = new Map<string, number>();
+    unicode = true;
 
     constructor(startedAt: number, queued: number) {
         this.startedAt = startedAt;
@@ -334,6 +389,8 @@ class StatusBoard {
             // `||`, not `??`: a pty that reports 0 columns is as useless as one
             // that reports none, and would truncate every line to the minimum.
             process.stdout.columns || 80,
+            [...this.spent.values()].reduce((sum, n) => sum + n, 0),
+            this.unicode,
         );
         // Move up over the previous frame, then clear and rewrite each line.
         // Never a full-screen clear, so finished blocks stay in scrollback.
@@ -381,6 +438,8 @@ function runChild(
     /** Receives the child's translator usage (its `[translator-usage]` line)
      *  so the batch can sum tokens and cost across locales. */
     onUsage?: (usage: TranslatorUsage[]) => void,
+    /** Receives the child's structured events, with its row on the board. */
+    onEvent?: (event: L10nEvent, state: LocaleState) => void,
 ): Promise<LocaleResult> {
     const { label: locale, flags } = child;
     return new Promise((resolve) => {
@@ -391,6 +450,12 @@ function runChild(
         if (board === undefined) emit([`${symbols.pending} ${locale} started`]);
 
         const collector = makeLineCollector((line) => {
+            // Events feed the board and the summary, never the block.
+            const event = parseEventLine(line);
+            if (event !== undefined) {
+                onEvent?.(event, state);
+                return;
+            }
             // The machine-readable usage line is for this parent, not the
             // human block — capture it and keep it out of the display. The
             // child's human-readable usage summary still shows.
@@ -466,6 +531,8 @@ async function main(): Promise<void> {
     const env: NodeJS.ProcessEnv = {
         ...process.env,
         ...(color ? { FORCE_COLOR: '1' } : { NO_COLOR: '1' }),
+        // Progress, cost and findings come back as events; see events.ts.
+        [EventsEnvironment]: '1',
     };
 
     log.say(
@@ -499,6 +566,33 @@ async function main(): Promise<void> {
     // Usage reported by each child, summed at the end so a batch reports one
     // total token/cost figure rather than 29 scattered ones.
     const usage: TranslatorUsage[] = [];
+    const findings: FindingEvent[] = [];
+    if (board !== undefined) board.unicode = symbols.good === '✓';
+    const onEvent = (event: L10nEvent, state: LocaleState) => {
+        switch (event.type) {
+            case 'phase':
+                state.phase = event.phase;
+                state.done = undefined;
+                state.total = event.total;
+                break;
+            case 'progress':
+                state.done = event.done;
+                state.total = event.total;
+                break;
+            case 'cost':
+                state.dollars = event.dollars;
+                // Keyed by row, which is one locale or the kit phase.
+                board?.spent.set(state.locale, event.dollars);
+                break;
+            case 'finding':
+                findings.push(event);
+                break;
+            case 'locale':
+                // The kit child covers several locales in turn.
+                state.phase = `${event.locale}…`;
+                break;
+        }
+    };
     const run = (child: Child) => {
         if (board !== undefined) board.queued--;
         return runChild(
@@ -509,6 +603,7 @@ async function main(): Promise<void> {
             board,
             emit,
             (childUsage) => usage.push(...childUsage),
+            onEvent,
         );
     };
 
@@ -535,6 +630,12 @@ async function main(): Promise<void> {
                 `Estimated cost: $${known.reduce((sum, entry) => sum + (entry.cost ?? 0), 0).toFixed(2)}`,
             );
     }
+    for (const line of summaryLines(findings, {
+        locales: locales.length,
+        fixing: true,
+        width: process.stdout.columns || 100,
+    }))
+        log.print(line.kind, line.text, line.depth);
     log.say(
         `Done in ${seconds(Date.now() - startedAt)} — ${results.length - failed.length} ok, ${failed.length} failed.`,
     );
