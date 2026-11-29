@@ -14,6 +14,7 @@ import { TutorialModes } from '../../tutorial/TutorialMode';
 import { getTutorialPath } from '#util/verify-locales/TutorialSchema.ts';
 import {
     changedBetween,
+    changedEnglish,
     driftSince,
     clearHistoryCache,
     collectValues,
@@ -430,6 +431,27 @@ describe('changedBetween', () => {
                 fixture.dir,
             ),
         ).toEqual([]);
+    });
+});
+
+describe('changedEnglish', () => {
+    // en-US is authored as sections and its assembly is gitignored, so a check
+    // that read `src/locale/en-US.json` saw no change to any en-US string.
+    test('sees an edit to an en-US section file', () => {
+        const fixture = makeFixture();
+        const file = 'src/locale/en-US/sections/ui.json';
+        fixture.commit({ [file]: { ui: { a: 'one' } } });
+        fixture.commit({ [file]: { ui: { a: 'ONE' } } });
+        const changes = changedEnglish(
+            'HEAD~1',
+            'HEAD',
+            kindsOf({ ui: { a: 'ONE' } }),
+            [],
+            fixture.dir,
+        );
+        expect(changes.map(({ file, id }) => `${file} ${id}`)).toEqual([
+            'ui.json ui.a',
+        ]);
     });
 });
 
