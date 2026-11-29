@@ -33,8 +33,10 @@
     }
 </script>
 
+<!-- The zero-width space gives the group a line of text in the surrounding font, so its
+     baseline is that line's and the box is centered on it, not on its own bottom edge. -->
 <span class="checkbox-group"
-    ><input
+    >&#8203;<input
         type="checkbox"
         aria-label={ariaLabel}
         title={labelText}
@@ -47,18 +49,13 @@
 >
 
 <style>
-    /* Anchors the localization tip badge to the checkbox's corner.
-       `align-self: start` keeps the box on the *first* line of a label that wraps: as a
-       flex item this span stretches to the label's full height by default, and its own
-       `align-items: center` then floats the box in the middle of the paragraph. Baseline
-       alignment on the row can't fix that — `appearance: none` leaves the input with no
-       baseline, so one is synthesized from its bottom edge and the box rides high — so
-       the offset is set here, where the box's 1rem size is known. */
+    /* Anchors the localization tip badge to the checkbox's corner. The group's baseline is
+       its zero-width space's, and the box is centered on that line, so a row aligned by
+       `baseline` (or by `first baseline`, for a label that wraps) centers the box on the
+       label's first line, whatever the box's size or the label's line height. */
     .checkbox-group {
         display: inline-flex;
         align-items: center;
-        align-self: start;
-        margin-block-start: 0.15em;
         width: fit-content;
         position: relative;
     }
@@ -66,10 +63,11 @@
     [type='checkbox'] {
         appearance: none;
         border: var(--wordplay-border-width) solid var(--wordplay-border-color);
-        width: 1rem;
-        height: 1rem;
-        min-width: 1rem;
-        min-height: 1rem;
+        /* The box is the whole target, so it is the target size, not 1rem. */
+        width: var(--wordplay-target-size);
+        height: var(--wordplay-target-size);
+        min-width: var(--wordplay-target-size);
+        min-height: var(--wordplay-target-size);
         cursor: pointer;
         box-shadow: var(--wordplay-border-width) var(--wordplay-border-width) 0
             var(--wordplay-border-color);

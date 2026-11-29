@@ -1537,7 +1537,7 @@
                     "inputs": [
                         {
                             "doc": "$~वह @FunctionDefinition जो मेरी किसी एक @value को उस नए @element में बदल देता है जो तुम चाहते हो।",
-                            "names": "$~समूह"
+                            "names": ["$~अनुवादक", "समूह"]
                         }
                     ],
                     "translator": [

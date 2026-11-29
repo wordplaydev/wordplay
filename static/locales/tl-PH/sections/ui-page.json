@@ -516,7 +516,8 @@
                     "noauth": "$~Dapat ay <login@://login> ang iyong mga karakter para makita at makagawa ng mga bago.",
                     "create": "$~Hindi makagawa ng bagong karakter."
                 },
-                "unnamed": "$~Karakter na walang pangalan"
+                "unnamed": "$~Karakter na walang pangalan",
+                "empty": "$~Wala ka pang nagagawang karakter. Gumawa ng isa para iguhit ang sarili mong emoji o simbolo, at gamitin ito sa alinman sa iyong mga proyekto."
             },
             "character": {
                 "header": "$~Karakter",

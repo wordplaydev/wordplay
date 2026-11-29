@@ -49,7 +49,7 @@
             background="salient"
             stretch
             {tip}
-            testid={testid + '-confirm'}
+            testid={testid === undefined ? undefined : `${testid}-confirm`}
             action={() => {
                 // Collapse back to the unarmed button once the action is
                 // taken. Everywhere this is used on a list item the button

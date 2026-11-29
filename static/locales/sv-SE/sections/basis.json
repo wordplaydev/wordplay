@@ -1540,7 +1540,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition som översätter ett av mina objekt till det nya objektet du vill ha.",
-                            "names": "$~uppsättning"
+                            "names": ["$~översättare", "uppsättning"]
                         }
                     ],
                     "translator": [

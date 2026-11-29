@@ -1862,7 +1862,8 @@
                     "comment": {
                         "label": "$~överlämna",
                         "tip": "$~skicka in en kommentar om denna återkoppling."
-                    }
+                    },
+                    "expand": "$~visa eller dölj detaljerna och kommentarerna för den här feedbacken"
                 },
                 "mode": {
                     "label": "$~återkoppling",

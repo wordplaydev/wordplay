@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Paylaşılan"
                 },
-                "unnamed": "$~İsimsiz karakter"
+                "unnamed": "$~İsimsiz karakter",
+                "empty": "$~Henüz hiç karakter yapmadın. Kendi emojini veya sembolünü çizmek için bir karakter oluştur, sonra onu projelerinden herhangi birinde kullan."
             },
             "character": {
                 "header": "$~Karakter",

@@ -2359,7 +2359,8 @@
                     "comment": {
                         "label": "$~jama karein",
                         "tip": "$~is raay par tabsira jama karein."
-                    }
+                    },
+                    "expand": "$~is feedback ki tafseelaat aur tabsire dikhayein ya chhupayein"
                 },
                 "mode": {
                     "label": "$~raay",

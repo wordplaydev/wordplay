@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Commun"
                 },
-                "unnamed": "$~Personnage sans nom"
+                "unnamed": "$~Personnage sans nom",
+                "empty": "$~Tu n'as pas encore créé de caractères. Crées-en un pour dessiner ton propre émoji ou symbole, puis utilise-le dans n'importe lequel de tes projets."
             },
             "character": {
                 "header": "$~Personnage",

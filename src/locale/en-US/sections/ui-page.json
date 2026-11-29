@@ -614,6 +614,7 @@
                     "shared": "Shared"
                 },
                 "unnamed": "Unnamed character",
+                "empty": "You haven't made any characters yet. Create one to draw your own emoji or symbol, then use it in any of your projects.",
                 "error": {
                     "offline": "We couldn't access your characters stored online.",
                     "noauth": "You must be <logged in@://login> to see your characters and create new ones.",

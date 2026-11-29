@@ -2644,6 +2644,8 @@ type UITexts = {
                 delete: ConfirmText;
                 /** [plain] Like feedback */
                 like: string;
+                /** [plain] Tooltip and ARIA-label for the toggle that shows or hides one feedback entry's details and comments */
+                expand: string;
                 /** Close the feedback */
                 close: ButtonText;
                 /** Submit comment */

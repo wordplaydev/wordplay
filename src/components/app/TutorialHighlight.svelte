@@ -122,7 +122,9 @@
     }
 
     .number {
-        color: #000;
+        /* Always black, not the mode-flipping foreground: the dot is the gold
+           highlight in both modes, and only black text passes AA on it. */
+        color: var(--black-light);
         margin: 0;
         font-size: var(--wordplay-font-size);
         line-height: 1;

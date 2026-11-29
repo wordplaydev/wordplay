@@ -1543,7 +1543,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition yang menerjemahkan salah satu item saya menjadi item baru yang Anda inginkan.",
-                            "names": "$~mengatur"
+                            "names": ["$~penerjemah", "mengatur"]
                         }
                     ],
                     "translator": [

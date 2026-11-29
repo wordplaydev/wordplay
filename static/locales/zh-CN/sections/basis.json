@@ -1540,7 +1540,7 @@
                     "inputs": [
                         {
                             "doc": "可以将我其中一个物品翻译成你想要的新物品的@FunctionDefinition。",
-                            "names": "指令"
+                            "names": ["$~译者", "指令"]
                         }
                     ],
                     "translator": [

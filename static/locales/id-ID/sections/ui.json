@@ -2158,7 +2158,8 @@
                     "comment": {
                         "label": "$~kirim",
                         "tip": "$~Kirimkan komentar Anda mengenai tanggapan ini."
-                    }
+                    },
+                    "expand": "$~tampilkan atau sembunyikan detail dan komentar umpan balik ini"
                 },
                 "mode": {
                     "label": "$~masukan",

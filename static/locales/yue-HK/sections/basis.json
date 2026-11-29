@@ -1715,7 +1715,7 @@
                     "inputs": [
                         {
                             "doc": "$~將我其中一個項目轉成你想要嘅新項目嘅 @FunctionDefinition。",
-                            "names": "$~集合"
+                            "names": ["$~翻譯員", "集合"]
                         }
                     ],
                     "translator": [

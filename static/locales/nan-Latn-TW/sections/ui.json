@@ -2370,7 +2370,8 @@
                     "comment": {
                         "label": "$~sàng-tshut",
                         "tip": "$~sàng-tshut tùi tsit-tsân huán-ìng ê phue-phîng."
-                    }
+                    },
+                    "expand": "$~Khui á-sī khàm-khí-lâi tsit-ê hôe-èng ê sè-tsiat kap phò-lūn"
                 },
                 "mode": {
                     "label": "$~huán-ìng",

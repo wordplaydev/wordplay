@@ -2152,7 +2152,8 @@
                     "comment": {
                         "label": "$~nộp",
                         "tip": "$~Hãy gửi nhận xét về phản hồi này."
-                    }
+                    },
+                    "expand": "$~hiện hoặc ẩn chi tiết và bình luận của phản hồi này"
                 },
                 "mode": {
                     "label": "$~nhận xét",

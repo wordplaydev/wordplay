@@ -1554,7 +1554,7 @@
                     "inputs": [
                         {
                             "doc": "$~私の項目の一つを、あなたが望む新しい項目に変える@FunctionDefinition。",
-                            "names": "$~集合"
+                            "names": ["$~翻訳者", "集合"]
                         }
                     ],
                     "translator": [

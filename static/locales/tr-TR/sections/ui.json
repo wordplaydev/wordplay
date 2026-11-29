@@ -1860,7 +1860,8 @@
                     "comment": {
                         "label": "$~göndermek",
                         "tip": "$~bu geri bildirime yorum gönder."
-                    }
+                    },
+                    "expand": "$~bu geri bildirimin ayrıntılarını ve yorumlarını göster veya gizle"
                 },
                 "mode": {
                     "label": "$~geri bildirim",

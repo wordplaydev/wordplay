@@ -1542,7 +1542,7 @@
                     "inputs": [
                         {
                             "doc": "$~Đây là chú thích @FunctionDefinition dùng để chuyển đổi một trong các mục của tôi thành mục mới mà bạn muốn.",
-                            "names": "$~bộ"
+                            "names": ["$~ngườiDịch", "bộ"]
                         }
                     ],
                     "translator": [

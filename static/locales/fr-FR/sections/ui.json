@@ -1844,7 +1844,8 @@
                     "comment": {
                         "label": "$~soumettre",
                         "tip": "$~envoyer un commentaire sur ces retours."
-                    }
+                    },
+                    "expand": "$~montrer ou cacher les détails et les commentaires de ce retour"
                 },
                 "mode": {
                     "label": "$~commentaires",

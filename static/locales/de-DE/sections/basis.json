@@ -1548,7 +1548,7 @@
                     "inputs": [
                         {
                             "doc": "$~Die @FunctionDefinition, die eines meiner Elemente in das gewünschte neue @element übersetzt.",
-                            "names": "$~Satz"
+                            "names": ["$~Übersetzer", "Satz"]
                         }
                     ],
                     "translator": [

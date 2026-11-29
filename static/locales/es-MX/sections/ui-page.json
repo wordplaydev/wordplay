@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Compartido"
                 },
-                "unnamed": "$~Carácter sin nombre"
+                "unnamed": "$~Carácter sin nombre",
+                "empty": "$~Todavía no has creado ningún carácter. Crea uno para dibujar tu propio emoji o símbolo, y luego úsalo en cualquiera de tus proyectos."
             },
             "character": {
                 "header": "$~Carácter",
