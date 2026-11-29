@@ -1,4 +1,11 @@
 import { Chalk } from 'chalk';
+import type { CheckId } from '#util/verify-locales/checks.ts';
+import {
+    eventLine,
+    eventsRequested,
+    type FindingEvent,
+    type L10nEvent,
+} from '#util/verify-locales/events.ts';
 
 /** The kinds of line the locale tooling emits. One table below decides each
  *  kind's symbol and color, so every script in the family reads the same. */
@@ -69,6 +76,9 @@ export type LogOptions = {
     /** How the process ends on a fatal or fail-fast. Injected so tests can
      *  assert the exit code without killing the test runner. */
     exit?: (code: number) => never;
+    /** Where structured events go. Defaults to `[l10n-event]` lines on the
+     *  sink when a parent process asked for them, and nowhere otherwise. */
+    events?: ((event: L10nEvent) => void) | false;
 };
 
 /** The state one run shares across every logger in it, so an error reported at
@@ -79,7 +89,12 @@ class Run {
     readonly symbols: Symbols;
     readonly paint: Record<LogKind, (text: string) => string>;
     readonly exit: (code: number) => never;
+    readonly events: ((event: L10nEvent) => void) | undefined;
     badCount = 0;
+    /** Every tagged or untagged problem reported, for the end-of-run summary. */
+    readonly findings: FindingEvent[] = [];
+    /** The locale being worked on, which every finding and event carries. */
+    locale: string | undefined = undefined;
 
     constructor(failOnBad: boolean, options: LogOptions) {
         // A local Chalk instance rather than mutating the global `chalk.level`,
@@ -111,6 +126,14 @@ class Run {
             bad: (text) => chalk.red.bold(text),
         };
         this.exit = options.exit ?? ((code) => process.exit(code));
+        const sink = this.sink;
+        this.events =
+            options.events === false
+                ? undefined
+                : (options.events ??
+                  (eventsRequested()
+                      ? (event) => sink(eventLine(event))
+                      : undefined));
     }
 }
 
@@ -130,6 +153,11 @@ export default class Log {
     private readonly parent: Log | undefined;
     /** This logger's unprinted `scope()` header, if it has one. */
     private header: { message: string; printed: boolean } | undefined;
+    /** The check this logger reports for, inherited by everything below it. */
+    private readonly checkId: CheckId | undefined;
+    /** Whether this logger elaborates a line above it, so what it reports is
+     *  part of that finding rather than one of its own. */
+    private readonly detail: boolean;
 
     /** Everything after `options` is how `deeper()`/`scope()` make a child;
      *  callers pass neither. */
@@ -140,10 +168,14 @@ export default class Log {
         depth = 0,
         parent?: Log,
         header?: string,
+        checkId?: CheckId,
+        detail = false,
     ) {
         this.run = run ?? new Run(failOnBad, options);
+        this.detail = detail;
         this.depth = depth;
         this.parent = parent;
+        this.checkId = checkId;
         this.header =
             header === undefined
                 ? undefined
@@ -156,9 +188,85 @@ export default class Log {
         return this.run.badCount;
     }
 
+    /** Every problem reported in this run so far, tagged with its check. */
+    get findings(): readonly FindingEvent[] {
+        return this.run.findings;
+    }
+
     /** A logger one level deeper, sharing this run's error count and sink. */
     private deeper(): Log {
-        return new Log(this.run.failOnBad, {}, this.run, this.depth + 1, this);
+        return new Log(
+            this.run.failOnBad,
+            {},
+            this.run,
+            this.depth + 1,
+            this,
+            undefined,
+            this.checkId,
+            true,
+        );
+    }
+
+    /** The same logger, reporting for a check: every problem logged through it,
+     *  or anything opened from it, is grouped under that check in the summary. */
+    check(id: CheckId): Log {
+        return new Log(
+            this.run.failOnBad,
+            {},
+            this.run,
+            this.depth,
+            this,
+            undefined,
+            id,
+            this.detail,
+        );
+    }
+
+    /** Say which locale the work that follows belongs to. */
+    setLocale(locale: string | undefined): void {
+        this.run.locale = locale;
+        if (locale !== undefined) this.event({ type: 'locale', locale });
+    }
+
+    /** Send a structured event, if anyone asked for them. Prints nothing. */
+    event(event: L10nEvent): void {
+        // Stamped with the current locale, so an event from code that doesn't
+        // know which locale it is serving (the translator) still lands on its row.
+        const locale = this.run.locale;
+        this.run.events?.(
+            event.type !== 'locale' &&
+                event.locale === undefined &&
+                locale !== undefined
+                ? { ...event, locale }
+                : event,
+        );
+    }
+
+    /** A unit of work began: an event for a live board, nothing on screen. */
+    phase(phase: string, total?: number): void {
+        this.event(
+            total === undefined
+                ? { type: 'phase', locale: this.run.locale, phase }
+                : { type: 'phase', locale: this.run.locale, phase, total },
+        );
+    }
+
+    /** Progress within the current phase, for a live board. */
+    progress(done: number, total: number): void {
+        this.event({ type: 'progress', locale: this.run.locale, done, total });
+    }
+
+    private record(severity: 'bad' | 'warning', message: string): void {
+        if (this.detail) return;
+        const finding: FindingEvent = {
+            type: 'finding',
+            check: this.checkId ?? 'other',
+            severity,
+            message: message.split('\n')[0] ?? message,
+        };
+        if (this.run.locale !== undefined) finding.locale = this.run.locale;
+        this.run.findings.push(finding);
+        this.event(finding);
     }
 
     /** Print this logger's header, and its ancestors', if they haven't been.
@@ -203,6 +311,7 @@ export default class Log {
             this.depth + 1,
             this,
             message,
+            this.checkId,
         );
     }
 
@@ -225,19 +334,28 @@ export default class Log {
     }
 
     warning(message: string): Log {
+        this.record('warning', message);
         return this.emit('warning', message);
     }
 
     bad(message: string): Log {
         this.run.badCount++;
+        this.record('bad', message);
         const child = this.emit('bad', message);
         if (this.run.failOnBad) this.run.exit(1);
         return child;
     }
 
+    /** Print a line in a kind's style without reporting anything: no error is
+     *  counted and no finding recorded. For a summary *of* the findings. */
+    print(kind: LogKind, message: string, depth = 0): void {
+        this.write(kind, message, this.depth + depth);
+    }
+
     /** Report a fatal problem and end the run. Counted like any other error. */
     exit(message: string): never {
         this.run.badCount++;
+        this.record('bad', message);
         this.emit('bad', message);
         return this.run.exit(1);
     }

@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## 0.43.1 - 2026-11-28
 
+### Added
+
+- 🛠️ We added `npm run l10n`, a guided way for translators to see what each language still needs, fix it, and translate it.
+
 ### Changed
 
 - ⌨️ On a touch screen, the keys shown under a stage now say what each one does, using the names of the functions in your code.

@@ -34,9 +34,9 @@ beforeEach(() => {
     write('static/examples/Adventure.wp', 'master\n');
     write('static/examples/es-MX/Adventure.wp', 'localized\n');
     write('static/examples/fr-FR/Adventure.wp', 'localized\n');
-    write('static/locales/es-MX/es-MX.json', '{}\n');
-    write('static/locales/fr-FR/fr-FR.json', '{}\n');
-    write('src/locale/en-US.json', '{}\n');
+    write('static/locales/es-MX/sections/basis.json', '{}\n');
+    write('static/locales/fr-FR/sections/basis.json', '{}\n');
+    write('src/locale/en-US/sections/basis.json', '{}\n');
     git('add', '-A');
     git('commit', '-q', '-m', 'base');
     process.env.WORDPLAY_LOCALES_BASE = git('rev-parse', 'HEAD').trim();
@@ -61,8 +61,11 @@ describe('a change that can alter a retarget marks the locale changed', () => {
     test.each([
         ['a master example', 'static/examples/Adventure.wp'],
         ["the locale's own example", 'static/examples/es-MX/Adventure.wp'],
-        ["the locale's names", 'static/locales/es-MX/es-MX.json'],
-        ['the en-US names it resolves against', 'src/locale/en-US.json'],
+        ["the locale's names", 'static/locales/es-MX/sections/basis.json'],
+        [
+            'the en-US names it resolves against',
+            'src/locale/en-US/sections/basis.json',
+        ],
     ])('%s', (_name, file) => {
         write(file, 'changed\n');
         git('add', '-A');
@@ -74,7 +77,7 @@ describe('a change that can alter a retarget marks the locale changed', () => {
 
 test('another locale is unaffected by a change to this one', () => {
     write('static/examples/es-MX/Adventure.wp', 'changed\n');
-    write('static/locales/es-MX/es-MX.json', '{"changed":true}\n');
+    write('static/locales/es-MX/sections/basis.json', '{"changed":true}\n');
     git('add', '-A');
     git('commit', '-q', '-m', 'change');
     resetExampleFreshness();

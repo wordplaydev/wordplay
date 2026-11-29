@@ -22,7 +22,10 @@ import { getDriftBase } from './drift';
 // literally rather than built with `path.join` (which would use backslashes on
 // Windows and match nothing). They are compared against git output, never opened.
 const ExamplesPrefix = 'static/examples/';
-const DefaultLocaleFile = 'src/locale/en-US.json';
+// A locale is authored as section files; the assembled `<code>.json` is a
+// gitignored artifact git never reports, so matching it skipped every en-US edit.
+const DefaultLocaleSections = 'src/locale/en-US/sections/';
+const sectionsOf = (locale: string) => `static/locales/${locale}/sections/`;
 
 /**
  * Paths changed since the base, or undefined when git couldn't say. Includes
@@ -105,8 +108,8 @@ export function localeExamplesMayHaveChanged(
         }
         // The names this locale declares, or the en-US names they resolve against.
         if (
-            file === DefaultLocaleFile ||
-            file === `static/locales/${locale}/${locale}.json`
+            file.startsWith(DefaultLocaleSections) ||
+            file.startsWith(sectionsOf(locale))
         )
             return true;
     }
@@ -157,7 +160,7 @@ export function localeTextMayHaveChanged(
     if (paths === undefined) return true;
     for (const file of paths)
         if (
-            file === DefaultLocaleFile ||
+            file.startsWith(DefaultLocaleSections) ||
             file.startsWith(`static/locales/${locale}/`) ||
             file.startsWith('static/locales/en-US/')
         )

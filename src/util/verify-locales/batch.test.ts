@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest';
 import {
     boardLines,
+    progressBar,
     formatBlock,
     makeLineCollector,
     parseBatchArgs,
@@ -232,6 +233,37 @@ describe('boardLines', () => {
         );
         expect(lines[0]).toBe('ja-JP        a');
         expect(lines[1]).toBe('ta-IN-LK-SG  b');
+    });
+
+    test('a locale reporting progress shows a bar, its phase and spend', () => {
+        const lines = boardLines(
+            [
+                {
+                    locale: 'ja-JP',
+                    latest: 'ignored once there is a phase',
+                    phase: '1200 remaining strings',
+                    done: 300,
+                    total: 1200,
+                    dollars: 0.42,
+                },
+            ],
+            0,
+            0,
+            0,
+            120,
+            1.5,
+        );
+        expect(lines[0]).toBe(
+            'ja-JP  ███░░░░░░░░░ 300/1200  1200 remaining strings  $0.42',
+        );
+        expect(lines.at(-1)).toBe(
+            '0 done · 1 running · 0 queued · 0s · ≈$1.50 so far',
+        );
+    });
+
+    test('the bar is ASCII where the symbols are', () => {
+        expect(progressBar(1, 2, 4, false)).toBe('[##..]');
+        expect(progressBar(5, 0, 4, true)).toBe('░░░░');
     });
 
     test('truncates a line wider than the terminal', () => {
