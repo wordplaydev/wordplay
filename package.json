@@ -62,6 +62,7 @@
         "locales-prune": "npx tsx src/util/verify-locales/prune.ts",
         "locales-drift": "npx tsx src/util/verify-locales/driftCLI.ts",
         "l10n": "npx tsx src/util/verify-locales/cli/main.ts",
+        "l10n-doc": "npx tsx src/util/verify-locales/cli/writeDoc.ts",
         "datetimes": "npx tsx src/util/verify-locales/generateDateTimes.ts",
         "regions": "npx tsx src/util/verify-locales/generateRegionNames.ts",
         "exemplars": "npx tsx src/util/verify-locales/generateExemplars.ts",

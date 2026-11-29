@@ -1,4 +1,5 @@
 import type { ArtifactCheck } from '#util/verify-locales/cli/artifacts.ts';
+import { hookLines, planHook } from '#util/verify-locales/cli/hook.ts';
 import {
     toTranslate,
     totalCounts,
@@ -73,6 +74,14 @@ export function statusLines(status: Status): string[] {
     for (const row of rows) lines.push(format(row));
     if (touched.length > 0) lines.push('* changed on this branch');
     lines.push('');
+
+    const hook = planHook(status.branch.staged);
+    if (hook.corpus.length > 0 || hook.english.length > 0)
+        lines.push(
+            'Pre-commit:',
+            ...hookLines(hook).map((line) => `  ${line}`),
+            '',
+        );
 
     lines.push(...nextSteps(status));
     return lines;

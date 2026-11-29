@@ -30,6 +30,8 @@ export type HookPlan = {
     english: string[];
     /** Whether the sweep was turned off with WORDPLAY_SKIP_SWEEP. */
     skipped: boolean;
+    /** Whether en-US or code the sweeps run is staged, which reaches every locale. */
+    code: boolean;
 };
 
 export function planHook(
@@ -48,6 +50,7 @@ export function planHook(
         updates: corpus.includes('CHANGELOG.md'),
         english: staged.filter((file) => EnglishPattern.test(file)),
         skipped: (env.WORDPLAY_SKIP_SWEEP ?? '') !== '',
+        code: corpus.some((file) => file.startsWith('src/')),
     };
 }
 
@@ -88,7 +91,7 @@ export function hookLines(plan: HookPlan): string[] {
         );
     else {
         lines.push(
-            `Localization files are staged (${describeFiles(plan.corpus)}), so the hook checks that what they feed is still in step: the generated locale files (names.json, how-to bundles, manifests, choose prompts) and the localized examples${plan.locales.length > 0 ? `, for ${plan.locales.join(', ')}` : ''}. This takes from a few seconds to about a minute, and blocks the commit if something is out of step.`,
+            `Localization files are staged (${describeFiles(plan.corpus)}), so the hook checks that what they feed is still in step: the generated locale files (names.json, how-to bundles, manifests, choose prompts) and the localized examples${plan.locales.length > 0 ? `, for ${plan.locales.join(', ')}` : ''}. ${plan.code ? 'en-US text or the code the checks run is staged, so every locale is rechecked, which takes several minutes.' : 'Only the locales whose files are staged are rechecked, which takes from a few seconds to a minute.'} It blocks the commit if something is out of step.`,
         );
         if (plan.updates)
             lines.push(
@@ -152,7 +155,7 @@ export async function precommit(): Promise<number> {
         }
         const sweep = await run(
             'npx',
-            ['vitest', 'run', '--project=sweep', '--reporter=dot'],
+            ['vitest', 'run', '--project=sweep'],
             { WORDPLAY_SWEEP_CHANGED: '1' },
             false,
         );

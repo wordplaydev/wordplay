@@ -57,7 +57,7 @@ export const Commands: CommandSpec[] = [
             'Show what this branch changed and what each locale still needs',
         usage: '[locales…] [--artifacts] [--json]',
         description: [
-            "Counts each locale's unwritten ($?), revised ($!) and machine-translated ($~) strings, lists the en-US strings this branch reworded, says which generated files are stale, and says what the pre-commit hook would do with what is staged. It reads files and git only, so it is free and fast.",
+            "Counts each locale's unwritten ($?), revised ($!) and machine-translated ($~) strings, lists the en-US strings this branch reworded, says when a locale's assembled file is behind its sections, and says what the pre-commit hook will do with what is staged. It reads files and git only, so it is free and takes a few seconds. With --artifacts it also checks the generated locale files, which takes longer.",
         ],
         flags: [
             {
