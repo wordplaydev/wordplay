@@ -1087,6 +1087,18 @@
         "e148a40c1fbbb": "$~Lärare kan nu skapa ett konto åt en elev som går med i en klass sent, direkt från klasssidan.",
         "e361f5cf3dffa": "$~I blockläget lägger \\+\\ efter en lista nu till en tom plats som du kan skriva i, dess meny föreslår mer av det som listan redan innehåller, och varje tal visar en enhetsmeny i stället för två. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Att gå med med användarnamn och lösenord säger inte längre att det misslyckades när det i själva verket skapade ditt konto, och om du försöker igen loggas du nu in.",
-        "ecc16fa29a890": "$~Kodpaletten i blockläget stängs inte längre när du missar ett block, visar inte längre block som ser likadana ut, och ger små block en ruta som är lättare att ta tag i. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Kodpaletten i blockläget stängs inte längre när du missar ett block, visar inte längre block som ser likadana ut, och ger små block en ruta som är lättare att ta tag i. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~En \\Scen\\ som väntar på ett klick stannar nu vid varje klick, i stället för att låta ett klick gå förbi två av dem.",
+        "ed2055f0190f9": "$~I <guiden@https://wordplay.dev/guide> visar koden nu namn som \\Scen\\ i stället för deras emoji, typer har inte längre en överflödig \\>\\ efter sig, och när du går tillbaka till början av ett exempel blir det inte längre väldigt högt.",
+        "ee7031f24974c": "$~Vi har lagt till \\npm\nrun\nl10n\\, ett guidat sätt för översättare att se vad varje språk fortfarande behöver, rätta det och översätta det.",
+        "ea0aceb09dd0b": "$~På en pekskärm visar tangenterna under en scen nu vad var och en gör, med namnen på funktionerna i din kod.",
+        "e03a30db77618": "$~Kryssrutor är större och lättare att trycka på, och varje kryssruta ligger nu i linje med mitten av sin etikett.",
+        "e5fbfb5119d18": "$~Sidan <Tecken@https://wordplay.dev/characters> berättar nu när du inte har gjort några tecken ännu.",
+        "ea64ad5f2e391": "$~Funktionen du ger till en mängds \\translate\\ heter nu \\translator\\, precis som för listor och kartor, och det gamla namnet fungerar fortfarande.",
+        "ed24efa1d9710": "$~I återkopplingslistan öppnar och stänger en pilknapp nu varje post, och skärmläsare säger om den är öppen.",
+        "ed7e67ff091f3": "$~Vi har rättat exemplet Byggblock på surfplattor: det du bär på stannar kvar på skärmen, instruktionerna ligger ovanför tangenterna, och ett oavsiktligt tryck hoppar inte längre över dem.",
+        "efff036dd9dcb": "$~Vi har tagit bort överblivna snedstreck, som de i \\/Enter/\\, från orden på scenen i vissa översatta exempel. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~I lokaliseringsläget rullar banderollen högst upp på sidan nu i stället för att växa, så att projektet under den går att använda på låga skärmar.",
+        "e6781e69e236f": "$~Vi har rättat text som krockar med sin form och då betedde sig som en ruta efter ett avbrutet anslutning: scenen väntar nu på sina bokstäver och försöker hämta dem igen."
     }
 }

@@ -1087,6 +1087,18 @@
         "e148a40c1fbbb": "$~Guru sekarang bisa membuat akun untuk murid yang bergabung ke kelas terlambat, langsung dari halaman kelas.",
         "e361f5cf3dffa": "$~Di mode blok, \\+\\ setelah daftar sekarang menambahkan tempat kosong yang bisa kamu isi, menunya menyarankan lebih banyak hal seperti isi daftar tersebut, dan setiap angka menampilkan satu menu satuan, bukan dua. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Bergabung dengan nama pengguna dan kata sandi tidak lagi menampilkan pesan gagal padahal akunmu sebenarnya sudah dibuat, dan mencoba lagi sekarang akan memasukkanmu ke akun.",
-        "ecc16fa29a890": "$~Palet kode di mode blok tidak lagi tertutup saat kamu meleset dari sebuah blok, tidak lagi menampilkan blok yang tampak sama, dan memberi blok kecil kotak yang lebih mudah dipegang. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Palet kode di mode blok tidak lagi tertutup saat kamu meleset dari sebuah blok, tidak lagi menampilkan blok yang tampak sama, dan memberi blok kecil kotak yang lebih mudah dipegang. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "ed2055f0190f9": "$~Di <Panduan@https://wordplay.dev/guide>, kode sekarang menampilkan nama seperti \\Adegan\\, bukan emoji-nya. Jenis tidak lagi memiliki \\>\\ yang tersasar di belakangnya. Kembali ke awal sebuah contoh juga tidak lagi membuatnya menjadi sangat tinggi.",
+        "e4f96aeb7dbf0": "$~\\Adegan\\ yang menunggu klik sekarang berhenti di setiap klik, tidak lagi membiarkan satu klik melewati dua di antaranya.",
+        "ee7031f24974c": "$~Kami menambahkan \\npm\nrun\nl10n\\, cara terpandu bagi para penerjemah untuk melihat apa yang masih dibutuhkan setiap bahasa, memperbaikinya, dan menerjemahkannya.",
+        "ea0aceb09dd0b": "$~Di layar sentuh, tombol yang tampil di bawah panggung sekarang menjelaskan fungsi masing-masing, memakai nama fungsi di kode kamu.",
+        "e03a30db77618": "$~Kotak centang sekarang lebih besar dan lebih mudah diketuk, dan setiap kotak sejajar dengan bagian tengah labelnya.",
+        "e5fbfb5119d18": "$~Halaman <Karakter@https://wordplay.dev/characters> sekarang memberi tahu kamu kalau kamu belum membuat karakter apa pun.",
+        "ea64ad5f2e391": "$~Fungsi yang kamu berikan ke \\translate\\ milik sebuah himpunan sekarang bernama \\translator\\, seperti pada daftar dan peta, dan nama lamanya masih berfungsi.",
+        "ed24efa1d9710": "$~Di daftar umpan balik, sebuah tombol panah sekarang membuka dan menutup setiap entri, dan pembaca layar menyebutkan apakah entri itu terbuka.",
+        "ed7e67ff091f3": "$~Kami memperbaiki contoh Building Blocks di tablet: benda yang kamu bawa tetap terlihat di layar, petunjuk berada di atas tombol, dan ketukan yang tidak sengaja tidak lagi melewatkannya.",
+        "efff036dd9dcb": "$~Kami menghapus garis miring yang tersasar, seperti pada \\/Enter/\\, dari kata-kata di panggung pada beberapa contoh terjemahan. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~Dalam mode lokalisasi, spanduk di bagian atas halaman sekarang bisa digulir, tidak lagi membesar, sehingga proyek di bawahnya tetap bisa dipakai di layar yang pendek.",
+        "e6781e69e236f": "$~Kami memperbaiki teks yang bertabrakan menurut bentuknya yang bertingkah seperti kotak setelah koneksi terputus: panggung sekarang menunggu huruf-hurufnya dan mencoba mengunduh lagi."
     }
 }

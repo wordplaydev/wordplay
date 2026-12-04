@@ -1087,6 +1087,18 @@
         "e148a40c1fbbb": "$~Maaari nang gumawa ang mga guro ng account para sa estudyanteng huling sumali sa klase, direkta mula sa pahina ng klase.",
         "e361f5cf3dffa": "$~Sa blocks mode, ang \\+\\ pagkatapos ng isang listahan ay nagdaragdag na ngayon ng walang lamang puwang na maaari mong tipahan, ang menu nito ay nagmumungkahi ng higit pa sa laman na ng listahan, at ang bawat numero ay nagpapakita ng isang menu ng yunit sa halip na dalawa. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Ang pagsali gamit ang username at password ay hindi na nagsasabing nabigo ito kahit nagawa na pala nito ang iyong account, at ang pagsubok muli ay magpapapasok na sa iyo.",
-        "ecc16fa29a890": "$~Ang palette ng kodigo sa blocks mode ay hindi na nagsasara kapag nakaligtaan mo ang isang block, hindi na nagpapakita ng mga block na magkamukha, at binibigyan ang maliliit na block ng kahong mas madaling hawakan. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Ang palette ng kodigo sa blocks mode ay hindi na nagsasara kapag nakaligtaan mo ang isang block, hindi na nagpapakita ng mga block na magkamukha, at binibigyan ang maliliit na block ng kahong mas madaling hawakan. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Ang \\Eksena\\ na naghihintay ng click ay humihinto na ngayon sa bawat click, sa halip na hayaang makalusot ang dalawang click sa isang click.",
+        "ed2055f0190f9": "$~Sa <Gabay@https://wordplay.dev/guide>, ang kodigo ay nagpapakita na ngayon ng mga pangalan tulad ng \\Eksena\\ sa halip na ang kanilang emoji, ang mga uri ay wala nang naliligaw na \\>\\ sa likod nila, at ang pag-atras sa simula ng isang halimbawa ay hindi na ito nagiging napakataas.",
+        "ee7031f24974c": "$~Nagdagdag kami ng \\npm\nrun\nl10n\\, isang may gabay na paraan para makita ng mga tagasalin kung ano pa ang kailangan ng bawat wika, ayusin ito, at isalin ito.",
+        "ea0aceb09dd0b": "$~Sa touch screen, ang mga susi na nakikita sa ilalim ng entablado ay nagsasabi na ngayon kung ano ang ginagawa ng bawat isa, gamit ang mga pangalan ng mga function sa iyong kodigo.",
+        "e03a30db77618": "$~Mas malaki na at mas madaling pindutin ang mga checkbox, at bawat isa ay nakahanay na ngayon sa gitna ng label nito.",
+        "e5fbfb5119d18": "$~Sinasabi na ngayon ng pahinang <Mga Karakter@https://wordplay.dev/characters> kapag wala ka pang nagagawang karakter.",
+        "ea64ad5f2e391": "$~Ang function na ibinibigay mo sa \\translate\\ ng isang set ay tinatawag na ngayong \\translator\\, tulad ng sa mga list at map, at gumagana pa rin ang dati nitong pangalan.",
+        "ed24efa1d9710": "$~Sa listahan ng feedback, isang arrow na button na ang nagbubukas at nagsasara sa bawat entry, at sinasabi ng mga screen reader kung bukas ito.",
+        "ed7e67ff091f3": "$~Inayos namin ang halimbawang Building Blocks sa mga tablet: nananatili sa screen ang bitbit mo, nasa itaas ng mga susi ang mga tagubilin, at hindi na nalalaktawan ang mga ito dahil sa aksidenteng pindot.",
+        "efff036dd9dcb": "$~Inalis namin ang mga sobrang slash, tulad ng mga nasa \\/Enter/\\, sa mga salita sa entablado sa ilang isinaling halimbawa. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~Sa localization mode, ang banner sa itaas ng pahina ay nag-i-scroll na sa halip na lumaki, kaya magagamit pa rin ang proyekto sa ibaba nito sa maliliit na screen.",
+        "e6781e69e236f": "$~Inayos namin ang teksto na nagbabanggaan ayon sa hugis nito na kumikilos na parang kahon matapos maputol ang koneksyon: naghihintay na ngayon ang entablado sa mga letra nito at sinusubukan ulit ang pag-download."
     }
 }
