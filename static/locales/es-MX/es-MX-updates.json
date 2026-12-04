@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Arreglamos el ejemplo de Bloques de construcción en tabletas: lo que llevas cargando se queda en pantalla, las instrucciones quedan arriba de las teclas y un toque accidental ya no las salta.",
         "efff036dd9dcb": "$~Quitamos las diagonales sobrantes, como las de \\/Enter/\\, de las palabras del escenario en algunos ejemplos traducidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~En el modo de localización, el letrero en la parte de arriba de la página ahora se desplaza en lugar de crecer, para que el proyecto de abajo siga siendo usable en pantallas pequeñas.",
-        "e6781e69e236f": "$~Arreglamos el texto que choca por su forma y se comportaba como una caja después de perder la conexión: ahora el escenario espera sus letras y vuelve a intentar la descarga."
+        "e6781e69e236f": "$~Arreglamos el texto que choca por su forma y se comportaba como una caja después de perder la conexión: ahora el escenario espera sus letras y vuelve a intentar la descarga.",
+        "e94c4a883e4ff": "$~Mientras se reproduce un proyecto, un clic en el escenario ahora atraviesa la salida que no se puede elegir, como una frase que sigue al puntero, y ya no selecciona sus palabras."
     }
 }

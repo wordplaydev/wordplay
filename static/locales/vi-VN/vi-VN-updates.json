@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Chúng tôi đã sửa ví dụ Khối xây dựng trên máy tính bảng: thứ bạn đang mang vẫn hiện trên màn hình, phần hướng dẫn nằm phía trên các phím, và một lần chạm nhầm không còn bỏ qua chúng nữa.",
         "efff036dd9dcb": "$~Chúng tôi đã xóa các dấu gạch chéo thừa, như những dấu trong \\/Enter/\\, khỏi các từ trên sân khấu trong một số ví dụ đã dịch. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Trong chế độ bản địa hóa, biểu ngữ ở đầu trang giờ cuộn thay vì to ra, nên dự án bên dưới vẫn dùng được trên màn hình thấp.",
-        "e6781e69e236f": "$~Chúng tôi đã sửa lỗi chữ va chạm theo hình dạng bị xử lý như một cái hộp sau khi mất kết nối: sân khấu giờ chờ các chữ cái của nó và thử tải lại."
+        "e6781e69e236f": "$~Chúng tôi đã sửa lỗi chữ va chạm theo hình dạng bị xử lý như một cái hộp sau khi mất kết nối: sân khấu giờ chờ các chữ cái của nó và thử tải lại.",
+        "e94c4a883e4ff": "$~Khi một dự án đang chạy, nhấp chuột vào sân khấu giờ sẽ xuyên qua phần đầu ra không thể chọn, như một cụm từ đi theo con trỏ, và không còn chọn các từ của nó nữa."
     }
 }

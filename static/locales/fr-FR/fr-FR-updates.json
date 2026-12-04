@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Nous avons corrigé l'exemple Building Blocks sur les tablettes : ce que tu portes reste à l'écran, les instructions sont placées au-dessus des touches, et un toucher par erreur ne les saute plus.",
         "efff036dd9dcb": "$~Nous avons retiré les barres obliques en trop, comme celles de \\/Enter/\\, dans les mots affichés sur la scène de certains exemples traduits. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~En mode localisation, la bannière en haut de la page défile maintenant au lieu de grandir, pour que le projet en dessous reste utilisable sur les écrans courts.",
-        "e6781e69e236f": "$~Nous avons corrigé le texte qui entre en collision selon sa forme et qui se comportait comme une boîte après une connexion coupée : la scène attend maintenant ses lettres et essaie de les télécharger de nouveau."
+        "e6781e69e236f": "$~Nous avons corrigé le texte qui entre en collision selon sa forme et qui se comportait comme une boîte après une connexion coupée : la scène attend maintenant ses lettres et essaie de les télécharger de nouveau.",
+        "e94c4a883e4ff": "$~Pendant qu'un projet joue, un clic sur la scène traverse maintenant les sorties qui ne peuvent pas être choisies, comme une phrase qui suit le pointeur, et ne sélectionne plus ses mots."
     }
 }

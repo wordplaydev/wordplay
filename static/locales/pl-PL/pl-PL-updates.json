@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Naprawiliśmy przykład z klockami na tabletach: to, co niesiesz, zostaje na ekranie, instrukcje są nad klawiszami, a przypadkowe dotknięcie ich już nie pomija.",
         "efff036dd9dcb": "$~Usunęliśmy zbędne ukośniki, takie jak te w \\/Enter/\\, ze słów na scenie w niektórych przetłumaczonych przykładach. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~W trybie lokalizacji baner na górze strony przewija się teraz zamiast się powiększać. Dzięki temu projekt pod nim można używać na niskich ekranach.",
-        "e6781e69e236f": "$~Naprawiliśmy tekst, który zderza się kształtem i po utracie połączenia zachowywał się jak pudełko. Scena czeka teraz na swoje litery i ponawia pobieranie."
+        "e6781e69e236f": "$~Naprawiliśmy tekst, który zderza się kształtem i po utracie połączenia zachowywał się jak pudełko. Scena czeka teraz na swoje litery i ponawia pobieranie.",
+        "e94c4a883e4ff": "$~Gdy projekt jest odtwarzany, kliknięcie na scenie przechodzi teraz przez wynik, którego nie można wybrać, na przykład frazę podążającą za wskaźnikiem, i nie zaznacza już jej słów."
     }
 }

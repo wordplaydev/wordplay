@@ -10,6 +10,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 - 🎬 A `Scene` that waits for a click now stops at each click, instead of letting one click pass two of them.
 - 📖 In the [Guide](https://wordplay.dev/guide), code now shows names like `Scene` instead of their emoji, types no longer have a stray `>` after them, and stepping back to the start of an example no longer makes it very tall.
+- 🖱️ While a project plays, a click on the stage now passes through output that can't be chosen, like a phrase that follows the pointer, and no longer selects its words.
 
 ## 0.43.1 - 2026-11-28
 

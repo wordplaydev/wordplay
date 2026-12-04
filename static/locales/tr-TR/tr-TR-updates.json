@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Tabletlerdeki Yapı Taşları örneğini düzelttik. Taşıdığınız şey ekranda kalıyor, yönergeler tuşların üstünde duruyor ve yanlışlıkla dokunmak artık onları atlamıyor.",
         "efff036dd9dcb": "$~Bazı çevrilmiş örneklerde sahnedeki sözcüklerde kalan fazladan eğik çizgileri kaldırdık. Örneğin \\/Enter/\\ içindekiler gibi. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Yerelleştirme modunda, sayfanın üstündeki başlık artık büyümek yerine kayıyor. Böylece altındaki proje kısa ekranlarda da kullanılabilir kalıyor.",
-        "e6781e69e236f": "$~Şekline göre çarpışan metnin, bağlantı kopunca bir kutu gibi davranması sorununu düzelttik. Sahne artık harflerinin gelmesini bekliyor ve indirmeyi yeniden deniyor."
+        "e6781e69e236f": "$~Şekline göre çarpışan metnin, bağlantı kopunca bir kutu gibi davranması sorununu düzelttik. Sahne artık harflerinin gelmesini bekliyor ve indirmeyi yeniden deniyor.",
+        "e94c4a883e4ff": "$~Bir proje oynatılırken sahneye tıklamak artık seçilemeyen çıktıların içinden geçiyor. Örneğin işaretçiyi izleyen bir ifade bunlardan biri. Bu tıklama artık o ifadenin sözcüklerini seçmiyor."
     }
 }

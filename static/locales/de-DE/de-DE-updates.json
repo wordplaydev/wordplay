@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Wir haben das Beispiel „Bausteine“ auf Tablets repariert: Was du trägst, bleibt auf dem Bildschirm, die Anleitung steht über den Tasten, und ein versehentliches Tippen überspringt sie nicht mehr.",
         "efff036dd9dcb": "$~Wir haben überflüssige Schrägstriche, wie die in \\/Enter/\\, aus den Wörtern auf der Bühne in einigen übersetzten Beispielen entfernt. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Im Lokalisierungsmodus scrollt das Banner oben auf der Seite jetzt, statt immer größer zu werden. So bleibt das Projekt darunter auch auf kleinen Bildschirmen nutzbar.",
-        "e6781e69e236f": "$~Wir haben Text repariert, der durch seine Form kollidiert und sich nach einer unterbrochenen Verbindung wie ein Kasten verhielt: Die Bühne wartet jetzt auf ihre Buchstaben und versucht den Download noch einmal."
+        "e6781e69e236f": "$~Wir haben Text repariert, der durch seine Form kollidiert und sich nach einer unterbrochenen Verbindung wie ein Kasten verhielt: Die Bühne wartet jetzt auf ihre Buchstaben und versucht den Download noch einmal.",
+        "e94c4a883e4ff": "$~Während ein Projekt abgespielt wird, geht ein Klick auf die Bühne jetzt durch Ausgabe hindurch, die sich nicht auswählen lässt, zum Beispiel durch eine Phrase, die dem Mauszeiger folgt. Er wählt ihre Wörter nicht mehr aus."
     }
 }
