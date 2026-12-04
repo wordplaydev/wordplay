@@ -691,6 +691,10 @@
     /** A map from key string IDs to whether they are up or down */
     const keysDown: Map<string, boolean> = new Map();
 
+    /** Whether this stage told Button it is down, so exactly one release follows
+     *  however the press ends: on the stage, off it, cancelled, or by losing focus. */
+    let buttonDown = false;
+
     /** Event cache for touch panning and zooming */
     let pointersByIndex = $state<PointerEvent[]>([]);
     /** Whether the in-progress gesture is panning the camera, so it must not also feed
@@ -1879,9 +1883,11 @@
             // tap (which may send no pointer move) still carries its position.
             reactPointerStream(event);
             evaluator.singletonReact(Button, (stream) => stream.react(true));
+            buttonDown = true;
 
             // Was the target clicked on output with a name? Add it to choice streams.
-            if (event.target instanceof HTMLElement) {
+            // Element, not HTMLElement: a custom character in a phrase is inline SVG.
+            if (event.target instanceof Element) {
                 const output = event.target.closest('.output');
                 if (output instanceof HTMLElement) recordSelection(event);
             }
@@ -2292,8 +2298,21 @@
         endPointerStroke();
         selection?.setInteracting(false);
 
+        releaseButton();
+    }
+
+    function releaseButton() {
+        if (!buttonDown) return;
+        buttonDown = false;
         if (evaluator.isPlaying())
             evaluator.singletonReact(Button, (stream) => stream.react(false));
+    }
+
+    /** A press that began on the stage can end anywhere, and the stage never
+     *  sees a release outside it, which left Button down. A release on the
+     *  stage has already cleared the flag by the time this bubbles here. */
+    function handleWindowPointerUp() {
+        releaseButton();
     }
 
     function cancelGesture() {
@@ -3061,7 +3080,15 @@
         if (document.hidden && interactive) releaseHeldKeys();
     }}
 />
-<svelte:window onblur={interactive ? releaseHeldKeys : null} />
+<svelte:window
+    onblur={interactive
+        ? () => {
+              releaseHeldKeys();
+              releaseButton();
+          }
+        : null}
+    onpointerup={interactive ? handleWindowPointerUp : null}
+/>
 
 <section
     class="output"
@@ -3126,6 +3153,7 @@
             if (lastPointerType === 'touch') event.preventDefault();
         }}
         onpointerup={interactive ? handlePointerUp : null}
+        onpointercancel={interactive ? handlePointerUp : null}
         onpointermove={interactive ? handlePointerMove : null}
         onpointerleave={interactive ? handlePointerLeave : null}
     >
