@@ -23,10 +23,10 @@ import { collectingLog } from '#util/verify-locales/Log.ts';
 import { getTutorialPath } from '#util/verify-locales/TutorialSchema.ts';
 import {
     changelogNeedsTranslation,
+    changelogScope,
     readStructuralBundle,
     readTranslations,
 } from '#util/verify-locales/verifyChangelog.ts';
-import { bundleTexts } from '#locale/UpdatesBundle.ts';
 import {
     getCheckableLocalePairs,
     shouldStringBeMachineTranslated,
@@ -134,14 +134,20 @@ function howToWork(locale: string, override: boolean, ids: string[]): Work {
     return work;
 }
 
-function changelogWork(locale: string, override: boolean): Work {
+function changelogWork(
+    locale: string,
+    override: boolean,
+    versions: string[],
+): Work {
     const bundle = readStructuralBundle();
     if (bundle === undefined) return none;
     const translated = readTranslations(locale);
-    // The same question verifyChangelog asks of every dated release's text.
+    // The same texts and the same question verifyChangelog asks of them, or a
+    // run narrowed to one release is priced as if it bought every one.
+    const { texts, named } = changelogScope(bundle, versions);
     let work = none;
-    for (const [id, markup] of bundleTexts(bundle))
-        if (changelogNeedsTranslation(translated[id], override))
+    for (const [id, markup] of texts)
+        if (changelogNeedsTranslation(translated[id], override, named.has(id)))
             work = add(work, { strings: 1, characters: markup.length });
     return work;
 }
@@ -202,7 +208,11 @@ export function estimateLocale(
     if (selection.isIncluded('changelog'))
         categories.push({
             category: 'changelog',
-            work: changelogWork(locale, override),
+            work: changelogWork(
+                locale,
+                override,
+                selection.changelogVersions(),
+            ),
         });
     if (selection.isExplicitlyIncluded('example'))
         categories.push({
