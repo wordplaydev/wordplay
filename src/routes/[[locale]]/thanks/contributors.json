@@ -1,6 +1,66 @@
 {
-    "created": "2026-11-27T10:05:41.628Z",
+    "created": "2026-12-04T10:06:04.000Z",
     "contributors": [
+        {
+            "login": "amyjko",
+            "name": "Amy J. Ko",
+            "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
+            "html_url": "https://github.com/amyjko",
+            "counts": {
+                "commit": 7258,
+                "issue": 513,
+                "pull_request": 250,
+                "issue_comment": 2181,
+                "pr_review": 346,
+                "pr_review_comment": 80
+            },
+            "latest": "2026-12-04T06:21:17Z"
+        },
+        {
+            "login": "julianne6219-dev",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/322276691?v=4",
+            "html_url": "https://github.com/julianne6219-dev",
+            "counts": {
+                "commit": 0,
+                "issue": 1,
+                "pull_request": 0,
+                "issue_comment": 4,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-11-29T22:54:55Z"
+        },
+        {
+            "login": "mamoun123121314",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/208660173?v=4",
+            "html_url": "https://github.com/mamoun123121314",
+            "counts": {
+                "commit": 0,
+                "issue": 0,
+                "pull_request": 4,
+                "issue_comment": 0,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-11-29T06:12:03Z"
+        },
+        {
+            "login": "claude",
+            "name": "Claude",
+            "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+            "html_url": "https://github.com/claude",
+            "counts": {
+                "commit": 46,
+                "issue": 0,
+                "pull_request": 0,
+                "issue_comment": 0,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-11-29T02:16:22Z"
+        },
         {
             "login": "Frecesca",
             "name": null,
@@ -30,21 +90,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-11-25T05:48:55Z"
-        },
-        {
-            "login": "amyjko",
-            "name": "Amy J. Ko",
-            "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
-            "html_url": "https://github.com/amyjko",
-            "counts": {
-                "commit": 7234,
-                "issue": 490,
-                "pull_request": 241,
-                "issue_comment": 2176,
-                "pr_review": 346,
-                "pr_review_comment": 80
-            },
-            "latest": "2026-11-24T19:51:38Z"
         },
         {
             "login": "ellipsis7449",
@@ -137,21 +182,6 @@
             "latest": "2026-11-11T00:26:34Z"
         },
         {
-            "login": "julianne6219-dev",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/322276691?v=4",
-            "html_url": "https://github.com/julianne6219-dev",
-            "counts": {
-                "commit": 0,
-                "issue": 1,
-                "pull_request": 0,
-                "issue_comment": 3,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-08T02:00:18Z"
-        },
-        {
             "login": "susan4syw",
             "name": "Susan Wu",
             "avatar_url": "https://avatars.githubusercontent.com/u/174283294?v=4",
@@ -165,21 +195,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-11-06T05:34:41Z"
-        },
-        {
-            "login": "claude",
-            "name": "Claude",
-            "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
-            "html_url": "https://github.com/claude",
-            "counts": {
-                "commit": 38,
-                "issue": 0,
-                "pull_request": 0,
-                "issue_comment": 0,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-10-31T20:36:48Z"
         },
         {
             "login": "spoorthip06",
