@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Vi har rättat exemplet Byggblock på surfplattor: det du bär på stannar kvar på skärmen, instruktionerna ligger ovanför tangenterna, och ett oavsiktligt tryck hoppar inte längre över dem.",
         "efff036dd9dcb": "$~Vi har tagit bort överblivna snedstreck, som de i \\/Enter/\\, från orden på scenen i vissa översatta exempel. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~I lokaliseringsläget rullar banderollen högst upp på sidan nu i stället för att växa, så att projektet under den går att använda på låga skärmar.",
-        "e6781e69e236f": "$~Vi har rättat text som krockar med sin form och då betedde sig som en ruta efter ett avbrutet anslutning: scenen väntar nu på sina bokstäver och försöker hämta dem igen."
+        "e6781e69e236f": "$~Vi har rättat text som krockar med sin form och då betedde sig som en ruta efter ett avbrutet anslutning: scenen väntar nu på sina bokstäver och försöker hämta dem igen.",
+        "e94c4a883e4ff": "$~När ett projekt spelas går ett klick på scenen nu rakt igenom utdata som inte kan väljas, till exempel en fras som följer pekaren, och markerar inte längre dess ord."
     }
 }

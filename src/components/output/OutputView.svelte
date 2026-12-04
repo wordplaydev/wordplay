@@ -1819,17 +1819,22 @@
     let lastPointerType = $state<string>('mouse');
 
     /** Whether a press landed on selectable text rather than on the stage or its
-     *  chrome. Text is selectable on a read-only stage (which never drags or
-     *  pans, so there is no gesture to compete with) and in non-stage value
-     *  output. Used to hold back the preventDefault calls that would otherwise
-     *  stop the browser from starting a selection. */
+     *  chrome. Text is selectable on a read-only stage that isn't playing (it
+     *  never drags or pans, so there is no gesture to compete with; while it
+     *  plays, a press is input to the program) and in non-stage value output.
+     *  Used to hold back the preventDefault calls that would otherwise stop the
+     *  browser from starting a selection. */
     function pressedOnSelectableText(event: Event): boolean {
         const target = event.target;
         if (!(target instanceof Element)) return false;
         // Non-stage output: everything the value view renders is selectable.
         if (stageValue === undefined)
             return target.closest('.message') !== null;
-        return !editable && target.closest('.output.phrase') !== null;
+        return (
+            !editable &&
+            !evaluator.isPlaying() &&
+            target.closest('.output.phrase') !== null
+        );
     }
 
     /**

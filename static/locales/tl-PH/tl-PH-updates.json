@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Inayos namin ang halimbawang Building Blocks sa mga tablet: nananatili sa screen ang bitbit mo, nasa itaas ng mga susi ang mga tagubilin, at hindi na nalalaktawan ang mga ito dahil sa aksidenteng pindot.",
         "efff036dd9dcb": "$~Inalis namin ang mga sobrang slash, tulad ng mga nasa \\/Enter/\\, sa mga salita sa entablado sa ilang isinaling halimbawa. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Sa localization mode, ang banner sa itaas ng pahina ay nag-i-scroll na sa halip na lumaki, kaya magagamit pa rin ang proyekto sa ibaba nito sa maliliit na screen.",
-        "e6781e69e236f": "$~Inayos namin ang teksto na nagbabanggaan ayon sa hugis nito na kumikilos na parang kahon matapos maputol ang koneksyon: naghihintay na ngayon ang entablado sa mga letra nito at sinusubukan ulit ang pag-download."
+        "e6781e69e236f": "$~Inayos namin ang teksto na nagbabanggaan ayon sa hugis nito na kumikilos na parang kahon matapos maputol ang koneksyon: naghihintay na ngayon ang entablado sa mga letra nito at sinusubukan ulit ang pag-download.",
+        "e94c4a883e4ff": "$~Habang tumatakbo ang isang proyekto, ang pag-click sa entablado ay dumadaan na ngayon sa output na hindi mapipili, tulad ng parirala na sumusunod sa pointer, at hindi na nito pinipili ang mga salita nito."
     }
 }

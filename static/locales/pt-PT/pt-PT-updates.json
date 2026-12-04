@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Corrigimos o exemplo Blocos de Construção nos tablets: o que está a transportar fica no ecrã, as instruções ficam acima das teclas e um toque sem querer já não as salta.",
         "efff036dd9dcb": "$~Removemos barras soltas, como as de \\/Enter/\\, das palavras no palco em alguns exemplos traduzidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~No modo de localização, o aviso no topo da página passa a deslocar-se em vez de crescer, para que o projeto por baixo continue utilizável em ecrãs baixos.",
-        "e6781e69e236f": "$~Corrigimos o texto que colide pela sua forma e se comportava como uma caixa depois de uma ligação interrompida: o palco passa a esperar pelas suas letras e tenta de novo a transferência."
+        "e6781e69e236f": "$~Corrigimos o texto que colide pela sua forma e se comportava como uma caixa depois de uma ligação interrompida: o palco passa a esperar pelas suas letras e tenta de novo a transferência.",
+        "e94c4a883e4ff": "$~Enquanto um projeto está a ser executado, um clique no palco passa agora através das saídas que não podem ser escolhidas, como uma frase que segue o ponteiro, e já não seleciona as suas palavras."
     }
 }

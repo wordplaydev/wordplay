@@ -1099,6 +1099,7 @@
         "ed7e67ff091f3": "$~Am reparat exemplul Building Blocks pe tablete: ce transporți rămâne pe ecran, instrucțiunile sunt deasupra tastelor, iar o atingere întâmplătoare nu le mai sare.",
         "efff036dd9dcb": "$~Am scos barele oblice rătăcite, ca cele din \\/Enter/\\, din cuvintele de pe scenă în unele exemple traduse. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~În modul de localizare, bannerul din partea de sus a paginii derulează acum în loc să crească, așa că proiectul de sub el rămâne ușor de folosit pe ecrane scurte.",
-        "e6781e69e236f": "$~Am reparat textul care se ciocnește după forma lui și se comporta ca o cutie după o conexiune întreruptă: scena așteaptă acum literele ei și încearcă din nou descărcarea."
+        "e6781e69e236f": "$~Am reparat textul care se ciocnește după forma lui și se comporta ca o cutie după o conexiune întreruptă: scena așteaptă acum literele ei și încearcă din nou descărcarea.",
+        "e94c4a883e4ff": "$~Cât timp un proiect rulează, un clic pe scenă trece acum prin elementele de ieșire care nu pot fi alese, cum ar fi o frază care urmează cursorul, și nu mai selectează cuvintele ei."
     }
 }
