@@ -337,6 +337,15 @@
 
         /* This disables translation around the center; we want to translate around the focus.*/
         transform-origin: 0 0;
+
+        /* Inert unless editing or selectable, matching PhraseView and ShapeView: a
+           group's box spans its children, so otherwise a Row over the scene would
+           take every click meant for selectable output beneath it. */
+        pointer-events: none;
+    }
+
+    :global(.editing) .group {
+        pointer-events: all;
     }
 
     .group.background {
@@ -357,6 +366,7 @@
 
     .group[data-selectable='true'] {
         cursor: pointer;
+        pointer-events: all;
     }
 
     /* A box-shadow focus ring, not a fill: a color change alone isn't a
