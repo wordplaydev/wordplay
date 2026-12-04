@@ -1087,6 +1087,18 @@
         "e148a40c1fbbb": "$~Profesorii pot acum să creeze un cont pentru un elev care se alătură târziu unei clase, direct din pagina clasei.",
         "e361f5cf3dffa": "$~În modul /blocuri/, \\+\\ de după o listă adaugă acum un loc gol în care poți scrie, meniul lui sugerează mai multe lucruri asemănătoare cu ce conține deja lista, iar fiecare număr arată un singur meniu de unități în loc de două. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Înscrierea cu un nume de utilizator și o parolă nu mai spune că a eșuat atunci când ți-a creat de fapt contul, iar dacă încerci din nou, ești acum conectat.",
-        "ecc16fa29a890": "$~Paleta de cod din modul /blocuri/ nu se mai închide când ratezi un bloc, nu mai arată blocuri care arată la fel și oferă blocurilor mici o casetă mai ușor de apucat. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Paleta de cod din modul /blocuri/ nu se mai închide când ratezi un bloc, nu mai arată blocuri care arată la fel și oferă blocurilor mici o casetă mai ușor de apucat. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Un \\Scenă\\ care așteaptă un clic se oprește acum la fiecare clic, în loc să lase un singur clic să treacă de două ori.",
+        "ed2055f0190f9": "$~În <Ghid@https://wordplay.dev/guide>, codul arată acum nume ca \\Scenă\\ în loc de emoji-urile lor, tipurile nu mai au un \\>\\ în plus după ele, iar întoarcerea la începutul unui exemplu nu îl mai face foarte înalt.",
+        "ee7031f24974c": "$~Am adăugat \\npm\nrun\nl10n\\, o metodă ghidată prin care traducătorii pot vedea ce mai lipsește fiecărei limbi, pot remedia lipsurile și pot traduce.",
+        "ea0aceb09dd0b": "$~Pe un ecran tactil, tastele afișate sub o scenă spun acum ce face fiecare, folosind numele funcțiilor din codul tău.",
+        "e03a30db77618": "$~Casetele de bifare sunt mai mari și mai ușor de atins, iar fiecare este acum aliniată cu mijlocul etichetei sale.",
+        "e5fbfb5119d18": "$~Pagina <Personaje@https://wordplay.dev/characters> îți spune acum când nu ai creat încă niciun personaj.",
+        "ea64ad5f2e391": "$~Funcția pe care o dai lui \\translate\\ al unui set se numește acum \\translator\\, ca la liste și hărți, iar numele ei vechi funcționează în continuare.",
+        "ed24efa1d9710": "$~În lista de sugestii, un buton cu săgeată deschide și închide acum fiecare intrare, iar cititoarele de ecran spun dacă este deschisă.",
+        "ed7e67ff091f3": "$~Am reparat exemplul Building Blocks pe tablete: ce transporți rămâne pe ecran, instrucțiunile sunt deasupra tastelor, iar o atingere întâmplătoare nu le mai sare.",
+        "efff036dd9dcb": "$~Am scos barele oblice rătăcite, ca cele din \\/Enter/\\, din cuvintele de pe scenă în unele exemple traduse. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~În modul de localizare, bannerul din partea de sus a paginii derulează acum în loc să crească, așa că proiectul de sub el rămâne ușor de folosit pe ecrane scurte.",
+        "e6781e69e236f": "$~Am reparat textul care se ciocnește după forma lui și se comporta ca o cutie după o conexiune întreruptă: scena așteaptă acum literele ei și încearcă din nou descărcarea."
     }
 }

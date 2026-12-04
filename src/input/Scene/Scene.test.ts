@@ -111,6 +111,29 @@ Scene([Phrase('a' duration: 1s) click Phrase('b' duration: 1s)])`);
     evaluator.stop();
 });
 
+test('one click passes one condition, even when the next comes up on a timer', () => {
+    // The guide's own example. The first click's ⊤ was still in the list when the
+    // short phrase's time ran out, so the scene walked straight past the second.
+    const evaluator = play(`click: ∆ Button()
+Scene([Phrase('a') click Phrase('b' duration: 0.25s) click Phrase('c')])`);
+    vi.advanceTimersByTime(1000);
+    expect(showing(evaluator)).toBe('a');
+    click(evaluator);
+    expect(showing(evaluator)).toBe('b');
+    vi.advanceTimersByTime(1000);
+    expect(showing(evaluator)).toBe('b');
+    click(evaluator);
+    expect(showing(evaluator)).toBe('c');
+    evaluator.stop();
+});
+
+test('a lasting condition reached on a timer still lets the scene through', () => {
+    const evaluator = play(`Scene([Phrase('a' duration: 1s) ⊤ Phrase('b')])`);
+    vi.advanceTimersByTime(1000);
+    expect(showing(evaluator)).toBe('b');
+    evaluator.stop();
+});
+
 test('an output with an entry animation waits for it rather than for a clock', () => {
     // Nothing animates here, so this is really asserting which of the two ways
     // of moving on the scene chose: the timer would have fired long ago.
