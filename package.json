@@ -145,7 +145,6 @@
         "run-script-os": "^1",
         "svelte": "5.58.0",
         "svelte-check": "^4",
-        "svelte-jester": "^5",
         "ts-json-schema-generator": "^2",
         "tslib": "^2.9.1",
         "tsx": "^4",
