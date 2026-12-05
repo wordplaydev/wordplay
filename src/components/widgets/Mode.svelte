@@ -386,13 +386,13 @@
     }
 
     button:first-child {
-        border-top-left-radius: var(--wordplay-border-radius);
-        border-bottom-left-radius: var(--wordplay-border-radius);
+        border-start-start-radius: var(--wordplay-border-radius);
+        border-end-start-radius: var(--wordplay-border-radius);
     }
 
     button:last-child {
-        border-top-right-radius: var(--wordplay-border-radius);
-        border-bottom-right-radius: var(--wordplay-border-radius);
+        border-start-end-radius: var(--wordplay-border-radius);
+        border-end-end-radius: var(--wordplay-border-radius);
     }
 
     /* In a vertical group, round the top/bottom corners instead of left/right. */
