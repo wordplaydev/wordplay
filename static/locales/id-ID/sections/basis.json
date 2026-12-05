@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Berikan saya @Set dan saya akan membuat @Set baru yang hanya berisi item-item yang kita miliki bersama.",
+                        "$~Berikan aku @Set dan aku akan membuat @Set baru yang hanya berisi item milikku yang tidak ada di dalamnya.",
                         "\\{1 2 3}.perbedaan({3 4 5})\\"
                     ],
                     "names": "$~perbedaan",

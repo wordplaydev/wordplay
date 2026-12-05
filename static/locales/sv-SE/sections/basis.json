@@ -1495,7 +1495,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Ge mig @Set så skapar jag ett nytt @Set som har objekten som bara har de artiklar vi har gemensamt.",
+                        "$~Ge mig @Set så skapar jag en ny @Set som bara har de saker jag har som inte finns i den.",
                         "\\{1 2 3}.skillnad({3 4 5})\\"
                     ],
                     "names": "$~skillnad",

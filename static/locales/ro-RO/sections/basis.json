@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Dă-mi @Set și voi crea un nou @Set care conține doar elementele pe care le avem în comun.",
+                        "$~Dă-mi @Set și voi crea un nou @Set care are doar elementele pe care le am eu și care nu se află în el.",
                         "\\{1 2 3}.diferenţă({3 4 5})\\"
                     ],
                     "names": "$~diferenţă",

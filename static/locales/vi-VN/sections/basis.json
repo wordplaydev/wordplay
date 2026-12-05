@@ -1497,7 +1497,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Hãy đưa cho tôi @Set và tôi sẽ tạo một @Set mới chỉ chứa các mục mà chúng ta có chung.",
+                        "$~Hãy đưa cho tôi @Set, và tôi sẽ tạo một @Set mới chỉ có những phần tử của tôi mà không có trong đó.",
                         "\\{1 2 3}.sựkhácbiệt({3 4 5})\\"
                     ],
                     "names": "$~sựkhácbiệt",

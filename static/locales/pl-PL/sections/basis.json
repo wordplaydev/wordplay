@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Podaj mi @Set, a stworzę nowy @Set, który będzie zawierał tylko te elementy, które mamy wspólne.",
+                        "$~Daj mi @Set, a ja utworzę nową @Set, która zawiera tylko te elementy, które mam, a których w niej nie ma.",
                         "\\{1 2 3}.różnica({3 4 5})\\"
                     ],
                     "names": "$~różnica",

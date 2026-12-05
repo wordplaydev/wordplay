@@ -1678,7 +1678,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Mujhe @Set dein aur main ek naya @Set banaoon ga jis mein sirf woh @element hon jo hum dono mein ek jaise hain.",
+                        "$~Mujhe @Set dein aur main ek naya @Set banaunga jis mein sirf woh cheezein hongi jo mere paas hain lekin us mein nahin hain.",
                         "\\{1 2 3}.farq({3 4 5})\\"
                     ],
                     "names": "$~farq",
