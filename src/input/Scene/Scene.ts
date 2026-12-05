@@ -67,6 +67,10 @@ export default class Scene extends StreamValue<
     private until: boolean | undefined = undefined;
     /** Whether we're held at that condition right now. */
     private awaiting = false;
+    /** Whether a walk outside an evaluation stopped at a condition in the list.
+     * The value it found there is the last evaluation's, so a momentary one would
+     * still read true; `update` answers it with the fresh one instead. */
+    private held = false;
 
     /** The animated output values we're currently tracking, or undefined if we aren't waiting for any */
     private pendingAnimations: Set<OutputName> | undefined = undefined;
@@ -128,7 +132,7 @@ export default class Scene extends StreamValue<
         // after this scene — a program that binds them in that order — otherwise
         // reads zero forever. The scene asked for one anyway before, by adding
         // its first output loudly.
-        this.advance(true);
+        this.advance(true, true);
         this.paused = paused;
     }
 
@@ -219,11 +223,12 @@ export default class Scene extends StreamValue<
             // Standing at a condition that has become true, or held by an
             // `until` that has? Move on.
             const at = this.items[this.cursor];
+            this.held = false;
             if (this.awaiting && this.until === true) {
                 // Released: go on past the output we were held after.
                 this.awaiting = false;
-                this.walk();
-            } else if (at instanceof BoolValue && at.bool) this.next();
+                this.walk(true);
+            } else if (at instanceof BoolValue && at.bool) this.next(true);
         }
 
         // Everything here happens inside an evaluation that is already running,
@@ -267,8 +272,12 @@ export default class Scene extends StreamValue<
      * A loop rather than the recursion this used to be, because looping makes
      * "every item is a condition that is already true" reachable, and that
      * recursed until the stack gave out.
+     *
+     * `fresh` says whether the conditions in `items` were just evaluated. A
+     * timer or an animation finishing moves us between evaluations, and then
+     * they are only what was true when we were last handed the list.
      */
-    private next() {
+    private next(fresh: boolean) {
         if (this.stopped || this.paused) return;
 
         // An `until` is a condition standing after every output, so having
@@ -287,11 +296,11 @@ export default class Scene extends StreamValue<
             return;
         }
 
-        this.walk();
+        this.walk(fresh);
     }
 
     /** Move on, having already decided that we may. */
-    private walk() {
+    private walk(fresh: boolean) {
         if (this.stopped || this.paused) return;
 
         let steps = 0;
@@ -312,8 +321,15 @@ export default class Scene extends StreamValue<
             const item = this.items[this.cursor];
             if (item === undefined) return;
 
-            // A condition: true walks on, false waits here.
+            // A condition: true walks on, false waits here. One we haven't
+            // heard fresh waits for the evaluation that `advance` asks for,
+            // which is what keeps `∆ Button()` from letting us past twice. Not
+            // a wait for `lapWaited`, since it may well turn out to be true.
             if (item instanceof BoolValue) {
+                if (!fresh) {
+                    this.held = true;
+                    return;
+                }
                 if (item.bool) continue;
                 this.lapWaited = true;
                 return;
@@ -408,7 +424,7 @@ export default class Scene extends StreamValue<
         ) {
             // Whatever we were waiting for finished while we were held.
             this.pendingAnimations = undefined;
-            this.next();
+            this.next(true);
         }
     }
 
@@ -421,7 +437,8 @@ export default class Scene extends StreamValue<
         this.lap = 0;
         this.lapWaited = false;
         this.awaiting = false;
-        this.next();
+        this.held = false;
+        this.next(true);
     }
 
     /** Go to an output by position or by name, then carry on from there. */
@@ -455,6 +472,7 @@ export default class Scene extends StreamValue<
         this.timerRemainingMs = undefined;
         this.pendingAnimations = undefined;
         this.awaiting = false;
+        this.held = false;
         // `index` is clamped to 1…`outputs.length` above.
         const next = this.outputs[index - 1];
         if (next === undefined) return;
@@ -491,6 +509,7 @@ export default class Scene extends StreamValue<
             waiting:
                 this.paused ||
                 this.awaiting ||
+                this.held ||
                 (item instanceof BoolValue && item.bool === false),
         };
     }
@@ -510,11 +529,11 @@ export default class Scene extends StreamValue<
      * and something every spotlight reports, which is why the spotlights decide this as much
      * as the output does.
      */
-    private advance(force = false) {
+    private advance(force = false, fresh = false) {
         if (this.stopped) return;
         this.cutting = false;
         const before = this.slateState();
-        this.next();
+        this.next(fresh);
         const heard = this.report();
         // Coming to rest at a condition shows nothing new and changes where the
         // scene is, and it is also the only moment an `until` gets to be asked

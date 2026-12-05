@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Lehrkräfte können jetzt direkt auf der Klassenseite ein Konto für eine Schülerin oder einen Schüler anlegen, die oder der später in eine Klasse kommt.",
         "e361f5cf3dffa": "$~Im Blöcke-Modus fügt das \\+\\ nach einer Liste jetzt eine leere Stelle hinzu, in die du tippen kannst. Sein Menü schlägt mehr von dem vor, was die Liste schon enthält, und jede Zahl zeigt ein Einheitenmenü statt zwei. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Wenn du dich mit Benutzername und Passwort anmeldest, wird nicht mehr gemeldet, dass es fehlgeschlagen ist, obwohl dein Konto erstellt wurde. Wenn du es noch einmal versuchst, wirst du jetzt angemeldet.",
-        "ecc16fa29a890": "$~Die Code-Palette im Blöcke-Modus schließt sich nicht mehr, wenn du einen Block verfehlst. Sie zeigt keine Blöcke mehr, die gleich aussehen, und gibt winzigen Blöcken ein Feld, das sich leichter greifen lässt. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Die Code-Palette im Blöcke-Modus schließt sich nicht mehr, wenn du einen Block verfehlst. Sie zeigt keine Blöcke mehr, die gleich aussehen, und gibt winzigen Blöcken ein Feld, das sich leichter greifen lässt. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Ein \\Szene\\, das auf einen Klick wartet, hält jetzt bei jedem Klick an. Vorher ließ es zwei Klicks mit einem Klick durch.",
+        "ed2055f0190f9": "$~Im <Leitfaden@https://wordplay.dev/guide> zeigt der Code jetzt Namen wie \\Szene\\ statt ihrer Emojis. Hinter Typen steht kein überflüssiges \\>\\ mehr. Und wenn man in einem Beispiel zum Anfang zurückgeht, wird es nicht mehr sehr hoch.",
+        "ee7031f24974c": "$~Wir haben \\npm\nrun\nl10n\\ hinzugefügt. Damit können Übersetzer Schritt für Schritt sehen, was für jede Sprache noch fehlt, es korrigieren und übersetzen.",
+        "ea0aceb09dd0b": "$~Auf einem Touchscreen zeigen die Tasten unter einer Bühne jetzt, was jede Taste macht. Dafür verwenden sie die Namen der Funktionen in deinem Code.",
+        "e03a30db77618": "$~Kontrollkästchen sind jetzt größer und leichter anzutippen. Jedes Kästchen sitzt nun auf einer Linie mit der Mitte seiner Beschriftung.",
+        "e5fbfb5119d18": "$~Die Seite <Zeichen@https://wordplay.dev/characters> sagt dir jetzt, wenn du noch keine Zeichen erstellt hast.",
+        "ea64ad5f2e391": "$~Die Funktion, die du dem \\translate\\ einer Menge gibst, heißt jetzt \\translator\\, genau wie bei Listen und Maps. Der alte Name funktioniert weiterhin.",
+        "ed24efa1d9710": "$~In der Feedback-Liste öffnet und schließt jetzt eine Pfeiltaste jeden Eintrag. Screenreader sagen, ob der Eintrag geöffnet ist.",
+        "ed7e67ff091f3": "$~Wir haben das Beispiel „Bausteine“ auf Tablets repariert: Was du trägst, bleibt auf dem Bildschirm, die Anleitung steht über den Tasten, und ein versehentliches Tippen überspringt sie nicht mehr.",
+        "efff036dd9dcb": "$~Wir haben überflüssige Schrägstriche, wie die in \\/Enter/\\, aus den Wörtern auf der Bühne in einigen übersetzten Beispielen entfernt. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~Im Lokalisierungsmodus scrollt das Banner oben auf der Seite jetzt, statt immer größer zu werden. So bleibt das Projekt darunter auch auf kleinen Bildschirmen nutzbar.",
+        "e6781e69e236f": "$~Wir haben Text repariert, der durch seine Form kollidiert und sich nach einer unterbrochenen Verbindung wie ein Kasten verhielt: Die Bühne wartet jetzt auf ihre Buchstaben und versucht den Download noch einmal.",
+        "e94c4a883e4ff": "$~Während ein Projekt abgespielt wird, geht ein Klick auf die Bühne jetzt durch Ausgabe hindurch, die sich nicht auswählen lässt, zum Beispiel durch eine Phrase, die dem Mauszeiger folgt. Er wählt ihre Wörter nicht mehr aus."
     }
 }

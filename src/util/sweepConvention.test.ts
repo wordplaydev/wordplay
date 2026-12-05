@@ -4,6 +4,7 @@ import { expect, test } from 'vitest';
 import IsolatedTests from './isolatedTests';
 import SweepTests, { SweepMarker, SweepTriggers } from './sweepTests';
 import testFilesUnder, { RepoRoot, repoRelative } from './testFiles';
+import { SweepPattern } from './verify-locales/cli/hook';
 
 /**
  * Guard for the `sweep` project in vitest.config.ts, in the shape
@@ -39,15 +40,37 @@ test('no test file is both isolated and swept', () => {
 
 test('the pre-commit hook runs the sweep for every corpus it verifies', () => {
     // Taking the sweeps out of the default run is only safe because staging their
-    // corpus runs them. If the hook stops triggering on one, that sweep is
-    // unreachable until CI — which is the gap this split was meant to avoid.
+    // corpus runs them. The hook's rule is SweepPattern, built from SweepTriggers;
+    // the shell script only decides whether to start Node at all, so it must let
+    // through every path a trigger matches, or that sweep is unreachable until CI.
     const hook = readFileSync(
         resolve(RepoRoot, '.githooks/pre-commit'),
         'utf-8',
     );
+    expect(hook).toContain('cli/main.ts hook --precommit');
+    const guard = /grep -qE '([^']+)'/.exec(hook)?.[1];
+    expect(guard, 'The hook no longer has a cheap path guard.').toBeDefined();
+    const pattern = new RegExp(guard ?? '$^');
+    const examples = [
+        'static/examples/Adventure.wp',
+        'static/locales/ja-JP/sections/ui.json',
+        'src/locale/en-US/sections/ui.json',
+        'src/util/verify-locales/start.ts',
+        'src/examples/examples.ts',
+        'CHANGELOG.md',
+    ];
+    for (const file of examples)
+        expect(SweepPattern.test(file), file).toBe(true);
     expect(
-        SweepTriggers.filter((trigger) => !hook.includes(trigger)),
-        'These sweep triggers from src/util/sweepTests.ts are missing from .githooks/pre-commit.',
+        examples.filter((file) => !pattern.test(file)),
+        'The shell guard in .githooks/pre-commit must let these through.',
+    ).toEqual([]);
+    expect(
+        SweepTriggers.filter(
+            (trigger) =>
+                !examples.some((file) => new RegExp(`^${trigger}`).test(file)),
+        ),
+        'Add an example path for each trigger in src/util/sweepTests.ts.',
     ).toEqual([]);
 });
 

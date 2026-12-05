@@ -177,21 +177,36 @@ export async function verifyLocale(
                 schema.bad(`${error.instancePath}: ${error.message}`);
         }
 
-        if (fix) revisedText = repairLocale(log, DefaultLocale, revisedText);
+        if (fix)
+            revisedText = repairLocale(
+                log.check('schema'),
+                DefaultLocale,
+                revisedText,
+            );
     }
 
     // Check the array-kind contracts (positional lengths, markup paragraph
     // breaks) and name validity before the doc-parse checks and translation
     // below, so fix-mode repairs land first.
-    revisedText = checkStringArrays(log, DefaultLocale, revisedText, fix);
-    revisedText = checkAnnotations(log, revisedText, fix);
-    revisedText = checkNames(log, DefaultLocale, revisedText, fix);
+    revisedText = checkStringArrays(
+        log.check('string-arrays'),
+        DefaultLocale,
+        revisedText,
+        fix,
+    );
+    revisedText = checkAnnotations(log.check('annotations'), revisedText, fix);
+    revisedText = checkNames(
+        log.check('names'),
+        DefaultLocale,
+        revisedText,
+        fix,
+    );
     // After checkNames, which only asks whether a name is a single token — a garbled one has
     // no spaces, so it passes there. Before checkRedundantNames, so a garbled copy of an
     // en-US symbol is gone before the array is judged for what it still repeats.
     if (locale !== 'en-US')
         revisedText = checkDegenerateNames(
-            log,
+            log.check('degenerate-names'),
             DefaultLocale,
             revisedText,
             fix,
@@ -199,24 +214,39 @@ export async function verifyLocale(
     // After checkNames, so a name repaired to its en-US value is recognized as the duplicate
     // it now is rather than surviving until the next run.
     if (locale !== 'en-US')
-        revisedText = checkRedundantNames(log, DefaultLocale, revisedText, fix);
+        revisedText = checkRedundantNames(
+            log.check('redundant-names'),
+            DefaultLocale,
+            revisedText,
+            fix,
+        );
 
     // Prose that is still the English and says so nowhere. Never en-US, whose every
     // string is identical to itself. Before the translation pass below, so the `$?`
     // this marks is honored by the same run.
     if (locale !== 'en-US')
-        revisedText = checkUntranslated(log, DefaultLocale, revisedText, fix);
+        revisedText = checkUntranslated(
+            log.check('untranslated'),
+            DefaultLocale,
+            revisedText,
+            fix,
+        );
 
     // A locale written in another script than its language's (Roman Urdu) whose
     // translation slipped back into that script. Before the translation pass, so
     // the `$!` this marks is honored by the same run.
-    revisedText = checkScriptLeak(log, DefaultLocale, revisedText, fix);
+    revisedText = checkScriptLeak(
+        log.check('script-leak'),
+        DefaultLocale,
+        revisedText,
+        fix,
+    );
 
     // Translations that came back with their spaces stripped, which every other check
     // accepts. Before the translation pass, so the `$!` this marks is honored by the same run.
     if (locale !== 'en-US')
         revisedText = checkCollapsedSpaces(
-            log,
+            log.check('collapsed-spaces'),
             DefaultLocale,
             revisedText,
             fix,
@@ -225,12 +255,22 @@ export async function verifyLocale(
     // Web links a translation broke: repaired from en-US where the text says how,
     // re-queued where it doesn't. Before the translation pass, so this run redoes them.
     if (locale !== 'en-US')
-        revisedText = checkLinkTargets(log, DefaultLocale, revisedText, fix);
+        revisedText = checkLinkTargets(
+            log.check('link-targets'),
+            DefaultLocale,
+            revisedText,
+            fix,
+        );
 
     // Italic names of controls and inputs a translation left in English. Before the
     // translation pass too, so a machine translation it re-queues is redone this run.
     if (locale !== 'en-US')
-        revisedText = checkItalicSpans(log, DefaultLocale, revisedText, fix);
+        revisedText = checkItalicSpans(
+            log.check('italics'),
+            DefaultLocale,
+            revisedText,
+            fix,
+        );
 
     // Translations that dropped the words around their input, pairs of opposites that ended
     // up saying the same thing, and plural arms saying another input's number. After checkAnnotations, which is what guarantees a single
@@ -238,14 +278,18 @@ export async function verifyLocale(
     // these mark is honored by the same run.
     if (locale !== 'en-US') {
         revisedText = checkReducedTemplates(
-            log,
+            log.check('reduced-templates'),
             DefaultLocale,
             revisedText,
             fix,
         );
-        revisedText = checkOppositeStrings(log, revisedText, fix);
+        revisedText = checkOppositeStrings(
+            log.check('opposite-strings'),
+            revisedText,
+            fix,
+        );
         revisedText = checkPluralArmInputs(
-            log,
+            log.check('plural-arms'),
             DefaultLocale,
             revisedText,
             fix,
@@ -255,41 +299,59 @@ export async function verifyLocale(
     // The same question of an example's own documentation, which is localized
     // by translateProjectContent rather than by the markup splitter and so is
     // invisible to every whole-string comparison.
-    if (locale !== 'en-US') checkExampleDocs(log, DefaultLocale, revisedText);
+    if (locale !== 'en-US')
+        checkExampleDocs(log.check('example-docs'), DefaultLocale, revisedText);
 
     // After checkRedundantNames, so an alias this check adds isn't judged (and
     // possibly removed) as an en-US duplicate in the same run.
-    revisedText = checkOperatorKeywords(log, DefaultLocale, revisedText, fix);
+    revisedText = checkOperatorKeywords(
+        log.check('operator-keywords'),
+        DefaultLocale,
+        revisedText,
+        fix,
+    );
 
     // Validate the per-locale word list: key shape, no collision with template
     // input names, and no term-in-term references.
-    checkTerms(log, revisedText);
+    checkTerms(log.check('terms'), revisedText);
 
     // Glossary words first, so the forms validator below sees the repaired word
     // rather than one about to change. A word carrying a gloss, vowel points, or
     // a reference can never match this locale's prose or be written as a
     // reference at all.
     if (locale !== 'en-US')
-        revisedText = repairGlossaryWords(log, revisedText, fix);
+        revisedText = repairGlossaryWords(
+            log.check('glossary-words'),
+            revisedText,
+            fix,
+        );
 
     // Validate the per-locale glossary forms: no collisions with words, ids, or
     // concept names, and nothing unreferenceable.
-    revisedText = checkGlossaryForms(log, revisedText, fix);
+    revisedText = checkGlossaryForms(
+        log.check('glossary-forms'),
+        revisedText,
+        fix,
+    );
 
     // Vowel points first: they change names, and everything below reads names. Hebrew is
     // written without them and nobody types them into code, so a pointed name is an
     // identifier no creator can enter.
     if (locale !== 'en-US')
-        revisedText = checkPointedNames(log, revisedText, fix);
+        revisedText = checkPointedNames(
+            log.check('pointed-names'),
+            revisedText,
+            fix,
+        );
 
     // After the strip, which can make two names one. Every locale, en-US included: a word
     // shared by two members of one definition reaches only one of them.
-    checkSiblingNames(log, locale, revisedText);
+    checkSiblingNames(log.check('sibling-names'), locale, revisedText);
 
     // Then the type/input agreement, which reads the names the strip just settled.
     if (locale !== 'en-US')
         revisedText = checkTypedInputNames(
-            log,
+            log.check('typed-input-names'),
             DefaultLocale,
             revisedText,
             fix,
@@ -302,7 +364,7 @@ export async function verifyLocale(
     // the run whose examples would otherwise be left naming the old word.
     if (locale !== 'en-US')
         revisedText = checkExampleNames(
-            log,
+            log.check('example-names'),
             DefaultLocale,
             revisedText,
             fix || translate,
@@ -330,7 +392,12 @@ export async function verifyLocale(
     // and leaving that to the next run is what made the divergence look permanent. Costs one
     // pass over the examples, and only on a run that could have changed a name.
     if (translate && locale !== 'en-US')
-        revisedText = checkExampleNames(log, DefaultLocale, revisedText, true);
+        revisedText = checkExampleNames(
+            log.check('example-names'),
+            DefaultLocale,
+            revisedText,
+            true,
+        );
 
     return [revisedText, JSON.stringify(revisedText) !== JSON.stringify(text)];
 }
@@ -449,9 +516,11 @@ async function checkLocale(
             // report as failed in the batch runner's summary. The strings here are
             // unwritten ($?) or revised ($!), not just unwritten.
             revised = await translateLocale(
-                log.scope(
-                    `Translating ${pairsToTranslate.length} unwritten or revised strings`,
-                ),
+                log
+                    .scope(
+                        `Translating ${pairsToTranslate.length} unwritten or revised strings`,
+                    )
+                    .check('translation'),
                 DefaultLocale,
                 revised,
                 pairsToTranslate,
@@ -472,8 +541,8 @@ async function checkLocale(
     }
 
     // Two distinct global shares (output types, input streams, sequences) must not share a name.
-    checkGlobalNames(log, revised);
-    checkBasisNames(log, revised);
+    checkGlobalNames(log.check('basis-names'), revised);
+    checkBasisNames(log.check('basis-names'), revised);
 
     // Check every pair for errors.
     const pairs = getKeyTemplatePairs(revised);
@@ -747,7 +816,7 @@ async function checkLocale(
     );
 
     if (automated.length > 0)
-        log.warning(
+        log.check('machine-translated').warning(
             `${automated.length} machine translated ("${MachineTranslated}") strings to review.`,
         );
 
@@ -762,7 +831,7 @@ async function checkLocale(
     );
 
     if (unwritten.length > 0)
-        log.bad(
+        log.check('unwritten').bad(
             `${unwritten.length} unwritten ("${Unwritten}") string(s) would fall back to English. Run "npm run locales-translate" to fill them: ${unwritten
                 .slice(0, 10)
                 .map((p) => p.toString())
@@ -1145,7 +1214,8 @@ export async function translateLocale(
     ): Promise<boolean> =>
         paths.length === 0
             ? Promise.resolve(true)
-            : apply(paths, targetText, log.pending(label), options);
+            : (log.phase(label, paths.length),
+              apply(paths, targetText, log.pending(label), options));
 
     // Glossary words and construct names ride the backend's stronger model
     // (`names`): they are a sliver of the run's tokens, and a bad one is a

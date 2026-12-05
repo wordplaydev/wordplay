@@ -1409,7 +1409,7 @@
            a drag across it must not start a text selection. Read-only stages
            never drag or pan — the whole block is gated on `editable` in
            OutputView — so there is nothing to compete with there, and their
-           phrase text opts back in (see PhraseView). */
+           phrase text opts back in while not playing (see PhraseView). */
         user-select: none;
         -webkit-user-select: none;
         position: relative;

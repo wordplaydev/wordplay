@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Os professores(as) já podem criar uma conta para um(a) aluno(a) que entra numa turma mais tarde, diretamente na página da turma.",
         "e361f5cf3dffa": "$~No modo de blocos, o \\+\\ depois de uma lista passa a adicionar um espaço vazio onde pode escrever, o seu menu sugere mais do que a lista já contém, e cada número mostra um só menu de unidades em vez de dois. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Entrar com um nome de utilizador e uma palavra-passe já não indica uma falha quando, na verdade, a sua conta foi criada, e tentar outra vez passa a iniciar a sessão.",
-        "ecc16fa29a890": "$~A paleta de código no modo de blocos já não fecha quando falha um bloco, já não mostra blocos que parecem iguais e dá aos blocos pequenos uma caixa mais fácil de agarrar. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~A paleta de código no modo de blocos já não fecha quando falha um bloco, já não mostra blocos que parecem iguais e dá aos blocos pequenos uma caixa mais fácil de agarrar. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Um \\Cena\\ que espera por um clique agora para em cada clique, em vez de deixar passar dois cliques com apenas um.",
+        "ed2055f0190f9": "$~No <Guia@https://wordplay.dev/guide>, o código agora mostra nomes como \\Cena\\ em vez dos respetivos emojis, os tipos já não têm um \\>\\ a mais depois deles, e voltar ao início de um exemplo já não o torna muito alto.",
+        "ee7031f24974c": "$~Adicionámos \\npm\nrun\nl10n\\, uma forma guiada para os tradutores verem o que ainda falta em cada idioma, corrigirem e traduzirem.",
+        "ea0aceb09dd0b": "$~Num ecrã tátil, as teclas mostradas por baixo de um palco passam a dizer o que cada uma faz, usando os nomes das funções do seu código.",
+        "e03a30db77618": "$~As caixas de seleção são maiores e mais fáceis de tocar, e cada uma fica agora alinhada com o meio da sua etiqueta.",
+        "e5fbfb5119d18": "$~A página <Personagens@https://wordplay.dev/characters> passa a avisar quando ainda não criou nenhuma personagem.",
+        "ea64ad5f2e391": "$~A função que dá ao \\translate\\ de um conjunto passa a chamar-se \\translator\\, tal como nas listas e nos mapas, e o nome antigo continua a funcionar.",
+        "ed24efa1d9710": "$~Na lista de comentários, um botão com uma seta abre e fecha cada entrada, e os leitores de ecrã dizem se está aberta.",
+        "ed7e67ff091f3": "$~Corrigimos o exemplo Blocos de Construção nos tablets: o que está a transportar fica no ecrã, as instruções ficam acima das teclas e um toque sem querer já não as salta.",
+        "efff036dd9dcb": "$~Removemos barras soltas, como as de \\/Enter/\\, das palavras no palco em alguns exemplos traduzidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~No modo de localização, o aviso no topo da página passa a deslocar-se em vez de crescer, para que o projeto por baixo continue utilizável em ecrãs baixos.",
+        "e6781e69e236f": "$~Corrigimos o texto que colide pela sua forma e se comportava como uma caixa depois de uma ligação interrompida: o palco passa a esperar pelas suas letras e tenta de novo a transferência.",
+        "e94c4a883e4ff": "$~Enquanto um projeto está a ser executado, um clique no palco passa agora através das saídas que não podem ser escolhidas, como uma frase que segue o ponteiro, e já não seleciona as suas palavras."
     }
 }

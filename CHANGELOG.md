@@ -4,7 +4,20 @@ We'll note all notable changes in this file, including bug fixes, enhancements, 
 Dates are in `YYYY-MM-DD` format and versions are in [semantic versioning](http://semver.org/) format.
 These notes are publicly posted in [production](https://wordplay.dev/updates), so we write them to an audience of teachers and youth.
 
+## 0.43.2 - 2026-12-03
+
+### Fixed
+
+- 🎬 A `Scene` that waits for a click now stops at each click, instead of letting one click pass two of them.
+- 📖 In the [Guide](https://wordplay.dev/guide), code now shows names like `Scene` instead of their emoji, types no longer have a stray `>` after them, and stepping back to the start of an example no longer makes it very tall.
+- 🖱️ While a project plays, a click on the stage now passes through output that can't be chosen, like a phrase that follows the pointer, and no longer selects its words.
+- 🖱️ A click on a playing stage now reaches selectable output beneath a group, a click on a custom character chooses its phrase, and `Button` lets go even when released off the stage.
+
 ## 0.43.1 - 2026-11-28
+
+### Added
+
+- 🛠️ We added `npm run l10n`, a guided way for translators to see what each language still needs, fix it, and translate it.
 
 ### Changed
 

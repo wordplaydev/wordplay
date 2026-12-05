@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Öğretmenler artık bir sınıfa geç katılan öğrenci için doğrudan sınıf sayfasından hesap açabilir.",
         "e361f5cf3dffa": "$~Bloklar modunda, bir listeden sonra gelen \\+\\ artık içine yazabileceğiniz boş bir yer ekliyor. Menüsü listenin zaten içerdiği öğelerden daha fazlasını öneriyor. Her sayı da iki yerine tek bir birim menüsü gösteriyor. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Kullanıcı adı ve parolayla katılırken, hesabınız aslında açıldığı halde artık başarısız oldu denmiyor. Tekrar denerseniz oturumunuz açılıyor.",
-        "ecc16fa29a890": "$~Bloklar modundaki kod paleti artık bir bloğu ıskaladığınızda kapanmıyor. Artık birbirine benzeyen blokları göstermiyor. Küçük bloklara da tutması daha kolay bir kutu veriyor. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Bloklar modundaki kod paleti artık bir bloğu ıskaladığınızda kapanmıyor. Artık birbirine benzeyen blokları göstermiyor. Küçük bloklara da tutması daha kolay bir kutu veriyor. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Bir tıklamayı bekleyen \\Gösteri\\ artık her tıklamada duruyor. Eskiden bir tıklama, iki tıklamayı geçirebiliyordu.",
+        "ed2055f0190f9": "$~<Rehber@https://wordplay.dev/guide> içinde kod artık \\Gösteri\\ gibi isimleri emojileri yerine gösteriyor. Tiplerin arkasında artık yanlışlıkla duran bir \\>\\ yok. Bir örneğin başlangıcına geri adım atmak da artık örneği çok uzun yapmıyor.",
+        "ee7031f24974c": "$~\\npm\nrun\nl10n\\ ekledik. Çevirmenlerin her dilde nelerin eksik olduğunu görmesi, düzeltmesi ve çevirmesi için adım adım yol gösteren bir araçtır.",
+        "ea0aceb09dd0b": "$~Dokunmatik ekranda, sahnenin altında gösterilen tuşlar artık her birinin ne yaptığını söylüyor. Bunun için kodunuzdaki fonksiyonların isimlerini kullanıyor.",
+        "e03a30db77618": "$~Onay kutuları daha büyük ve dokunması daha kolay. Her biri artık etiketinin tam ortasıyla hizalanıyor.",
+        "e5fbfb5119d18": "$~<Karakterler@https://wordplay.dev/characters> sayfası artık henüz hiç karakter yapmadıysanız bunu size söylüyor.",
+        "ea64ad5f2e391": "$~Bir kümenin \\translate\\ işlevine verdiğiniz fonksiyonun adı artık \\translator\\. Listelerde ve haritalarda da böyle. Eski adı da hâlâ çalışıyor.",
+        "ed24efa1d9710": "$~Geri bildirim listesinde artık bir ok düğmesi her girişi açıp kapatıyor. Ekran okuyucular da girişin açık olup olmadığını söylüyor.",
+        "ed7e67ff091f3": "$~Tabletlerdeki Yapı Taşları örneğini düzelttik. Taşıdığınız şey ekranda kalıyor, yönergeler tuşların üstünde duruyor ve yanlışlıkla dokunmak artık onları atlamıyor.",
+        "efff036dd9dcb": "$~Bazı çevrilmiş örneklerde sahnedeki sözcüklerde kalan fazladan eğik çizgileri kaldırdık. Örneğin \\/Enter/\\ içindekiler gibi. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~Yerelleştirme modunda, sayfanın üstündeki başlık artık büyümek yerine kayıyor. Böylece altındaki proje kısa ekranlarda da kullanılabilir kalıyor.",
+        "e6781e69e236f": "$~Şekline göre çarpışan metnin, bağlantı kopunca bir kutu gibi davranması sorununu düzelttik. Sahne artık harflerinin gelmesini bekliyor ve indirmeyi yeniden deniyor.",
+        "e94c4a883e4ff": "$~Bir proje oynatılırken sahneye tıklamak artık seçilemeyen çıktıların içinden geçiyor. Örneğin işaretçiyi izleyen bir ifade bunlardan biri. Bu tıklama artık o ifadenin sözcüklerini seçmiyor."
     }
 }

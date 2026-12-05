@@ -774,8 +774,10 @@
        across its text has nothing to compete with and can select. The stage
        itself stays user-select: none, so only the words are selectable, which
        also keeps a drag from painting an out-of-reading-order highlight across
-       phrases (each is its own absolutely-positioned, transformed box). */
-    :global(.stage.readonly) .phrase {
+       phrases (each is its own absolutely-positioned, transformed box).
+       Not while it plays, though: then a click is input to the program, and a
+       non-selectable phrase (say, one following Pointer()) must not catch it. */
+    :global(.stage.readonly:not(.live)) .phrase {
         pointer-events: auto;
         user-select: text;
         -webkit-user-select: text;

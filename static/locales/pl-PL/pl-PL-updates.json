@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Nauczyciele mogą teraz założyć konto uczniowi, który dołącza do klasy później, prosto ze strony klasy.",
         "e361f5cf3dffa": "$~W trybie /bloki/ \\+\\ po liście dodaje teraz puste miejsce, w którym można pisać, jego menu podpowiada więcej tego, co lista już zawiera, a przy każdej liczbie widać jedno menu jednostek zamiast dwóch. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Dołączanie za pomocą nazwy użytkownika i hasła nie pokazuje już błędu, gdy konto zostało naprawdę utworzone, a ponowna próba teraz cię loguje.",
-        "ecc16fa29a890": "$~Paleta kodu w trybie /bloki/ nie zamyka się już, gdy nie trafisz w blok, nie pokazuje już bloków, które wyglądają tak samo, i daje malutkim blokom ramkę, którą łatwiej chwycić. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Paleta kodu w trybie /bloki/ nie zamyka się już, gdy nie trafisz w blok, nie pokazuje już bloków, które wyglądają tak samo, i daje malutkim blokom ramkę, którą łatwiej chwycić. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~\\Pokaz\\, który czeka na kliknięcie, teraz zatrzymuje się przy każdym kliknięciu, zamiast przepuszczać jedno kliknięcie przez dwa z nich.",
+        "ed2055f0190f9": "$~W <Przewodniku@https://wordplay.dev/guide> kod pokazuje teraz nazwy, takie jak \\Pokaz\\, zamiast ich emoji. Typy nie mają już zbędnego \\>\\ po sobie. Cofnięcie się do początku przykładu nie sprawia już, że jest on bardzo wysoki.",
+        "ee7031f24974c": "$~Dodaliśmy \\npm\nrun\nl10n\\, czyli przewodnik, dzięki któremu tłumacze widzą, czego jeszcze brakuje w każdym języku, mogą to poprawić i przetłumaczyć.",
+        "ea0aceb09dd0b": "$~Na ekranie dotykowym klawisze pokazane pod sceną mówią teraz, co każdy z nich robi. Używają nazw funkcji z twojego kodu.",
+        "e03a30db77618": "$~Pola wyboru są większe i łatwiejsze do dotknięcia. Każde z nich jest teraz wyrównane do środka swojej etykiety.",
+        "e5fbfb5119d18": "$~Strona <Postacie@https://wordplay.dev/characters> informuje teraz, że nie stworzyłeś jeszcze żadnych postaci.",
+        "ea64ad5f2e391": "$~Funkcja, którą podajesz do \\translate\\ zbioru, nazywa się teraz \\translator\\, tak samo jak w listach i mapach. Jej stara nazwa nadal działa.",
+        "ed24efa1d9710": "$~Na liście opinii przycisk ze strzałką otwiera i zamyka każdy wpis. Czytniki ekranu mówią, czy wpis jest otwarty.",
+        "ed7e67ff091f3": "$~Naprawiliśmy przykład z klockami na tabletach: to, co niesiesz, zostaje na ekranie, instrukcje są nad klawiszami, a przypadkowe dotknięcie ich już nie pomija.",
+        "efff036dd9dcb": "$~Usunęliśmy zbędne ukośniki, takie jak te w \\/Enter/\\, ze słów na scenie w niektórych przetłumaczonych przykładach. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~W trybie lokalizacji baner na górze strony przewija się teraz zamiast się powiększać. Dzięki temu projekt pod nim można używać na niskich ekranach.",
+        "e6781e69e236f": "$~Naprawiliśmy tekst, który zderza się kształtem i po utracie połączenia zachowywał się jak pudełko. Scena czeka teraz na swoje litery i ponawia pobieranie.",
+        "e94c4a883e4ff": "$~Gdy projekt jest odtwarzany, kliknięcie na scenie przechodzi teraz przez wynik, którego nie można wybrać, na przykład frazę podążającą za wskaźnikiem, i nie zaznacza już jej słów."
     }
 }
