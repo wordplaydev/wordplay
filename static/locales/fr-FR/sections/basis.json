@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Je crée un nouveau @Text avec chaque occurrence d'un @Text remplacée par un autre :",
+                        "$~Je crée un nouveau @Text où chaque occurrence d'un @Text est remplacée par un autre :",
                         "\\'2026-08-21'.remplacer('-' '/')\\",
                         "Chaque occurrence change, pas seulement la première :",
                         "\\'ha ha ha'.remplacer('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ si je suis supérieur au @Number donné:",
+                        "$~\\⊤\\ si je suis plus grand que le @Number donné :",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calcule mon sinus.", "\\π.cos()\\"],
+                    "doc": ["$~Calcule mon sinus.", "\\π.sin()\\"],
                     "names": ["sin", "sine"],
                     "inputs": []
                 },
@@ -1128,7 +1128,7 @@
                     "names": ["$~sansTout"],
                     "inputs": [
                         {
-                            "doc": "$~L'@value dont il faut retirer toutes les apparitions de la liste.",
+                            "doc": "$~Le @value dont il faut retirer toutes les occurrences de la liste.",
                             "names": "$~valeur"
                         }
                     ]

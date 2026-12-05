@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Hago un nuevo @Text con cada aparición de un @Text cambiada por otra:",
+                        "$~Creo un nuevo @Text en el que cada aparición de un @Text se cambia por otro:",
                         "\\'2026-08-21'.reemplazar('-' '/')\\",
                         "Cada aparición cambia, no solo la primera:",
                         "\\'ja ja ja'.reemplazar('ja' 'jo')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ si soy mayor que el @Number dado:",
+                        "$!\\⊤\\ si soy mayor que el @Number dado:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calcula mi seno.", "\\π.coseno()\\"],
+                    "doc": ["$~Calcula mi seno.", "\\π.seno()\\"],
                     "names": ["seno"],
                     "inputs": []
                 },
@@ -1128,7 +1128,7 @@
                     "names": ["sin", "sinTodo"],
                     "inputs": [
                         {
-                            "doc": "$~El @value del que se van a quitar todas las apariciones de la lista.",
+                            "doc": "$~El @value del que se quitan todas las apariciones de la lista.",
                             "names": "valor"
                         }
                     ]

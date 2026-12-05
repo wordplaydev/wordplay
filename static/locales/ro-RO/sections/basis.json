@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Creez un nou @Text cu fiecare apariție a unui @Text schimbată cu alta:",
+                        "$~Creez un nou @Text în care fiecare apariție a unui @Text este înlocuită cu altul:",
                         "\\'2026-08-21'.înlocuiește('-' '/')\\",
                         "Se schimbă fiecare apariție, nu doar prima:",
                         "\\'ha ha ha'.înlocuiește('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ dacă sunt mai mare decât @Number dat:",
+                        "$!\\⊤\\ dacă sunt mai mare decât @Number dat:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calculați sinusul meu.", "\\π.cosinus()\\"],
+                    "doc": ["$~Calculați sinusul meu.", "\\π.păcat()\\"],
                     "names": ["$~păcat", "$~sinus"],
                     "inputs": []
                 },
@@ -1129,7 +1129,7 @@
                     "names": ["$~fără", "$~fărăToate"],
                     "inputs": [
                         {
-                            "doc": "$~@value căruia să îi elimin toate aparițiile din listă.",
+                            "doc": "$~@value ale cărui apariții trebuie eliminate din listă.",
                             "names": "$~valoare"
                         }
                     ]

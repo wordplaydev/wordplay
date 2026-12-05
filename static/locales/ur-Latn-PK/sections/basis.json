@@ -258,7 +258,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Main ek naya @Text banata hoon jis mein ek @Text ki har maujoodgi doosri se badal di jaati hai:",
+                        "$~Main ek naya @Text banata hoon jis mein ek @Text ki har maujoodgi ko doosre se badal diya jaata hai:",
                         "\\'2026-08-21'.badlein('-' '/')\\",
                         "Har maujoodgi badalti hai, sirf pehli nahin:",
                         "\\'ha ha ha'.badlein('ha' 'ho')\\",
@@ -691,7 +691,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ agar main diye gaye @Number se bada hoon:",
+                        "$~Agar main diye gaye @Number se bada hoon to \\⊤\\:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -768,7 +768,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Mera sine nikaalein.", "\\π.cos()\\"],
+                    "doc": ["$~Mera sine nikaalein.", "\\π.sin()\\"],
                     "names": ["$~sin", "$~sine"],
                     "inputs": []
                 },
@@ -1309,7 +1309,7 @@
                     ],
                     "inputs": [
                         {
-                            "doc": "$~Woh @value jis ki fehrist se saari nakalein hatani hain.",
+                            "doc": "$~Woh @value jis ki tamaam maujoodgi ko list se hata dena hai.",
                             "names": "$~qeemat"
                         }
                     ]

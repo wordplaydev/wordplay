@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Jag skapar en ny @Text där varje förekomst av en @Text byts ut mot en annan:",
+                        "$~Jag gör en ny @Text där varje förekomst av en @Text är bytt mot en annan:",
                         "\\'2026-08-21'.ersätt('-' '/')\\",
                         "Varje förekomst ändras, inte bara den första:",
                         "\\'ha ha ha'.ersätt('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ om jag är större än det givna @Number:",
+                        "$~\\⊤\\ om jag är större än den angivna @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Beräkna sinus för mig.", "\\π.cosinus()\\"],
+                    "doc": ["$~Beräkna sinus för mig.", "\\π.synd()\\"],
                     "names": ["$~synd", "$~sinus"],
                     "inputs": []
                 },
@@ -1126,7 +1126,7 @@
                     "names": ["$~utan", "$~utanAlla"],
                     "inputs": [
                         {
-                            "doc": "$~Den @value vars alla förekomster ska tas bort från listan.",
+                            "doc": "$~@value som alla förekomster ska tas bort från listan.",
                             "names": "$~värde"
                         }
                     ]

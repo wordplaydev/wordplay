@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Tworzę nowy @Text, w którym każde wystąpienie jednego @Text jest zamienione na inne:",
+                        "$!Tworzę nowy @Text, w którym każde wystąpienie jednego @Text jest zamienione na inne:",
                         "\\'2026-08-21'.zamień('-' '/')\\",
                         "Zmienia się każde wystąpienie, nie tylko pierwsze:",
                         "\\'ha ha ha'.zamień('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ jeśli I jest większe od podanej @Number:",
+                        "$~\\⊤\\, jeśli jestem większy niż podany @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Oblicz mój sinus.", "\\π.cosinus()\\"],
+                    "doc": ["$~Oblicz mój sinus.", "\\π.grzech()\\"],
                     "names": ["$~grzech", "$~sinus"],
                     "inputs": []
                 },
@@ -1129,7 +1129,7 @@
                     "names": ["$~bez", "$~bezWszystko"],
                     "inputs": [
                         {
-                            "doc": "$~@value, którego wszystkie wystąpienia mają zostać usunięte z listy.",
+                            "doc": "$!@value, którego wszystkie wystąpienia mają zostać usunięte z listy.",
                             "names": "$~wartość"
                         }
                     ]
