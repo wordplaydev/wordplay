@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Ahora las maestras pueden crear una cuenta para una estudiante que se une tarde a una clase, directo desde la página de la clase.",
         "e361f5cf3dffa": "$~En el modo de /bloques/, el \\+\\ después de una lista ahora agrega un espacio vacío donde puedes escribir, su menú sugiere más de lo que la lista ya contiene, y cada número muestra un solo menú de unidades en lugar de dos. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Unirte con un nombre de usuaria y una contraseña ya no dice que falló cuando en realidad sí creó tu cuenta, y si lo intentas de nuevo, ahora inicias sesión.",
-        "ecc16fa29a890": "$~La paleta de código en el modo de /bloques/ ya no se cierra cuando fallas al tomar un bloque, ya no muestra bloques que se ven iguales, y da a los bloques pequeños una caja más fácil de agarrar. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~La paleta de código en el modo de /bloques/ ya no se cierra cuando fallas al tomar un bloque, ya no muestra bloques que se ven iguales, y da a los bloques pequeños una caja más fácil de agarrar. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Un \\Escena\\ que espera un clic ahora se detiene en cada clic, en lugar de dejar que un clic pase por dos de ellos.",
+        "ed2055f0190f9": "$~En la <guía@https://wordplay.dev/guide>, el código ahora muestra nombres como \\Escena\\ en lugar de sus emoji, los tipos ya no tienen un \\>\\ de más después, y retroceder al inicio de un ejemplo ya no lo hace muy alto.",
+        "ee7031f24974c": "$~Agregamos \\npm\nrun\nl10n\\, una forma guiada para que las traductoras vean qué le falta aún a cada idioma, lo corrijan y lo traduzcan.",
+        "ea0aceb09dd0b": "$~En una pantalla táctil, las teclas que aparecen debajo de un escenario ahora dicen qué hace cada una, usando los nombres de las funciones de tu código.",
+        "e03a30db77618": "$~Las casillas de verificación son más grandes y fáciles de tocar, y cada una ahora queda alineada con el centro de su etiqueta.",
+        "e5fbfb5119d18": "$~La página <Personajes@https://wordplay.dev/characters> ahora te avisa cuando todavía no has creado ningún personaje.",
+        "ea64ad5f2e391": "$~La función que le das al \\translate\\ de un conjunto ahora se llama \\translator\\, igual que en las listas y los mapas, y su nombre anterior sigue funcionando.",
+        "ed24efa1d9710": "$~En la lista de comentarios, un botón de flecha ahora abre y cierra cada entrada, y los lectores de pantalla dicen si está abierta.",
+        "ed7e67ff091f3": "$~Arreglamos el ejemplo de Bloques de construcción en tabletas: lo que llevas cargando se queda en pantalla, las instrucciones quedan arriba de las teclas y un toque accidental ya no las salta.",
+        "efff036dd9dcb": "$~Quitamos las diagonales sobrantes, como las de \\/Enter/\\, de las palabras del escenario en algunos ejemplos traducidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~En el modo de localización, el letrero en la parte de arriba de la página ahora se desplaza en lugar de crecer, para que el proyecto de abajo siga siendo usable en pantallas pequeñas.",
+        "e6781e69e236f": "$~Arreglamos el texto que choca por su forma y se comportaba como una caja después de perder la conexión: ahora el escenario espera sus letras y vuelve a intentar la descarga.",
+        "e94c4a883e4ff": "$~Mientras se reproduce un proyecto, un clic en el escenario ahora atraviesa la salida que no se puede elegir, como una frase que sigue al puntero, y ya no selecciona sus palabras."
     }
 }

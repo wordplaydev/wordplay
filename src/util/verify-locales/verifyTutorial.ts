@@ -637,7 +637,7 @@ async function checkTutorial(
     );
 
     if (automated.length > 0)
-        log.warning(
+        log.check('machine-translated').warning(
             `${automated.length} machine translated ("${MachineTranslated}") strings to review.`,
         );
 
@@ -663,7 +663,7 @@ function reportUnwritten(log: Log, tutorial: Tutorial): void {
     );
 
     if (unwritten.length > 0)
-        log.bad(
+        log.check('unwritten').bad(
             `${unwritten.length} unwritten ("${Unwritten}") string(s) would fall back to English. Run "npm run locales-translate" to fill them.`,
         );
 }

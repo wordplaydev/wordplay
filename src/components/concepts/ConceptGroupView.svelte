@@ -41,7 +41,7 @@
                 <ConceptPreview
                     {concept}
                     {describe}
-                    node={concept.getRepresentation($locales)}
+                    node={concept.getRepresentation($locales, true)}
                 />
             </span>
         {/if}

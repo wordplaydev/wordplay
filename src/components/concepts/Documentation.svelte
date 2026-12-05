@@ -889,7 +889,7 @@
                         <ConceptPreview
                             {concept}
                             elide
-                            node={concept.getRepresentation($locales)}
+                            node={concept.getRepresentation($locales, true)}
                         />
                         <!-- Show the matching text, highlighting the matched range. -->
                         <div class="matches">
@@ -951,7 +951,7 @@
                     <HowToConceptView concept={currentConcept} />
                 {:else}
                     <ConceptPreview
-                        node={currentConcept.getRepresentation($locales)}
+                        node={currentConcept.getRepresentation($locales, true)}
                         concept={currentConcept}
                     />
                 {/if}

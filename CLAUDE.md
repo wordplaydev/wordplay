@@ -20,6 +20,8 @@ npm run end2end:quick # ...without rebuilding, when build/ is already current
 npm run end2end:failed# ...only what failed last run
 
 # Localization
+npm run l10n          # Interactive status + menu; `npm run l10n -- help` for commands (LOCALIZATION.md)
+npm run l10n-doc      # Regenerate LOCALIZATION.md from the command and check tables
 npm run locales       # Verify locale files
 npm run locales-drift # Report translations whose en-US source changed after they did
 npm run locales-fix   # Auto-fix locale issues
@@ -139,6 +141,8 @@ npm run locales-assemble  # 3. rebuild the gitignored per-locale artifacts
 npm run locales-fix       # 4. pad every locale with $?-marked English
 npm run locales-translate # 5. paid; scope it with +locale:<path-prefix>
 ```
+
+`npm run l10n -- add-string` runs steps 2-5 in order, checks the assembly after step 3, and stops at the first failure, asking before the paid step.
 
 Without **(2)**, `locales-fix` refuses the default locale with `must NOT have additional properties` — the schema still describes the old shape. Without **(3)**, `locales-fix` **exits 0 and pads nothing**: it reads the assembled `src/locale/en-US.json`, not the section file just edited, so it compares the locales against a shape that does not yet have the key and finds nothing missing. That is the dangerous one — it reports success, and the app then crashes in the other thirty languages.
 
@@ -346,6 +350,14 @@ Translation tools and script edits produce inconsistent indentation/escapes; pre
 **Region names are generated, never hand-edited.** [Regions.ts](src/locale/Regions.ts) stays hand-authored ISO 3166 — anchors `RegionCode`, `en` values deliberately tuned (`GB` → "UK"). [regionNames.generated.ts](src/locale/regionNames.generated.ts) adds each region's name in its own language, written by `npm run regions` from the pinned CLDR release. Ranking by CLDR population share alone picks *English* for Belgium/Ethiopia/South Africa (second-language speakers count), so official languages rank first; unfiltered ranking is a fallback. `de_facto_official` counts (Mexico Spanish, USA English); `official_regional` does not. Each entry records which language named it (BE→`nl`, CH→`de`, reviewable in the diff) plus CLDR's English name and alternates. AQ/HM fall back to English. [generateRegionNames.test.ts](src/util/verify-locales/generateRegionNames.test.ts) checks coverage, `RegionNamesCLDR === CLDR_VERSION` pin, and ranking against fixtures.
 
 **Several locale artifacts are generated, never hand-edited**, and all hard-fail `npm run locales`: [static/locales/names.json](static/locales/names.json) (word→locale index for the languages dialog, built from each locale's basis); each locale's `<code>-how.json` bundle (from `how/*.txt`); `src/locale/choosePrompts.generated.ts` (first-run prompts); and `static/manifests/<code>.webmanifest` (one web app manifest per locale, so an installed Wordplay is named in the language it was installed from, #564). `npm run locales-fix` regenerates. The `unit / locales` CI job runs `npm ci` without a build, so nothing regenerates them there — a stale artifact is a red deploy. [localeArtifactsSync.test.ts](src/util/verify-locales/localeArtifactsSync.test.ts) runs the same checks in the `sweep` project; pre-commit runs the sweep when `static/locales/**` or `src/locale/en-US.json` is staged. A run narrowed by `+` flags leaves them alone, as a focal-locale run already does — they derive from locale strings, and a run that touched none has nothing to rebuild them from.
+
+**`npm run l10n` is a front door, not a replacement, and its two seams are load-bearing.** [cli/](src/util/verify-locales/cli/) stands in front of `start.ts`, `batch.ts` and `driftCLI.ts`, which CI and `translate.yml` still call directly. Load-bearing:
+- **Every report carries a check id** (`log.check(id)` on the logger handed to a check, inherited by everything below it); an untagged report is grouped under `other`. A `bad()`/`warning()` on the logger *returned* by another report is a detail of it and records no finding of its own. A new check gets an entry in [checks.ts](src/util/verify-locales/checks.ts) — TypeScript refuses an unregistered id, and `checksUsed.test.ts` refuses an entry nothing reports.
+- **Events are opt-in by environment** (`WORDPLAY_LOCALES_EVENTS=1`): a run a person starts prints byte-identical output plus the trailing summary, and a run whose parent asked for events prints no summary of its own, since the parent sums every child's.
+- **`main.ts` imports each command's module dynamically**, because the pre-commit hook runs it and `status`/`estimate` reach the whole basis. `hook.ts` must stay light for the same reason; the drift warning is a dynamic import.
+- **The hook's rule is `SweepPattern`, built from `SweepTriggers`**; the shell guard in `.githooks/pre-commit` only decides whether to start Node, and `sweepConvention.test.ts` holds it to letting every trigger through.
+- **The command table drives parsing, help and [LOCALIZATION.md](LOCALIZATION.md)**, so an unknown flag is refused rather than ignored. `localizationDoc.test.ts` fails on drift; `npm run l10n-doc` regenerates.
+- **The en-US source is its sections, not `src/locale/en-US.json`**, which is a gitignored assembly git never reports. The hook, `driftCLI --staged`, the drift census and example freshness all matched the assembly, so an en-US edit reached none of them.
 
 **The verifier's per-locale loop runs in `JOBS` child processes.** A whole `npm run locales` or `locales-fix` starts one child per core (up to 8) with `WORDPLAY_LOCALES_SHARD=i/n` ([parallelLocales.ts](src/util/verify-locales/parallelLocales.ts)); each loads every locale (for `globals`) but checks only its share, and the parent prints each locale's block in order, so the output is identical to `JOBS=1`, which keeps the old in-process loop. A step that reads across locales belongs after the loop, behind `CrossLocaleSteps`, or a shard runs it too. A child hands back the locale it checked as a temp file, because the artifact steps must read the text as this run left it (repaired, under `fix`). Under `fix` a child exits 0 whatever it found, so its error count travels as a `[locale-errors]` line.
 

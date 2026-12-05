@@ -1,8 +1,8 @@
 import { includesString } from '#util/nullable.ts';
 
-// Content-category targeting for translate/override runs. A run does eight
+// Content-category targeting for translate/override runs. A run does nine
 // kinds of work per locale (locale strings, complete tutorial, quick tutorial,
-// how-tos, gallery examples, changelog entries, emoji, date/time data); these
+// how-tos, gallery examples, kits, changelog entries, emoji, date/time data); these
 // flags scope which run.
 //
 //   (no flags)        do everything (default)
@@ -34,6 +34,53 @@ export const CONTENT_CATEGORIES = [
     'datetimes',
 ] as const;
 export type ContentCategory = (typeof CONTENT_CATEGORIES)[number];
+
+/** What each category is, and what its specifier names, in words a contributor
+ *  can act on. One table, so `l10n help`, its picker, and LOCALIZATION.md agree. */
+export const CATEGORY_DESCRIPTIONS: Record<
+    ContentCategory,
+    { summary: string; specifier?: string; example?: string }
+> = {
+    locale: {
+        summary:
+            "Interface strings, docs and names in the locale's section files",
+        specifier: 'a dotted path prefix',
+        example: '+locale:ui.edit',
+    },
+    tutorial: {
+        summary: 'The complete tutorial',
+        specifier: '<act> or <act>/<scene>, counted from 1',
+        example: '+tutorial:2/3',
+    },
+    quick: {
+        summary: 'The quick tutorial',
+        specifier: '<act> or <act>/<scene>, counted from 1',
+        example: '+quick:1',
+    },
+    howto: {
+        summary: 'How-to guides (static/locales/<locale>/how/*.txt)',
+        specifier: 'a how-to id',
+        example: '+howto:choose-adventure',
+    },
+    example: {
+        summary:
+            'Gallery examples (static/examples/<locale>/), opt-in per locale',
+        specifier: 'an example name',
+        example: '+example:Adventure',
+    },
+    kit: {
+        summary: 'Built-in kits, translated in place in their shared source',
+        specifier: 'a kit name',
+        example: '+kit:alphabets',
+    },
+    changelog: {
+        summary: 'Entries on the updates page',
+        specifier: 'a release version',
+        example: '+changelog:0.17.1',
+    },
+    emoji: { summary: 'Emoji names and search words (paid, no check half)' },
+    datetimes: { summary: 'Date and time formats from CLDR' },
+};
 
 /** An act (optionally a scene within it), 1-based, targeting a tutorial. */
 export type TutorialTarget = { act: number; scene?: number };

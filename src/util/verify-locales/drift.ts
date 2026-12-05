@@ -25,7 +25,10 @@ import {
     type LocaleStringKind,
 } from '#util/verify-locales/classifyLocalePath.ts';
 import type LocalePath from '#util/verify-locales/LocalePath.ts';
-import { getLocalePath } from '#util/verify-locales/LocaleSchema.ts';
+import {
+    getSectionPath,
+    LocaleSections,
+} from '#util/verify-locales/localeFiles.ts';
 import { getTutorialPath } from '#util/verify-locales/TutorialSchema.ts';
 import { TutorialModes, type TutorialMode } from '../../tutorial/TutorialMode';
 import type Log from '#util/verify-locales/Log.ts';
@@ -608,18 +611,22 @@ export function censusLocale(
     sourceLocale: object,
 ): Stale[] {
     const stale: Stale[] = [];
-    const localeText = readJSON(getLocalePath(locale));
-    if (localeText !== undefined)
+    // Sections, not the assembled document: the assembly is a gitignored
+    // artifact with no history, so walking it found no locale drift at all.
+    for (const section of LocaleSections) {
+        const sectionText = readJSON(getSectionPath(locale, section));
+        if (sectionText === undefined) continue;
         stale.push(
             ...compareFile(
                 locale,
-                getLocalePath('en-US'),
-                getLocalePath(locale),
+                getSectionPath('en-US', section),
+                getSectionPath(locale, section),
                 localeKinds,
                 sourceLocale,
-                localeText,
+                sectionText,
             ),
         );
+    }
     for (const { mode, source, kinds } of tutorials) {
         const tutorialText = readJSON(getTutorialPath(locale, mode));
         if (tutorialText === undefined) continue;
@@ -957,6 +964,45 @@ export function changedBetween(
         changes.push({ id, previous, current });
     }
     return changes;
+}
+
+/** One en-US string whose meaning changed, labelled by the file it is in. */
+export type EnglishChange = {
+    file: string;
+    id: string;
+    previous: string;
+    current: string;
+};
+
+/**
+ * Every translatable en-US string whose meaning changed between two revisions,
+ * across each locale section and each tutorial mode. Shared by the pre-commit
+ * warning and `l10n status`, which ask it of the stage and of the branch.
+ */
+export function changedEnglish(
+    from: string,
+    to: string,
+    localeKinds: Map<string, { kind: LocaleStringKind; pair: LocalePath }>,
+    tutorials: TutorialSource[],
+    cwd?: string,
+): EnglishChange[] {
+    const label = (file: string) =>
+        file.slice(file.replaceAll('\\', '/').lastIndexOf('/') + 1);
+    return [
+        ...LocaleSections.flatMap((section) => {
+            const file = getSectionPath('en-US', section);
+            return changedBetween(from, to, file, localeKinds, cwd).map(
+                (change) => ({ ...change, file: section }),
+            );
+        }),
+        ...tutorials.flatMap(({ mode, kinds }) => {
+            const file = getTutorialPath('en-US', mode);
+            return changedBetween(from, to, file, kinds, cwd).map((change) => ({
+                ...change,
+                file: label(file),
+            }));
+        }),
+    ];
 }
 
 /** Summarize a locale's drift for the report table. */

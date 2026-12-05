@@ -130,6 +130,28 @@ function coversItsMarkup(markup: string): boolean {
     return covered >= total;
 }
 
+/**
+ * The entries a changelog pass acts on: those of the releases named with
+ * `+changelog:<version>`, or every dated release's when none were named. The
+ * run and its estimate both ask this, so a price is for the text it buys.
+ * Naming a release that doesn't exist acts on nothing: a mistyped version used
+ * to fall through to every release and buy the whole backlog.
+ */
+export function changelogScope(
+    bundle: UpdatesBundle,
+    versions: string[] | undefined,
+): { texts: [string, string][]; named: Set<string> } {
+    const wanted = [...bundleTexts(bundle)];
+    if (versions === undefined || versions.length === 0)
+        return { texts: wanted, named: new Set() };
+    const versionSet = new Set(versions);
+    const named = new Set<string>();
+    for (const release of bundle.updates)
+        if (versionSet.has(release.version))
+            for (const text of releaseTexts(release)) named.add(text.id);
+    return { texts: wanted.filter(([id]) => named.has(id)), named };
+}
+
 /** Translate and repair one locale's changelog translations. */
 export async function verifyChangelog(
     log: Log,
@@ -174,23 +196,11 @@ export async function verifyChangelog(
     }
 
     const wanted = bundleTexts(bundle);
-    const named = new Set<string>();
-    if (versions !== undefined && versions.length > 0) {
-        const versionSet = new Set(versions);
-        for (const release of bundle.updates)
-            if (versionSet.has(release.version))
-                for (const text of releaseTexts(release)) named.add(text.id);
-        if (named.size === 0)
-            log.warning(
-                `No release matched ${versions.map((v) => `"${v}"`).join(', ')}; nothing to translate.`,
-            );
-    }
-
-    // Anything named is what we act on; otherwise every dated release's text.
-    const texts =
-        named.size > 0
-            ? [...wanted].filter(([id]) => named.has(id))
-            : [...wanted];
+    const { texts, named } = changelogScope(bundle, versions);
+    if (versions !== undefined && versions.length > 0 && named.size === 0)
+        log.warning(
+            `No release matched ${versions.map((v) => `"${v}"`).join(', ')}; nothing to translate.`,
+        );
 
     // Drop translations whose English no longer exists — an entry that was
     // edited after release gets a new id, and the old one is dead weight.

@@ -1087,6 +1087,19 @@
         "e148a40c1fbbb": "$~Ustaad ab jamaat ke safhe se hi us talib-e-ilm ka account bana saktay hain jo der se jamaat mein shamil hota hai.",
         "e361f5cf3dffa": "$~Blocks mode mein, list ke baad \\+\\ ab ek khaali jagah shamil karta hai jis mein aap likh saktay hain, uska menu woh cheezein zyada sujhata hai jo list mein pehle se hain, aur har number ab do ki jagah ek ikai ka menu dikhata hai. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
         "efc7f487b7fb7": "$~Sarf-kaar ke naam aur password se shamil hotay waqt ab yeh nahin kaha jata ke nakaami hui jab ke account ban chuka hota hai, aur dobara koshish karne par ab aap andar aa jaate hain.",
-        "ecc16fa29a890": "$~Blocks mode mein code palette ab block se chook jaane par band nahin hota, ek jaise nazar aane waale blocks ab nahin dikhata, aur chhote blocks ko pakadne ke liye bada khaana deta hai. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)"
+        "ecc16fa29a890": "$~Blocks mode mein code palette ab block se chook jaane par band nahin hota, ek jaise nazar aane waale blocks ab nahin dikhata, aur chhote blocks ko pakadne ke liye bada khaana deta hai. (<1484@https://github.com/wordplaydev/wordplay/issues/1484>)",
+        "e4f96aeb7dbf0": "$~Jo \\Manzar\\ click ka intezaar karta hai, woh ab har click par ruk jata hai, aur ek click ko do ke paas se guzarne nahin deta.",
+        "ed2055f0190f9": "$~<Rehnuma@https://wordplay.dev/guide> mein ab code mein emoji ki jagah \\Manzar\\ jaise naam nazar aate hain, qism ke baad ab \\>\\ ka faaltu nishaan nahin aata, aur misaal ke aaghaz par wapas jaane se woh ab bohat lambi nahin hoti.",
+        "ee7031f24974c": "$~Humne \\npm\nrun\nl10n\\ shamil kiya hai. Yeh mutarjimon ke liye ek rehnumai wala tareeqa hai jis se woh dekh sakte hain ke har zubaan ko abhi kya chahiye, use theek kar sakte hain, aur uska tarjuma kar sakte hain.",
+        "ea0aceb09dd0b": "$~Touch screen par, stage ke neeche dikhai dene wali kunjiyan ab batati hain ke har ek kya karti hai. Yeh aapke code mein maujood functions ke naam istemaal karti hain.",
+        "e03a30db77618": "$~Checkbox ab bade hain aur dabana aasaan hai. Har checkbox ab apne label ke beech ke saath seedh mein aata hai.",
+        "e5fbfb5119d18": "$~<Characters@https://wordplay.dev/characters> ka safha ab aapko batata hai jab aapne abhi tak koi character nahin banaya hota.",
+        "ea64ad5f2e391": "$~Set ke \\translate\\ ko aap jo function dete hain, ab uska naam \\translator\\ hai, bilkul waise hi jaise lists aur maps mein hai. Uska purana naam ab bhi kaam karta hai.",
+        "ed24efa1d9710": "$~Feedback ki fehrist mein, ek teer wala button ab har entry ko kholta aur band karta hai. Screen reader batate hain ke entry khuli hai ya nahin.",
+        "ed7e67ff091f3": "$~Humne tablets par Building Blocks ki misaal theek ki hai. Jo cheez aap uthaye hue hain woh screen par rehti hai, hidayaat kunjiyon ke upar hoti hain, aur ghalti se hone wala tap unhein chhor nahin deta.",
+        "efff036dd9dcb": "$~Humne kuch tarjuma ki hui misalon mein stage par maujood alfaaz se faaltu slash hata diye hain, jaise \\/Enter/\\ mein hain. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
+        "ef9fb24c89540": "$~Localization mode mein, safhe ke upar ka banner ab barhne ke bajaye scroll hota hai. Is tarah neeche ki mansooba chhoti screens par bhi istemaal ke qabil rehti hai.",
+        "e6781e69e236f": "$~Humne woh matn theek kiya hai jo apni shakal ki wajah se takraata hai aur connection toot jaane ke baad ek dibbe ki tarah kaam karta tha. Ab stage apne huroof ka intezaar karta hai aur download dobara koshish karta hai.",
+        "e94c4a883e4ff": "$~Jab mansooba chal raha ho, to stage par click ab us output ke aar-paar guzar jata hai jise chuna nahin ja sakta, jaise woh phrase jo pointer ke peeche chalta hai, aur ab uske alfaaz muntakhib nahin hote."
     }
 }
