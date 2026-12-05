@@ -26,7 +26,7 @@ basquetebol: Frase(
 	)
 
 ¶O cesto deslize-se continuamente de um lado para o outro, guiado pelo seno do tempo¶
-posiçãoXDoCesto: (Tempo() ÷ 600ms).pecado() · 6m
+posiçãoXDoCesto: (Tempo() ÷ 600ms).seno() · 6m
 
 ¶Lê a posição atual da bola uma vez, para verificar a pontuação¶
 bolaX: (basquetebol.local ?? Local()).x

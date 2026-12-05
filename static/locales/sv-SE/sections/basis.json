@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Beräkna sinus för mig.", "\\π.synd()\\"],
-                    "names": ["$~synd", "$~sinus"],
+                    "doc": ["$~Beräkna sinus för mig.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~synd"],
                     "inputs": []
                 },
                 "min": {

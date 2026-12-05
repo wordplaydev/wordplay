@@ -26,7 +26,7 @@ koszykówka: Fraza(
 	)
 
 ¶Kosz stale przesuwa się na boki, sterowany sinusem czasu¶
-położenieXKosza: (Czas() ÷ 600ms).grzech() · 6m
+położenieXKosza: (Czas() ÷ 600ms).sinus() · 6m
 
 ¶Odczytaj raz aktualne położenie piłki, aby sprawdzić wynik¶
 xPiłki: (koszykówka.miejsce ?? Miejsce()).X

@@ -25,7 +25,7 @@ bóngRổ: Cụmtừ(
 	)
 
 ¶Cái giỏ trượt qua lại liên tục, được điều khiển bởi sin của thời gian¶
-vịTríXCủaGiỏ: (Thờigian() ÷ 600ms).tộilỗi() · 6m
+vịTríXCủaGiỏ: (Thờigian() ÷ 600ms).sin() · 6m
 
 ¶Đọc vị trí hiện tại của quả bóng một lần để kiểm tra điểm số¶
 bóngX: (bóngRổ.vịTrí ?? VịTrí()).x

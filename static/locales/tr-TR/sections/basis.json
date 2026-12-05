@@ -644,8 +644,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Sinüsümü hesaplayın.", "\\π.günah()\\"],
-                    "names": ["$~günah", "$~sinüs"],
+                    "doc": ["$~Sinüsümü hesaplayın.", "\\π.sinüs()\\"],
+                    "names": ["$~sinüs", "$~günah"],
                     "inputs": []
                 },
                 "min": {

@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Tính sin của tôi.", "\\π.tộilỗi()\\"],
-                    "names": ["$~tộilỗi"],
+                    "doc": ["$~Tính sin của tôi.", "\\π.sin()\\"],
+                    "names": ["$~sin"],
                     "inputs": []
                 },
                 "min": {

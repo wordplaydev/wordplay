@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Oblicz mój sinus.", "\\π.grzech()\\"],
-                    "names": ["$~grzech", "$~sinus"],
+                    "doc": ["$~Oblicz mój sinus.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~grzech"],
                     "inputs": []
                 },
                 "min": {
