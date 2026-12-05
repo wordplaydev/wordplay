@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Ich mache eine neue @Text, bei der jedes Vorkommen von einer @Text gegen eine andere getauscht wurde:",
+                        "$~Ich mache ein neues @Text, in dem jedes Vorkommen von einem @Text durch ein anderes ersetzt ist:",
                         "\\'2026-08-21'.ersetzen('-' '/')\\",
                         "Jedes Vorkommen ändert sich, nicht nur das erste:",
                         "\\'ha ha ha'.ersetzen('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ wenn ich größer als die angegebene @Number bin:",
+                        "$~\\⊤\\, wenn ich größer bin als das angegebene @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -644,7 +644,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Berechnen Sie meinen Sinus.", "\\π.cos()\\"],
+                    "doc": ["$~Berechnen Sie meinen Sinus.", "\\π.sin()\\"],
                     "names": ["sin", "sine"],
                     "inputs": []
                 },
@@ -1134,7 +1134,7 @@
                     "names": ["$~ohne", "$~ohneAlle", "$~sansAlle"],
                     "inputs": [
                         {
-                            "doc": "$~Der @value, dessen alle Auftreten aus der Liste entfernt werden sollen.",
+                            "doc": "$~Das @value, dessen Vorkommen alle aus der Liste entfernt werden sollen.",
                             "names": "$~Wert"
                         }
                     ]

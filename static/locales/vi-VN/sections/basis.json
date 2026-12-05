@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Tôi tạo một @Text mới với mọi lần xuất hiện của một @Text được đổi thành cái khác:",
+                        "$~Tôi tạo một @Text mới, trong đó mọi lần xuất hiện của một @Text được đổi thành một cái khác:",
                         "\\'2026-08-21'.thayThế('-' '/')\\",
                         "Mọi lần xuất hiện đều thay đổi, không chỉ lần đầu tiên:",
                         "\\'ha ha ha'.thayThế('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ nếu tôi lớn hơn @Number đã cho:",
+                        "$!\\⊤\\ nếu tôi lớn hơn @Number đã cho:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Tính sin của tôi.", "\\π.côsin()\\"],
+                    "doc": ["$~Tính sin của tôi.", "\\π.tộilỗi()\\"],
                     "names": ["$~tộilỗi"],
                     "inputs": []
                 },
@@ -1128,7 +1128,7 @@
                     "names": ["$~khôngcó", "$~không", "$~khôngcótấtcả"],
                     "inputs": [
                         {
-                            "doc": "$~@value cần xóa tất cả các lần xuất hiện khỏi danh sách.",
+                            "doc": "$~@value để xóa tất cả các lần xuất hiện của nó khỏi danh sách.",
                             "names": "$~giátrị"
                         }
                     ]

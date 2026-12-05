@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Aku membuat @Text baru dengan setiap kemunculan satu @Text ditukar dengan yang lain:",
+                        "$~Aku membuat @Text baru dengan setiap kemunculan satu @Text diganti dengan yang lain:",
                         "\\'2026-08-21'.ganti('-' '/')\\",
                         "Setiap kemunculan berubah, tidak hanya yang pertama:",
                         "\\'ha ha ha'.ganti('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ jika aku lebih besar dari @Number yang diberikan:",
+                        "$!\\⊤\\ jika aku lebih besar dari @Number yang diberikan:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Hitung sinus dari saya.", "\\π.kosinus()\\"],
+                    "doc": ["$~Hitung sinus dari saya.", "\\π.dosa()\\"],
                     "names": ["$~dosa", "$~sinus"],
                     "inputs": []
                 },
@@ -1129,7 +1129,7 @@
                     "names": ["$~tanpa", "$~tanpaSemua", "$~tanpasemua"],
                     "inputs": [
                         {
-                            "doc": "$~@value yang semua kemunculannya akan dihapus dari daftar.",
+                            "doc": "$!@value yang semua kemunculannya akan dihapus dari daftar.",
                             "names": "$~nilai"
                         }
                     ]

@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Faço um novo @Text com todas as ocorrências de um @Text trocadas por outro:",
+                        "$~Crio um novo @Text com todas as ocorrências de um @Text trocadas por outro:",
                         "\\'2026-08-21'.substituir('-' '/')\\",
                         "Todas as ocorrências mudam, não apenas a primeira:",
                         "\\'ha ha ha'.substituir('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ se eu for maior do que o @Number dado:",
+                        "$~\\⊤\\ se eu for maior do que o @Number indicado:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,7 +641,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calcule o seno de mim.", "\\π.cosseno()\\"],
+                    "doc": ["$~Calcule o seno de mim.", "\\π.pecado()\\"],
                     "names": ["pecado", "seno"],
                     "inputs": []
                 },
@@ -1128,7 +1128,7 @@
                     "names": ["exceto", "sem", "semtudo"],
                     "inputs": [
                         {
-                            "doc": "$~O @value cujas ocorrências quer remover todas da lista.",
+                            "doc": "$~O @value de que se quer remover todas as ocorrências da lista.",
                             "names": "valor"
                         }
                     ]

@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Her @Text örneğinin başka biriyle değiştirildiği yeni bir @Text yaparım:",
+                        "$~Bir @Text öğesinin her geçtiği yerin başka bir öğeyle değiştirildiği yeni bir @Text yaparım:",
                         "\\'2026-08-21'.değiştir('-' '/')\\",
                         "Sadece ilk örnek değil, her örnek değişir:",
                         "\\'ha ha ha'.değiştir('ha' 'ho')\\",
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ eğer I, verilen @Number'dan büyükse:",
+                        "$~Verilen @Number değerinden büyükse \\⊤\\:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -644,7 +644,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Sinüsümü hesaplayın.", "\\π.kosinüs()\\"],
+                    "doc": ["$~Sinüsümü hesaplayın.", "\\π.günah()\\"],
                     "names": ["$~günah", "$~sinüs"],
                     "inputs": []
                 },
@@ -1132,7 +1132,7 @@
                     "names": ["$~olmadan", "$~hepsiolmadan"],
                     "inputs": [
                         {
-                            "doc": "$~Listeden geçtiği tüm yerleri kaldırılacak @value.",
+                            "doc": "$~Listeden tüm geçişleri silinecek @value.",
                             "names": "$~değer"
                         }
                     ]

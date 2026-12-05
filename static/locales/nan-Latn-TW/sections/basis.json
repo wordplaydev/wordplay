@@ -258,7 +258,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Guá ē tsò tsi̍t-ê sin @Text, kā tsi̍t-ê @Text múi-pái tshut-hiān ê tāi-tsì lóng hōo līng-gua̍h tsi̍t-ê thè-tsò:",
+                        "$~Guá tsò tsi̍t-ê sin ê @Text, bé-tsíng múi-ê @Text lóng hőo-lâng tsia̍h-tshiân:",
                         "\\'2026-08-21'.uānn('-' '/')\\",
                         "Múi-pái tshut-hiān ê lóng ē piàn, m̄-sī tsí-ū tē-it-pái:",
                         "\\'ha ha ha'.uānn('ha' 'ho')\\",
@@ -691,7 +691,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ nā-sī guá khah tuā-ê kî-tshù @Number:",
+                        "$~Nā-sī guá khah tuā-kuá khuànn-thâu ê @Number, tō \\⊤\\:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -768,7 +768,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Kā guá sǹg tsò sine.", "\\π.îhiân()\\"],
+                    "doc": ["$~Kā guá sǹg tsò sine.", "\\π.tsìnghiân()\\"],
                     "names": ["$~tsìnghiân"],
                     "inputs": []
                 },
@@ -1306,7 +1306,7 @@
                     ],
                     "inputs": [
                         {
-                            "doc": "$~Beh tùi lia̍p-piáu lāi-té kā tsuân-pōo thâi-tiāu ê @value.",
+                            "doc": "$~Ài ùi lia̍h-á tsiah-ê @value kā só͘-ū tshut-hiān ê tō-tshù lóng thâi-tiāu.",
                             "names": "$~ta̍t"
                         }
                     ]
