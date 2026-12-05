@@ -1670,7 +1670,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "Give me @Set and I'll create a new @Set that has the items has only the items we have in common.",
+                        "Give me @Set and I'll create a new @Set that has only the items I have that are not in it.",
                         "\\{1 2 3}.difference({3 4 5})\\"
                     ],
                     "names": "difference",

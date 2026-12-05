@@ -1509,7 +1509,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Bigyan mo ako ng @Set at gagawa ako ng bagong @Set na may mga item na naglalaman lamang ng mga item na pareho nating taglay.",
+                        "$~Bigyan mo ako ng @Set at gagawa ako ng bagong @Set na naglalaman lamang ng mga aytem ko na wala roon.",
                         "\\{1 2 3}.pagkakaiba({3 4 5})\\"
                     ],
                     "names": "$~pagkakaiba",

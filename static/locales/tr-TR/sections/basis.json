@@ -1501,7 +1501,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Bana @Set'i verin, sadece ortak öğelerimizin bulunduğu yeni bir @Set oluşturayım.",
+                        "$~Bana @Set ver, ben de sahip olduğum öğelerden yalnızca onda olmayanları içeren yeni bir @Set oluşturayım.",
                         "\\{1 2 3}.fark({3 4 5})\\"
                     ],
                     "names": "$~fark",

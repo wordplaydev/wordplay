@@ -1675,7 +1675,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Hō guá @Set, guá ē tsò tsi̍t-ê sin @Set, tsí ū guá ū, mā-sī hit-ê tsi̍p-hap bô ê hāng-bo̍k.",
+                        "$!Hō guá @Set, guá ē tsò tsi̍t-ê sin @Set, tsí ū guá ū, mā-sī hit-ê tsi̍p-hap bô ê hāng-bo̍k.",
                         "\\{1 2 3}.tshatsi̍p({3 4 5})\\"
                     ],
                     "names": "$~tshatsi̍p",

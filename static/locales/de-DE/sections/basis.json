@@ -1503,7 +1503,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Geben Sie mir @Set und ich erstelle ein neues @Set, das nur die Elemente enthält, die wir gemeinsam haben.",
+                        "$~Gib mir @Set, und ich erstelle ein neues @Set, das nur die Elemente enthält, die ich habe und die nicht darin sind.",
                         "\\{1 2 3}.Unterschied({3 4 5})\\"
                     ],
                     "names": "$~Unterschied",

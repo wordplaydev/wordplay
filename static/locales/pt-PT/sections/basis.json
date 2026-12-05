@@ -1497,7 +1497,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Dá-me um @Set e eu criarei um novo @Set que terá apenas os itens que temos em comum.",
+                        "$~Dê-me @Set e eu crio um novo @Set que tem apenas os itens que tenho e que não estão nele.",
                         "\\{1 2 3}.diferença({3 4 5})\\"
                     ],
                     "names": "diferença",
