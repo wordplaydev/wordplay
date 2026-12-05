@@ -641,11 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": [
-                        "$~Kwentahin ang sine ng ako.",
-                        "\\π.kasalanan()\\"
-                    ],
-                    "names": ["$~kasalanan"],
+                    "doc": ["$~Kwentahin ang sine ng ako.", "\\π.seno()\\"],
+                    "names": ["$~seno", "$~kasalanan"],
                     "inputs": []
                 },
                 "min": {

@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calcule o seno de mim.", "\\π.pecado()\\"],
-                    "names": ["pecado", "seno"],
+                    "doc": ["$~Calcule o seno de mim.", "\\π.seno()\\"],
+                    "names": ["seno", "pecado"],
                     "inputs": []
                 },
                 "min": {

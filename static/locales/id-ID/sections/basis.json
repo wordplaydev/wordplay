@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Hitung sinus dari saya.", "\\π.dosa()\\"],
-                    "names": ["$~dosa", "$~sinus"],
+                    "doc": ["$~Hitung sinus dari saya.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~dosa"],
                     "inputs": []
                 },
                 "min": {

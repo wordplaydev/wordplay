@@ -26,7 +26,7 @@ bolaBasket: Frasa(
 	)
 
 ¶Keranjang terus bergeser ke kiri dan kanan, digerakkan oleh sinus dari waktu¶
-posisiXKeranjang: (Waktu() ÷ 600ms).dosa() · 6m
+posisiXKeranjang: (Waktu() ÷ 600ms).sinus() · 6m
 
 ¶Baca posisi bola saat ini satu kali untuk memeriksa skor¶
 xBola: (bolaBasket.tempat ?? Tempat()).X

@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calculați sinusul meu.", "\\π.păcat()\\"],
-                    "names": ["$~păcat", "$~sinus"],
+                    "doc": ["$~Calculați sinusul meu.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~păcat"],
                     "inputs": []
                 },
                 "min": {
