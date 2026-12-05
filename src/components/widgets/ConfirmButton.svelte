@@ -80,13 +80,13 @@
        confirming prompt, so the cancel + confirm pair reads as a single
        segmented control (like the Mode widget). */
     .prompt.confirming :global(button:first-of-type) {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
     }
 
     .prompt.confirming :global(button:last-of-type) {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
     }
 
     .prompt.background {

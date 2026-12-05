@@ -83,8 +83,8 @@
 
     .chrome {
         border-radius: var(--wordplay-border-radius);
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
         border: var(--wordplay-border-color) solid var(--wordplay-border-width);
     }
 
