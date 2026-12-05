@@ -258,7 +258,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "I make a new @Text with every occurence of one @Text swapped for another:",
+                        "I make a new @Text with every occurrence of one @Text swapped for another:",
                         "\\'2026-08-21'.replace('-' '/')\\",
                         "Every occurrence changes, not just the first:",
                         "\\'ha ha ha'.replace('ha' 'ho')\\",
@@ -691,7 +691,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "\\⊤\\ if I'm greater than to the given @Number:",
+                        "\\⊤\\ if I'm greater than the given @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -768,7 +768,7 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["Compute the sine of me.", "\\π.cos()\\"],
+                    "doc": ["Compute the sine of me.", "\\π.sin()\\"],
                     "names": ["sin", "sine"],
                     "inputs": []
                 },
@@ -1301,7 +1301,7 @@
                     "names": ["without", "sans", "withoutAll", "sansAll"],
                     "inputs": [
                         {
-                            "doc": "The @value to remove all occurences of from the list.",
+                            "doc": "The @value to remove all occurrences of from the list.",
                             "names": "value"
                         }
                     ]
