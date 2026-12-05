@@ -157,5 +157,19 @@ test('a tutorial bubble’s editor fits the dialog column', async ({ page }) => 
         columnBox.x + columnBox.width + 1,
     );
 
+    // A glossary word typed as plain text raises a notice whose sentence is a no-wrap
+    // localization-mode label; it used to set the bubble's minimum width (#1556).
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+End');
+    await page.keyboard.type(' share');
+    const notice = bubble.locator('.literal-terms').first();
+    await expect(notice).toBeVisible({ timeout: 10000 });
+    const bubbleBox = await column.locator('.message').first().boundingBox();
+    if (bubbleBox === null) throw new Error('No box for the bubble.');
+    expect(bubbleBox.x).toBeGreaterThanOrEqual(columnBox.x - 1);
+    expect(bubbleBox.x + bubbleBox.width).toBeLessThanOrEqual(
+        columnBox.x + columnBox.width + 1,
+    );
+
     await localizeOff(page);
 });
