@@ -640,7 +640,7 @@
                         "$~Benim kosinüsümü hesaplayın.",
                         "\\π.kosinüs()\\"
                     ],
-                    "names": ["$~kosinüs", "$~çünkü"],
+                    "names": ["$~kosinüs"],
                     "inputs": []
                 },
                 "sin": {
