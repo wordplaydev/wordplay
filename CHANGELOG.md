@@ -12,6 +12,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 📖 In the [Guide](https://wordplay.dev/guide), code now shows names like `Scene` instead of their emoji, types no longer have a stray `>` after them, and stepping back to the start of an example no longer makes it very tall.
 - 🖱️ While a project plays, a click on the stage now passes through output that can't be chosen, like a phrase that follows the pointer, and no longer selects its words.
 - 🖱️ A click on a playing stage now reaches selectable output beneath a group, a click on a custom character chooses its phrase, and `Button` lets go even when released off the stage.
+- 🌐 In localization mode, editing a long line of a lesson in [Learn](https://wordplay.dev/learn) no longer pushes the editor out of view, so you can see all of its words. (#1556)
 
 ## 0.43.1 - 2026-11-28
 
