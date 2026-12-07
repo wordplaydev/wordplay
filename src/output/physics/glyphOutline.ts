@@ -435,20 +435,42 @@ export function glyphColliderDesc(
     height: number,
     baseline: number,
 ): RAPIER.ColliderDesc | undefined {
+    return compoundOf(
+        rapier,
+        glyphShapes(rapier, mesh, size, width, height, baseline, 0, 0),
+    );
+}
+
+/**
+ * The solid convex parts of a glyph outline, as `glyphColliderDesc` describes,
+ * moved by `dx` and `dy` engine pixels, so that a group can gather the parts of
+ * everything it holds into one collider.
+ */
+export function glyphShapes(
+    rapier: typeof RAPIER,
+    mesh: OutlineMesh,
+    size: number,
+    width: number,
+    height: number,
+    baseline: number,
+    dx: number,
+    dy: number,
+): RAPIER.Shape[] {
     const shapes: RAPIER.Shape[] = [];
     for (const part of mesh) {
         if (part.length < 6) continue;
         const vertices = new Float32Array(part.length);
         for (let index = 0; index < part.length; index += 2) {
             vertices[index] =
-                ((part[index] ?? 0) * size - width / 2) * PX_PER_METER;
+                ((part[index] ?? 0) * size - width / 2) * PX_PER_METER + dx;
             // The baseline sits `baseline` below the box top and the box
             // center `height / 2` below it, so the baseline is `baseline -
             // height / 2` below center; a point `y` em above the baseline
             // rises from there.
             vertices[index + 1] =
                 (baseline - height / 2 - (part[index + 1] ?? 0) * size) *
-                PX_PER_METER;
+                    PX_PER_METER +
+                dy;
         }
         // Computing the hull settles the winding the y flip reversed, and
         // drops the collinear points merging leaves along a straight edge.
@@ -477,6 +499,14 @@ export function glyphColliderDesc(
                     ),
                 );
     }
+    return shapes;
+}
+
+/** One collider of the given parts, or undefined when there are none. */
+export function compoundOf(
+    rapier: typeof RAPIER,
+    shapes: RAPIER.Shape[],
+): RAPIER.ColliderDesc | undefined {
     if (shapes.length === 0) return undefined;
 
     // Without FIX_INTERNAL_EDGES, the seams between parts are ledges that stop

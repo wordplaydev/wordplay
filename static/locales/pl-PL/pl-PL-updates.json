@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Usunęliśmy zbędne ukośniki, takie jak te w \\/Enter/\\, ze słów na scenie w niektórych przetłumaczonych przykładach. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~W trybie lokalizacji baner na górze strony przewija się teraz zamiast się powiększać. Dzięki temu projekt pod nim można używać na niskich ekranach.",
         "e6781e69e236f": "$~Naprawiliśmy tekst, który zderza się kształtem i po utracie połączenia zachowywał się jak pudełko. Scena czeka teraz na swoje litery i ponawia pobieranie.",
-        "e94c4a883e4ff": "$~Gdy projekt jest odtwarzany, kliknięcie na scenie przechodzi teraz przez wynik, którego nie można wybrać, na przykład frazę podążającą za wskaźnikiem, i nie zaznacza już jej słów."
+        "e94c4a883e4ff": "$~Gdy projekt jest odtwarzany, kliknięcie na scenie przechodzi teraz przez wynik, którego nie można wybrać, na przykład frazę podążającą za wskaźnikiem, i nie zaznacza już jej słów.",
+        "e48fb02f7f4bd": "$~Dodaliśmy \\Formation\\, czyli układ, który umieszcza każde wyjście w grupie tam, gdzie wskaże funkcja. Dzięki temu możesz tworzyć koła, spirale i inne kształty. Układ informuje też czytniki ekranu, jaki kształt powstał.",
+        "ea72ab95cb805": "$~Teraz \\Grupa\\ może zderzać się z innymi rzeczami według kształtów tego, co jest w środku, a nie według ramki wokół. Wystarczy włączyć \\outline\\ w jego \\Materiał\\.",
+        "eeffed43c9ad1": "$~Dodaliśmy do <galerii@https://wordplay.dev/galleries> nowy przykład o nazwie Fala konturu. Wielka litera zrobiona z małych liter spada, odbija się i fika jak jedna całość, a wokół niej przebiegają fale obrotów. Kliknięcie podrzuca ją z powrotem jako następną literę.",
+        "ea21f59b430cd": "$~Projekty z wieloma poruszającymi się słowami działają teraz dużo płynniej, zwłaszcza gdy kod jest pokazany obok sceny.",
+        "e92eaa4b153c0": "$~Kliknięcie grającej sceny dociera teraz do wyjścia, które można zaznaczyć, ukrytego pod grupą. Kliknięcie własnego znaku wybiera jego frazę, a \\Przycisk\\ puszcza, nawet gdy zwolnisz przycisk poza sceną.",
+        "e442003eff69e": "$~W trybie lokalizacji edycja długiego wiersza lekcji w <samouczku@https://wordplay.dev/learn> nie wypycha już edytora poza widok, więc widzisz wszystkie jego słowa. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

@@ -1,0 +1,34 @@
+Cheezon ko kisi bhi shakal mein sajayein
+
+Ek @Row, ek @Stack, aur ek @Grid har ek ek qism ki shakal banate hain. Agar hamein seedhiyan, goal daira, ya gol chakkar chahiye ho to? Ek @Formation hamein shakal khud banane deta hai.
+
+Ek @Formation ek @FunctionDefinition aur ek wazahat maangta hai. Yeh function har cheez ki jagah list mein, 1 se shuru karke, aur cheezon ki kul tadaad leta hai, aur woh @Place wapas deta hai jahan us cheez ko jaana chahiye:
+
+\
+Group(Tashkeel(ƒ(i n) Jagah(i × 1m (n - i) × 1m) 'seedhiyan') [
+    Jumla('🐢') Jumla('🐇') Jumla('🦊') Jumla('🦉')
+])
+\
+
+ Yahan / i / jagah hai aur / n / kul tadaad hai. Har janwar pichhle se ek meter aur daayein aur ek meter aur neeche jaata hai.
+
+Thodi si hisaab se hum goal daira bana sakte hain. Yeh ghadi ke ankon ko ek halqe mein rakhta hai, upar se shuru karke ghadi ki simt mein:
+
+\
+Group(Tashkeel(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Jagah(4m × a.cos() 4m × a.sin())) 'ghari ka chehra') [:1‥12].badlo(ƒ(i) Jumla(i → '')))
+\
+
+ Kya aap wohi shakal dobara istemaal karna chahte hain? Ek @FunctionDefinition banayein jo ek @Formation wapas de, aur aapki shakal ko jo bhi chahiye uske liye inputs rakhein. Yahan, ek halqe wala function alag alag size ke do halqe banata hai:
+
+\
+ƒ Chhalla(c2•#m)•Tashkeel Tashkeel(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Jagah(c2 × a.cos() c2 × a.sin())) 'chhalla')
+
+Stage([
+    Group(Chhalla(2m) [Jumla('🌸') Jumla('🌼') Jumla('🌺')])
+    Group(Chhalla(4m) [Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐')])
+])
+\
+
+ Wazahat ke zariye woh log jo stage dekh nahin sakte jaan lete hain ke aapne kya banaya, is liye batayein ke yeh kaisi shakal hai, jaise \'seedhiyan'\ ya \'ghari ka chehra'\. Woh cheezein usi tarteeb se sunte hain jis tarteeb se aapne unhein likha, is liye unhein usi tarteeb mein likhein jis mein unhein parha jaana chahiye.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

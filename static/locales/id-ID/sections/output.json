@@ -111,7 +111,11 @@
                 "doc": "$~Sama seperti @Phrase.style!",
                 "names": "$~gaya"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Di mana @Formation yang diberikan kepadaku menempatkan setiap @Output dalam isiku, atau tidak sama sekali jika @Arrangement-ku adalah hal lain.",
+                "names": "$~tempatTempat"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Aku adalah inspirasi bagi banyak jenis susunan lain di Verse, termasuk @Row, @Stack, @Grid, dan @Free. Aku bekerja sama erat dengan @Group untuk menentukan ke mana setiap @Output pergi: aku memindahkan masing-masing ke tempat yang kutentukan, sambil menjaga ukuran dan bentuknya. @Free adalah salah satu dari kami yang tidak menentukan apa pun, jadi di situ setiap @Output tetap berada di @Place miliknya sendiri. Jika kamu ingin menggeser sesuatu sedikit dari tempat yang kutentukan, berikan padanya @Phrase/offset, bukan @Place.",
+            "doc": "$~Aku menjadi inspirasi bagi banyak jenis penataan lain di Verse, termasuk @Row, @Stack, @Grid, @Free, dan @Formation. Aku bekerja erat dengan @Group untuk menentukan ke mana setiap @Output pergi: aku memindahkan masing-masing ke tempat yang kutentukan, dengan ukuran dan bentuk yang tetap. @Free adalah satu-satunya di antara kami yang tidak menentukan apa pun, jadi di sana setiap @Output berada di @Place-nya sendiri. Jika kamu ingin menggeser sesuatu sedikit dari tempat yang kutentukan, beri ia @Phrase/offset, bukan @Place. Untuk membuat penataanmu sendiri, gunakan @Formation.",
             "names": ["$~Pengaturan"]
         },
         "Row": {
@@ -1173,7 +1177,7 @@
                 "names": "$~tarik"
             },
             "outline": {
-                "doc": "$~Menentukan apakah tabrakan diukur dari bentuk huruf, bukan dari kotak yang mengelilinginya. ⊤ berarti huruf kecil seperti @Phrase bisa masuk ke ceruk huruf besar. Ini juga berlaku untuk emoji.",
+                "doc": "$~Apakah bertabrakan berdasarkan bentuk hurufku, bukan berdasarkan persegi panjang di sekelilingnya. ⊤ berarti @Phrase kecil bisa masuk ke lekukan yang besar. Ini juga berlaku untuk emoji. Pada @Group, aku bertabrakan berdasarkan bentuk semua yang ada di dalamnya, di mana pun penataannya menempatkannya.",
                 "names": "$~garisLuar"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~@Color tempat tepi-tepinya memudar. Jika \\ø\\, tepi-tepinya memudar menjadi hitam.",
                 "names": "$~warna"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Aku adalah @Arrangement untuk bentuk apa pun yang bisa kamu jelaskan dengan matematika. Beri aku @FunctionDefinition yang menerima posisi sebuah @Output dalam isi @Group dan berapa banyak jumlahnya, lalu memberikan @Place, dan aku akan menempatkan masing-masing di sana. Cincin, spiral, gelombang, wajah jam — apa pun yang bisa kamu bayangkan!",
+                "Ini dua belas angka pada wajah jam, mulai dari atas dan berputar searah jarum jam:",
+                "\\Kelompok(\n\tFormasi(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tTempat(4m × a.kosinus() 4m × a.sinus()))\n\t\t'muka jam'\n\t)\n\t[:1 ‥ 12].petakan(ƒ(i) Frasa(i → ''))\n)\\",
+                "Aku juga butuh deskripsi bentuknya, seperti 'wajah jam' atau 'spiral', supaya orang yang tidak bisa melihat panggung tahu apa yang kamu buat. Aku membaca @Output-mu sesuai urutan yang kamu tulis, jadi susunlah sesuai urutan baca yang kamu inginkan.",
+                "Ingin memakai bentuk yang sama lagi? Buat @FunctionDefinition yang membuatku, dan beri masukan apa pun yang dibutuhkan bentukmu. Aku tidak bisa tahu seberapa besar setiap @Output, jadi aku paling cocok untuk bentuk yang tidak bergantung pada ukuran."
+            ],
+            "names": ["$~Formasi"],
+            "place": {
+                "doc": "$~Di mana setiap @Output berada. Aku memberinya posisi @Output dalam isi, mulai dari 1, dan berapa banyak jumlahnya.",
+                "names": "$~tempat"
+            },
+            "description": {
+                "doc": "$~Bentuk apa yang dibuat oleh tempat-tempat itu, seperti 'wajah jam' atau 'spiral', supaya orang yang tidak bisa melihat panggung bisa mendengarnya.",
+                "names": "$~deskripsi"
+            },
+            "index": {
+                "doc": "$~Posisi sebuah @Output dalam isi, mulai dari 1.",
+                "names": "$~indeks"
+            },
+            "count": {
+                "doc": "$~Berapa banyak @Output dalam isi.",
+                "names": "$~jumlah"
+            },
+            "summary": "$~$description dari $#count[$count keluaran]"
         }
     }
 }

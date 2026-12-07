@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Humne kuch tarjuma ki hui misalon mein stage par maujood alfaaz se faaltu slash hata diye hain, jaise \\/Enter/\\ mein hain. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Localization mode mein, safhe ke upar ka banner ab barhne ke bajaye scroll hota hai. Is tarah neeche ki mansooba chhoti screens par bhi istemaal ke qabil rehti hai.",
         "e6781e69e236f": "$~Humne woh matn theek kiya hai jo apni shakal ki wajah se takraata hai aur connection toot jaane ke baad ek dibbe ki tarah kaam karta tha. Ab stage apne huroof ka intezaar karta hai aur download dobara koshish karta hai.",
-        "e94c4a883e4ff": "$~Jab mansooba chal raha ho, to stage par click ab us output ke aar-paar guzar jata hai jise chuna nahin ja sakta, jaise woh phrase jo pointer ke peeche chalta hai, aur ab uske alfaaz muntakhib nahin hote."
+        "e94c4a883e4ff": "$~Jab mansooba chal raha ho, to stage par click ab us output ke aar-paar guzar jata hai jise chuna nahin ja sakta, jaise woh phrase jo pointer ke peeche chalta hai, aur ab uske alfaaz muntakhib nahin hote.",
+        "e48fb02f7f4bd": "$~Humne \\Formation\\ shamil kiya hai. Yeh ek tarteeb hai jo har output ko ek group mein wahan rakhti hai jahan koi function kahe, taake aap daaire, spiral aur doosri shaklein bana sakein. Yeh screen reader ko bhi batati hai ke aapne kaun si shakl banayi.",
+        "ea72ab95cb805": "$~Humne yeh mumkin banaya hai ke \\Group\\ apne andar ki cheezon ki shaklon se doosri cheezon se takraye, na ke apne ird gird ke dibbe se. Iske liye \\Maadda\\ mein \\outline\\ chalu karein.",
+        "eeffed43c9ad1": "$~Humne <numaish gah@https://wordplay.dev/galleries> mein Contour Wave naam ki ek nayi misaal shamil ki hai. Is mein chhote huroof se bana ek bada harf girta hai, uchhalta hai aur ek saath lurakta hai, jabke ghoomne ki lehrein uske ird gird phailti hain. Click karne se woh agle harf ki shakl mein dobara upar uchhal jata hai.",
+        "ea21f59b430cd": "$~Humne un mansoobon ko bohat zyada saaf chalne ke qabil banaya hai jin mein bohat se harakat karte alfaaz hain, khaaskar jab code stage ke saath dikh raha ho.",
+        "e92eaa4b153c0": "$~Chalte hue stage par click ab group ke neeche mojood chune jaane wale output tak pohanchta hai. Apni banayi hui shakl par click uska phrase chun leta hai. Aur \\Button\\ ab stage se bahar chhodne par bhi chhoot jata hai.",
+        "e442003eff69e": "$~Zubaan badalne ke mode mein, <sabaq@https://wordplay.dev/learn> ke kisi sabaq ki lambi line badalne se ab editor nazar se ojhal nahin hota, is liye aap uske saare alfaaz dekh sakte hain. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

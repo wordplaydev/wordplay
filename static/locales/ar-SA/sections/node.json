@@ -1359,6 +1359,11 @@
                     "name": "$~غيرمنفّذة",
                     "explanation": "$~أنفّذ $interface لكنني لم أنفّذ $function",
                     "resolution": "$~ابنِ هيكل *$function* المفقود على هذه البنية"
+                },
+                "ClosedInterface": {
+                    "name": "$~مدمج فقط",
+                    "explanation": "$~فقط هياكل Wordplay نفسها يمكن أن تكون نوعًا من $interface، لأن @Stage يجب أن يعرف كيف يرسم كل واحد منها.$arrangement[ لترتيب الأشياء بطريقتك الخاصة، اصنع @FunctionDefinition يعيد @Formation.|]",
+                    "resolution": "$~أزل هذا من قائمة الواجهات"
                 }
             }
         },

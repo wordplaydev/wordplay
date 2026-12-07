@@ -108,7 +108,11 @@
                 "doc": "与 @Phrase.style 相同！",
                 "names": "风格"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~如果给我的是 @Formation，就把每个 @Output 放进我的内容里；如果我的 @Arrangement 是别的，就什么也不放。",
+                "names": "$~位置组"
+            }
         },
         "Phrase": {
             "doc": [
@@ -259,7 +263,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~我启发了 Verse 中许多其他的排列方式，包括 @Row、@Stack、@Grid 和 @Free。我和 @Group 紧密配合，决定每个 @Output 放在哪里：我把每一个都移到我指定的位置，同时保持它的大小和形状不变。@Free 是我们当中唯一什么都不决定的一个，所以在那里每个 @Output 都待在自己的 @Place 上。如果你想从我放置的位置稍微挪动一下某个东西，给它一个 @Phrase/offset 而不是 @Place。",
+            "doc": "$~我给“诗篇”里许多其他种类的排列带来了灵感，包括 @Row、@Stack、@Grid、@Free 和 @Formation。我和 @Group 紧密合作，来决定每个 @Output 放在哪里：我把每一个移到我指定的位置，同时保持它的大小和形状。@Free 是我们之中什么都不决定的那一个，所以在那里每个 @Output 都待在自己的 @Place 上。如果你想在我放好的位置上稍微挪一点点，就给它一个 @Phrase/offset，而不是 @Place。想做你自己的排列，就用 @Formation。",
             "names": ["排列"]
         },
         "Row": {
@@ -1110,7 +1114,7 @@
                 "names": "$~拉"
             },
             "outline": {
-                "doc": "$~是否按照字母本身的形状来碰撞，而不是按照它们外面的方框来碰撞。⊤ 表示一个小小的 @Phrase 可以嵌进大字母的钩子里。这个功能对表情符号也有效。",
+                "doc": "$~是否按我的字母形状来碰撞，而不是按它们周围的矩形来碰撞。⊤ 表示一个小的 @Phrase 可以落进一个大字母的弯钩里。这对表情符号也有效。在 @Group 上，我会按它里面所有东西的形状来碰撞，不管它的排列把它们放在哪里。",
                 "names": "$~轮廓"
             }
         },
@@ -2219,6 +2223,33 @@
                 "doc": "$~边缘渐变成的 @Color。如果是 \\ø\\，它们就渐变成黑色。",
                 "names": "颜色"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~任何能用数学描述的形状，我都是它的 @Arrangement。给我一个 @FunctionDefinition，它接收一个 @Output 在 @Group 的内容中的位置和总数量，再返回一个 @Place，我就会把每一个放到那里。圆环、螺旋、波浪、钟面，只要你想得到都行！",
+                "下面是钟面上的十二个数字，从顶部开始，顺时针转一圈：",
+                "\\组合(\n\t队形(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\t位置(4m × a.余弦() 4m × a.正弦()))\n\t\t'钟面'\n\t)\n\t[:1 ‥ 12].映射(ƒ(i) 短语(i → ''))\n)\\",
+                "我还需要一段对形状的描述，比如“钟面”或“螺旋”，这样看不见舞台的人就知道你做了什么。我会按你列出的顺序读取你的 @Output，所以请按应该读的顺序排好。",
+                "想再次使用同样的形状吗？做一个能生成我的 @FunctionDefinition，再给它你的形状需要的任何输入。我不知道每个 @Output 有多大，所以我最擅长与大小无关的形状。"
+            ],
+            "names": ["$~队形"],
+            "place": {
+                "doc": "$~每个 @Output 要放的位置。我会把 @Output 在内容中的位置（从 1 开始）和总数量交给它。",
+                "names": "$~位置"
+            },
+            "description": {
+                "doc": "$~这些位置组成的形状，比如“钟面”或“螺旋”，让看不见舞台的人也能听到。",
+                "names": "$~描述"
+            },
+            "index": {
+                "doc": "$~@Output 在内容中的位置，从 1 开始。",
+                "names": "$~索引"
+            },
+            "count": {
+                "doc": "$~内容中有多少个 @Output。",
+                "names": "$~数量"
+            },
+            "summary": "$~$#count[$count 个输出]的$description"
         }
     }
 }

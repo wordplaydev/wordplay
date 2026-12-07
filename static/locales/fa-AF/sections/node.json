@@ -1700,6 +1700,11 @@
                     "name": "$~پیاده‌سازی‌نشده",
                     "explanation": "$~من $interface را پیاده‌سازی می‌کنم، اما $function را پیاده‌سازی نکرده‌ام",
                     "resolution": "$~طرح اولیهٔ *$function* گم‌شده را روی این ساختار بساز"
+                },
+                "ClosedInterface": {
+                    "name": "$~فقط داخلی",
+                    "explanation": "$~فقط ساختارهای خود وردپلی می‌توانند نوعی از $interface باشند، چون @Stage باید بداند هر کدام را چطور بکشد.$arrangement[ برای چیدن چیزها به روش خودت، یک @FunctionDefinition بساز که یک @Formation برگرداند.|]",
+                    "resolution": "$~این را از فهرست رابط‌ها بردار"
                 }
             }
         },

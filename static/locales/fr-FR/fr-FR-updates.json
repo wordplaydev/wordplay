@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Nous avons retiré les barres obliques en trop, comme celles de \\/Enter/\\, dans les mots affichés sur la scène de certains exemples traduits. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~En mode localisation, la bannière en haut de la page défile maintenant au lieu de grandir, pour que le projet en dessous reste utilisable sur les écrans courts.",
         "e6781e69e236f": "$~Nous avons corrigé le texte qui entre en collision selon sa forme et qui se comportait comme une boîte après une connexion coupée : la scène attend maintenant ses lettres et essaie de les télécharger de nouveau.",
-        "e94c4a883e4ff": "$~Pendant qu'un projet joue, un clic sur la scène traverse maintenant les sorties qui ne peuvent pas être choisies, comme une phrase qui suit le pointeur, et ne sélectionne plus ses mots."
+        "e94c4a883e4ff": "$~Pendant qu'un projet joue, un clic sur la scène traverse maintenant les sorties qui ne peuvent pas être choisies, comme une phrase qui suit le pointeur, et ne sélectionne plus ses mots.",
+        "e48fb02f7f4bd": "$~Nous avons ajouté \\Formation\\, une disposition qui place chaque sortie d'un groupe là où une fonction le demande. Tu peux ainsi créer des cercles, des spirales et d'autres formes. Elle indique aussi aux lecteurs d'écran quelle forme tu as faite.",
+        "ea72ab95cb805": "$~Nous avons rendu possible qu'un \\Groupe\\ heurte des objets selon les formes de ce qu'il contient, et non selon la boîte qui l'entoure. Il suffit d'activer \\outline\\ dans son \\Matière\\.",
+        "eeffed43c9ad1": "$~Nous avons ajouté un nouvel exemple appelé Contour Wave aux <galeries@https://wordplay.dev/galleries>. Une grande lettre faite de petites lettres y tombe, rebondit et culbute d'un seul bloc, pendant que des vagues de rotation l'entourent. Un clic la renvoie en l'air sous la forme de la lettre suivante.",
+        "ea21f59b430cd": "$~Nous avons rendu les projets qui contiennent beaucoup de mots en mouvement beaucoup plus fluides, surtout quand le code s'affiche à côté de la scène.",
+        "e92eaa4b153c0": "$~Un clic sur une scène en cours de jeu atteint maintenant les sorties sélectionnables situées sous un groupe. Un clic sur un caractère personnalisé choisit sa phrase. Et \\Bouton\\ se relâche même quand on le lâche en dehors de la scène.",
+        "e442003eff69e": "$~En mode localisation, modifier une longue ligne d'une leçon dans <Apprendre@https://wordplay.dev/learn> ne pousse plus l'éditeur hors de la vue. Tu peux donc voir tous ses mots. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

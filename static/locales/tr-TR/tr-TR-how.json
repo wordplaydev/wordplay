@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Nesneleri istediğin şekilde diz",
+        "category": "layout",
+        "body": "Bir @Row, bir @Stack ve bir @Grid her biri bir çeşit şekil yapar. Peki merdiven, daire ya da spiral istersek? Bir @Formation şekli kendimizin tasarlamasını sağlar.\n\nBir @Formation bir @FunctionDefinition ve bir açıklama ister. İşlev, her nesnenin listedeki yerini (1'den başlayarak) ve toplam nesne sayısını alır, sonra nesnenin gitmesi gereken @Place geri verir:\n\n\\\nGrup(Düzen(ƒ(i n) Yer(i × 1m (n - i) × 1m) 'merdiven') [\n    Yazı('🐢') Yazı('🐇') Yazı('🦊') Yazı('🦉')\n])\n\\\n\n Burada / i / yerin sırasıdır, / n / ise toplam sayıdır. Her hayvan, bir öncekinden bir metre daha sağa ve bir metre daha aşağıya gider.\n\nBiraz matematikle daire yapabiliriz. Bu kod, saat kadranındaki sayıları bir halkanın çevresine koyar. Tepeden başlar ve saat yönünde ilerler:\n\n\\\nGrup(Düzen(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Yer(4m × a.kosinüs() 4m × a.sinüs())) 'saat kadranı') [:1‥12].dönüştür(ƒ(i) Yazı(i → '')))\n\\\n\n Aynı şekli tekrar kullanmak ister misin? Bir @FunctionDefinition yap. Bu işlev bir @Formation geri versin. Şeklinin ihtiyaç duyduğu her şey için girdiler ekle. Burada tek bir halka işlevi, farklı boyutlarda iki halka yapıyor:\n\n\\\nƒ Halka(h2•#m)•Düzen Düzen(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Yer(h2 × a.kosinüs() h2 × a.sinüs())) 'halka')\n\nSahne([\n    Grup(Halka(2m) [Yazı('🌸') Yazı('🌼') Yazı('🌺')])\n    Grup(Halka(4m) [Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐')])\n])\n\\\n\n Açıklama, sahneyi göremeyen kişilerin ne yaptığını öğrenme yoludur. Bu yüzden şeklin ne olduğunu söyle, örneğin \\'merdiven'\\ ya da \\'saat kadranı'\\. Bu kişiler nesneleri, senin listelediğin sırayla duyar. Bu yüzden nesneleri okunması gereken sırayla listele.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Bir karakterin parmağınızı takip etmesini sağlayın.",
         "category": "characters",

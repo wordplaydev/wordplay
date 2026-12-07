@@ -1325,6 +1325,11 @@
                     "name": "$~sin implementar",
                     "explanation": "$~yo implemento $interface pero no he implementado $function",
                     "resolution": "$~crear el esqueleto de *$function* que falta en esta estructura"
+                },
+                "ClosedInterface": {
+                    "name": "$~solo integrados",
+                    "explanation": "$~Solo las estructuras propias de Wordplay pueden ser un tipo de $interface, porque @Stage tiene que saber cómo dibujar cada una.$arrangement[ Para acomodar las cosas a tu manera, crea una @FunctionDefinition que devuelva una @Formation.|]",
+                    "resolution": "$~Quitar esto de la lista de la interfaz"
                 }
             },
             "label": {

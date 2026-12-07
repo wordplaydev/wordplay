@@ -6,12 +6,7 @@ import {
 import toStructure from '#basis/toStructure.ts';
 import type Project from '#db/projects/Project.ts';
 import { getBind } from '#locale/getBind.ts';
-import DefaultLocale from '#locale/DefaultLocale.ts';
-import { getLocaleNames } from '#locale/getInputLocales.ts';
 import type Locales from '#locale/Locales.ts';
-import type LocaleText from '#locale/LocaleText.ts';
-import type { NameAndDoc } from '#locale/LocaleText.ts';
-import Bind from '#nodes/Bind.ts';
 import { TYPE_SYMBOL } from '#parser/Symbols.ts';
 import Color, { toColor } from '#output/Color/Color.ts';
 import Output, { DefaultStyle } from '#output/Output/Output.ts';
@@ -19,6 +14,7 @@ import { toFont as toFace, toText } from '#output/Output/Phrase.ts';
 import { toNumber, type NameGenerator } from '#output/Output/Stage.ts';
 import { getStyle } from '#output/Output/toOutput.ts';
 import { getOutputInput } from '#output/Output/Valued.ts';
+import { derived, firstName } from '#output/Output/basisNames.ts';
 import type Place from '#output/Place/Place.ts';
 import { toPlace } from '#output/Place/Place.ts';
 import type Pose from '#output/animation/Pose.ts';
@@ -40,28 +36,6 @@ export const DefaultWidth = 16;
 
 /** Where the style block starts, after the inputs that are this type's own. */
 export const StyleIndex = 8;
-
-/**
- * One bare name, for the two places a full `getBind` can't go: a function type's
- * parameter, which takes no doc, and a reference in the body below, where the language
- * tags every name carries (`glyph/en`) are not part of the name being referred to.
- *
- * The first name any chosen locale supplies, in the order `getBind` declares them, so it
- * is always one of the names the bind actually has.
- */
-function firstName(
-    locales: Locales,
-    select: (locale: LocaleText) => NameAndDoc,
-): string {
-    // en-US last, and never nothing: an untranslated name is dropped by `getLocaleNames`,
-    // and an empty reference here would make this structure's body a different shape in
-    // that locale — which the name index pairs definitions by position and so can't line up.
-    for (const locale of [...locales.getLocales(), DefaultLocale]) {
-        const [first] = getLocaleNames(select(locale), locale);
-        if (first !== undefined) return first.getName();
-    }
-    return '';
-}
 
 export function createImageType(locales: Locales) {
     const pixel = firstName(locales, (locale) => locale.output.Image.pixel);
@@ -318,24 +292,6 @@ function toGlyphGrid(value: Value | undefined): string[][] | undefined {
     return rows;
 }
 
-/**
- * The value of one of the structure's own binds, by position in its block.
- *
- * By position rather than by name because the name is locale data: the same bind is
- * `glyphs` for one reader and something else for another, and `toImage` has the project
- * rather than the reader's locales.
- */
-function derived(
-    project: Project,
-    value: StructureValue,
-    index: number,
-): Value | undefined {
-    const bind = project.shares.output.Image.expression?.statements.filter(
-        (statement): statement is Bind => statement instanceof Bind,
-    )[index];
-    return bind === undefined ? undefined : value.resolve(bind.names);
-}
-
 export function toImage(
     project: Project,
     value: Value | undefined,
@@ -351,8 +307,8 @@ export function toImage(
 
     // Both are computed by the structure itself, so a creator's function runs during
     // evaluation rather than anywhere near rendering.
-    const glyphs = toGlyphGrid(derived(project, value, 0));
-    const colors = toColorGrid(derived(project, value, 1));
+    const glyphs = toGlyphGrid(derived(project.shares.output.Image, value, 0));
+    const colors = toColorGrid(derived(project.shares.output.Image, value, 1));
 
     const {
         name,

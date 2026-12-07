@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Sắp xếp mọi thứ theo bất kỳ hình dạng nào",
+        "category": "layout",
+        "body": "Một @Row, một @Stack, và một @Grid mỗi cái tạo ra một kiểu hình dạng. Nếu ta muốn cầu thang, hình tròn hay hình xoắn ốc thì sao? Một @Formation cho phép ta tự thiết kế hình dạng.\n\nMột @Formation cần một @FunctionDefinition và một phần mô tả. Hàm này nhận vị trí của từng thứ trong danh sách, bắt đầu từ 1, cùng với số lượng các thứ, rồi trả về @Place nơi thứ đó nên được đặt:\n\n\\\nNhóm(ĐộiHình(ƒ(i n) VịTrí(i × 1m (n - i) × 1m) 'cầu thang') [\n    Cụmtừ('🐢') Cụmtừ('🐇') Cụmtừ('🦊') Cụmtừ('🦉')\n])\n\\\n\n Ở đây / i / là vị trí và / n / là số lượng. Mỗi con vật nằm xa hơn con trước một mét về bên phải và một mét về phía dưới.\n\nVới một chút toán, ta có thể tạo ra hình tròn. Đoạn mã này xếp các số của mặt đồng hồ quanh một vòng, bắt đầu từ trên cùng và đi theo chiều kim đồng hồ:\n\n\\\nNhóm(ĐộiHình(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) VịTrí(4m × a.côsin() 4m × a.sin())) 'mặt đồng hồ') [:1‥12].biếnĐổi(ƒ(i) Cụmtừ(i → '')))\n\\\n\n Muốn dùng lại cùng một hình dạng? Hãy tạo một @FunctionDefinition trả về một @Formation, với các đầu vào cho bất cứ thứ gì hình dạng của bạn cần. Ở đây, một hàm vòng tròn tạo ra hai vòng có kích thước khác nhau:\n\n\\\nƒ Vòng(v•#m)•ĐộiHình ĐộiHình(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 VịTrí(v × a.côsin() v × a.sin())) 'vòng')\n\nSânkhấu([\n    Nhóm(Vòng(2m) [Cụmtừ('🌸') Cụmtừ('🌼') Cụmtừ('🌺')])\n    Nhóm(Vòng(4m) [Cụmtừ('⭐') Cụmtừ('⭐') Cụmtừ('⭐') Cụmtừ('⭐') Cụmtừ('⭐') Cụmtừ('⭐')])\n])\n\\\n\n Phần mô tả là cách để những người không nhìn thấy sân khấu biết bạn đã tạo ra gì, vì vậy hãy nói rõ đó là hình dạng gì, chẳng hạn \\'cầu thang'\\ hoặc \\'mặt đồng hồ'\\. Họ nghe các thứ theo đúng thứ tự bạn liệt kê, nên hãy liệt kê theo thứ tự chúng nên được đọc.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Điều khiển nhân vật di chuyển theo ngón tay của bạn",
         "category": "characters",

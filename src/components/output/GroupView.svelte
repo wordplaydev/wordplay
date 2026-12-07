@@ -208,7 +208,9 @@
     data-selectable={group.selectable}
     style:width={sizeToPx(layout.width)}
     style:height={sizeToPx(layout.height)}
-    style:font-family={getFaceCSS(localContext.face)}
+    style:font-family={group.face === undefined
+        ? null
+        : getFaceCSS(localContext.face)}
     style:font-size={getSizeCSS(localContext.size)}
     style:background={group instanceof Group
         ? group.background?.toCSS(localContext.adapting)

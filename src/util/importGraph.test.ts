@@ -774,6 +774,16 @@ test('resolving a color needs no basis', () => {
  * region name checked against the script it is shown in (`tagNames.ts`). All of
  * it is in modules every page already carried, because every page decides its
  * `dir` and `lang` from its locale, which is exactly what this changes.
+ *
+ * `Formation`, the arrangement whose places a program computes, is **+0 files**: the
+ * arrangement and the `Group` body that computes its places are basis, which no page
+ * reaches. What moves is its documentation and `Group.places` in `en-US.json`, which every
+ * page resolves; the two entries with no slack move by a hundredth.
+ *
+ * Refusing a creator's structure that implements `Arrangement`, `Form` or `Effect` is
+ * **+1 file** on every graph, `ClosedInterface`: a conflict is constructed synchronously
+ * during analysis, so `StructureDefinition`, which raises it, imports it statically, the
+ * same rule `DuplicateBorrow` follows. `galleries` had no byte slack for it either.
  */
 // These are ceilings, not measurements: raise one only for code that genuinely belongs on
 // the page's graph, never to quiet a leak. Bytes creeping is usually `en-US.json` growing,
@@ -1083,12 +1093,12 @@ test('resolving a color needs no basis', () => {
 // The projects page moves by a hundredth too, for Physics' outline wait (its live
 // re-check, limit and status), which that page reaches through its previews.
 test.each([
-    ['src/routes/+layout.svelte', 544, 4.32],
-    ['src/components/app/Page.svelte', 567, 4.58],
-    ['src/routes/[[locale]]/+page.svelte', 582, 4.67],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 587, 4.68],
+    ['src/routes/+layout.svelte', 545, 4.33],
+    ['src/components/app/Page.svelte', 568, 4.58],
+    ['src/routes/[[locale]]/+page.svelte', 583, 4.68],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.69],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 596, 4.72],
+    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.72],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

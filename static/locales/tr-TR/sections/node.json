@@ -1353,6 +1353,11 @@
                     "name": "$~uygulanmamış",
                     "explanation": "$~$interface'i uyguladım ama $function'ı uygulamadım.",
                     "resolution": "$~Bu yapıda eksik olan * $function * oluşturun."
+                },
+                "ClosedInterface": {
+                    "name": "$~sadece yerleşik olanlar",
+                    "explanation": "$~Yalnızca Wordplay'in kendi yapıları bir $interface türü olabilir, çünkü @Stage her birinin nasıl çizileceğini bilmek zorundadır.$arrangement[ Şeyleri kendi yönteminle düzenlemek için bir @Formation döndüren bir @FunctionDefinition yap.|]",
+                    "resolution": "$~Bunu arayüz listesinden çıkar"
                 }
             },
             "label": {

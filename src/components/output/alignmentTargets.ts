@@ -85,7 +85,7 @@ export function freeAxes(parent: Output | undefined, moved: Output) {
     const placeable = !(moved instanceof Shape);
     if (arrangement instanceof Row) return { freeX: false, freeY: placeable };
     if (arrangement instanceof Stack) return { freeX: placeable, freeY: false };
-    // A Grid computes both.
+    // A Grid and a Formation compute both.
     return { freeX: false, freeY: false };
 }
 

@@ -1353,6 +1353,11 @@
                     "name": "$~niewdrożony",
                     "explanation": "$~Wdrażam $interface, ale nie wdrożyłem $function",
                     "resolution": "$~Utwórz brakującą * $function * w tej strukturze"
+                },
+                "ClosedInterface": {
+                    "name": "$~tylko wbudowane",
+                    "explanation": "$~Tylko własne struktury Wordplay mogą być rodzajem $interface, bo @Stage musi wiedzieć, jak narysować każdą z nich.$arrangement[ Aby ułożyć elementy po swojemu, stwórz @FunctionDefinition, które zwraca @Formation.|]",
+                    "resolution": "$~Usuń to z listy interfejsów"
                 }
             },
             "label": {

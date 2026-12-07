@@ -1701,6 +1701,11 @@
                     "name": "$~未實作",
                     "explanation": "$~我實作咗 $interface，但係未實作 $function",
                     "resolution": "$~喺呢個結構度補返缺少嘅 *$function*"
+                },
+                "ClosedInterface": {
+                    "name": "$~淨係內置",
+                    "explanation": "$~淨係 Wordplay 自己嘅結構先可以做 $interface 嘅一種，因為 @Stage 要知點樣畫每一個。$arrangement[ 想用自己嘅方法排列嘢，就整一個 @FunctionDefinition，畀返一個 @Formation。|]",
+                    "resolution": "$~將呢個由介面清單度剔走"
                 }
             }
         },

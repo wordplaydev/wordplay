@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Cheezon ko kisi bhi shakal mein sajayein",
+        "category": "layout",
+        "body": "Ek @Row, ek @Stack, aur ek @Grid har ek ek qism ki shakal banate hain. Agar hamein seedhiyan, goal daira, ya gol chakkar chahiye ho to? Ek @Formation hamein shakal khud banane deta hai.\n\nEk @Formation ek @FunctionDefinition aur ek wazahat maangta hai. Yeh function har cheez ki jagah list mein, 1 se shuru karke, aur cheezon ki kul tadaad leta hai, aur woh @Place wapas deta hai jahan us cheez ko jaana chahiye:\n\n\\\nGroup(Tashkeel(ƒ(i n) Jagah(i × 1m (n - i) × 1m) 'seedhiyan') [\n    Jumla('🐢') Jumla('🐇') Jumla('🦊') Jumla('🦉')\n])\n\\\n\n Yahan / i / jagah hai aur / n / kul tadaad hai. Har janwar pichhle se ek meter aur daayein aur ek meter aur neeche jaata hai.\n\nThodi si hisaab se hum goal daira bana sakte hain. Yeh ghadi ke ankon ko ek halqe mein rakhta hai, upar se shuru karke ghadi ki simt mein:\n\n\\\nGroup(Tashkeel(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Jagah(4m × a.cos() 4m × a.sin())) 'ghari ka chehra') [:1‥12].badlo(ƒ(i) Jumla(i → '')))\n\\\n\n Kya aap wohi shakal dobara istemaal karna chahte hain? Ek @FunctionDefinition banayein jo ek @Formation wapas de, aur aapki shakal ko jo bhi chahiye uske liye inputs rakhein. Yahan, ek halqe wala function alag alag size ke do halqe banata hai:\n\n\\\nƒ Chhalla(c2•#m)•Tashkeel Tashkeel(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Jagah(c2 × a.cos() c2 × a.sin())) 'chhalla')\n\nStage([\n    Group(Chhalla(2m) [Jumla('🌸') Jumla('🌼') Jumla('🌺')])\n    Group(Chhalla(4m) [Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐') Jumla('⭐')])\n])\n\\\n\n Wazahat ke zariye woh log jo stage dekh nahin sakte jaan lete hain ke aapne kya banaya, is liye batayein ke yeh kaisi shakal hai, jaise \\'seedhiyan'\\ ya \\'ghari ka chehra'\\. Woh cheezein usi tarteeb se sunte hain jis tarteeb se aapne unhein likha, is liye unhein usi tarteeb mein likhein jis mein unhein parha jaana chahiye.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Ek kirdaar ko apni ungli ke peeche chalaein",
         "category": "characters",

@@ -4,6 +4,18 @@ We'll note all notable changes in this file, including bug fixes, enhancements, 
 Dates are in `YYYY-MM-DD` format and versions are in [semantic versioning](http://semver.org/) format.
 These notes are publicly posted in [production](https://wordplay.dev/updates), so we write them to an audience of teachers and youth.
 
+## 0.44.0 - 2026-12-06
+
+### Added
+
+- 🧱 We added `Formation`, an arrangement that puts each output in a group wherever a function says, so you can make circles, spirals, and other shapes, and it tells screen readers what shape you made.
+- 🧲 We made it possible for a `Group` to bump into things by the shapes of what is inside it, instead of by the box around it, by turning on `outline` in its `Matter`.
+- 🌊 We added a new example called Contour Wave to the [galleries](https://wordplay.dev/galleries), where a big letter made of little letters falls, bounces, and tumbles as one while waves of turning ripple around it, and a click tosses it back up as the next letter.
+
+### Changed
+
+- ⚡ We made projects with lots of moving words play much more smoothly, especially while the code is showing beside the stage.
+
 ## 0.43.2 - 2026-12-03
 
 ### Fixed

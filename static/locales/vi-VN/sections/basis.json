@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$!\\⊤\\ nếu tôi lớn hơn @Number đã cho:",
+                        "$~\\⊤\\ nếu tôi lớn hơn @Number đã cho:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],

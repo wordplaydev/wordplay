@@ -1352,6 +1352,11 @@
                     "name": "$~लागू नहीं किया गया",
                     "explanation": "$~मैं $interface लागू करती हूँ लेकिन $function लागू नहीं किया है",
                     "resolution": "$~इस संरचना पर गायब *$function* को तैयार करें"
+                },
+                "ClosedInterface": {
+                    "name": "$~सिर्फ़ पहले से बने हुए",
+                    "explanation": "$~सिर्फ़ शब्दकला की अपनी संरचनाएँ ही $interface का प्रकार हो सकती हैं, क्योंकि @Stage को हर एक को बनाना आना चाहिए।$arrangement[ चीज़ों को अपने तरीके से सजाने के लिए, एक @FunctionDefinition बनाएँ जो @Formation लौटाए।|]",
+                    "resolution": "$~इसे इंटरफ़ेस की सूची से हटाएँ"
                 }
             },
             "label": {

@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Arrange things in any shape",
+        "category": "layout",
+        "body": "A @Row, a @Stack, and a @Grid each make one kind of shape. What if we want stairs, a circle, or a spiral? A @Formation lets us design the shape ourselves.\n\nA @Formation asks for a @FunctionDefinition and a description. The function gets each thing's position in the list, starting at 1, and how many things there are, and gives back the @Place where it should go:\n\n\\\nGroup(Formation(ƒ(i n) Place(i × 1m (n - i) × 1m) 'staircase') [\n    Phrase('🐢') Phrase('🐇') Phrase('🦊') Phrase('🦉')\n])\n\\\n\nHere /i/ is the position and /n/ is how many there are. Each animal goes one meter further right and one meter further down than the one before.\n\nWith a little math, we can make a circle. This puts the numbers of a clock face around a ring, starting at the top and going clockwise:\n\n\\\nGroup(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Place(4m × a.cos() 4m × a.sin())) 'clock face') [:1‥12].translate(ƒ(i) Phrase(i → '')))\n\\\n\nWant to use the same shape again? Make a @FunctionDefinition that gives back a @Formation, with inputs for whatever your shape needs. Here, one ring function makes two rings of different sizes:\n\n\\\nƒ Ring(r•#m)•Formation Formation(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Place(r × a.cos() r × a.sin())) 'ring')\n\nStage([\n    Group(Ring(2m) [Phrase('🌸') Phrase('🌼') Phrase('🌺')])\n    Group(Ring(4m) [Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐')])\n])\n\\\n\nThe description is how people who can't see the stage find out what you made, so say what shape it is, like \\'staircase'\\ or \\'clock face'\\. They hear the things in the order you listed them, so list them in the order they should be read.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Make a character follow your finger",
         "category": "characters",

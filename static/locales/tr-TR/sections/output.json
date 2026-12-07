@@ -111,7 +111,11 @@
                 "doc": "$~@Phrase.style ile aynı!",
                 "names": "$~stil"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Bana verilen bir @Formation olduğunda, içeriğimdeki her @Output öğesini yerleştiririm. @Arrangement başka bir şeyse hiçbir şey yapmam.",
+                "names": "$~yerler"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Ben, @Row, @Stack, @Grid ve @Free dahil olmak üzere Verse'deki birçok başka düzenleme türüne ilham veririm. Her bir @Output'in nereye gideceğine karar vermek için @Group ile yakın çalışırım: her birini boyutunu ve şeklini koruyarak söylediğim yere taşırım. @Free, aramızda hiçbir şeye karar vermeyen olandır; bu yüzden orada her @Output kendi @Place'inde oturur. Koyduğum yerden bir şeyi biraz kaydırmak istersen, ona bir @Place yerine bir @Phrase/offset ver.",
+            "doc": "$~Ben, Verse içindeki @Row, @Stack, @Grid, @Free ve @Formation dahil diğer birçok düzenleme türüne ilham veriyorum. Her @Output öğesinin nereye gideceğine karar vermek için @Group ile yakın çalışırım: Her birini boyutunu ve şeklini koruyarak söylediğim yere taşırım. @Free hiçbir şeye karar vermeyen düzenlemedir, bu yüzden orada her @Output kendi @Place konumunda durur. Bir şeyi benim koyduğum yerden biraz kaydırmak istersen, ona bir @Place yerine bir @Phrase/offset ver. Kendi düzenlemeni yapmak için @Formation kullan.",
             "names": ["$~Ayarlama"]
         },
         "Row": {
@@ -1117,7 +1121,7 @@
                 "names": "$~çek"
             },
             "outline": {
-                "doc": "$~Yer değiştirmenin, harflerin etrafındaki dikdörtgene göre mi yoksa harflerin kendi şekline göre mi yapılacağını belirler. ⊤ demek, küçük bir @Phrase'ın büyük bir harfin kancasına yerleşebileceği anlamına gelir. Bu, emoji için de geçerlidir.",
+                "doc": "$~Çarpışmanın, harflerimin etrafındaki dikdörtgene göre değil, harflerimin şekline göre olup olmayacağı. ⊤ demek, küçük bir @Phrase öğesinin büyük birinin kancasına yerleşebileceği demektir. Bu emoji için de geçerlidir. Bir @Group üzerinde, düzenlemesi nereye koyarsa koysun, içindeki her şeyin şekline göre çarpışırım.",
                 "names": "$~anahat"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~Kenarların soldurduğu @Color. \\ø\\ ise kenarlar siyaha doğru solar.",
                 "names": "$~renk"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Ben, matematikle anlatabileceğin her şekil için bir @Arrangement öğesiyim. Bana, bir @Output öğesinin @Group içeriğindeki konumunu ve kaç tane olduğunu alıp bir @Place döndüren bir @FunctionDefinition ver, ben de her birini oraya koyayım. Halkalar, spiraller, dalgalar, saat kadranları — hayal edebildiğin her şey!",
+                "İşte bir saat kadranının on iki sayısı; üstten başlayıp saat yönünde ilerliyor:",
+                "\\Grup(\n\tDüzen(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tYer(4m × a.kosinüs() 4m × a.sinüs()))\n\t\t'saat kadranı'\n\t)\n\t[:1 ‥ 12].dönüştür(ƒ(i) Yazı(i → ''))\n)\\",
+                "Ayrıca şeklin bir tanımına da ihtiyacım var, örneğin 'saat kadranı' ya da 'spiral'. Böylece sahneyi göremeyen kişiler ne yaptığını anlar. @Output öğelerini yazdığın sırayla okurum, bu yüzden onları okunmasını istediğin sırayla yaz.",
+                "Aynı şekli tekrar kullanmak ister misin? Beni oluşturan bir @FunctionDefinition yap ve şeklinin ihtiyaç duyduğu girdileri ver. Her @Output öğesinin ne kadar büyük olduğunu bilemem, bu yüzden boyuta bağlı olmayan şekillerde en iyisiyim."
+            ],
+            "names": ["$~Düzen"],
+            "place": {
+                "doc": "$~Her @Output öğesinin gideceği yer. Ona, @Output öğesinin içerikteki konumunu (1'den başlayarak) ve kaç tane olduğunu veririm.",
+                "names": "$~yer"
+            },
+            "description": {
+                "doc": "$~Yerlerin oluşturduğu şekil, örneğin 'saat kadranı' ya da 'spiral'. Böylece sahneyi göremeyen kişiler bunu duyabilir.",
+                "names": "$~açıklama"
+            },
+            "index": {
+                "doc": "$~Bir @Output öğesinin içerikteki konumu, 1'den başlayarak.",
+                "names": "$~dizin"
+            },
+            "count": {
+                "doc": "$~İçerikte kaç tane @Output olduğu.",
+                "names": "$~sayı"
+            },
+            "summary": "$~$description, $#count[$count çıktı|$count çıktı]"
         }
     }
 }

@@ -1,0 +1,34 @@
+Nesneleri istediğin şekilde diz
+
+Bir @Row, bir @Stack ve bir @Grid her biri bir çeşit şekil yapar. Peki merdiven, daire ya da spiral istersek? Bir @Formation şekli kendimizin tasarlamasını sağlar.
+
+Bir @Formation bir @FunctionDefinition ve bir açıklama ister. İşlev, her nesnenin listedeki yerini (1'den başlayarak) ve toplam nesne sayısını alır, sonra nesnenin gitmesi gereken @Place geri verir:
+
+\
+Grup(Düzen(ƒ(i n) Yer(i × 1m (n - i) × 1m) 'merdiven') [
+    Yazı('🐢') Yazı('🐇') Yazı('🦊') Yazı('🦉')
+])
+\
+
+ Burada / i / yerin sırasıdır, / n / ise toplam sayıdır. Her hayvan, bir öncekinden bir metre daha sağa ve bir metre daha aşağıya gider.
+
+Biraz matematikle daire yapabiliriz. Bu kod, saat kadranındaki sayıları bir halkanın çevresine koyar. Tepeden başlar ve saat yönünde ilerler:
+
+\
+Grup(Düzen(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Yer(4m × a.kosinüs() 4m × a.sinüs())) 'saat kadranı') [:1‥12].dönüştür(ƒ(i) Yazı(i → '')))
+\
+
+ Aynı şekli tekrar kullanmak ister misin? Bir @FunctionDefinition yap. Bu işlev bir @Formation geri versin. Şeklinin ihtiyaç duyduğu her şey için girdiler ekle. Burada tek bir halka işlevi, farklı boyutlarda iki halka yapıyor:
+
+\
+ƒ Halka(h2•#m)•Düzen Düzen(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Yer(h2 × a.kosinüs() h2 × a.sinüs())) 'halka')
+
+Sahne([
+    Grup(Halka(2m) [Yazı('🌸') Yazı('🌼') Yazı('🌺')])
+    Grup(Halka(4m) [Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐') Yazı('⭐')])
+])
+\
+
+ Açıklama, sahneyi göremeyen kişilerin ne yaptığını öğrenme yoludur. Bu yüzden şeklin ne olduğunu söyle, örneğin \'merdiven'\ ya da \'saat kadranı'\. Bu kişiler nesneleri, senin listelediğin sırayla duyar. Bu yüzden nesneleri okunması gereken sırayla listele.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

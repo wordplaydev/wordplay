@@ -2,6 +2,7 @@ import { DB } from '#db/Database.ts';
 import Project from '#db/projects/Project.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import Source from '#nodes/Source.ts';
+import { Formation } from '#output/Arrangement/Formation.ts';
 import { Free } from '#output/Arrangement/Free.ts';
 import { Grid } from '#output/Arrangement/Grid.ts';
 import { Row } from '#output/Arrangement/Row.ts';
@@ -91,6 +92,7 @@ test.each([
     ['Stack()', Stack],
     ['Grid(2 2)', Grid],
     ['Free()', Free],
+    ["Formation(ƒ(i n) Place() 'dot')", Formation],
 ])('%s converts to its arrangement', (code, kind) => {
     const { project, value } = evaluate(code);
     expect(toArrangement(project, value)).toBeInstanceOf(kind);

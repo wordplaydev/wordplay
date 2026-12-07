@@ -25,6 +25,10 @@
                 "doc": "The list of @Output to arrange.",
                 "names": "content"
             },
+            "places": {
+                "doc": "Where a @Formation I was given put each @Output in my content, or nothing if my @Arrangement is something else.",
+                "names": "places"
+            },
             "matter": {
                 "doc": "How heavy, bouncy, and slippery I am, and what makes me solid when a @Motion moves me.",
                 "names": "matter"
@@ -264,7 +268,7 @@
             "defaultDescription": "$size[$size meter |]phrase $text $name[named $name|] $face[$face|] $animation $color[$color|] $bubble[saying $bubble|]"
         },
         "Arrangement": {
-            "doc": "I am an inspiration to the many other kinds of arrangement in the Verse, including @Row, @Stack, @Grid, and @Free. I work closely with @Group to decide where each @Output goes: I move each one to where I say, keeping its size and its shape. @Free is the one of us that decides nothing, so there each @Output sits at its own @Place. If you want to nudge something a little from where I put it, give it a @Phrase/offset rather than a @Place.",
+            "doc": "I am an inspiration to the many other kinds of arrangement in the Verse, including @Row, @Stack, @Grid, @Free, and @Formation. I work closely with @Group to decide where each @Output goes: I move each one to where I say, keeping its size and its shape. @Free is the one of us that decides nothing, so there each @Output sits at its own @Place. If you want to nudge something a little from where I put it, give it a @Phrase/offset rather than a @Place. To make an arrangement of your own, use @Formation.",
             "names": ["⠿", "Arrangement"]
         },
         "Row": {
@@ -325,6 +329,33 @@
             ],
             "names": ["❖", "Free"],
             "description": "free-form $#count[$count output|$count outputs]"
+        },
+        "Formation": {
+            "doc": [
+                "I'm an @Arrangement for any shape you can describe with math. Give me a @FunctionDefinition that takes an @Output's position in the @Group's content and how many there are, and gives back a @Place, and I'll put each one there. Rings, spirals, waves, clock faces — whatever you can imagine!",
+                "Here are the twelve numbers of a clock face, starting at the top and going around clockwise:",
+                "\\Group(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Place(4m × a.cos() 4m × a.sin())) 'clock face') [:1‥12].translate(ƒ(i) Phrase(i → '')))\\",
+                "I also need a description of the shape, like 'clock face' or 'spiral', so that people who can't see the stage know what you made. I read your @Output in the order you listed them, so put them in the order they should be read.",
+                "Want to use the same shape again? Make a @FunctionDefinition that makes me, and give it whatever inputs your shape needs. I can't tell how big each @Output is, so I'm best at shapes that don't depend on size."
+            ],
+            "names": ["✺", "Formation"],
+            "place": {
+                "doc": "Where each @Output goes. I give it the @Output's position in the content, starting at 1, and how many there are.",
+                "names": "place"
+            },
+            "description": {
+                "doc": "What shape the places make, like 'clock face' or 'spiral', so people who can't see the stage can hear it.",
+                "names": "description"
+            },
+            "index": {
+                "doc": "The position of an @Output in the content, starting at 1.",
+                "names": "index"
+            },
+            "count": {
+                "doc": "How many @Output are in the content.",
+                "names": "count"
+            },
+            "summary": "$description of $#count[$count output|$count outputs]"
         },
         "Shape": {
             "doc": "I'm an inspiration to all shapes. I'm useful for telling @Stage what shape to be.",
@@ -1995,7 +2026,7 @@
                 "names": "pull"
             },
             "outline": {
-                "doc": "Whether to bump by the shape of my letters instead of by the rectangle around them. ⊤ means a small @Phrase can settle into the hook of a big one. This works for emoji too.",
+                "doc": "Whether to bump by the shape of my letters instead of by the rectangle around them. ⊤ means a small @Phrase can settle into the hook of a big one. This works for emoji too. On a @Group, I bump by the shapes of everything inside it, wherever its arrangement puts them.",
                 "names": "outline"
             }
         },

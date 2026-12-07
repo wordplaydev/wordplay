@@ -60,6 +60,8 @@ type OutputTexts = {
         layout: NameAndDoc;
         /** How heavy, bouncy, and slippery the group is, and what makes it solid when a Motion moves it */
         matter: NameAndDoc;
+        /** Where a Formation put each item of the content, computed by the group itself */
+        places: NameAndDoc;
         /** [formatted] $1 = optional group name, $2 = layout description, $3 = pose description, $4 = optional background color name */
         defaultDescription: Template<['name', 'layout', 'pose', 'color']>;
     } & TypeTexts;
@@ -943,6 +945,23 @@ type OutputTexts = {
          * $count: output count
          */
         description: Template<['#count']>;
+    };
+    /** An arrangement whose places a program computes from each output's position in the content */
+    Formation: NameAndDoc & {
+        /** The function that says where each output goes */
+        place: NameAndDoc;
+        /** What shape the places make, for screen readers */
+        description: NameAndDoc;
+        /** The position of an output in the content, the first input of the place function */
+        index: NameAndDoc;
+        /** How many outputs the content has, the second input of the place function */
+        count: NameAndDoc;
+        /**
+         * [formatted] A description of the formation for screen readers.
+         * $description: the creator's description of its shape
+         * $count: output count
+         */
+        summary: Template<['description', '#count']>;
     };
     /** Localized descriptions of transition styles */
     Easing: {

@@ -1353,6 +1353,11 @@
                     "name": "$~અમલમાંનઆવેલું",
                     "explanation": "$~હું $interface લાગુ કરું છું પણ $function લાગુ કર્યો નથી.",
                     "resolution": "$~આ સ્ટ્રક્ચર પર ખૂટતું * $function * સ્કેફોલ્ડ કરો."
+                },
+                "ClosedInterface": {
+                    "name": "$~ફક્ત બિલ્ટ-ઇન",
+                    "explanation": "$~ફક્ત Wordplay ની પોતાની રચનાઓ જ $interface નો એક પ્રકાર હોઈ શકે છે, કારણ કે @Stage ને દરેકને કેવી રીતે દોરવું તે જાણવું પડે છે.$arrangement[ વસ્તુઓને તમારી રીતે ગોઠવવા માટે, એક @FunctionDefinition બનાવો જે @Formation પાછું આપે.|]",
+                    "resolution": "$~આને ઇન્ટરફેસ યાદીમાંથી કાઢી નાખો"
                 }
             },
             "label": {

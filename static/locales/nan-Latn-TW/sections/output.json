@@ -111,7 +111,11 @@
                 "doc": "$~Kap @Phrase.style kāng-khuán!",
                 "names": "$~hongkeh"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Ná-ū guá siū-tio̍h ê @Formation, tō kā múi-ê @Output pàng tī guá ê loōng-iông; nā guá ê @Arrangement sī pa̍t-ê tāi-tsì, tō siánn mā bô.",
+                "names": "$~kokuītsì"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             "defaultDescription": "$~$size[$size kong-tshiânn |]phrase $text $name[miâ-tsò $name|] $face[$face|] $animation $color[$color|] $bubble[kóng $bubble|]"
         },
         "Arrangement": {
-            "doc": "$~Góa sī Verse lāi-té kî-thann tsin-tsōng pâi-liat ê kì-hōo, pau-koat @Row, @Stack, @Grid, kap @Free. Góa kap @Group tàu-tīn tī kuè-tsiâⁿ kóng múi-ê @Output ài khì tó-uī: góa kā múi-ê suá kàu góa kóng ê só-tsāi, in ê tuā-sè kap hîng-sīng lóng bô piàn. @Free sī lán tsiong-tiong tsi̍t-ê bô thîn-tiāⁿ ê, ná-án múi-ê @Output tō tī ka-kī ê @Place. Nā lí siūⁿ-beh kā ta̍k-ê tsit-tiám-á tùi góa án-ne-á suá, hōo i tsi̍t-ê @Phrase/offset, m̄-tio̍h @Place.",
+            "doc": "$~Guá sī Verse lāi-té pa̍t-tsióng pâi-lia̍t ê tsú-ì ê lâi-guân, pau-koat @Row, @Stack, @Grid, @Free, kap @Formation. Guá kap @Group tshin-tshiat hô-tsok lâi koat-tīng múi-ê @Output tiàm tó-uī: guá kā múi-ê suá khì guá kóng ê uī-tì, tāi-sè kap hîng-iōng lóng put-piàn. @Free sī guá-tī tsiah-ê tiong-kan siánn mā bô koat-tīng ê, in-uī án-ne múi-ê @Output tō tsē tī i ka-kī ê @Place. Nā-sī lí beh kā tshing-tshing guá pàng ê uī-tì sió-khuá tsíng, hō i @Phrase/offset, mài hō @Place. Beh tsò lí ka-kī ê pâi-lia̍t, iōng @Formation.",
             "names": ["$~Pâilia̍t"]
         },
         "Row": {
@@ -1995,7 +1999,7 @@
                 "names": "$~khiú"
             },
             "outline": {
-                "doc": "$~Beh ūi guá ê jī ê hîng-ìng lâi pōng, m̄-sī ūi i pak-tsiūnn ê hong-keh lâi pōng. ⊤ sī sió-ê @Phrase ē-sái tsáu-ji̍p tuā-ê ê kauh-á ni̍h. Emoji mā ē-sái.",
+                "doc": "$~Sī-m̄-sī beh uì guá jī ê hîng-iōng lâi tsông, m̄-sī uì in sì-kuân ê tn̂g-hîng-khuànn. ⊤ ê ì-sù sī sió-sió ê @Phrase ē-sái tsông-ji̍p tuā-ê ê kau-liân. Tse tùi emoji mā ū-iōng. Tī @Group téng-bīn, guá ē uì i lāi-té só͘-ū ê hîng-iōng tsông, bô-lūn i ê pâi-lia̍t kā in pàng tī tó-uī.",
                 "names": "$~lûnkhok"
             }
         },
@@ -2226,6 +2230,33 @@
                 "description": "$~tsuan-àn tuā-sè ê kuí-hān",
                 "explanation": "$~Tsit ê tsuan-àn ê bûn-jī thài tsē, só·-í bô-hoat-tōo khià."
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Guá sī @Arrangement, ē-sái ēng sò-ha̍k kóng-tshing-tsha̍h ê jīm-hô hîng-iōng. Hō guá tsi̍t-ê @FunctionDefinition, i ná @Output tī @Group ê loōng-iông ê uī-tì kap ū kuí-ê, pak @Place tńg-lâi, guá tō ē kā múi-ê pàng tī hia. Khuân-khuân, lô-sūn, pho-lōng, sî-tsing-bīn — lí siūnn-tio̍h siánn tō ē-sái!",
+                "Tsia sī sî-tsing-bīn ê tsa̍p-jī ê sò-jī, uì téng-bīn khai-sí, sūn-sî-tsiam tsoān:",
+                "\\Kûntsoo(\n\tTīnhîng(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tUītì(4m × a.îhiân() 4m × a.tsìnghiân()))\n\t\t'sî-cheng ê bīn'\n\t)\n\t[:1 ‥ 12].huani̍k(ƒ(i) Kù(i → ''))\n)\\",
+                "Guá mā su-iàu tsi̍t-ê hîng-iōng ê suat-bîng, ná 'sî-tsing-bīn' ia-sī 'lô-sūn', hō khuànn bô bú-tâi ê lâng tsai-iánn lí tsò siánn. Guá ē uì lí lia̍t ê sūn-sī tuē @Output, só-í ài kā in pâi tī tio̍h ê tuì-ìng sūn-sī.",
+                "Beh koh iōng tsha̍h tsit-ê hîng-iōng? Tsò tsi̍t-ê @FunctionDefinition lâi tsò guá, koh hō i lí ê hîng-iōng su-iàu ê @argument. Guá khuànn bô múi-ê @Output tuā-sè, só-í guá tsîn-tsiànn sik-hap bô-sī tuā-sè ê hîng-iōng."
+            ],
+            "names": ["$~Tīnhîng"],
+            "place": {
+                "doc": "$~Múi-ê @Output tsē tī tó-uī. Guá hō i @Output tī loōng-iông ê uī-tì, uì 1 khai-sí, kap ū kuí-ê.",
+                "names": "$~uītsì"
+            },
+            "description": {
+                "doc": "$~Tsiah-ê uī-tì tsò-tshut siánn hîng-iōng, ná 'sî-tsing-bīn' ia-sī 'lô-sūn', hō khuànn bô bú-tâi ê lâng ē-sái thiann tio̍h.",
+                "names": "$~suatbîng"
+            },
+            "index": {
+                "doc": "$~Tsi̍t-ê @Output tī loōng-iông ê uī-tì, uì 1 khai-sí.",
+                "names": "$~sikín"
+            },
+            "count": {
+                "doc": "$~Loōng-iông lāi-té ū kuí-ê @Output.",
+                "names": "$~sòobo̍k"
+            },
+            "summary": "$~$description, $#count[$count ê su-tshut|$count ê su-tshut]"
         }
     }
 }

@@ -111,7 +111,11 @@
                 "doc": "$~La fel ca @Phrase.style!",
                 "names": "$~stil"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Unde mi s-a dat o @Formation, pun fiecare @Output în conținutul meu, sau nimic dacă @Arrangement meu este altceva.",
+                "names": "$~poziții"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Sunt o inspirație pentru multe alte tipuri de aranjare din Verse, inclusiv @Row, @Stack, @Grid și @Free. Lucrez îndeaproape cu @Group pentru a decide unde merge fiecare @Output: mut fiecare acolo unde spun eu, păstrându-i mărimea și forma. @Free este cel dintre noi care nu decide nimic, așa că acolo fiecare @Output stă la propriul său @Place. Dacă vrei să împingi puțin ceva din locul unde l-am pus, dă-i un @Phrase/offset în loc de un @Place.",
+            "doc": "$~Sunt o sursă de inspirație pentru multe alte feluri de aranjare din Verse, printre care @Row, @Stack, @Grid, @Free și @Formation. Lucrez îndeaproape cu @Group ca să hotărăsc unde merge fiecare @Output: mut fiecare element acolo unde spun eu, păstrându-i mărimea și forma. @Free este cea dintre noi care nu hotărăște nimic, așa că acolo fiecare @Output stă la propria @Place. Dacă vrei să muți ceva puțin față de locul unde l-am pus eu, dă-i o @Phrase/offset în loc de o @Place. Ca să faci o aranjare a ta, folosește @Formation.",
             "names": ["$~Aranjament"]
         },
         "Row": {
@@ -1173,7 +1177,7 @@
                 "names": "$~trage"
             },
             "outline": {
-                "doc": "$~Dacă să se lipească după forma literelor mele, nu după dreptunghiul din jurul lor. ⊤ înseamnă că un @Phrase mic se poate așeza în cârligul unei litere mari. Asta funcționează și pentru emoji.",
+                "doc": "$~Dacă ciocnirea se face după forma literelor mele, nu după dreptunghiul din jurul lor. ⊤ înseamnă că un @Phrase mic se poate așeza în cârligul unuia mare. Merge și pentru emoji. Pe o @Group, mă ciocnesc după formele a tot ce e înăuntru, oriunde le-ar pune aranjarea ei.",
                 "names": "$~contur"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~@Color spre care se estompează marginile. Dacă \\ø\\, se estompează spre negru.",
                 "names": "$~culoare"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Sunt o @Arrangement pentru orice formă pe care o poți descrie cu matematică. Dă-mi o @FunctionDefinition care primește poziția unui @Output în conținutul @Group și câte sunt în total, și returnează un @Place, iar eu voi pune fiecare element acolo. Inele, spirale, valuri, cadrane de ceas — orice îți imaginezi!",
+                "Iată cele douăsprezece numere ale unui cadran de ceas, începând de sus și mergând în sensul acelor de ceasornic:",
+                "\\Grup(\n\tFormație(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tLoc(4m × a.cosinus() 4m × a.sinus()))\n\t\t'cadran de ceas'\n\t)\n\t[:1 ‥ 12].transformă(ƒ(i) Fraza(i → ''))\n)\\",
+                "Mai am nevoie și de o descriere a formei, de exemplu „cadran de ceas” sau „spirală”, ca oamenii care nu văd scena să știe ce ai făcut. Citesc @Output tale în ordinea în care le-ai scris, așa că pune-le în ordinea în care trebuie citite.",
+                "Vrei să folosești din nou aceeași formă? Fă o @FunctionDefinition care mă creează și dă-i intrările de care are nevoie forma ta. Nu pot ști cât de mare este fiecare @Output, așa că mă descurc cel mai bine cu forme care nu depind de mărime."
+            ],
+            "names": ["$~Formație"],
+            "place": {
+                "doc": "$~Unde merge fiecare @Output. Îi dau poziția @Output în conținut, începând de la 1, și câte sunt în total.",
+                "names": "$~poziție"
+            },
+            "description": {
+                "doc": "$~Ce formă fac locurile, de exemplu „cadran de ceas” sau „spirală”, ca oamenii care nu văd scena să o poată auzi.",
+                "names": "$~descriere"
+            },
+            "index": {
+                "doc": "$~Poziția unui @Output în conținut, începând de la 1.",
+                "names": "$~index"
+            },
+            "count": {
+                "doc": "$~Câte @Output sunt în conținut.",
+                "names": "$~număr"
+            },
+            "summary": "$~$description pentru $#count[$count ieșire|$count ieșiri|$count de ieșiri]"
         }
     }
 }
