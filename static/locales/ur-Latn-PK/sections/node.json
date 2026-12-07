@@ -1701,6 +1701,11 @@
                     "name": "$~adhoora",
                     "explanation": "$~Main $interface ko lagu karta hoon lekin $function lagu nahin kiya",
                     "resolution": "$~Is structure mein gaayab *$function* ka dhancha bana dein"
+                },
+                "ClosedInterface": {
+                    "name": "$~sirf bana bunaya",
+                    "explanation": "$~Sirf Wordplay ke apne dhaanche hi $interface ki qism ho sakte hain, kyunke @Stage ko pata hona chahiye ke har ek ko kaise banana hai.$arrangement[ Cheezon ko apne andaaz se tarteeb dene ke liye @FunctionDefinition banayein jo @Formation wapas de.|]",
+                    "resolution": "$~Ise interface ki fehrist se hata dein"
                 }
             }
         },

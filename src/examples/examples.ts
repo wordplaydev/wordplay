@@ -347,6 +347,7 @@ export function getExampleGalleries(locales: Locales): Gallery[] {
                 'FloatingFoods',
                 'AnimatedName',
                 'WordplayTrace',
+                'ContourWave',
                 'Colors',
             ],
             locales,

@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Bazı çevrilmiş örneklerde sahnedeki sözcüklerde kalan fazladan eğik çizgileri kaldırdık. Örneğin \\/Enter/\\ içindekiler gibi. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Yerelleştirme modunda, sayfanın üstündeki başlık artık büyümek yerine kayıyor. Böylece altındaki proje kısa ekranlarda da kullanılabilir kalıyor.",
         "e6781e69e236f": "$~Şekline göre çarpışan metnin, bağlantı kopunca bir kutu gibi davranması sorununu düzelttik. Sahne artık harflerinin gelmesini bekliyor ve indirmeyi yeniden deniyor.",
-        "e94c4a883e4ff": "$~Bir proje oynatılırken sahneye tıklamak artık seçilemeyen çıktıların içinden geçiyor. Örneğin işaretçiyi izleyen bir ifade bunlardan biri. Bu tıklama artık o ifadenin sözcüklerini seçmiyor."
+        "e94c4a883e4ff": "$~Bir proje oynatılırken sahneye tıklamak artık seçilemeyen çıktıların içinden geçiyor. Örneğin işaretçiyi izleyen bir ifade bunlardan biri. Bu tıklama artık o ifadenin sözcüklerini seçmiyor.",
+        "e48fb02f7f4bd": "$~\\Formation\\ ekledik. Bu, bir fonksiyonun söylediği yere her çıktıyı bir grup içinde yerleştiren bir düzendir. Böylece daireler, spiraller ve başka şekiller yapabilirsin. Ayrıca yaptığın şekli ekran okuyuculara söyler.",
+        "ea72ab95cb805": "$~\\Madde\\ içinde \\outline\\ özelliğini açarak bir \\Grup\\ öğesinin, çevresindeki kutuya göre değil, içindekilerin şekillerine göre bir şeylere çarpmasını mümkün kıldık.",
+        "eeffed43c9ad1": "$~<Galeriler@https://wordplay.dev/galleries> bölümüne Kontur Dalgası adında yeni bir örnek ekledik. Küçük harflerden oluşan büyük bir harf düşüyor, zıplıyor ve tek parça halinde yuvarlanıyor. Çevresinde dönme dalgaları yayılıyor. Bir tıklama onu sonraki harf olarak yeniden havaya fırlatıyor.",
+        "ea21f59b430cd": "$~Çok sayıda hareketli kelime içeren projelerin, özellikle kod sahnenin yanında gösterilirken, çok daha akıcı oynamasını sağladık.",
+        "e92eaa4b153c0": "$~Oynayan bir sahnede yapılan tıklama artık bir grubun altındaki seçilebilir çıktıya ulaşıyor. Özel bir karaktere tıklamak onun ifadesini seçiyor. \\Düğme\\ ise sahnenin dışında bırakılsa bile bırakıyor.",
+        "e442003eff69e": "$~Yerelleştirme modunda, <Öğren@https://wordplay.dev/learn> bölümündeki bir dersin uzun bir satırını düzenlemek artık düzenleyiciyi görünümün dışına itmiyor. Böylece tüm kelimelerini görebilirsin. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

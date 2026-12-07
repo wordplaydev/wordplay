@@ -5,6 +5,7 @@ import DefaultLocale from '#locale/DefaultLocale.ts';
 import DefaultLocales from '#locale/DefaultLocales.ts';
 import Source from '#nodes/Source.ts';
 import type { OutputInfo, OutputInfoSet } from '#output/animation/Animator.ts';
+import Group from '#output/Output/Group.ts';
 import Phrase from '#output/Output/Phrase.ts';
 import { toStage } from '#output/Output/Stage.ts';
 import { createPlace } from '#output/Place/Place.ts';
@@ -57,10 +58,13 @@ afterEach(() => {
 
 /** A falling phrase in its own world, with what it takes to sync and step it.
  *  The engine's y points down, so falling makes it larger. */
-function fall(text: string, face: string, outline: boolean) {
+function fall(text: string, face: string, outline: boolean, grouped = false) {
+    const body = `place: Motion(Place(0m 5m)) matter: Matter(outline: ${outline ? '⊤' : '⊥'})`;
     const source = new Source(
         'test',
-        `Stage([Phrase('${text}' face: '${face}' place: Motion(Place(0m 5m)) matter: Matter(outline: ${outline ? '⊤' : '⊥'}))] gravity: 9.8m/s^2)`,
+        grouped
+            ? `Stage([Group(Row() [Phrase('${text}' face: '${face}')] ${body})] gravity: 9.8m/s^2)`
+            : `Stage([Phrase('${text}' face: '${face}' ${body})] gravity: 9.8m/s^2)`,
     );
     const project = Project.make(null, 'test', source, [], DefaultLocale);
     project.analyze();
@@ -74,8 +78,11 @@ function fall(text: string, face: string, outline: boolean) {
     if (value === undefined) throw new Error('expected a value');
     const stage = toStage(evaluator, value);
     if (stage === undefined) throw new Error('expected a stage');
-    const phrase = stage.content[0];
+    const top = stage.content[0];
+    const phrase = top instanceof Group ? top.content[0] : top;
     if (!(phrase instanceof Phrase)) throw new Error('expected a phrase');
+    // The body is the group's when there is one; its phrase rides inside it.
+    const mover = top instanceof Group ? top : phrase;
 
     const context = new RenderContext(
         'Noto Sans',
@@ -85,9 +92,9 @@ function fall(text: string, face: string, outline: boolean) {
         1,
         'horizontal-tb',
     );
-    const place = phrase.place ?? createPlace(evaluator, 0, 5, 0);
+    const place = mover.place ?? createPlace(evaluator, 0, 5, 0);
     const entry = (
-        output: Phrase | typeof stage,
+        output: Phrase | Group | typeof stage,
         parents: OutputInfo['parents'],
     ) => ({
         output,
@@ -99,16 +106,24 @@ function fall(text: string, face: string, outline: boolean) {
         parents,
         context,
     });
-    const scene: OutputInfoSet = new Map([
-        [phrase.getName(), entry(phrase, [stage])],
-        [stage.getName(), entry(stage, [])],
-    ]);
+    const scene: OutputInfoSet = new Map(
+        mover instanceof Group
+            ? [
+                  [mover.getName(), entry(mover, [stage])],
+                  [phrase.getName(), entry(phrase, [mover, stage])],
+                  [stage.getName(), entry(stage, [])],
+              ]
+            : [
+                  [phrase.getName(), entry(phrase, [stage])],
+                  [stage.getName(), entry(stage, [])],
+              ],
+    );
 
     const physics = new Physics(evaluator);
     const statuses: OutlineStatus[] = [];
     physics.observeOutlineStatus((status) => statuses.push(status));
     const height = () =>
-        physics.getOutputBody(phrase.getName())?.rigidBody.translation().y ??
+        physics.getOutputBody(mover.getName())?.rigidBody.translation().y ??
         NaN;
     return {
         physics,
@@ -158,6 +173,33 @@ test('a body waits for its outline before it falls, and then falls as if it neve
 
     held.stop();
     free.stop();
+});
+
+test('a group that asked for its outline waits for the outlines of what it holds', async () => {
+    const held = fall('Q', 'Noto Sans', true, true);
+    const generation = get(glyphOutlinesGeneration);
+    held.sync();
+    const start = held.height();
+    held.step(30);
+    expect(held.height()).toBe(start);
+    expect(held.statuses).toEqual([undefined, 'waiting']);
+
+    await outlinesResolved(generation);
+    held.sync();
+    held.step(30);
+    expect(held.height()).toBeGreaterThan(start);
+    expect(held.statuses.at(-1)).toBe(undefined);
+    held.stop();
+});
+
+test('a group that did not ask for an outline falls at once', () => {
+    const world = fall('W', 'Noto Sans', false, true);
+    world.sync();
+    const start = world.height();
+    world.step(30);
+    expect(world.height()).toBeGreaterThan(start);
+    expect(world.statuses).toEqual([undefined]);
+    world.stop();
 });
 
 test('a body that did not ask for an outline never waits for its face', () => {

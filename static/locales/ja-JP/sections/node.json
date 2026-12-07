@@ -1353,6 +1353,11 @@
                     "name": "$~未実装",
                     "explanation": "$~わたしは$interfaceを実装していますが、$functionを実装していません",
                     "resolution": "$~この構造体に足りない*$function*の骨組みを作る"
+                },
+                "ClosedInterface": {
+                    "name": "$~組み込みのみ",
+                    "explanation": "$~$interface の一種にできるのは、Wordplay 自身の構造だけです。@Stageがそれぞれの描き方を知っている必要があるからです。$arrangement[ 自分の好きな並べ方にしたいときは、@Formationを返す@FunctionDefinitionを作ってください。|]",
+                    "resolution": "$~これをインターフェースの一覧から外す"
                 }
             },
             "label": {

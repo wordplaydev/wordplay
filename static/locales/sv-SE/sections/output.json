@@ -111,7 +111,11 @@
                 "doc": "$~Samma som @Phrase.style!",
                 "names": "$~stil"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Där en @Formation som jag fick placerar varje @Output i mitt innehåll, eller ingenting om min @Arrangement är något annat.",
+                "names": "$~platser"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Jag är en inspiration för de många andra sorters ordningar i Verse, inklusive @Row, @Stack, @Grid och @Free. Jag samarbetar nära med @Group för att bestämma var varje @Output ska ligga: jag flyttar var och en dit jag säger, och behåller dess storlek och form. @Free är den av oss som inte bestämmer något, så där sitter varje @Output på sin egen @Place. Om du vill knuffa något lite från där jag placerade det, ge det en @Phrase/offset istället för en @Place.",
+            "doc": "$~Jag är en inspiration för alla de andra sätten att ordna saker i Verse, till exempel @Row, @Stack, @Grid, @Free och @Formation. Jag arbetar nära @Group för att bestämma var varje @Output hamnar: jag flyttar var och en dit jag säger, och behåller dess storlek och form. @Free är den av oss som inte bestämmer något, så där ligger varje @Output på sin egen @Place. Om du vill puffa något lite från där jag placerade det, ge det en @Phrase/offset i stället för en @Place. Om du vill göra en egen ordning, använd @Formation.",
             "names": ["$~Arrangemang"]
         },
         "Row": {
@@ -1117,7 +1121,7 @@
                 "names": "$~dra"
             },
             "outline": {
-                "doc": "$~Om bokstäverna ska knuffas efter formen på mina bokstäver istället för rektangeln runt dem. ⊤ betyder att en liten @Phrase kan sätta sig in i kroken på en stor bokstav. Detta fungerar även för emoji.",
+                "doc": "$~Om jag ska stöta mot formen på mina bokstäver i stället för mot rektangeln runt dem. ⊤ betyder att en liten @Phrase kan sjunka ner i kroken på en stor. Det fungerar också för emoji. På en @Group stöter jag mot formerna på allt som finns i den, oavsett hur dess ordning placerar dem.",
                 "names": "$~kontur"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~@Color som kanterna tonar mot. Om \\ø\\ tonar de mot svart.",
                 "names": "$~färg"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Jag är en @Arrangement för vilken form som helst som du kan beskriva med matematik. Ge mig en @FunctionDefinition som tar en @Group plats i @Output innehåll och hur många det finns, och ger tillbaka en @Place, så placerar jag var och en där. Ringar, spiraler, vågor, klockor — vad du än kan tänka dig!",
+                "Här är de tolv siffrorna på en urtavla, med början högst upp och medsols:",
+                "\\Grupp(\n\tFormation(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tPlats(4m × a.cosinus() 4m × a.sinus()))\n\t\t'urtavla'\n\t)\n\t[:1 ‥ 12].omvandla(ƒ(i) Fras(i → ''))\n)\\",
+                "Jag behöver också en beskrivning av formen, som 'urtavla' eller 'spiral', så att de som inte kan se scenen vet vad du gjorde. Jag läser dina @Output i den ordning du skrev dem, så lägg dem i den ordning de ska läsas.",
+                "Vill du använda samma form igen? Gör en @FunctionDefinition som skapar mig och ge den de indata som din form behöver. Jag kan inte se hur stor varje @Output är, så jag fungerar bäst med former som inte beror på storlek."
+            ],
+            "names": ["$~✺", "$~Formation"],
+            "place": {
+                "doc": "$~Var varje @Output hamnar. Jag ger den @Output plats i innehållet, med början på 1, och hur många det finns.",
+                "names": "$~plats"
+            },
+            "description": {
+                "doc": "$~Vilken form platserna bildar, som 'urtavla' eller 'spiral', så att de som inte kan se scenen kan höra det.",
+                "names": "$~beskrivning"
+            },
+            "index": {
+                "doc": "$~Platsen för en @Output i innehållet, med början på 1.",
+                "names": "$~index"
+            },
+            "count": {
+                "doc": "$~Hur många @Output det finns i innehållet.",
+                "names": "$~antal"
+            },
+            "summary": "$~$description av $#count[$count utdata|$count utdata]"
         }
     }
 }

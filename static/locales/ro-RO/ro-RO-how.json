@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Aranjează lucrurile în orice formă",
+        "category": "layout",
+        "body": "Un @Row, un @Stack și un @Grid formează fiecare câte un fel de formă. Dar dacă vrem scări, un cerc sau o spirală? Un @Formation ne lasă să proiectăm singuri forma.\n\nUn @Formation cere un @FunctionDefinition și o descriere. Funcția primește poziția fiecărui element din listă, începând de la 1, și câte elemente sunt, apoi dă înapoi @Place unde trebuie să stea elementul:\n\n\\\nGrup(Formație(ƒ(i n) Loc(i × 1m (n - i) × 1m) 'scară') [\n    Fraza('🐢') Fraza('🐇') Fraza('🦊') Fraza('🦉')\n])\n\\\n\n Aici / i / este poziția, iar / n / este câte elemente sunt. Fiecare animal merge cu un metru mai la dreapta și cu un metru mai jos decât cel dinainte.\n\nCu puțină matematică, putem face un cerc. Acest cod așază numerele de pe cadranul unui ceas într-un inel, începând de sus și mergând în sensul acelor de ceasornic:\n\n\\\nGrup(Formație(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Loc(4m × a.cosinus() 4m × a.sinus())) 'cadran de ceas') [:1‥12].transformă(ƒ(i) Fraza(i → '')))\n\\\n\n Vrei să folosești aceeași formă din nou? Fă o @FunctionDefinition care dă înapoi un @Formation, cu intrări pentru tot ce are nevoie forma ta. Aici, o singură funcție pentru inel face două inele de mărimi diferite:\n\n\\\nƒ Inel(i2•#m)•Formație Formație(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Loc(i2 × a.cosinus() i2 × a.sinus())) 'inel')\n\nEstradă([\n    Grup(Inel(2m) [Fraza('🌸') Fraza('🌼') Fraza('🌺')])\n    Grup(Inel(4m) [Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐')])\n])\n\\\n\n Descrierea este felul în care persoanele care nu pot vedea scena află ce ai făcut, așa că spune ce formă este, de exemplu \\'scară'\\ sau \\'cadran de ceas'\\. Ele aud elementele în ordinea în care le-ai pus în listă, așa că pune-le în ordinea în care trebuie citite.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Fă un personaj să-ți urmeze degetul",
         "category": "characters",

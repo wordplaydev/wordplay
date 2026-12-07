@@ -111,7 +111,11 @@
                 "doc": "$~Tak samo jak @Phrase.style!",
                 "names": "$~styl"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Gdzie @Formation, które dostałem, umieszcza każdy @Output w mojej zawartości, albo nic, jeśli mój @Arrangement jest czymś innym.",
+                "names": "$~miejsca"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Jestem inspiracją dla wielu innych rodzajów układów w Verse, w tym @Row, @Stack, @Grid i @Free. Współpracuję ściśle z @Group, żeby zdecydować, gdzie trafia każdy @Output: przesuwam każdy z nich tam, gdzie mówię, zachowując jego rozmiar i kształt. @Free jest tym z nas, który o niczym nie decyduje, więc tam każdy @Output siedzi na swoim własnym @Place. Jeśli chcesz coś delikatnie przesunąć od miejsca, w którym to ustawiłem, daj temu @Phrase/offset, a nie @Place.",
+            "doc": "$~Jestem inspiracją dla wielu innych rodzajów układu w Verse, takich jak @Row, @Stack, @Grid, @Free i @Formation. Ściśle współpracuję z @Group, aby zdecydować, gdzie trafia każdy @Output: przesuwam każdy tam, gdzie mu każę, zachowując jego rozmiar i kształt. @Free to ten z nas, który nie decyduje o niczym, więc tam każdy @Output stoi na swoim @Place. Jeśli chcesz lekko przesunąć coś z miejsca, które mu wyznaczyłem, daj temu @Phrase/offset zamiast @Place. Aby stworzyć własny układ, użyj @Formation.",
             "names": ["$~Układ"]
         },
         "Row": {
@@ -1117,7 +1121,7 @@
                 "names": "$~ciągnij"
             },
             "outline": {
-                "doc": "$~Czy przesuwać na podstawie kształtu moich liter, a nie na podstawie prostokąta wokół nich. ⊤ znaczy, że małe @Phrase może wsunąć się w zakrzywienie dużej litery. To działa też z emoji.",
+                "doc": "$~Czy zderzać się według kształtu moich liter, a nie według prostokąta wokół nich. ⊤ oznacza, że mały @Phrase może zmieścić się w haczyku dużego. To działa też z emoji. Na @Group zderzam się według kształtów wszystkiego w środku, gdziekolwiek umieści to jego układ.",
                 "names": "$~kontur"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~@Color, w który zanikają brzegi. Jeśli \\ø\\, zanikają do czerni.",
                 "names": "$~kolor"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Jestem @Arrangement dla każdego kształtu, który da się opisać matematyką. Daj mi @FunctionDefinition, które bierze pozycję @Output w zawartości @Group i liczbę wszystkich elementów, a zwraca @Place, a ja ustawię każdy tam. Pierścienie, spirale, fale, tarcze zegara — co tylko sobie wyobrazisz!",
+                "Oto dwanaście liczb tarczy zegara, od góry, zgodnie z ruchem wskazówek zegara:",
+                "\\Grupa(\n\tFormacja(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tMiejsce(4m × a.cosinus() 4m × a.sinus()))\n\t\t'tarcza zegara'\n\t)\n\t[:1 ‥ 12].przekształć(ƒ(i) Fraza(i → ''))\n)\\",
+                "Potrzebuję też opisu kształtu, na przykład „tarcza zegara” albo „spirala”, żeby osoby, które nie widzą sceny, wiedziały, co stworzyłeś. Czytam twoje @Output w kolejności, w jakiej je wypisałeś, więc ułóż je w kolejności, w jakiej mają być czytane.",
+                "Chcesz użyć tego samego kształtu jeszcze raz? Stwórz @FunctionDefinition, które tworzy mnie, i dodaj dane wejściowe potrzebne twojemu kształtowi. Nie wiem, jak duży jest każdy @Output, więc najlepiej radzę sobie z kształtami, które nie zależą od rozmiaru."
+            ],
+            "names": ["$~Formacja"],
+            "place": {
+                "doc": "$~Gdzie trafia każdy @Output. Daję mu pozycję @Output w zawartości, licząc od 1, oraz liczbę wszystkich elementów.",
+                "names": "$~miejsce"
+            },
+            "description": {
+                "doc": "$~Jaki kształt tworzą miejsca, na przykład „tarcza zegara” albo „spirala”, żeby osoby, które nie widzą sceny, mogły to usłyszeć.",
+                "names": "$~opis"
+            },
+            "index": {
+                "doc": "$~Pozycja @Output w zawartości, licząc od 1.",
+                "names": "$~indeks"
+            },
+            "count": {
+                "doc": "$~Ile @Output jest w zawartości.",
+                "names": "$~liczba"
+            },
+            "summary": "$~$description z $#count[$count wyjścia|$count wyjść|$count wyjść|$count wyjścia]"
         }
     }
 }

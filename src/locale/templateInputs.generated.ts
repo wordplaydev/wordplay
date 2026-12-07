@@ -489,6 +489,11 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'node.StreamDefinition.start': [],
     'node.StreamDefinitionType.description': [],
     'node.StreamType.description': [],
+    'node.StructureDefinition.conflict.ClosedInterface.explanation': [
+        'interface',
+        'arrangement',
+    ],
+    'node.StructureDefinition.conflict.ClosedInterface.resolution': [],
     'node.StructureDefinition.conflict.DisallowedInputs.explanation': [],
     'node.StructureDefinition.conflict.DisallowedInputs.resolution': [],
     'node.StructureDefinition.conflict.IncompleteImplementation.explanation':
@@ -618,6 +623,7 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'node.Words.description': ['text'],
     'output.Color.description.mix': ['first', 'second'],
     'output.Color.description.modified': ['modifier', 'color'],
+    'output.Formation.summary': ['description', '#count'],
     'output.Free.description': ['#count'],
     'output.Grid.description': ['rows', 'columns'],
     'output.Group.defaultDescription': ['name', 'layout', 'pose', 'color'],

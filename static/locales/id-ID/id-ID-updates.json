@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Kami menghapus garis miring yang tersasar, seperti pada \\/Enter/\\, dari kata-kata di panggung pada beberapa contoh terjemahan. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Dalam mode lokalisasi, spanduk di bagian atas halaman sekarang bisa digulir, tidak lagi membesar, sehingga proyek di bawahnya tetap bisa dipakai di layar yang pendek.",
         "e6781e69e236f": "$~Kami memperbaiki teks yang bertabrakan menurut bentuknya yang bertingkah seperti kotak setelah koneksi terputus: panggung sekarang menunggu huruf-hurufnya dan mencoba mengunduh lagi.",
-        "e94c4a883e4ff": "$~Saat proyek diputar, klik di panggung sekarang menembus keluaran yang tidak bisa dipilih, seperti frasa yang mengikuti penunjuk, dan tidak lagi memilih kata-katanya."
+        "e94c4a883e4ff": "$~Saat proyek diputar, klik di panggung sekarang menembus keluaran yang tidak bisa dipilih, seperti frasa yang mengikuti penunjuk, dan tidak lagi memilih kata-katanya.",
+        "e48fb02f7f4bd": "$~Kami menambahkan \\Formation\\, sebuah tata letak yang menempatkan setiap keluaran dalam grup di mana pun yang ditentukan oleh sebuah fungsi, sehingga kamu bisa membuat lingkaran, spiral, dan bentuk lainnya. Tata letak ini juga memberi tahu pembaca layar bentuk apa yang kamu buat.",
+        "ea72ab95cb805": "$~Kami membuat \\Kelompok\\ bisa menabrak benda berdasarkan bentuk isi di dalamnya, bukan berdasarkan kotak di sekelilingnya, dengan menyalakan \\outline\\ di \\Materi\\-nya.",
+        "eeffed43c9ad1": "$~Kami menambahkan contoh baru bernama Contour Wave ke <galeri@https://wordplay.dev/galleries>. Di sana, satu huruf besar yang tersusun dari huruf-huruf kecil jatuh, memantul, dan berguling sebagai satu kesatuan, sementara gelombang putaran bergulir di sekelilingnya. Satu klik melemparnya kembali ke atas sebagai huruf berikutnya.",
+        "ea21f59b430cd": "$~Kami membuat proyek dengan banyak kata yang bergerak berjalan jauh lebih mulus, terutama saat kode ditampilkan di samping panggung.",
+        "e92eaa4b153c0": "$~Klik pada panggung yang sedang berjalan sekarang menjangkau keluaran yang bisa dipilih di bawah sebuah grup. Klik pada karakter khusus memilih frasanya, dan \\Tombol\\ terlepas meski dilepas di luar panggung.",
+        "e442003eff69e": "$~Dalam mode lokalisasi, mengedit satu baris panjang dari sebuah pelajaran di <Belajar@https://wordplay.dev/learn> tidak lagi mendorong editor keluar dari pandangan, sehingga kamu bisa melihat semua katanya. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

@@ -1700,6 +1700,11 @@
                     "name": "$~लागूनगरिएको",
                     "explanation": "$~म $interface लागू गर्छु तर $function लागू गरेको छैन",
                     "resolution": "$~यो structure मा हराएको *$function* बनाउनुहोस्"
+                },
+                "ClosedInterface": {
+                    "name": "$~केवल भित्री",
+                    "explanation": "$~केवल Wordplay का आफ्नै संरचनाहरू $interface को एक किसिम हुन सक्छन्, किनभने @Stage ले प्रत्येकलाई कसरी बनाउने भनेर जान्नुपर्छ।$arrangement[ चीजहरूलाई आफ्नै तरिकाले मिलाउन, @FunctionDefinition बनाउनुहोस् जसले @Formation फर्काउँछ।|]",
+                    "resolution": "$~यसलाई इन्टरफेस सूचीबाट हटाउनुहोस्"
                 }
             }
         },

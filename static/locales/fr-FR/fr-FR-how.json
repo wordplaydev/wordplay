@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Disposer des éléments dans n'importe quelle forme",
+        "category": "layout",
+        "body": "Une @Row, une @Stack et une @Grid font chacune un seul type de forme. Et si nous voulons un escalier, un cercle ou une spirale ? Une @Formation nous permet de dessiner nous-mêmes la forme.\n\nUne @Formation demande une @FunctionDefinition et une description. La fonction reçoit la position de chaque élément dans la liste, en commençant à 1, et le nombre d'éléments, puis renvoie la @Place où il doit aller :\n\n\\\nGroupe(Formation(ƒ(i n) Lieu(i × 1m (n - i) × 1m) 'escalier') [\n    Phrase('🐢') Phrase('🐇') Phrase('🦊') Phrase('🦉')\n])\n\\\n\n Ici, / i / est la position et / n / est le nombre d'éléments. Chaque animal va un mètre plus à droite et un mètre plus bas que le précédent.\n\nAvec un peu de calcul, nous pouvons faire un cercle. Ce code place les nombres d'un cadran d'horloge autour d'un anneau, en commençant en haut et en tournant dans le sens des aiguilles d'une montre :\n\n\\\nGroupe(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Lieu(4m × a.cos() 4m × a.sin())) \"cadran d'horloge\") [:1‥12].transformer(ƒ(i) Phrase(i → '')))\n\\\n\n Tu veux réutiliser la même forme ? Crée une @FunctionDefinition qui renvoie une @Formation, avec des entrées pour tout ce dont ta forme a besoin. Ici, une seule fonction d'anneau fait deux anneaux de tailles différentes :\n\n\\\nƒ Anneau(a2•#m)•Formation Formation(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Lieu(a2 × a.cos() a2 × a.sin())) 'anneau')\n\nScène([\n    Groupe(Anneau(2m) [Phrase('🌸') Phrase('🌼') Phrase('🌺')])\n    Groupe(Anneau(4m) [Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐')])\n])\n\\\n\n La description permet aux personnes qui ne voient pas la scène de savoir ce que tu as fait. Dis donc quelle est la forme, par exemple \\'escalier'\\ ou \\\"cadran d'horloge\"\\. Elles entendent les éléments dans l'ordre où tu les as listés, alors range-les dans l'ordre où ils doivent être lus.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Faites suivre votre doigt à un personnage.",
         "category": "characters",

@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Removemos barras soltas, como as de \\/Enter/\\, das palavras no palco em alguns exemplos traduzidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~No modo de localização, o aviso no topo da página passa a deslocar-se em vez de crescer, para que o projeto por baixo continue utilizável em ecrãs baixos.",
         "e6781e69e236f": "$~Corrigimos o texto que colide pela sua forma e se comportava como uma caixa depois de uma ligação interrompida: o palco passa a esperar pelas suas letras e tenta de novo a transferência.",
-        "e94c4a883e4ff": "$~Enquanto um projeto está a ser executado, um clique no palco passa agora através das saídas que não podem ser escolhidas, como uma frase que segue o ponteiro, e já não seleciona as suas palavras."
+        "e94c4a883e4ff": "$~Enquanto um projeto está a ser executado, um clique no palco passa agora através das saídas que não podem ser escolhidas, como uma frase que segue o ponteiro, e já não seleciona as suas palavras.",
+        "e48fb02f7f4bd": "$~Adicionámos \\Formation\\, uma disposição que coloca cada saída num grupo onde uma função indicar, para que possa criar círculos, espirais e outras formas. Também diz aos leitores de ecrã que forma criou.",
+        "ea72ab95cb805": "$~Tornámos possível que um \\Grupo\\ choque com outras coisas pelas formas do que tem dentro, em vez de pela caixa à volta, ao ativar \\outline\\ no seu \\Matéria\\.",
+        "eeffed43c9ad1": "$~Adicionámos um novo exemplo chamado Contour Wave às <galerias@https://wordplay.dev/galleries>, onde uma letra grande feita de letras pequenas cai, ressalta e rebola como um só corpo, enquanto ondas de rotação se espalham à volta dela. Um clique atira-a de novo para cima como a letra seguinte.",
+        "ea21f59b430cd": "$~Fizemos com que os projetos com muitas palavras em movimento funcionem com muito mais fluidez, sobretudo quando o código está a ser mostrado ao lado do palco.",
+        "e92eaa4b153c0": "$~Um clique num palco em execução agora chega à saída selecionável que está por baixo de um grupo, um clique num carácter personalizado escolhe a sua frase, e \\Botão\\ solta-se mesmo quando é largado fora do palco.",
+        "e442003eff69e": "$~No modo de localização, editar uma linha longa de uma lição em <Aprender@https://wordplay.dev/learn> já não empurra o editor para fora da vista, por isso pode ver todas as suas palavras. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

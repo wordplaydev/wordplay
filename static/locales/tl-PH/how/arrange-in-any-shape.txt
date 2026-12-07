@@ -1,0 +1,34 @@
+Ayusin ang mga bagay sa kahit anong hugis
+
+Ang isang @Row, isang @Stack, at isang @Grid ay bawat isa gumagawa ng isang uri ng hugis. Paano kung gusto natin ng hagdan, bilog, o spiral? Hinahayaan tayo ng isang @Formation na idisenyo ang hugis nang mag-isa.
+
+Ang isang @Formation ay humihingi ng isang @FunctionDefinition at isang paglalarawan. Kinukuha ng function ang posisyon ng bawat bagay sa listahan, simula sa 1, at kung ilan ang lahat ng bagay, at ibinabalik ang @Place kung saan ito dapat ilagay:
+
+\
+Grupo(Pormasyon(ƒ(i n) Lugar(i × 1m (n - i) × 1m) 'hagdan') [
+    Parirala('🐢') Parirala('🐇') Parirala('🦊') Parirala('🦉')
+])
+\
+
+ Dito, ang / i / ay ang posisyon at ang / n / ay kung ilan lahat. Bawat hayop ay pumupunta ng isang metro pa sa kanan at isang metro pa pababa kaysa sa nauna.
+
+Sa kaunting matematika, makakagawa tayo ng bilog. Inilalagay nito ang mga numero ng mukha ng orasan sa paligid ng isang singsing, mula sa itaas at pakanan:
+
+\
+Grupo(Pormasyon(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Lugar(4m × a.kosino() 4m × a.seno())) 'mukha ng orasan') [:1‥12].isalin(ƒ(i) Parirala(i → '')))
+\
+
+ Gusto mo bang gamitin ulit ang parehong hugis? Gumawa ng isang @FunctionDefinition na nagbabalik ng isang @Formation, na may mga input para sa kailangan ng iyong hugis. Dito, ang isang function ng singsing ay gumagawa ng dalawang singsing na magkaiba ang laki:
+
+\
+ƒ Singsing(s•#m)•Pormasyon Pormasyon(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Lugar(s × a.kosino() s × a.seno())) 'singsing')
+
+Entablado([
+    Grupo(Singsing(2m) [Parirala('🌸') Parirala('🌼') Parirala('🌺')])
+    Grupo(Singsing(4m) [Parirala('⭐') Parirala('⭐') Parirala('⭐') Parirala('⭐') Parirala('⭐') Parirala('⭐')])
+])
+\
+
+ Ang paglalarawan ang paraan para malaman ng mga taong hindi nakakakita ng entablado kung ano ang ginawa mo, kaya sabihin kung anong hugis ito, tulad ng \'hagdan'\ o \'mukha ng orasan'\. Maririnig nila ang mga bagay ayon sa pagkakasunod-sunod na inilista mo, kaya ilista ang mga ito sa pagkakasunod-sunod na dapat basahin.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

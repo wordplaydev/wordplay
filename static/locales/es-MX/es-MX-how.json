@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Acomoda las cosas en cualquier forma",
+        "category": "layout",
+        "body": "Una @Row, una @Stack y una @Grid hacen cada una un tipo de forma. ¿Y si queremos escaleras, un círculo o una espiral? Una @Formation nos deja diseñar la forma nosotras mismas.\n\nUna @Formation pide una @FunctionDefinition y una descripción. La función recibe la posición de cada cosa en la lista, empezando en 1, y cuántas cosas hay, y devuelve la @Place donde debe ir:\n\n\\\nGrupo(Formación(ƒ(i n) Lugar(i × 1m (n - i) × 1m) 'escalera') [\n    Frase('🐢') Frase('🐇') Frase('🦊') Frase('🦉')\n])\n\\\n\n Aquí / i / es la posición y / n / es cuántas hay. Cada animal va un metro más a la derecha y un metro más abajo que el anterior.\n\nCon un poco de matemáticas, podemos hacer un círculo. Esto pone los números de la carátula de un reloj en un anillo, empezando arriba y siguiendo el sentido de las manecillas:\n\n\\\nGrupo(Formación(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Lugar(4m × a.coseno() 4m × a.seno())) 'carátula de reloj') [:1‥12].traducir(ƒ(i) Frase(i → '')))\n\\\n\n¿Quieres usar la misma forma otra vez? Crea una @FunctionDefinition que devuelva una @Formation, con entradas para lo que tu forma necesite. Aquí, una sola función de anillo hace dos anillos de tamaños distintos:\n\n\\\nƒ Anillo(a2•#m)•Formación Formación(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Lugar(a2 × a.coseno() a2 × a.seno())) 'anillo')\n\nEscenario([\n    Grupo(Anillo(2m) [Frase('🌸') Frase('🌼') Frase('🌺')])\n    Grupo(Anillo(4m) [Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐')])\n])\n\\\n\n La descripción es la manera en que las personas que no pueden ver el escenario saben lo que creaste, así que di qué forma es, como \\'escalera'\\ o \\'carátula de reloj'\\. Escuchan las cosas en el orden en que las pusiste, así que ponlas en el orden en que deben leerse.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Haz que un personaje siga tu dedo",
         "category": "characters",

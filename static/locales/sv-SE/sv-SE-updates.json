@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Vi har tagit bort överblivna snedstreck, som de i \\/Enter/\\, från orden på scenen i vissa översatta exempel. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~I lokaliseringsläget rullar banderollen högst upp på sidan nu i stället för att växa, så att projektet under den går att använda på låga skärmar.",
         "e6781e69e236f": "$~Vi har rättat text som krockar med sin form och då betedde sig som en ruta efter ett avbrutet anslutning: scenen väntar nu på sina bokstäver och försöker hämta dem igen.",
-        "e94c4a883e4ff": "$~När ett projekt spelas går ett klick på scenen nu rakt igenom utdata som inte kan väljas, till exempel en fras som följer pekaren, och markerar inte längre dess ord."
+        "e94c4a883e4ff": "$~När ett projekt spelas går ett klick på scenen nu rakt igenom utdata som inte kan väljas, till exempel en fras som följer pekaren, och markerar inte längre dess ord.",
+        "e48fb02f7f4bd": "$~Vi har lagt till \\Formation\\, ett upplägg som placerar varje utdata i en grupp där en funktion säger att den ska vara, så att du kan göra cirklar, spiraler och andra former. Det berättar också för skärmläsare vilken form du har gjort.",
+        "ea72ab95cb805": "$~Nu kan en \\Grupp\\ stöta emot saker med formerna på det som finns inuti den, i stället för med rutan runt omkring. Du gör det genom att slå på \\outline\\ i dess \\Materia\\.",
+        "eeffed43c9ad1": "$~Vi har lagt till ett nytt exempel som heter Contour Wave i <gallerierna@https://wordplay.dev/galleries>. Där faller, studsar och tumlar en stor bokstav, gjord av små bokstäver, som en enda helhet medan vågor av snurrande rör sig runt den. Ett klick kastar upp den igen som nästa bokstav.",
+        "ea21f59b430cd": "$~Projekt med många rörliga ord spelas nu upp mycket mjukare, särskilt när koden visas bredvid scenen.",
+        "e92eaa4b153c0": "$~Ett klick på en scen som spelas når nu utdata som går att markera under en grupp. Ett klick på ett eget tecken väljer dess fras. \\Knapp\\ släpper också taget när du släpper musknappen utanför scenen.",
+        "e442003eff69e": "$~I lokaliseringsläget skjuter det inte längre bort redigeraren ur sikte när du redigerar en lång rad i en lektion i <Lär dig@https://wordplay.dev/learn>, så att du kan se alla dess ord. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Am scos barele oblice rătăcite, ca cele din \\/Enter/\\, din cuvintele de pe scenă în unele exemple traduse. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~În modul de localizare, bannerul din partea de sus a paginii derulează acum în loc să crească, așa că proiectul de sub el rămâne ușor de folosit pe ecrane scurte.",
         "e6781e69e236f": "$~Am reparat textul care se ciocnește după forma lui și se comporta ca o cutie după o conexiune întreruptă: scena așteaptă acum literele ei și încearcă din nou descărcarea.",
-        "e94c4a883e4ff": "$~Cât timp un proiect rulează, un clic pe scenă trece acum prin elementele de ieșire care nu pot fi alese, cum ar fi o frază care urmează cursorul, și nu mai selectează cuvintele ei."
+        "e94c4a883e4ff": "$~Cât timp un proiect rulează, un clic pe scenă trece acum prin elementele de ieșire care nu pot fi alese, cum ar fi o frază care urmează cursorul, și nu mai selectează cuvintele ei.",
+        "e48fb02f7f4bd": "$~Am adăugat \\Formation\\, o aranjare care pune fiecare element de ieșire într-un grup oriunde spune o funcție, așa că poți face cercuri, spirale și alte forme, iar ea îi spune cititorului de ecran ce formă ai făcut.",
+        "ea72ab95cb805": "$~Am făcut posibil ca un \\Grup\\ să se lovească de lucruri după forma a ceea ce se află în el, nu după cutia din jurul lui, prin activarea \\outline\\ în \\Materie\\ lui.",
+        "eeffed43c9ad1": "$~Am adăugat un exemplu nou numit Contour Wave în <galerii@https://wordplay.dev/galleries>, în care o literă mare făcută din litere mici cade, sare și se rostogolește ca un tot, în timp ce valuri de rotire se răspândesc în jurul ei, iar un clic o aruncă din nou în sus ca următoarea literă.",
+        "ea21f59b430cd": "$~Am făcut ca proiectele cu multe cuvinte în mișcare să ruleze mult mai fluid, mai ales când codul este afișat lângă scenă.",
+        "e92eaa4b153c0": "$~Un clic pe o scenă care rulează ajunge acum la ieșirea selectabilă de sub un grup, un clic pe un caracter personalizat alege fraza lui, iar \\Buton\\ se eliberează chiar și când este lăsat în afara scenei.",
+        "e442003eff69e": "$~În modul de localizare, editarea unei linii lungi dintr-o lecție din <Învață@https://wordplay.dev/learn> nu mai împinge editorul în afara ecranului, așa că poți vedea toate cuvintele lui. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

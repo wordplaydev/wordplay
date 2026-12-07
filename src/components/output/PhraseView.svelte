@@ -409,7 +409,9 @@
         class:entered
         ondblclick={editable && interactive ? handleDoubleClick : null}
         onkeydown={editable && interactive ? handleKeyDown : null}
-        style:font-family={getFaceCSS(localContext.face)}
+        style:font-family={phrase.face === undefined
+            ? null
+            : getFaceCSS(localContext.face)}
         style:font-size={getSizeCSS(localContext.size)}
         style:background={phrase.background?.toCSS(localContext.adapting) ??
             null}

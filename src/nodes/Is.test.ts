@@ -1,6 +1,6 @@
 import { ImpossibleType } from '#conflicts/ImpossibleType.ts';
 import Is from '#nodes/Is.ts';
-import { testConflict } from '#conflicts/TestUtilities.ts';
+import { conflictsIn, testConflict } from '#conflicts/TestUtilities.ts';
 import { expect, test } from 'vitest';
 import evaluateCode from '#runtime/evaluate.ts';
 
@@ -45,3 +45,23 @@ test.each([['1•#', "1•''", Is, ImpossibleType, 0]])(
         testConflict(good, bad, node, conflict, index);
     },
 );
+
+// An interface accepts every structure that implements it, so checking an interface-typed
+// value for one of them is possible, and narrows it to that structure inside the check.
+const Interface = `•A()\n•F A(d•'')\nƒ g(x•A) x•F ? x.d 'no'`;
+
+test('a check may narrow an interface to a structure that implements it', () => {
+    expect(conflictsIn(`${Interface}\ng(F('yes'))`)).toEqual([]);
+    // A program that declares a function evaluates to it as well as its last value.
+    expect(evaluateCode(`${Interface}\ng(F('yes'))`)?.toString()).toContain(
+        '"yes"',
+    );
+});
+
+test('a check against an unrelated structure is still impossible', () => {
+    expect(conflictsIn(`•A()\n•B()\nƒ g(x•A) x•B`)).toContain('ImpossibleType');
+});
+
+test('a function given to a structure infers its inputs from the structure', () => {
+    expect(conflictsIn(`•S(f•ƒ(a•#) #)\nS(ƒ(a) a × 2).f(3)`)).toEqual([]);
+});

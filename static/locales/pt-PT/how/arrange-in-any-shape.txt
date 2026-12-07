@@ -1,0 +1,34 @@
+Dispor elementos em qualquer forma
+
+Uma @Row, uma @Stack e uma @Grid fazem, cada uma, um tipo de forma. E se quisermos umas escadas, um círculo ou uma espiral? Uma @Formation permite-nos desenhar a forma nós próprios.
+
+Uma @Formation pede uma @FunctionDefinition e uma descrição. A função recebe a posição de cada elemento na lista, a começar em 1, e quantos elementos existem, e devolve a @Place onde cada um deve ficar:
+
+\
+Grupo(Formação(ƒ(i n) Local(i × 1m (n - i) × 1m) 'escada') [
+    Frase('🐢') Frase('🐇') Frase('🦊') Frase('🦉')
+])
+\
+
+ Aqui / i / é a posição e / n / é a quantidade de elementos. Cada animal fica um metro mais à direita e um metro mais abaixo do que o anterior.
+
+Com um pouco de matemática, podemos fazer um círculo. Este código coloca os números de um relógio à volta de um anel, a começar no topo e a seguir no sentido dos ponteiros do relógio:
+
+\
+Grupo(Formação(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Local(4m × a.cosseno() 4m × a.seno())) 'mostrador do relógio') [:1‥12].traduzir(ƒ(i) Frase(i → '')))
+\
+
+ Quer usar a mesma forma outra vez? Crie uma @FunctionDefinition que devolva uma @Formation, com entradas para o que a sua forma precisar. Aqui, uma função de anel faz dois anéis de tamanhos diferentes:
+
+\
+ƒ Anel(a2•#m)•Formação Formação(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Local(a2 × a.cosseno() a2 × a.seno())) 'anel')
+
+Palco([
+    Grupo(Anel(2m) [Frase('🌸') Frase('🌼') Frase('🌺')])
+    Grupo(Anel(4m) [Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐') Frase('⭐')])
+])
+\
+
+ A descrição é a forma como as pessoas que não conseguem ver o palco ficam a saber o que criou. Por isso, diga que forma é, por exemplo \'escada'\ ou \'mostrador do relógio'\. Estas pessoas ouvem os elementos pela ordem em que os listou, por isso liste-os pela ordem em que devem ser lidos.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

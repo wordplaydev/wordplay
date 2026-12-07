@@ -1,0 +1,62 @@
+🌊
+"Contour Wave"/en
+===
+¶ A big letter made of little letters falls, bounces, and tumbles, while waves of turning ripple around its outline. It moves as one thing, because its little letters are placed relative to it, and it bumps by the shapes of its little letters rather than by a box. Click to toss it back up as the next letter. ¶
+
+¶ The letters to take turns falling. ¶
+letters: ['&' 'a' 'W' '?' 'g']
+
+¶ How long since the project started. ¶
+time: Time(33ms)
+
+¶ Whether the pointer is down. ¶
+press: Button()
+
+¶ True only on the evaluation the press caused, so each click is one toss. ¶
+tossing: (∆ press) ? press ⊥
+
+¶ Which letter is falling: the next one each toss. ¶
+chosen: 1 … tossing … (chosen % letters.length()) + 1
+
+¶ A formation that puts the nth output at the nth point of an outline. Because a formation places things inside its group, the whole outline goes wherever the group goes. ¶
+ƒ Trace(points•[Place] name•'')•Formation Formation(ƒ(i _) points[i] name)
+
+¶ How far along the wave a point is: a few waves travel around the outline at once. ¶
+ƒ wave(i•# count•#) ((time ÷ 400ms) - (((i ÷ count) ?? 0) × 8 × π)).sin()
+
+¶ The big letter, drawn with copies of itself. ¶
+letter: letters[chosen]
+outline: Contour(letter "Noto Sans" 7m spacing: 0.6m)
+
+Stage(
+	[
+		¶ The floor and walls. ¶
+		Shape(Rectangle(-9m -6m 9m -7m))
+		Shape(Rectangle(-10m 60m -9m -7m))
+		Shape(Rectangle(9m 60m 10m -7m))
+		Group(
+			Trace(outline '\letter\ shape')
+			outline.translate(
+				ƒ(_ i•#)
+					(
+						w: wave(i outline.length())
+						Phrase(
+							letter
+							size: 0.55m
+							rotation: w × 90°
+							color: Color(72% + (w × 12%) 85 280° + (w × 60°))
+							duration: 0s
+						)
+					)
+			)
+			place: Motion(
+				Place(-1m 6m)
+				Velocity(1m/s 0m/s 40°/s)
+				nextvelocity: tossing ? Velocity(Random(-4m/s 4m/s) Random(12m/s 18m/s) Random(-180°/s 180°/s)) ø
+			)
+			matter: Matter(bounciness: 0.5 outline: ⊤)
+		)
+	]
+	background: Color(8% 12 280°)
+	place: Place(0m 0m -14m)
+)

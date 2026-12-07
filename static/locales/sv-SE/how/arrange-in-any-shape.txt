@@ -1,0 +1,34 @@
+Ordna saker i vilken form som helst
+
+En @Row, en @Stack och en @Grid gör var och en en sorts form. Men tänk om vi vill ha trappsteg, en cirkel eller en spiral? Med en @Formation kan vi designa formen själva.
+
+En @Formation ber om en @FunctionDefinition och en beskrivning. Funktionen får varje sak position i listan, med start på 1, och hur många saker det finns, och ger tillbaka @Place där den ska placeras:
+
+\
+Grupp(Formation(ƒ(i n) Plats(i × 1m (n - i) × 1m) 'trappa') [
+    Fras('🐢') Fras('🐇') Fras('🦊') Fras('🦉')
+])
+\
+
+ Här är / i / positionen och / n / hur många det finns. Varje djur hamnar en meter längre åt höger och en meter längre ner än det förra.
+
+Med lite matte kan vi göra en cirkel. Här placeras siffrorna från en urtavla runt en ring, med start högst upp och medurs:
+
+\
+Grupp(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Plats(4m × a.cosinus() 4m × a.sinus())) 'urtavla') [:1‥12].omvandla(ƒ(i) Fras(i → '')))
+\
+
+ Vill du använda samma form igen? Gör en @FunctionDefinition som ger tillbaka en @Formation, med indata för det som din form behöver. Här gör en ringfunktion två ringar i olika storlek:
+
+\
+ƒ Ring(r•#m)•Formation Formation(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Plats(r × a.cosinus() r × a.sinus())) 'ring')
+
+Estrad([
+    Grupp(Ring(2m) [Fras('🌸') Fras('🌼') Fras('🌺')])
+    Grupp(Ring(4m) [Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐')])
+])
+\
+
+ Beskrivningen är hur personer som inte kan se scenen får veta vad du har gjort, så berätta vilken form det är, till exempel \'trappa'\ eller \'urtavla'\. De hör sakerna i den ordning du listade dem, så lista dem i den ordning de ska läsas.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

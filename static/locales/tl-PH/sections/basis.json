@@ -330,11 +330,11 @@
                 },
                 "replace": {
                     "doc": [
-                        "$!Gumagawa ako ng bagong @Text kung saan ang bawat paglitaw ng isang @Text ay pinalitan ng iba:",
+                        "$~Gumagawa ako ng bagong @Text kung saan napalitan ng iba ang bawat paglitaw ng isang @Text:",
                         "\\'2026-08-21'.palitan('-' '/')\\",
                         "Nagbabago ang bawat paglitaw, hindi lang ang una:",
                         "\\'ha ha ha'.palitan('ha' 'ho')\\",
-                        "Kung hihilingin mong palitan ang isang walang laman na @Text, ibinabalik ko ang aking sarili na walang pagbabago."
+                        "Kung hihilingin mong palitan ang isang walang laman na @Text, ibabalik ko ang sarili ko nang walang pagbabago."
                     ],
                     "names": ["$~palitan"],
                     "inputs": [

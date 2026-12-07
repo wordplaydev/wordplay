@@ -330,11 +330,11 @@
                 },
                 "replace": {
                     "doc": [
-                        "$!Tworzę nowy @Text, w którym każde wystąpienie jednego @Text jest zamienione na inne:",
+                        "$~Tworzę nowy @Text, w którym każde wystąpienie jednego @Text jest zamienione na inne:",
                         "\\'2026-08-21'.zamień('-' '/')\\",
                         "Zmienia się każde wystąpienie, nie tylko pierwsze:",
                         "\\'ha ha ha'.zamień('ha' 'ho')\\",
-                        "Jeśli poprosisz mnie o zastąpienie pustego @Text, oddaję siebie bez zmian."
+                        "Jeśli poprosisz mnie o zamianę pustego @Text, zwrócę siebie bez zmian."
                     ],
                     "names": ["$~zamień"],
                     "inputs": [
@@ -1129,7 +1129,7 @@
                     "names": ["$~bez", "$~bezWszystko"],
                     "inputs": [
                         {
-                            "doc": "$!@value, którego wszystkie wystąpienia mają zostać usunięte z listy.",
+                            "doc": "$~@value, którego wszystkie wystąpienia mają zostać usunięte z listy.",
                             "names": "$~wartość"
                         }
                     ]

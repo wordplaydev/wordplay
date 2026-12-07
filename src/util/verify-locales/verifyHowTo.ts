@@ -204,12 +204,7 @@ export const HowToCoverageIsFatal = true;
  * file held to it, and `howToStructureSync.test.ts` fails on an entry that no
  * longer names a file that is really behind, so this shrinks on its own.
  */
-export const CoverageExemptions: string[] = [
-    // English opens "A @Phrase can give…", a run before the first link; Korean is
-    // verb-final and opens on @Phrase, so the paragraph's signature can't pair,
-    // though nothing is missing. Two translations in a row answered the same way.
-    'ko-KR/party-text',
-];
+export const CoverageExemptions: string[] = [];
 
 /**
  * The how-tos whose translation covers less than its en-US source does, by id.

@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Quitamos las diagonales sobrantes, como las de \\/Enter/\\, de las palabras del escenario en algunos ejemplos traducidos. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~En el modo de localización, el letrero en la parte de arriba de la página ahora se desplaza en lugar de crecer, para que el proyecto de abajo siga siendo usable en pantallas pequeñas.",
         "e6781e69e236f": "$~Arreglamos el texto que choca por su forma y se comportaba como una caja después de perder la conexión: ahora el escenario espera sus letras y vuelve a intentar la descarga.",
-        "e94c4a883e4ff": "$~Mientras se reproduce un proyecto, un clic en el escenario ahora atraviesa la salida que no se puede elegir, como una frase que sigue al puntero, y ya no selecciona sus palabras."
+        "e94c4a883e4ff": "$~Mientras se reproduce un proyecto, un clic en el escenario ahora atraviesa la salida que no se puede elegir, como una frase que sigue al puntero, y ya no selecciona sus palabras.",
+        "e48fb02f7f4bd": "$~Agregamos \\Formation\\, una disposición que coloca cada salida en un grupo donde lo indique una función, para que puedas hacer círculos, espirales y otras formas, y que le dice a los lectores de pantalla qué forma hiciste.",
+        "ea72ab95cb805": "$~Hicimos posible que un \\Grupo\\ choque con las cosas según las formas de lo que tiene dentro, y no según la caja que lo rodea, activando \\outline\\ en su \\Materia\\.",
+        "eeffed43c9ad1": "$~Agregamos un nuevo ejemplo llamado Contour Wave a las <galerías@https://wordplay.dev/galleries>, donde una letra grande hecha de letras pequeñas cae, rebota y da vueltas como una sola, mientras ondas de giro se mueven a su alrededor, y un clic la lanza otra vez hacia arriba como la siguiente letra.",
+        "ea21f59b430cd": "$~Hicimos que los proyectos con muchas palabras en movimiento se reproduzcan con mucha más fluidez, sobre todo mientras el código se muestra junto al escenario.",
+        "e92eaa4b153c0": "$~Ahora un clic en un escenario en reproducción llega a la salida seleccionable que está debajo de un grupo, un clic en un carácter personalizado elige su frase, y \\Botón\\ se suelta aunque se libere fuera del escenario.",
+        "e442003eff69e": "$~En el modo de localización, editar una línea larga de una lección en <Aprender@https://wordplay.dev/learn> ya no empuja el editor fuera de la vista, así que puedes ver todas sus palabras. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

@@ -1008,7 +1008,10 @@
         // but we don't want this to be associated with that phrase for the puroposes of interactivity.
         data-node-id={stage.explicit ? stage.value.creator.id : undefined}
         data-selectable={stage.selectable}
-        style:font-family={getFaceCSS(stage.face)}
+        // The one place the face is stated in full; everything inside inherits
+        // it unless it names its own, since a 200-family list restated per
+        // phrase made every restyle several times slower.
+        style:font-family={getFaceCSS(context.face)}
         style:font-size={getSizeCSS(context.size)}
         style:background={background ? stage.back.toCSS(adapting) : null}
         style:color={getColorCSS(

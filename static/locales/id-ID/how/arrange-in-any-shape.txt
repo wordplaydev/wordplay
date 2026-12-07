@@ -1,0 +1,34 @@
+Susun benda dalam bentuk apa saja
+
+Sebuah @Row, sebuah @Stack, dan sebuah @Grid masing-masing membuat satu jenis bentuk. Bagaimana kalau kita ingin tangga, lingkaran, atau spiral? Sebuah @Formation memungkinkan kita merancang bentuknya sendiri.
+
+Sebuah @Formation meminta sebuah @FunctionDefinition dan sebuah deskripsi. Fungsi ini mendapat posisi setiap benda dalam daftar, mulai dari 1, dan jumlah semua benda, lalu mengembalikan @Place tempat benda itu harus berada:
+
+\
+Kelompok(Formasi(ƒ(i n) Tempat(i × 1m (n - i) × 1m) 'tangga') [
+    Frasa('🐢') Frasa('🐇') Frasa('🦊') Frasa('🦉')
+])
+\
+
+ Di sini / i / adalah posisinya dan / n / adalah jumlah semua benda. Setiap hewan berada satu meter lebih ke kanan dan satu meter lebih ke bawah dari hewan sebelumnya.
+
+Dengan sedikit matematika, kita bisa membuat lingkaran. Kode ini menaruh angka-angka jam dinding melingkar membentuk cincin, mulai dari atas dan berputar searah jarum jam:
+
+\
+Kelompok(Formasi(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Tempat(4m × a.kosinus() 4m × a.sinus())) 'muka jam') [:1‥12].petakan(ƒ(i) Frasa(i → '')))
+\
+
+ Ingin memakai bentuk yang sama lagi? Buat sebuah @FunctionDefinition yang mengembalikan sebuah @Formation, dengan masukan untuk apa pun yang dibutuhkan bentuk kamu. Di sini, satu fungsi cincin membuat dua cincin dengan ukuran berbeda:
+
+\
+ƒ Cincin(c2•#m)•Formasi Formasi(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Tempat(c2 × a.kosinus() c2 × a.sinus())) 'cincin')
+
+Panggung([
+    Kelompok(Cincin(2m) [Frasa('🌸') Frasa('🌼') Frasa('🌺')])
+    Kelompok(Cincin(4m) [Frasa('⭐') Frasa('⭐') Frasa('⭐') Frasa('⭐') Frasa('⭐') Frasa('⭐')])
+])
+\
+
+ Deskripsi adalah cara bagi orang yang tidak bisa melihat panggung untuk mengetahui apa yang kamu buat, jadi sebutkan bentuknya, seperti \'tangga'\ atau \'muka jam'\. Mereka mendengar benda-benda sesuai urutan yang kamu tulis, jadi tulislah dalam urutan yang seharusnya dibaca.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

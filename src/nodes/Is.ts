@@ -102,13 +102,27 @@ export default class Is extends Expression {
         // Is the type of the expression compatible with the specified type? If not, warn.
         const type = this.expression.getType(context);
 
-        if (
-            (type instanceof UnionType &&
-                !type.getTypeSet(context).acceptedBy(this.type, context)) ||
-            (!(type instanceof UnionType) && !this.type.accepts(type, context))
+        return this.isPossible(
+            type instanceof UnionType
+                ? type.getTypeSet(context).list()
+                : [type],
+            context,
         )
-            return [new ImpossibleType(this, type)];
-        else return [];
+            ? []
+            : [new ImpossibleType(this, type)];
+    }
+
+    /**
+     * A check is possible when some type the value might have overlaps the checked one:
+     * either the checked type accepts it, or it accepts the checked type, as an interface
+     * accepts a structure that implements it (`layout•Row` where `layout•Arrangement`).
+     */
+    isPossible(types: Type[], context: Context): boolean {
+        return types.some(
+            (candidate) =>
+                this.type.accepts(candidate, context) ||
+                candidate.accepts(this.type, context),
+        );
     }
 
     getDependencies(): Expression[] {
@@ -139,7 +153,7 @@ export default class Is extends Expression {
      * */
     evaluateTypeGuards(current: TypeSet, guard: GuardContext) {
         // If the type checked is possible and the expression being guarded is the expression checked, then narrow to the checked type.
-        return current.acceptedBy(this.type, guard.context) &&
+        return this.isPossible(current.list(), guard.context) &&
             this.expression.isGuardMatch(guard)
             ? new TypeSet([this.type], guard.context)
             : current;

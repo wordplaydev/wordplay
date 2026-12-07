@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Ordne Dinge in jeder beliebigen Form an",
+        "category": "layout",
+        "body": "Eine @Row, eine @Stack und eine @Grid erzeugen jeweils eine Art von Form. Was ist, wenn wir eine Treppe, einen Kreis oder eine Spirale wollen? Mit einer @Formation können wir die Form selbst entwerfen.\n\nEine @Formation verlangt eine @FunctionDefinition und eine Beschreibung. Die Funktion bekommt die Position jedes Dings in der Liste, beginnend bei 1, und wie viele Dinge es gibt. Sie gibt die @Place zurück, an der das Ding stehen soll:\n\n\\\nGruppe(Formation(ƒ(i n) Ort(i × 1m (n - i) × 1m) 'Treppe') [\n    Phrase('🐢') Phrase('🐇') Phrase('🦊') Phrase('🦉')\n])\n\\\n\n Hier ist / i / die Position und / n / die Anzahl. Jedes Tier steht einen Meter weiter rechts und einen Meter weiter unten als das Tier davor.\n\nMit ein wenig Mathe können wir einen Kreis machen. Dieser Code legt die Zahlen eines Zifferblatts im Kreis an. Er beginnt oben und geht im Uhrzeigersinn:\n\n\\\nGruppe(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Ort(4m × a.cos() 4m × a.sin())) 'Zifferblatt') [:1‥12].übersetzen(ƒ(i) Phrase(i → '')))\n\\\n\n Willst du dieselbe Form noch einmal benutzen? Dann erstelle eine @FunctionDefinition , die eine @Formation zurückgibt, mit Eingaben für alles, was deine Form braucht. Hier macht eine einzige Ring-Funktion zwei Ringe in verschiedenen Größen:\n\n\\\nƒ Ring(r•#m)•Formation Formation(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Ort(r × a.cos() r × a.sin())) 'Ring')\n\nBühne([\n    Gruppe(Ring(2m) [Phrase('🌸') Phrase('🌼') Phrase('🌺')])\n    Gruppe(Ring(4m) [Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐') Phrase('⭐')])\n])\n\\\n\n Mit der Beschreibung erfahren Menschen, die die Bühne nicht sehen können, was du gemacht hast. Sage also, welche Form es ist, zum Beispiel \\'Treppe'\\ oder \\'Zifferblatt'\\. Sie hören die Dinge in der Reihenfolge, in der du sie aufgelistet hast. Liste sie also in der Reihenfolge auf, in der sie gelesen werden sollen.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Lass eine Figur deinem Finger folgen",
         "category": "characters",

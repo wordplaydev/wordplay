@@ -1359,6 +1359,11 @@
                     "name": "$~neimplementat",
                     "explanation": "$~Implementez $interface , dar nu am implementat $function",
                     "resolution": "$~Construiți schele pentru funcția * $function * lipsă din această structură"
+                },
+                "ClosedInterface": {
+                    "name": "$~doar cele încorporate",
+                    "explanation": "$~Doar structurile proprii ale limbajului Wordplay pot fi un fel de $interface, pentru că @Stage trebuie să știe cum să deseneze fiecare structură.$arrangement[ Ca să aranjezi lucrurile în felul tău, fă o @FunctionDefinition care returnează o @Formation.|]",
+                    "resolution": "$~Scoate asta din lista de interfețe"
                 }
             }
         },

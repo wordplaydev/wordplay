@@ -824,6 +824,10 @@
                     "type": "string"
                 },
                 {
+                    "const": "Formation",
+                    "type": "string"
+                },
+                {
                     "const": "Easing",
                     "type": "string"
                 },
@@ -961,6 +965,7 @@
                 "stack-up-and-down",
                 "make-a-grid",
                 "make-many-copies",
+                "arrange-in-any-shape",
                 "follow-the-pointer",
                 "your-own-template",
                 "count-with-time",

@@ -1100,6 +1100,12 @@
         "efff036dd9dcb": "$~Chúng tôi đã xóa các dấu gạch chéo thừa, như những dấu trong \\/Enter/\\, khỏi các từ trên sân khấu trong một số ví dụ đã dịch. (<1522@https://github.com/wordplaydev/wordplay/issues/1522>)",
         "ef9fb24c89540": "$~Trong chế độ bản địa hóa, biểu ngữ ở đầu trang giờ cuộn thay vì to ra, nên dự án bên dưới vẫn dùng được trên màn hình thấp.",
         "e6781e69e236f": "$~Chúng tôi đã sửa lỗi chữ va chạm theo hình dạng bị xử lý như một cái hộp sau khi mất kết nối: sân khấu giờ chờ các chữ cái của nó và thử tải lại.",
-        "e94c4a883e4ff": "$~Khi một dự án đang chạy, nhấp chuột vào sân khấu giờ sẽ xuyên qua phần đầu ra không thể chọn, như một cụm từ đi theo con trỏ, và không còn chọn các từ của nó nữa."
+        "e94c4a883e4ff": "$~Khi một dự án đang chạy, nhấp chuột vào sân khấu giờ sẽ xuyên qua phần đầu ra không thể chọn, như một cụm từ đi theo con trỏ, và không còn chọn các từ của nó nữa.",
+        "e48fb02f7f4bd": "$~Chúng tôi đã thêm \\Formation\\, một kiểu sắp xếp đặt mỗi đầu ra vào một nhóm ở bất cứ chỗ nào một hàm chỉ định, để bạn có thể tạo các hình tròn, hình xoắn ốc và những hình khác, và nó cho trình đọc màn hình biết bạn đã tạo hình gì.",
+        "ea72ab95cb805": "$~Chúng tôi đã làm cho \\Nhóm\\ có thể va chạm với các vật theo hình dạng của những gì bên trong nó, thay vì theo cái hộp bao quanh nó, bằng cách bật \\outline\\ trong \\VậtChất\\ của nó.",
+        "eeffed43c9ad1": "$~Chúng tôi đã thêm một ví dụ mới tên là Contour Wave vào <phòng trưng bày@https://wordplay.dev/galleries>, nơi một chữ cái lớn làm từ những chữ cái nhỏ rơi xuống, nảy lên và lộn nhào như một khối, trong khi những làn sóng xoay lan tỏa quanh nó, và một cú nhấp sẽ tung nó lên lại thành chữ cái tiếp theo.",
+        "ea21f59b430cd": "$~Chúng tôi đã làm cho các dự án có nhiều chữ chuyển động chạy mượt hơn nhiều, nhất là khi mã số đang hiện bên cạnh sân khấu.",
+        "e92eaa4b153c0": "$~Giờ đây, một cú nhấp trên sân khấu đang chạy sẽ chạm tới đầu ra có thể chọn nằm bên dưới một nhóm, một cú nhấp vào ký tự tùy chỉnh sẽ chọn cụm chữ của nó, và \\Cáinút\\ nhả ra ngay cả khi thả chuột ngoài sân khấu.",
+        "e442003eff69e": "$~Trong chế độ bản địa hóa, việc sửa một dòng dài của bài học trong <Học@https://wordplay.dev/learn> không còn đẩy trình soạn thảo ra khỏi tầm nhìn nữa, nên bạn có thể thấy tất cả chữ của nó. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)"
     }
 }

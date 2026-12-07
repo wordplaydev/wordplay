@@ -111,7 +111,11 @@
                 "doc": "$~@Phrase.style ke barabar!",
                 "names": "$~andaaz"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Jahan mujhe @Formation diya gaya ho wahan har @Output ko mere content mein rakhein, ya kuchh nahin agar mera @Arrangement kuchh aur ho.",
+                "names": "$~jagahein"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             "defaultDescription": "$~$size[$size meter ka |]phrase $text $name[jis ka naam $name hai|] $face[$face|] $animation $color[$color|] $bubble[jo keh raha hai $bubble|]"
         },
         "Arrangement": {
-            "doc": "$~Main Verse mein maujood bohat si doosri tarteebon ke liye ek misaal hoon, jin mein @Row, @Stack, @Grid, aur @Free shaamil hain. Main @Group ke saath mil kar tay karta hoon ke har @Output kahan jaye: main har ek ko wahan le jata hoon jahan main kahoon, uska size aur shakal waisi hi rakhte hue. @Free hum mein woh hai jo kuch tay nahin karta, is liye wahan har @Output apne @Place par baitha hota hai. Agar aap kisi cheez ko meri rakhi hui jagah se thoda hilana chahte hain, to use @Place ki bajaye @Phrase/offset dein.",
+            "doc": "$~Main Verse ki baqi bohat si tarteeb ki qismon ke liye misaal hoon, jin mein @Row, @Stack, @Grid, @Free, aur @Formation shaamil hain. Main @Group ke saath mil kar faisla karta hoon ke har @Output kahan jaye: main har ek ko wahan le jaata hoon jahan main kahoon, aur uska size aur shakal waisi hi rehti hai. @Free hum mein se woh hai jo kuchh tay nahin karta, is liye wahan har @Output apni hi @Place par rehta hai. Agar aap kisi cheez ko meri rakhi hui jagah se thoda sa hilana chahein, to use @Place ke bajaye @Phrase/offset dein. Apni tarteeb banane ke liye @Formation istemaal karein.",
             "names": ["$~Tarteeb"]
         },
         "Row": {
@@ -1995,7 +1999,7 @@
                 "names": "$~khinchaao"
             },
             "outline": {
-                "doc": "$~Kya mujhe apne huroof ki shakal se takraana chahiye, un ke ird gird bane chokor dabbe se nahin? ⊤ ka matlab hai ke ek chhota @Phrase ek bare harf ke mor mein beth sakta hai. Yeh emoji ke liye bhi kaam karta hai.",
+                "doc": "$~Kya main apne huroof ki shakal ke hisaab se takraoon, na ke unke gird ke chaukor ke hisaab se. ⊤ ka matlab hai ke chhota @Phrase bade ke kunde mein baith sakta hai. Yeh emoji ke liye bhi kaam karta hai. @Group par, main uske andar ki har cheez ki shakal ke hisaab se takraata hoon, chahe uski tarteeb unhein kahin bhi rakhe.",
                 "names": "$~khaaka"
             }
         },
@@ -2226,6 +2230,33 @@
                 "description": "$~mansooba ke size ki had",
                 "explanation": "$~Is mansooben mein matn bohat zyada hai, is liye hum ise mehfooz nahin kar sakte."
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Main ek @Arrangement hoon. Main har woh shakal bana sakta hoon jo aap hisaab se bayaan kar sakein. Mujhe ek @FunctionDefinition dein. Yeh @Group ke andar kisi @Output ki jagah aur un ki kul ginti le, aur ek @Place wapas de. Phir main har ek ko wahan rakh doon ga. Chhalle, ghumaavdaar shaklein, lehrein, ghari ke chehre — jo bhi aap soch sakein!",
+                "Yeh ghari ke chehre ke baarah number hain. Yeh oopar se shuru hote hain aur ghari ki suiyon ki simt mein ghoomte hain:",
+                "\\Group(\n\tTashkeel(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tJagah(4m × a.cos() 4m × a.sin()))\n\t\t'ghari ka chehra'\n\t)\n\t[:1 ‥ 12].badlo(ƒ(i) Jumla(i → ''))\n)\\",
+                "Mujhe shakal ka bayaan bhi chahiye, jaise ghari ka chehra ya ghumaavdaar shakal. Is tarah jo log stage nahin dekh sakte, woh jaan sakein ge ke aap ne kya banaya. Main aap ke @Output usi tarteeb mein parhta hoon jis mein aap ne unhein likha. Is liye unhein usi tarteeb mein rakhein jis mein unhein parhna chahiye.",
+                "Kya aap yahi shakal dobara istemaal karna chahte hain? Ek @FunctionDefinition banayein jo mujhe banaye. Usay woh sab input dein jo aap ki shakal ko chahiye. Main nahin jaan sakta ke har @Output kitna bara hai. Is liye main un shaklon ke liye sab se achha hoon jo naap par nahin tiktin."
+            ],
+            "names": ["$~Tashkeel"],
+            "place": {
+                "doc": "$~Har @Output kahan jaye. Main ise @Output ki content mein jagah deta hoon, jo 1 se shuru hoti hai, aur yeh ke kitne hain.",
+                "names": "$~jagah"
+            },
+            "description": {
+                "doc": "$~Jagahein kaisi shakal banati hain, jaise 'ghadi ka chehra' ya 'pecha', taake jo log stage dekh nahin sakte woh ise sun sakein.",
+                "names": "$~bayaan"
+            },
+            "index": {
+                "doc": "$~Content mein @Output ki jagah, jo 1 se shuru hoti hai.",
+                "names": "$~number"
+            },
+            "count": {
+                "doc": "$~Content mein kitne @Output hain.",
+                "names": "$~ginti"
+            },
+            "summary": "$~$#count[$count output|$count outputs] ka $description"
         }
     }
 }

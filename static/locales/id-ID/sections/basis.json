@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$!\\⊤\\ jika aku lebih besar dari @Number yang diberikan:",
+                        "$~\\⊤\\ jika aku lebih besar dari @Number yang diberikan:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -1129,7 +1129,7 @@
                     "names": ["$~tanpa", "$~tanpaSemua", "$~tanpasemua"],
                     "inputs": [
                         {
-                            "doc": "$!@value yang semua kemunculannya akan dihapus dari daftar.",
+                            "doc": "$~@value yang akan dihapus semua kemunculannya dari daftar.",
                             "names": "$~nilai"
                         }
                     ]

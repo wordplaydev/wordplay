@@ -12093,6 +12093,30 @@
                                     "additionalProperties": false,
                                     "description": "Conflicts that this node can generate",
                                     "properties": {
+                                        "ClosedInterface": {
+                                            "additionalProperties": false,
+                                            "description": "When a creator's structure implements an interface only built-in structures may, because the stage must know each one to draw it. $interface = its name, $arrangement = whether it is Arrangement, which can point to Formation.",
+                                            "properties": {
+                                                "explanation": {
+                                                    "$ref": "#/definitions/Template%3C%5B%22interface%22%2C%22arrangement%22%5D%3E",
+                                                    "description": "[formatted] The text that describes this conflict on the node which generated it."
+                                                },
+                                                "name": {
+                                                    "description": "[plain] The short header to describe the conflict; a label, not a Wordplay identifier, so spaces are fine",
+                                                    "type": "string"
+                                                },
+                                                "resolution": {
+                                                    "$ref": "#/definitions/Template%3C%5B%5D%3E",
+                                                    "description": "[formatted] Action description for the repair this conflict offers"
+                                                }
+                                            },
+                                            "required": [
+                                                "explanation",
+                                                "name",
+                                                "resolution"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "DisallowedInputs": {
                                             "additionalProperties": false,
                                             "description": "When inputs are declared on a structure with unimplemented functions",
@@ -12194,6 +12218,7 @@
                                         "DisallowedInputs",
                                         "IncompleteImplementation",
                                         "NotAnInterface",
+                                        "ClosedInterface",
                                         "UnimplementedInterface"
                                     ],
                                     "type": "object"
@@ -14151,6 +14176,50 @@
                             "$ref": "#/definitions/NameAndDoc",
                             "description": "The base form type"
                         },
+                        "Formation": {
+                            "additionalProperties": false,
+                            "description": "An arrangement whose places a program computes from each output's position in the content",
+                            "properties": {
+                                "count": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "How many outputs the content has, the second input of the place function"
+                                },
+                                "description": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "What shape the places make, for screen readers"
+                                },
+                                "doc": {
+                                    "$ref": "#/definitions/DocText",
+                                    "description": "[formatted] Documentation for this definition, to appear in the documentation browser."
+                                },
+                                "index": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "The position of an output in the content, the first input of the place function"
+                                },
+                                "names": {
+                                    "$ref": "#/definitions/NameText",
+                                    "description": "[name] One or more names for this definition. Be careful not to introduce duplicates."
+                                },
+                                "place": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "The function that says where each output goes"
+                                },
+                                "summary": {
+                                    "$ref": "#/definitions/Template%3C%5B%22description%22%2C%22%23count%22%5D%3E",
+                                    "description": "[formatted] A description of the formation for screen readers. $description: the creator's description of its shape $count: output count"
+                                }
+                            },
+                            "required": [
+                                "count",
+                                "description",
+                                "doc",
+                                "index",
+                                "names",
+                                "place",
+                                "summary"
+                            ],
+                            "type": "object"
+                        },
                         "Free": {
                             "additionalProperties": false,
                             "description": "An arrangement where locations are specified by content",
@@ -14441,6 +14510,10 @@
                                     "$ref": "#/definitions/NameAndDoc",
                                     "description": "The place on stage of a phrase, group, or stage"
                                 },
+                                "places": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Where a Formation put each item of the content, computed by the group itself"
+                                },
                                 "resting": {
                                     "$ref": "#/definitions/NameAndDoc",
                                     "description": "Pose or sequence for when a phrase, group, or stage is not moving"
@@ -14487,6 +14560,7 @@
                                 "offset",
                                 "opacity",
                                 "place",
+                                "places",
                                 "resting",
                                 "rotation",
                                 "scale",
@@ -17006,6 +17080,7 @@
                         "Stack",
                         "Grid",
                         "Free",
+                        "Formation",
                         "Easing",
                         "TextEffect",
                         "Source"
@@ -32738,6 +32813,9 @@
         "Template<[\"delimiter\"]>": {
             "type": "string"
         },
+        "Template<[\"description\",\"#count\"]>": {
+            "type": "string"
+        },
         "Template<[\"description\",\"columns\",\"rows\"]>": {
             "type": "string"
         },
@@ -32829,6 +32907,9 @@
             "type": "string"
         },
         "Template<[\"instruments\"]>": {
+            "type": "string"
+        },
+        "Template<[\"interface\",\"arrangement\"]>": {
             "type": "string"
         },
         "Template<[\"interface\",\"function\"]>": {

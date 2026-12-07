@@ -111,7 +111,11 @@
                 "doc": "$~Giống như @Phrase.style!",
                 "names": "$~phongcách"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Khi tôi được cho một @Formation, hãy đặt từng @Output vào nội dung của tôi, hoặc không đặt gì nếu @Arrangement của tôi là thứ khác.",
+                "names": "$~cácVịTrí"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Tôi là nguồn cảm hứng cho nhiều loại cách sắp xếp khác trong Verse, bao gồm @Row, @Stack, @Grid, và @Free. Tôi làm việc chặt chẽ với @Group để quyết định mỗi @Output đi đâu: tôi di chuyển từng cái đến nơi tôi nói, giữ nguyên kích thước và hình dạng của nó. @Free là người trong chúng tôi không quyết định gì cả, nên ở đó mỗi @Output ngồi ở @Place riêng của nó. Nếu bạn muốn đẩy nhẹ một thứ gì đó khỏi nơi tôi đặt nó, hãy cho nó một @Phrase/offset thay vì một @Place.",
+            "doc": "$~Tôi là nguồn cảm hứng cho nhiều kiểu sắp xếp khác trong Verse, gồm @Row, @Stack, @Grid, @Free và @Formation. Tôi làm việc chặt chẽ với @Group để quyết định mỗi @Output nằm ở đâu: tôi đưa từng cái đến nơi tôi chỉ định, và giữ nguyên kích thước và hình dạng của nó. @Free là kiểu duy nhất trong chúng tôi không quyết định gì cả, nên ở đó mỗi @Output nằm ở @Place riêng của nó. Nếu bạn muốn nhích một vật đi một chút so với chỗ tôi đặt, hãy cho nó một @Phrase/offset thay vì một @Place. Để tạo một kiểu sắp xếp của riêng bạn, hãy dùng @Formation.",
             "names": ["$~Sắpxếp"]
         },
         "Row": {
@@ -1117,7 +1121,7 @@
                 "names": "$~kéo"
             },
             "outline": {
-                "doc": "$~Có nên va vào theo hình dạng của các chữ cái thay vì theo hình chữ nhật quanh chúng hay không. ⊤ nghĩa là một @Phrase nhỏ có thể nằm lọt vào chỗ móc của một chữ lớn. Cách này cũng dùng được cho biểu tượng cảm xúc.",
+                "doc": "$~Có va chạm theo hình dạng của các chữ cái của tôi thay vì theo hình chữ nhật bao quanh chúng hay không. ⊤ nghĩa là một @Phrase nhỏ có thể nằm gọn vào chỗ móc cong của một chữ lớn. Điều này cũng đúng với emoji. Với một @Group, tôi va chạm theo hình dạng của mọi thứ bên trong nó, dù cách sắp xếp của nó đặt chúng ở đâu.",
                 "names": "$~đườngViền"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~@Color mà các cạnh mờ dần thành. Nếu là \\ø\\, chúng mờ dần thành màu đen.",
                 "names": "$~màusắc"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Tôi là một @Arrangement cho bất kỳ hình dạng nào bạn có thể mô tả bằng toán học. Hãy đưa cho tôi một @FunctionDefinition nhận vị trí của một @Output trong nội dung của @Group và số lượng phần tử, rồi trả về một @Place, và tôi sẽ đặt từng cái vào đó. Vòng tròn, đường xoắn ốc, sóng, mặt đồng hồ — bất cứ thứ gì bạn tưởng tượng ra!",
+                "Đây là mười hai con số trên mặt đồng hồ, bắt đầu từ trên cùng và đi vòng theo chiều kim đồng hồ:",
+                "\\Nhóm(\n\tĐộiHình(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tVịTrí(4m × a.côsin() 4m × a.sin()))\n\t\t'mặt đồng hồ'\n\t)\n\t[:1 ‥ 12].biếnĐổi(ƒ(i) Cụmtừ(i → ''))\n)\\",
+                "Tôi cũng cần một mô tả về hình dạng, như 'mặt đồng hồ' hoặc 'đường xoắn ốc', để những người không nhìn thấy sân khấu biết bạn đã tạo ra gì. Tôi đọc các @Output của bạn theo thứ tự bạn liệt kê, nên hãy xếp chúng theo thứ tự cần đọc.",
+                "Muốn dùng lại cùng hình dạng đó? Hãy tạo một @FunctionDefinition để tạo ra tôi, và cho nó những đầu vào mà hình dạng của bạn cần. Tôi không biết mỗi @Output lớn bao nhiêu, nên tôi hợp nhất với những hình dạng không phụ thuộc vào kích thước."
+            ],
+            "names": ["$~ĐộiHình"],
+            "place": {
+                "doc": "$~Mỗi @Output nằm ở đâu. Tôi đưa cho nó vị trí của @Output trong nội dung, bắt đầu từ 1, và số lượng phần tử.",
+                "names": "$~vịTrí"
+            },
+            "description": {
+                "doc": "$~Hình dạng mà các vị trí tạo thành, như 'mặt đồng hồ' hoặc 'đường xoắn ốc', để những người không nhìn thấy sân khấu có thể nghe được.",
+                "names": "$~môTả"
+            },
+            "index": {
+                "doc": "$~Vị trí của một @Output trong nội dung, bắt đầu từ 1.",
+                "names": "$~chỉMục"
+            },
+            "count": {
+                "doc": "$~Có bao nhiêu @Output trong nội dung.",
+                "names": "$~sốLượng"
+            },
+            "summary": "$~$description của $#count[$count đầu ra]"
         }
     }
 }
