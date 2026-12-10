@@ -200,4 +200,11 @@
         background: var(--wordplay-foreground);
         border-radius: 50%;
     }
+
+    /* Firefox styles the thumb through its own pseudo-element, so it needs its
+       own focus rule. Keep it separate from the WebKit one: a browser drops a
+       whole rule when it doesn't know one of its selectors. */
+    input[type='range']:focus::-moz-range-thumb {
+        background: var(--wordplay-focus-color);
+    }
 </style>
