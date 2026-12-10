@@ -423,13 +423,15 @@
     .bar {
         height: 100%;
         background: var(--wordplay-background);
-        transition: width 0.2s linear;
+        transition: width calc(var(--animation-factor) * 0.2s) linear;
     }
 
-    /* Unknown total: sweep a partial fill back and forth instead of a fixed bar. */
+    /* Unknown total: sweep a partial fill back and forth instead of a fixed bar.
+       With motion turned down, the partial fill holds still at the start. */
     .bar.indeterminate {
         width: 40% !important;
-        animation: indeterminate 1.2s ease-in-out infinite;
+        animation: indeterminate calc(var(--animation-factor) * 1.2s)
+            ease-in-out infinite;
     }
 
     @keyframes indeterminate {
