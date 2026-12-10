@@ -94,7 +94,7 @@
         margin-inline-start: 0.1em;
         margin-inline-end: 0.1em;
         animation-name: inline-glow;
-        animation-duration: 1s;
+        animation-duration: calc(var(--animation-factor) * 1s);
         animation-iteration-count: infinite;
 
         transform-origin: center;
@@ -117,6 +117,8 @@
         opacity: 0.75;
         z-index: 2;
         animation-name: glow;
+        /* Centered when motion is off and the glow doesn't run. */
+        transform: translate(-50%, -50%);
         transform-origin: top left;
         pointer-events: none;
     }

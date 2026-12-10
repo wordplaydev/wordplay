@@ -438,7 +438,7 @@
     .copied {
         margin-inline-start: var(--wordplay-spacing-half);
         color: var(--wordplay-link-color);
-        animation: popUp 0.3s ease-out;
+        animation: popUp calc(var(--animation-factor) * 0.3s) ease-out;
     }
 
     @keyframes popUp {
