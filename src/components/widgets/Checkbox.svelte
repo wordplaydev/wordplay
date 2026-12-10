@@ -95,6 +95,13 @@
         );
     }
 
+    /* :checked comes after :focus and replaces its focus shadow, so a checked
+       box needs its own focus state. The fill turns from the foreground color
+       to the focus color, as a focused Toggle does, and stays a filled box. */
+    [type='checkbox']:checked:focus {
+        background: var(--wordplay-focus-color);
+    }
+
     input:indeterminate {
         transform: rotate(45deg);
     }
