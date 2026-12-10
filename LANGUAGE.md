@@ -346,7 +346,7 @@ But this is a type error, because the units aren't compatible:
 
 The unit type system is not arbitrarily sophisticated: when mathematical operators go beyond the semantics of products, sums, and powers, units are dropped.
 
-Functions carry units by the same rules. `limit` keeps a number between two bounds and `toward` moves part of the way to another, so both take their bounds in the number's own unit and give back that unit. `rescale` is the exception worth knowing: it finds where a number sits between one pair of bounds and gives back the number sitting the same way between another pair, so its result is in the unit of the pair you asked for rather than the one you started from — which is how a pitch in `hz` becomes a height in `m`:
+Functions carry units by the same rules. `limit` keeps a number between two bounds and `toward` moves part of the way to another, so both take their bounds in the number's own unit and give back that unit. `min` and `max` work the same way: every number they compare must be in the number's own unit, so `(1m).min(2s)` is an exception rather than `1m`. `rescale` is the exception worth knowing: it finds where a number sits between one pair of bounds and gives back the number sitting the same way between another pair, so its result is in the unit of the pair you asked for rather than the one you started from — which is how a pitch in `hz` becomes a height in `m`:
 
 ```
 300hz.rescale(80hz 400hz -4m 5m)

@@ -53,12 +53,26 @@ test.each([
     expect(evaluateCode(code)?.toString()).toBe(expected);
 });
 
-// A bound in another unit is a mistake worth reporting rather than quietly ignoring,
-// which is what `min`/`max` do today.
+// min and max compare numbers in my unit, and keep it.
+test.each([
+    ['1.min(2 3)', '1'],
+    ['3.max(1 2)', '3'],
+    ['(1m).min(2m)', '1m'],
+    ['(3m).max(1m 2m)', '3m'],
+])('%s = %s', (code, expected) => {
+    expect(evaluateCode(code)?.toString()).toBe(expected);
+});
+
+// A bound or a number in another unit is a mistake worth reporting rather than
+// quietly ignoring.
 test.each([
     ['(12m).limit(0m 10s)'],
     ['(0m).toward(10s 30%)'],
     ['(5m).rescale(0m 10s 0s 100s)'],
+    ['(1m).min(2s)'],
+    ['(1m).max(2s)'],
+    ['(1m).min(2m 3s)'],
+    ['1.max(2m)'],
 ])('%s is a type exception', (code) => {
     expect(evaluateCode(code)?.toString()).toContain('Exception');
 });
