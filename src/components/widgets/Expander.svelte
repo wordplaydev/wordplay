@@ -37,13 +37,19 @@
         class:expanded
         tabindex="0"
         aria-label={$locales.getPrimaryPlainText(label)}
+        aria-expanded={expanded}
         onpointerdown={(event) => {
             if (event.button !== 0) return;
             event.stopPropagation();
             toggle();
         }}
-        onkeydown={(event) =>
-            event.key === ' ' || event.key === 'Enter' ? toggle() : undefined}
+        onkeydown={(event) => {
+            if (event.key !== ' ' && event.key !== 'Enter') return;
+            // Space would also scroll the page, as it does on any element
+            // that isn't a native button.
+            event.preventDefault();
+            toggle();
+        }}
         onpointerenter={() => (canHoverTips() ? showTip() : undefined)}
         onpointerleave={hideTip}
         onfocus={(event) =>
