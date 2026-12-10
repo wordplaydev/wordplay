@@ -1,8 +1,8 @@
 Make a character moveable
 
-Sometimes its helpful to make a @Phrase moveable with a keyboard, mouse, or finger.
+Sometimes it's helpful to make a @Phrase moveable with a keyboard, mouse, or finger.
 
-Do do this, we can combine @Phrase with @Placement:
+To do this, we can combine @Phrase with @Placement:
 
 \
 Stage(
@@ -14,7 +14,7 @@ Stage(
 Using the keyboard arrows or clicking on the @Stage will update the @Placement, causing the @Phrase to move in that direction.
 
 Did you know, though, that @Placement can be used with /anything/ that takes a @Place? 
-For example a @Stage has a @Place that determmines where it's camera is pointing.
+For example a @Stage has a @Place that determines where its camera is pointing.
 Let's try setting a @Placement for a @Stage's place, and see what happens.
 
 \
