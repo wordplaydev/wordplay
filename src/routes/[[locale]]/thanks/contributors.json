@@ -1,20 +1,95 @@
 {
-    "created": "2026-12-04T10:06:04.000Z",
+    "created": "2026-12-11T10:05:18.570Z",
     "contributors": [
+        {
+            "login": "tgeleto-lang",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/280135109?v=4",
+            "html_url": "https://github.com/tgeleto-lang",
+            "counts": {
+                "commit": 0,
+                "issue": 1,
+                "pull_request": 0,
+                "issue_comment": 0,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-11T04:13:00Z"
+        },
+        {
+            "login": "yazouv",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/74146898?v=4",
+            "html_url": "https://github.com/yazouv",
+            "counts": {
+                "commit": 0,
+                "issue": 0,
+                "pull_request": 10,
+                "issue_comment": 0,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-10T15:45:52Z"
+        },
         {
             "login": "amyjko",
             "name": "Amy J. Ko",
             "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
             "html_url": "https://github.com/amyjko",
             "counts": {
-                "commit": 7258,
+                "commit": 7283,
                 "issue": 513,
-                "pull_request": 250,
-                "issue_comment": 2181,
+                "pull_request": 258,
+                "issue_comment": 2188,
                 "pr_review": 346,
                 "pr_review_comment": 80
             },
-            "latest": "2026-12-04T06:21:17Z"
+            "latest": "2026-12-07T17:00:18Z"
+        },
+        {
+            "login": "ellipsis7449",
+            "name": "Aditi K",
+            "avatar_url": "https://avatars.githubusercontent.com/u/210096731?v=4",
+            "html_url": "https://github.com/ellipsis7449",
+            "counts": {
+                "commit": 20,
+                "issue": 34,
+                "pull_request": 7,
+                "issue_comment": 48,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-06T19:28:51Z"
+        },
+        {
+            "login": "aamush2",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/205994253?v=4",
+            "html_url": "https://github.com/aamush2",
+            "counts": {
+                "commit": 0,
+                "issue": 3,
+                "pull_request": 0,
+                "issue_comment": 2,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-05T01:41:30Z"
+        },
+        {
+            "login": "anle-1",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/253001703?v=4",
+            "html_url": "https://github.com/anle-1",
+            "counts": {
+                "commit": 0,
+                "issue": 0,
+                "pull_request": 0,
+                "issue_comment": 1,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-04T23:59:21Z"
         },
         {
             "login": "julianne6219-dev",
@@ -33,11 +108,11 @@
         },
         {
             "login": "mamoun123121314",
-            "name": null,
+            "name": "Alima",
             "avatar_url": "https://avatars.githubusercontent.com/u/208660173?v=4",
             "html_url": "https://github.com/mamoun123121314",
             "counts": {
-                "commit": 0,
+                "commit": 4,
                 "issue": 0,
                 "pull_request": 4,
                 "issue_comment": 0,
@@ -92,21 +167,6 @@
             "latest": "2026-11-25T05:48:55Z"
         },
         {
-            "login": "ellipsis7449",
-            "name": "Aditi K",
-            "avatar_url": "https://avatars.githubusercontent.com/u/210096731?v=4",
-            "html_url": "https://github.com/ellipsis7449",
-            "counts": {
-                "commit": 20,
-                "issue": 33,
-                "pull_request": 7,
-                "issue_comment": 45,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-22T07:35:56Z"
-        },
-        {
             "login": "BlmmToidi",
             "name": null,
             "avatar_url": "https://avatars.githubusercontent.com/u/67756347?v=4",
@@ -120,21 +180,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-11-17T02:14:39Z"
-        },
-        {
-            "login": "aamush2",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/205994253?v=4",
-            "html_url": "https://github.com/aamush2",
-            "counts": {
-                "commit": 0,
-                "issue": 2,
-                "pull_request": 0,
-                "issue_comment": 1,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-17T02:04:49Z"
         },
         {
             "login": "thomassinn24",
