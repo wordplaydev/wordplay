@@ -28,7 +28,8 @@
     import TextBox from '#components/widgets/TextBox.svelte';
     import TextField from '#components/widgets/TextField.svelte';
     import Title from '#components/widgets/Title.svelte';
-    import { locales } from '#db/Database.ts';
+    import { scrollBehaviorFor } from '#components/app/scrollKeys.ts';
+    import { animationFactor, locales } from '#db/Database.ts';
     import { getFunctionsInstance } from '#db/firebase.ts';
     import LocaleEditStatus from '#components/localization/LocaleEditStatus.svelte';
     import {
@@ -828,10 +829,17 @@
         // here; the derived selectedIndex picks it up immediately, no microtask
         // dance required.
         manualIndex = index;
-        workspaceTop?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        // Wait for the Text tab to render: there's nothing to scroll to before that.
         await tick();
-        (editorView ?? textAreaView ?? textInputView)?.focus();
+        // Glide only when motion is on, as Page.svelte does.
+        workspaceTop?.scrollIntoView({
+            behavior: scrollBehaviorFor($animationFactor),
+            block: 'start',
+        });
+        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        (editorView ?? textAreaView ?? textInputView)?.focus({
+            preventScroll: true,
+        });
     }
 
     /** Submit the current bundle to the backend. On success, the function opens

@@ -1,5 +1,6 @@
 <script lang="ts">
     import type { SequencePreview } from '#components/palette/sequencePreviews.ts';
+    import { animationFactor } from '#db/Database.ts';
     import type { Snippet } from 'svelte';
 
     interface Props {
@@ -17,9 +18,16 @@
     let animation: Animation | undefined;
 
     // Run the looping animation only while active (hovered or focused), so at most a
-    // couple of options animate at once. The effect's cleanup cancels it.
+    // couple of options animate at once, and never with motion turned down, as
+    // Eyes.svelte does. The effect's cleanup cancels it.
     $effect(() => {
-        if (active && icon && preview && preview.keyframes.length > 0) {
+        if (
+            active &&
+            icon &&
+            preview &&
+            preview.keyframes.length > 0 &&
+            $animationFactor > 0
+        ) {
             animation = icon.animate(preview.keyframes, {
                 duration: preview.duration,
                 iterations: Infinity,
