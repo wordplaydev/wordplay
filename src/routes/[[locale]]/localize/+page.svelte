@@ -829,14 +829,17 @@
         // here; the derived selectedIndex picks it up immediately, no microtask
         // dance required.
         manualIndex = index;
+        // Wait for the Text tab to render: there's nothing to scroll to before that.
+        await tick();
         // Glide only when motion is on, as Page.svelte does.
         workspaceTop?.scrollIntoView({
             behavior: scrollBehaviorFor($animationFactor),
             block: 'start',
         });
         // Focus the editor so it's clearly in edit mode for the chosen entry.
-        await tick();
-        (editorView ?? textAreaView ?? textInputView)?.focus();
+        (editorView ?? textAreaView ?? textInputView)?.focus({
+            preventScroll: true,
+        });
     }
 
     /** Submit the current bundle to the backend. On success, the function opens
