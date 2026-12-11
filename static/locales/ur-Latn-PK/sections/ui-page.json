@@ -16,7 +16,7 @@
                     "$~@wordplay *beta* mein hai, is liye mumkin hai ke yeh theek se kaam na kare ya adhoora ho. <GitHub@https://github.com/wordplaydev/wordplay/issues> par bugs bataayein aur khayaalaat baantein, hamaare <1.0 ke mansoobe@https://github.com/wordplaydev/wordplay/milestones/1.0> dekhein, aur <hissa daalein@https://github.com/wordplaydev/wordplay/wiki/contribute>."
                 ],
                 "chooseLocales": "$~ya chunein",
-                "tagline": "$~sab ke liye qaabil-e-rasaai, kai zubaanon wali, takhleeqi coding",
+                "tagline": "sab ke liye qaabil-e-rasaai, Mukhtalif zabanon par aboor hona, takhleeqi coding",
                 "tour": {
                     "button": "$~mujhe dikhayein",
                     "loading": "$~Load ho raha hai…",
@@ -60,7 +60,7 @@
                         ]
                     },
                     "multilingual": {
-                        "title": "$~Wordplay kai zubaanon mein hai",
+                        "title": "Wordplay mukhtalif zabanon par aboor hai",
                         "bullets": [
                             "$~• Programming zubaan ki har khaasiyat ka har zubaan mein ek naam hai, is liye code un alfaaz mein parha jaata hai jo aap pehle se jaante hain.",
                             "• Aap ke apne naam bhi kai zubaanon mein ho sakte hain:\n\\cat2/ur, gato/es: '🐈'\nJumla(cat2)\\",
@@ -110,7 +110,7 @@
                         ]
                     },
                     "docs": {
-                        "title": "$~Wordplay khud ko samjhata hai",
+                        "title": "Wordplay khudi samjhata",
                         "bullets": [
                             "$~• Wazahati tehreer @Doc ke saath zubaan ka hissa hai, kisi tabsire ki tarah paas mein nahin.",
                             "• Talaash karne ke qaabil <rehnuma@://guide> har andar bani khaasiyat ko misaalon ke saath samjhata hai.",
@@ -130,7 +130,7 @@
                         ]
                     },
                     "free": {
-                        "title": "$~Wordplay muft aur khula hai",
+                        "title": "Wordplay saroon ke liye muft aur khula hai",
                         "bullets": [
                             "$~• @wordplay muft hai aur hamesha muft rahega.",
                             "• Yeh open source hai: aap parh sakte hain ke yeh kaise kaam karta hai aur ise badalne mein hamari madad kar sakte hain.",
@@ -141,10 +141,10 @@
                     }
                 },
                 "link": {
-                    "learn": "$~Ek dilchasp kirdaaron ki toli ke saath zubaan seekhein",
-                    "teach": "$~Shagirdon ki classein aur unki mansoobe sanbhaalein",
+                    "learn": "Ek darmai kirdaaron ki toli ke saath coding ki zubaan seekhein",
+                    "teach": "Shagirdon ki classein aur unke mansoobein sambhaalein",
                     "guide": "$~Zubaan ke hawale ko talaash karein aur dekhein",
-                    "projects": "$~Performances banayein aur baantein",
+                    "projects": "Performances banayein aur dekhein",
                     "galleries": "$~Doosron ki performances dekhein",
                     "characters": "$~Apne emoji aur nishaan banayein",
                     "rights": "$~Zimmedariyan, hamari aur aap ki",
