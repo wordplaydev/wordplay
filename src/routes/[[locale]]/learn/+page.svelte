@@ -150,7 +150,11 @@
         <Speech character={Characters.FunctionDefinition}
             >{#snippet content()}
                 <MarkupHTMLView markup={(l) => l.ui.page.learn.error} />
-                <Link to="/">{HOME_SYMBOL}</Link>
+                <Link
+                    to="/"
+                    tip={(l) => l.ui.widget.home}
+                    ariaLabel={(l) => l.ui.widget.home}>{HOME_SYMBOL}</Link
+                >
             {/snippet}</Speech
         ></Writing
     >
