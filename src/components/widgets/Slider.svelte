@@ -189,7 +189,7 @@
         border-radius: 50%;
     }
 
-    input[type='range']:focus::-webkit-slider-thumb {
+    input[type='range']:focus-visible::-webkit-slider-thumb {
         background: var(--wordplay-focus-color);
     }
 

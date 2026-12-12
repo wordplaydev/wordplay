@@ -80,7 +80,7 @@
         transform: translate(-1px, -1px);
     }
 
-    [type='checkbox']:focus {
+    [type='checkbox']:focus-visible {
         outline: none;
         box-shadow: var(--wordplay-border-width) var(--wordplay-border-width) 0
             var(--wordplay-focus-color);
@@ -95,10 +95,9 @@
         );
     }
 
-    /* :checked comes after :focus and replaces its focus shadow, so a checked
-       box needs its own focus state. The fill turns from the foreground color
-       to the focus color, as a focused Toggle does, and stays a filled box. */
-    [type='checkbox']:checked:focus {
+    /* :checked comes after :focus-visible and replaces its focus shadow, so a
+       checked box shows focus by filling with the focus color, as a Toggle does. */
+    [type='checkbox']:checked:focus-visible {
         background: var(--wordplay-focus-color);
     }
 
