@@ -135,7 +135,7 @@
         "how": {
             "word": "$~教學指南",
             "forms": ["how-tos"],
-            "definition": "$~一份簡短嘅@guide，教你點樣做一件事。"
+            "definition": "$~一個簡短嘅 @guide，教你點樣做某一件事。"
         },
         "gallery": {
             "word": "$~作品展覽館",
