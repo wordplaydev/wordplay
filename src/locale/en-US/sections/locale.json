@@ -135,7 +135,7 @@
         "how": {
             "word": "how-to",
             "forms": ["how-tos"],
-            "definition": "A short @guide that shows how to do one thing."
+            "definition": "A short @guide that shows how to do a specific thing."
         },
         "gallery": {
             "word": "gallery",
