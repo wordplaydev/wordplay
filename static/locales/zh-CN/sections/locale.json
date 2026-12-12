@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "如何",
-            "definition": "$~一份简短的 @guide，展示怎么做一件事。"
+            "definition": "$~一份简短的@guide，教你如何做某件具体的事。"
         },
         "gallery": {
             "word": "$~作品库",
