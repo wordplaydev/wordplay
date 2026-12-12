@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~방법 안내",
-            "definition": "$~한 가지 일을 하는 방법을 보여 주는 짧은 @guide 입니다."
+            "definition": "$~특정한 일을 하는 방법을 보여 주는 짧은 @guide입니다."
         },
         "gallery": {
             "word": "$~갤러리",

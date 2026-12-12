@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~guia prático",
-            "definition": "$~Um @guide curto que mostra como fazer uma coisa."
+            "definition": "$~Um breve @guide que mostra como fazer uma coisa específica."
         },
         "gallery": {
             "word": "$~galeria",
