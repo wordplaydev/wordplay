@@ -280,7 +280,7 @@
         --wordplay-link-underline-color: var(--color-orange);
     }
 
-    button:focus {
+    button:focus-visible {
         background: var(--wordplay-focus-color);
         color: var(--wordplay-background);
         fill: var(--wordplay-background);

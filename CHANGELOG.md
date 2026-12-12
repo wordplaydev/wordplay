@@ -9,6 +9,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 ### Fixed
 
 - 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
+- 🎨 A checked checkbox now shows when you reach it with the keyboard, and checkboxes, toggles, and sliders no longer stay highlighted after you click them. (#1526, #1567)
 
 ## 0.44.0 - 2026-12-06
 
