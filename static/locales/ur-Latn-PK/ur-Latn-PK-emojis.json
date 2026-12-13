@@ -274,8 +274,8 @@
     "26BD": [
         "football ki gend",
         "gend",
-        "american football",
         "football",
+        "futbol",
         "football ka khel",
         "khel"
     ],
@@ -1139,19 +1139,19 @@
     "1F30C": ["kehkashan", "doodhiya", "khaali jagah", "raasta"],
     "1F30D": [
         "Europe aur Africa dikhata hua globe",
-        "Afreeqa",
+        "Africa",
         "zameen",
-        "Yoorap",
-        "Yoorap-Afreeqa",
-        "kurra",
+        "Europe",
+        "Europe-Africa",
+        "globe",
         "dikhata hua",
         "duniya"
     ],
     "1F30E": [
         "Americas dikhata hua globe",
-        "Amreekaen",
+        "Americas",
         "zameen",
-        "kurra",
+        "globe",
         "dikhata hua",
         "duniya"
     ],
@@ -1161,14 +1161,14 @@
         "Asia-Australia",
         "Australia",
         "zameen",
-        "kurra",
+        "globe",
         "dikhata hua",
         "duniya"
     ],
     "1F310": [
         "tool-e-balad ki lakeeron wala globe",
         "zameen",
-        "kurra",
+        "globe",
         "internet",
         "tool-e-balad ki lakeerein",
         "jaal",
@@ -1285,7 +1285,7 @@
     ],
     "1F32D": ["hot dog", "kutta", "frankfurter", "garam", "hotdog", "sausage"],
     "1F32E": ["taco", "mexicai"],
-    "1F32F": ["burito", "mexicai", "lapet"],
+    "1F32F": ["burrito", "mexicai", "lapet"],
     "1F330": ["shahbaloot", "badaam", "paudha"],
     "1F331": ["paudha", "nanha ped", "koonpal", "chhota"],
     "1F332": [
@@ -1314,11 +1314,11 @@
         "garm khitte ka"
     ],
     "1F335": ["naagphani", "registaan", "sookha", "qudrat", "paudha"],
-    "1F337": ["tyoolip", "phool khilna", "phool", "nashonuma", "paudha"],
+    "1F337": ["tulip", "phool khilna", "phool", "nashonuma", "paudha"],
     "1F338": [
         "cherry ka phool",
         "phool khilna",
-        "cheri",
+        "cherry",
         "phool",
         "paudha",
         "bahaar",
@@ -1367,7 +1367,7 @@
         "khushqismat",
         "paudha"
     ],
-    "1F341": ["maple ka patta", "girta hua", "patta", "mepal"],
+    "1F341": ["maple ka patta", "girta hua", "patta", "maple"],
     "1F342": [
         "gira hua patta",
         "khizaan",
@@ -1404,7 +1404,7 @@
     ],
     "1F345": ["tamatar", "khaana", "phal", "sabzi"],
     "1F346": ["baingan", "sabzi"],
-    "1F347": ["angoor", "daionisas", "phal", "angoor ka daana"],
+    "1F347": ["angoor", "Dionysus", "phal", "angoor ka daana"],
     "1F348": ["kharbooza", "sardah", "phal"],
     "1F349": ["tarbooz", "phal"],
     "1F34A": [
@@ -1412,16 +1412,16 @@
         "c",
         "khatta phal",
         "phal",
-        "nektarin",
+        "nectarine",
         "narangi",
-        "witamin"
+        "vitamin"
     ],
     "1F34B": ["leemoon", "khatta phal", "phal", "khatta"],
     "1F34B 200D 1F7E9": [
         "hara leemoon",
         "khattaas",
         "khatta phal",
-        "kaktel",
+        "cocktail",
         "phal",
         "sajaawat",
         "kunji",
@@ -1431,7 +1431,7 @@
         "salsa",
         "khatta",
         "chatpata",
-        "tekila",
+        "tequila",
         "garm khitte ka",
         "chhilka"
     ],
@@ -1450,7 +1450,7 @@
     "1F34F": ["hara seb", "seb", "phal", "hara"],
     "1F350": ["naashpaati", "phal"],
     "1F351": ["aaru", "phal"],
-    "1F352": ["cherrian", "beriyan", "cheri", "phal", "laal"],
+    "1F352": ["cherrian", "beriyan", "cherry", "phal", "laal"],
     "1F353": ["strawberry", "beri", "phal"],
     "1F354": ["hamburger", "burger", "khaana", "tez", "bhookha"],
     "1F355": ["pizza", "paneer", "khaana", "bhookha", "pepperoni", "qaash"],
@@ -1459,23 +1459,24 @@
         "murghi ki taang",
         "haddi",
         "murghi",
+        "drumstick",
         "bhookha",
         "taang",
         "murghi ka gosht",
         "turkey"
     ],
-    "1F358": ["chawal ka cracker", "kracker", "khaana", "chawal"],
+    "1F358": ["chawal ka cracker", "cracker", "khaana", "chawal"],
     "1F359": ["chawal ka gola", "gend", "khaana", "Japani", "chawal"],
     "1F35A": ["pakay hue chawal", "pakaya hua", "khaana", "chawal"],
-    "1F35B": ["curry chawal", "salan", "khaana", "chawal"],
+    "1F35B": ["curry chawal", "curry", "khaana", "chawal"],
     "1F35C": [
         "bhaap uthta katora",
         "katora",
-        "chopstick",
+        "chopsticks",
         "khaana",
         "noodle",
-        "fo",
-        "raman",
+        "pho",
+        "ramen",
         "shorba",
         "bhaap uthti hui"
     ],
@@ -1600,7 +1601,7 @@
     "1F375": [
         "bina dasti ki piyaali",
         "mashroob",
-        "pyala",
+        "cup",
         "peena",
         "dasta",
         "oolong",
@@ -1612,7 +1613,7 @@
         "bar",
         "mashroob",
         "botal",
-        "pyala",
+        "cup",
         "peena",
         "restaurant"
     ],
@@ -1884,7 +1885,7 @@
     "1F390": ["hawa ki ghanti", "ghanti", "jashn", "hawa"],
     "1F391": ["chand dekhne ki raseem", "jashn", "raseem", "chaand", "dekhna"],
     "1F392": [
-        "basta",
+        "backpack",
         "peeth par saamaan utha kar safar",
         "thaila",
         "kitaabon ka bastah",
@@ -1903,21 +1904,14 @@
         "talib-e-ilm"
     ],
     "1F3A0": ["jhoole ka ghoda", "ghoomta jhoola", "tafreeh", "ghora"],
-    "1F3A1": [
-        "jhoola chakkar",
-        "tafreeh",
-        "jhoola",
-        "baagh",
-        "mauzu",
-        "pahiya"
-    ],
+    "1F3A1": ["ferris wheel", "tafreeh", "ferris", "baagh", "theme", "pahiya"],
     "1F3A2": [
         "roller coaster",
         "tafreeh",
         "coaster",
         "baagh",
         "roller",
-        "mauzu"
+        "theme"
     ],
     "1F3A3": [
         "machhli pakadne ki daanda",
@@ -1951,7 +1945,7 @@
         "ajaaib ghar",
         "musavvir",
         "tasveer",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F3A9": [
         "ooncha topi",
@@ -1965,7 +1959,7 @@
     ],
     "1F3AA": ["circus ka khaima", "circus", "khaima"],
     "1F3AB": ["ticket", "dakhla", "ticket ka tukra"],
-    "1F3AC": ["film ka clapper board", "amal", "takhta", "taali", "film"],
+    "1F3AC": ["film ka clapper board", "amal", "takhta", "clapper", "film"],
     "1F3AD": [
         "fanoon e muzahira",
         "adaakaar",
@@ -2000,14 +1994,14 @@
         "slots"
     ],
     "1F3B1": [
-        "pool ki aath number gend",
+        "pool 8 ball",
         "8",
         "8 ball",
         "gend",
         "billiard",
         "aath",
         "khel",
-        "talaab"
+        "pool"
     ],
     "1F3B2": ["khel ka paasa", "paase", "marna", "tafreeh", "khel"],
     "1F3B3": ["bowling", "gend", "khel", "strike"],
@@ -2023,10 +2017,10 @@
     "1F3B5": ["sur ka nishaan", "moseeqi", "sur", "aawaaz"],
     "1F3B6": ["sur ke nishaan", "moseeqi", "sur", "aawaaz"],
     "1F3B7": ["saxophone", "saaz", "moseeqi"],
-    "1F3B8": ["gitaar", "saaz", "moseeqi", "strat guitar"],
+    "1F3B8": ["guitar", "saaz", "moseeqi", "strat guitar"],
     "1F3B9": ["moseeqi ka keyboard", "saaz", "keyboard", "moseeqi", "piano"],
     "1F3BA": ["turhi", "saaz", "moseeqi"],
-    "1F3BB": ["vaayolin", "saaz", "moseeqi"],
+    "1F3BB": ["violin", "saaz", "moseeqi"],
     "1F3BC": ["moseeqi ka sargam", "moseeqi", "sur", "score"],
     "1F3BD": ["daurne ki qameez", "khel-kood", "daurna", "patka", "qameez"],
     "1F3BE": ["tennis", "gend", "raket", "khel"],
@@ -2043,11 +2037,11 @@
         "daur ka muqabla",
         "jeet"
     ],
-    "1F3C2": ["snowboard khilaadi", "skee", "barf", "snowboard", "khel"],
+    "1F3C2": ["snowboard khilaadi", "ski", "barf", "snowboard", "khel"],
     "1F3C2 1F3FB": [
         "snowboard khilaadi: halki rangat",
         "halki jildi rangat",
-        "skee",
+        "ski",
         "barf",
         "snowboard",
         "snowboard khilaadi",
@@ -2056,7 +2050,7 @@
     "1F3C2 1F3FC": [
         "snowboard karne wala: darmiyani halki jild ka rang",
         "darmiyani halki jildi rangat",
-        "skee",
+        "ski",
         "barf",
         "snowboard",
         "snowboard khilaadi",
@@ -2065,7 +2059,7 @@
     "1F3C2 1F3FD": [
         "snowboard karne wala: darmiyani jild ka rang",
         "darmiyani jildi rangat",
-        "skee",
+        "ski",
         "barf",
         "snowboard",
         "snowboard khilaadi",
@@ -2074,7 +2068,7 @@
     "1F3C2 1F3FE": [
         "snowboard karne wala: darmiyani gehri jild ka rang",
         "darmiyani gehri jildi rangat",
-        "skee",
+        "ski",
         "barf",
         "snowboard",
         "snowboard khilaadi",
@@ -2083,7 +2077,7 @@
     "1F3C2 1F3FF": [
         "snowboard karne wala: gehri jild ka rang",
         "gehri jildi rangat",
-        "skee",
+        "ski",
         "barf",
         "snowboard",
         "snowboard khilaadi",
@@ -2337,11 +2331,11 @@
         "amriki",
         "gend",
         "katora",
-        "american football",
+        "football",
         "khel",
         "super"
     ],
-    "1F3C9": ["rugby football", "gend", "american football", "rugby", "khel"],
+    "1F3C9": ["rugby football", "gend", "football", "rugby", "khel"],
     "1F3CA": [
         "tairta hua shakhs",
         "azaad tairaaki",
@@ -2500,7 +2494,7 @@
         "golf khelna",
         "hara",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2516,7 +2510,7 @@
         "hara",
         "halki jildi rangat",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2532,7 +2526,7 @@
         "hara",
         "darmiyani halki jildi rangat",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2548,7 +2542,7 @@
         "hara",
         "darmiyani jildi rangat",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2564,7 +2558,7 @@
         "hara",
         "darmiyani gehri jildi rangat",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2580,7 +2574,7 @@
         "golf khelna",
         "hara",
         "insaan",
-        "pee jee ay",
+        "pga",
         "putt",
         "hadd",
         "tee"
@@ -2596,6 +2590,7 @@
         "khel",
         "paddle",
         "ping",
+        "pingpong",
         "pong",
         "jadwal",
         "tennis"
@@ -2646,13 +2641,20 @@
         "naqd raqam",
         "paisa",
         "nishaan",
-        "bank clerk"
+        "teller"
     ],
     "1F3E8": ["hotel", "imaarat"],
-    "1F3E9": ["mohabbat hotel", "imaarat", "hotel", "mohabbat"],
-    "1F3EA": ["sahulat store", "24", "imaarat", "sahulat", "ghante", "dukaan"],
+    "1F3E9": ["love hotel", "imaarat", "hotel", "mohabbat"],
+    "1F3EA": [
+        "convenience store",
+        "24",
+        "imaarat",
+        "sahulat",
+        "ghante",
+        "dukaan"
+    ],
     "1F3EB": ["school", "imaarat"],
-    "1F3EC": ["bada store", "imaarat", "shobah", "dukaan"],
+    "1F3EC": ["department store", "imaarat", "shobah", "dukaan"],
     "1F3ED": ["karkhana", "imaarat"],
     "1F3EE": [
         "laal kaghaz ki laalten",
@@ -2668,7 +2670,7 @@
     "1F3F3": ["safaid jhanda", "jhanda", "lehrata hua", "safaid"],
     "1F3F3 FE0F 200D 1F308": [
         "qauss-e-quzah ka jhanda",
-        "dono jinson se dilchaspi rakhne wala",
+        "bisexual",
         "jhanda",
         "gay",
         "genderqueer",
@@ -2722,7 +2724,7 @@
         "sher",
         "janwar",
         "bada",
-        "billi",
+        "cat",
         "shikaari janwar",
         "chiriya ghar"
     ],
@@ -2730,7 +2732,7 @@
         "tendua",
         "janwar",
         "bada",
-        "billi",
+        "cat",
         "shikaari janwar",
         "chiriya ghar"
     ],
@@ -2740,7 +2742,7 @@
         "kaali billi",
         "janwar",
         "kaala",
-        "billi",
+        "cat",
         "billi jaisa",
         "halloween",
         "myaaon",
@@ -2825,14 +2827,14 @@
         "bahaar"
     ],
     "1F41E": [
-        "laal kira",
+        "lady beetle",
         "janwar",
-        "kira",
+        "beetle",
         "baagh",
         "hashara",
-        "khaatoon",
-        "laal chiriya kira",
-        "laal bug",
+        "lady",
+        "ladybird",
+        "ladybug",
         "qudrat"
     ],
     "1F41F": [
@@ -2956,7 +2958,7 @@
         "sher ka chehra",
         "janwar",
         "bada",
-        "billi",
+        "cat",
         "chehra",
         "shikaari janwar",
         "sher"
@@ -2972,9 +2974,10 @@
     "1F431": [
         "billi ka chehra",
         "janwar",
-        "billi",
+        "cat",
         "chehra",
         "billi ka bachcha",
+        "billi",
         "paaltu janwar"
     ],
     "1F432": [
@@ -3049,7 +3052,7 @@
     ],
     "1F43E": [
         "panje ke nishaan",
-        "paaun",
+        "feet",
         "panja",
         "panje",
         "nishaan",
@@ -3065,6 +3068,7 @@
         "dekh raha hai",
         "hai allah",
         "jhaankna",
+        "see",
         "dekhna"
     ],
     "1F442": [
@@ -4163,15 +4167,7 @@
         "kharidaari"
     ],
     "1F458": ["kimono", "kapde", "aaramdeh"],
-    "1F459": [
-        "bikini",
-        "nahaana",
-        "saahil",
-        "kapde",
-        "talaab",
-        "soot",
-        "tairna"
-    ],
+    "1F459": ["bikini", "nahaana", "saahil", "kapde", "pool", "soot", "tairna"],
     "1F45A": [
         "aurat ke kapre",
         "blouse",
@@ -4180,7 +4176,7 @@
         "kaalar",
         "libaas",
         "libaas pehna hua",
-        "khaatoon",
+        "lady",
         "qameez",
         "kharidaari",
         "aurat",
@@ -4202,7 +4198,7 @@
         "kapre",
         "kapde",
         "libaas",
-        "khaatoon",
+        "lady",
         "purse",
         "kharidaari"
     ],
@@ -4222,7 +4218,7 @@
         "bhoora",
         "kapre",
         "kapde",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "aadmi",
@@ -4695,50 +4691,56 @@
     ],
     "1F468 200D 1F3EB": [
         "mard ustaad",
-        "ustaad",
+        "instructor",
         "lecturer",
         "aadmi",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 1F3FB 200D 1F3EB": [
         "mard ustaad: halki rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "halki jildi rangat",
         "aadmi",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 1F3FC 200D 1F3EB": [
         "mard ustaad: darmiyani halki rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "aadmi",
         "darmiyani halki jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 1F3FD 200D 1F3EB": [
         "mard ustaad: darmiyani rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "aadmi",
         "darmiyani jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 1F3FE 200D 1F3EB": [
         "mard ustaad: darmiyani gehri rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "aadmi",
         "darmiyani gehri jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 1F3FF 200D 1F3EB": [
         "mard ustaad: gehri rangat",
         "gehri jildi rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "aadmi",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F468 200D 1F33E": [
         "mard kisaan",
@@ -5189,46 +5191,41 @@
         "gulukaar",
         "sitara"
     ],
-    "1F468 200D 1F3A8": [
-        "mard musawwir",
-        "fankaar",
-        "aadmi",
-        "rangon ki takhti"
-    ],
+    "1F468 200D 1F3A8": ["mard musawwir", "fankaar", "aadmi", "palette"],
     "1F468 1F3FB 200D 1F3A8": [
         "mard musawwir: halki jild ka rang",
         "fankaar",
         "halki jildi rangat",
         "aadmi",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F468 1F3FC 200D 1F3A8": [
         "mard musawwir: darmiyani halki jild ka rang",
         "fankaar",
         "aadmi",
         "darmiyani halki jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F468 1F3FD 200D 1F3A8": [
         "mard musawwir: darmiyani jild ka rang",
         "fankaar",
         "aadmi",
         "darmiyani jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F468 1F3FE 200D 1F3A8": [
         "mard musawwir: darmiyani gehri jild ka rang",
         "fankaar",
         "aadmi",
         "darmiyani gehri jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F468 1F3FF 200D 1F3A8": [
         "mard musawwir: gehri jild ka rang",
         "fankaar",
         "gehri jildi rangat",
         "aadmi",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F468 200D 1F680": [
         "mard khalabaaz",
@@ -7563,32 +7560,32 @@
         "ladki",
         "aadmi"
     ],
-    "1F469": ["aurat", "baalig", "khaatoon"],
+    "1F469": ["aurat", "baalig", "lady"],
     "1F469 1F3FB": [
         "aurat: halki jild ka rang",
         "baalig",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "aurat"
     ],
     "1F469 1F3FC": [
         "aurat: darmiyani halki jild ka rang",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "aurat"
     ],
     "1F469 1F3FD": [
         "aurat: darmiyani jild ka rang",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "aurat"
     ],
     "1F469 1F3FE": [
         "aurat: darmiyani gehri jild ka rang",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "aurat"
     ],
@@ -7596,20 +7593,20 @@
         "aurat: gehri jild ka rang",
         "baalig",
         "gehri jildi rangat",
-        "khaatoon",
+        "lady",
         "aurat"
     ],
     "1F469 200D 1F9B0": [
         "aurat: laal baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "lal baal",
         "aurat"
     ],
     "1F469 1F3FB 200D 1F9B0": [
         "aurat: halki jild ka rang, laal baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "lal baal",
         "aurat"
@@ -7617,7 +7614,7 @@
     "1F469 1F3FC 200D 1F9B0": [
         "aurat: darmiyani halki jild ka rang, laal baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "lal baal",
         "aurat"
@@ -7625,7 +7622,7 @@
     "1F469 1F3FD 200D 1F9B0": [
         "aurat: darmiyani jild ka rang, laal baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "lal baal",
         "aurat"
@@ -7633,7 +7630,7 @@
     "1F469 1F3FE 200D 1F9B0": [
         "aurat: darmiyani gehri jild ka rang, laal baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "lal baal",
         "aurat"
@@ -7642,7 +7639,7 @@
         "aurat: gehri jild ka rang, laal baal",
         "baalig",
         "gehri jildi rangat",
-        "khaatoon",
+        "lady",
         "lal baal",
         "aurat"
     ],
@@ -7650,14 +7647,14 @@
         "aurat: ghunghraale baal",
         "baalig",
         "ghunghraale baal",
-        "khaatoon",
+        "lady",
         "aurat"
     ],
     "1F469 1F3FB 200D 1F9B1": [
         "aurat: halki jild ka rang, ghunghraale baal",
         "baalig",
         "ghunghraale baal",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "aurat"
     ],
@@ -7665,7 +7662,7 @@
         "aurat: darmiyani halki jild ka rang, ghunghraale baal",
         "baalig",
         "ghunghraale baal",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "aurat"
     ],
@@ -7673,7 +7670,7 @@
         "aurat: darmiyani jild ka rang, ghunghraale baal",
         "baalig",
         "ghunghraale baal",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "aurat"
     ],
@@ -7681,7 +7678,7 @@
         "aurat: darmiyani gehri jild ka rang, ghunghraale baal",
         "baalig",
         "ghunghraale baal",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "aurat"
     ],
@@ -7690,20 +7687,20 @@
         "baalig",
         "ghunghraale baal",
         "gehri jildi rangat",
-        "khaatoon",
+        "lady",
         "aurat"
     ],
     "1F469 200D 1F9B3": [
         "aurat: safed baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "safaid baal",
         "aurat"
     ],
     "1F469 1F3FB 200D 1F9B3": [
         "aurat: halki jild ka rang, safed baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "safaid baal",
         "aurat"
@@ -7711,7 +7708,7 @@
     "1F469 1F3FC 200D 1F9B3": [
         "aurat: darmiyani halki jild ka rang, safed baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "safaid baal",
         "aurat"
@@ -7719,7 +7716,7 @@
     "1F469 1F3FD 200D 1F9B3": [
         "aurat: darmiyani jild ka rang, safed baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "safaid baal",
         "aurat"
@@ -7727,7 +7724,7 @@
     "1F469 1F3FE 200D 1F9B3": [
         "aurat: darmiyani gehri jild ka rang, safed baal",
         "baalig",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "safaid baal",
         "aurat"
@@ -7736,22 +7733,16 @@
         "aurat: gehri jild ka rang, safed baal",
         "baalig",
         "gehri jildi rangat",
-        "khaatoon",
+        "lady",
         "safaid baal",
         "aurat"
     ],
-    "1F469 200D 1F9B2": [
-        "aurat: ganji",
-        "baalig",
-        "ganja",
-        "khaatoon",
-        "aurat"
-    ],
+    "1F469 200D 1F9B2": ["aurat: ganji", "baalig", "ganja", "lady", "aurat"],
     "1F469 1F3FB 200D 1F9B2": [
         "aurat: halki jild ka rang, ganji",
         "baalig",
         "ganja",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "aurat"
     ],
@@ -7759,7 +7750,7 @@
         "aurat: darmiyani halki jild ka rang, ganji",
         "baalig",
         "ganja",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "aurat"
     ],
@@ -7767,7 +7758,7 @@
         "aurat: darmiyani jild ka rang, ganji",
         "baalig",
         "ganja",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "aurat"
     ],
@@ -7775,7 +7766,7 @@
         "aurat: darmiyani gehri jild ka rang, ganji",
         "baalig",
         "ganja",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "aurat"
     ],
@@ -7784,7 +7775,7 @@
         "baalig",
         "ganja",
         "gehri jildi rangat",
-        "khaatoon",
+        "lady",
         "aurat"
     ],
     "1F469 200D 1F393": ["talibaa", "graduate", "talib-e-ilm", "aurat"],
@@ -7823,45 +7814,57 @@
         "talib-e-ilm",
         "aurat"
     ],
-    "1F469 200D 1F3EB": ["ustaani", "ustaad", "lecturer", "professor", "aurat"],
+    "1F469 200D 1F3EB": [
+        "ustaani",
+        "instructor",
+        "lecturer",
+        "professor",
+        "ustaad",
+        "aurat"
+    ],
     "1F469 1F3FB 200D 1F3EB": [
         "ustaani: halki jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "halki jildi rangat",
         "professor",
+        "ustaad",
         "aurat"
     ],
     "1F469 1F3FC 200D 1F3EB": [
         "ustaani: darmiyani halki jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani halki jildi rangat",
         "professor",
+        "ustaad",
         "aurat"
     ],
     "1F469 1F3FD 200D 1F3EB": [
         "ustaani: darmiyani jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani jildi rangat",
         "professor",
+        "ustaad",
         "aurat"
     ],
     "1F469 1F3FE 200D 1F3EB": [
         "ustaani: darmiyani gehri jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani gehri jildi rangat",
         "professor",
+        "ustaad",
         "aurat"
     ],
     "1F469 1F3FF 200D 1F3EB": [
         "ustaani: gehri jild ka rang",
         "gehri jildi rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "professor",
+        "ustaad",
         "aurat"
     ],
     "1F469 200D 1F33E": [
@@ -8318,45 +8321,40 @@
         "sitara",
         "aurat"
     ],
-    "1F469 200D 1F3A8": [
-        "khaatoon fankaar",
-        "fankaar",
-        "rangon ki takhti",
-        "aurat"
-    ],
+    "1F469 200D 1F3A8": ["khaatoon fankaar", "fankaar", "palette", "aurat"],
     "1F469 1F3FB 200D 1F3A8": [
         "khaatoon fankaar: halki jild ka rang",
         "fankaar",
         "halki jildi rangat",
-        "rangon ki takhti",
+        "palette",
         "aurat"
     ],
     "1F469 1F3FC 200D 1F3A8": [
         "khaatoon fankaar: darmiyani halki jild ka rang",
         "fankaar",
         "darmiyani halki jildi rangat",
-        "rangon ki takhti",
+        "palette",
         "aurat"
     ],
     "1F469 1F3FD 200D 1F3A8": [
         "khaatoon fankaar: darmiyani jild ka rang",
         "fankaar",
         "darmiyani jildi rangat",
-        "rangon ki takhti",
+        "palette",
         "aurat"
     ],
     "1F469 1F3FE 200D 1F3A8": [
         "khaatoon fankaar: darmiyani gehri jild ka rang",
         "fankaar",
         "darmiyani gehri jildi rangat",
-        "rangon ki takhti",
+        "palette",
         "aurat"
     ],
     "1F469 1F3FF 200D 1F3A8": [
         "khaatoon fankaar: gehri jild ka rang",
         "fankaar",
         "gehri jildi rangat",
-        "rangon ki takhti",
+        "palette",
         "aurat"
     ],
     "1F469 200D 1F680": [
@@ -9092,7 +9090,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9105,7 +9103,7 @@
         "darmiyani jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9118,7 +9116,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9131,7 +9129,7 @@
         "halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9144,7 +9142,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9157,7 +9155,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9170,7 +9168,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9183,7 +9181,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9196,7 +9194,7 @@
         "darmiyani jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9209,7 +9207,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9222,7 +9220,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9235,7 +9233,7 @@
         "darmiyani jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9248,7 +9246,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9261,7 +9259,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9274,7 +9272,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9287,7 +9285,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9300,7 +9298,7 @@
         "halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9313,7 +9311,7 @@
         "darmiyani halki jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9326,7 +9324,7 @@
         "darmiyani jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -9339,7 +9337,7 @@
         "darmiyani gehri jildi rangat",
         "akhaara",
         "toornament",
-        "khawateen",
+        "women",
         "kushti larna",
         "kushti"
     ],
@@ -12668,7 +12666,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "boorha",
         "daana",
         "aurat"
@@ -12680,7 +12678,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "halki jildi rangat",
         "boorha",
         "daana",
@@ -12693,7 +12691,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "darmiyani halki jildi rangat",
         "boorha",
         "daana",
@@ -12706,7 +12704,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "darmiyani jildi rangat",
         "boorha",
         "daana",
@@ -12719,7 +12717,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "darmiyani gehri jildi rangat",
         "boorha",
         "daana",
@@ -12733,7 +12731,7 @@
         "dadi amma",
         "dadi ya nani",
         "amma ji",
-        "khaatoon",
+        "lady",
         "boorha",
         "daana",
         "aurat"
@@ -13685,7 +13683,7 @@
         "dawa",
         "goliyaan",
         "beemar",
-        "witamin"
+        "vitamin"
     ],
     "1F48B": [
         "bose ka nishaan",
@@ -14508,7 +14506,7 @@
         "rujhaan"
     ],
     "1F4CA": ["bar chart", "bar", "chart", "data", "graph"],
-    "1F4CB": ["clipboard", "karein", "fehrist", "sur"],
+    "1F4CB": ["clipboard", "do", "fehrist", "sur"],
     "1F4CC": ["pin", "collage"],
     "1F4CD": ["gol pin", "maqaam", "naqsha", "pin", "gol"],
     "1F4CE": ["kaagaz ka clip"],
@@ -14527,7 +14525,7 @@
         "hisaab",
         "qaida",
         "patri",
-        "tay karein",
+        "set",
         "phisalna",
         "tikon",
         "tikoni"
@@ -14537,8 +14535,8 @@
     "1F4D3": ["copy"],
     "1F4D4": [
         "sajawati cover wali copy",
-        "kitaab",
-        "jild",
+        "book",
+        "cover",
         "saja hua",
         "sajawati",
         "taleem",
@@ -14546,10 +14544,10 @@
         "school",
         "likhai"
     ],
-    "1F4D5": ["band kitaab", "kitaab", "band", "taleem"],
+    "1F4D5": ["band kitaab", "book", "band", "taleem"],
     "1F4D6": [
         "khuli kitaab",
-        "kitaab",
+        "book",
         "taleem",
         "khayaali kahani",
         "ilm",
@@ -14560,7 +14558,7 @@
     ],
     "1F4D7": [
         "hari kitaab",
-        "kitaab",
+        "book",
         "taleem",
         "khayaali kahani",
         "hara",
@@ -14570,7 +14568,7 @@
     "1F4D8": [
         "neeli kitaab",
         "neela",
-        "kitaab",
+        "book",
         "taleem",
         "khayaali kahani",
         "kitaab ghar",
@@ -14578,7 +14576,7 @@
     ],
     "1F4D9": [
         "narangi kitaab",
-        "kitaab",
+        "book",
         "taleem",
         "khayaali kahani",
         "kitaab ghar",
@@ -14587,7 +14585,7 @@
     ],
     "1F4DA": [
         "kitaaben",
-        "kitaab",
+        "book",
         "taleem",
         "khayaali kahani",
         "ilm",
@@ -14776,7 +14774,7 @@
         "safar",
         "video"
     ],
-    "1F4F8": ["flash wala camera", "camera", "chamak", "video"],
+    "1F4F8": ["flash wala camera", "camera", "flash", "video"],
     "1F4F9": [
         "video camera",
         "camcorder",
@@ -14989,7 +14987,7 @@
     "1F524": [
         "angrezi huroof likhein",
         "abc",
-        "alif be",
+        "alphabet",
         "input",
         "latin",
         "huroof"
@@ -15007,7 +15005,7 @@
     "1F526": ["tarch", "bijli ka", "halka", "aala", "mashal"],
     "1F527": ["panna", "ghar", "behtari", "spanar", "aala"],
     "1F528": ["hathoda", "ghar", "behtari", "marammat", "aala"],
-    "1F529": ["nat aur bolt", "boolt", "ghar", "behtari", "nat", "aala"],
+    "1F529": ["nat aur bolt", "bolt", "ghar", "behtari", "nat", "aala"],
     "1F52A": [
         "bawarchi khaane ki churi",
         "baawarchi",
@@ -15559,7 +15557,7 @@
         "mujassama",
         "york"
     ],
-    "1F5FE": ["Japan ka naqsha", "Japaan", "naqsha"],
+    "1F5FE": ["Japan ka naqsha", "Japan", "naqsha"],
     "1F5FF": [
         "moai",
         "chehra",
@@ -16415,7 +16413,7 @@
     "1F638": [
         "muskuraati aankhon wali muskuraati billi",
         "janwar",
-        "billi",
+        "cat",
         "aankh",
         "aankhein",
         "chehra",
@@ -16437,7 +16435,7 @@
     "1F63A": [
         "muskuraati hui billi",
         "janwar",
-        "billi",
+        "cat",
         "chehra",
         "muskuraata",
         "munh",
@@ -16448,7 +16446,7 @@
     "1F63B": [
         "dil wali aankhon wali muskuraati billi",
         "janwar",
-        "billi",
+        "cat",
         "aankh",
         "chehra",
         "dil",
@@ -16460,7 +16458,7 @@
     "1F63C": [
         "tirchi muskurahat wali billi",
         "janwar",
-        "billi",
+        "cat",
         "chehra",
         "tanzia",
         "muskurahat",
@@ -16469,7 +16467,7 @@
     "1F63D": [
         "bosa deti hui billi",
         "janwar",
-        "billi",
+        "cat",
         "band",
         "aankh",
         "aankhein",
@@ -16480,7 +16478,7 @@
     "1F63E": [
         "munh phulaye hui billi",
         "janwar",
-        "billi",
+        "cat",
         "chehra",
         "munh phulana"
     ],
@@ -16496,7 +16494,7 @@
     "1F640": [
         "thaki hui billi",
         "janwar",
-        "billi",
+        "cat",
         "chehra",
         "accha",
         "hairaan",
@@ -17264,7 +17262,7 @@
     ],
     "1F685": [
         "bullet train",
-        "goli",
+        "bullet",
         "tez raftaar",
         "naak",
         "railway",
@@ -17280,7 +17278,7 @@
         "pahunch gaya",
         "halka",
         "mono rail",
-        "patri",
+        "rail",
         "railway"
     ],
     "1F689": ["station", "railway", "rail gaari"],
@@ -17361,11 +17359,11 @@
     "1F6A0": [
         "pahaari cableway",
         "taar",
-        "rassi ka raasta",
+        "cableway",
         "gondola",
         "lift",
         "pahaar",
-        "skee"
+        "ski"
     ],
     "1F6A1": [
         "hawai tramway",
@@ -17493,7 +17491,7 @@
         "ufuqi",
         "chauraha",
         "halka",
-        "ishaara",
+        "signal",
         "rokne",
         "traffic signal",
         "traffic"
@@ -17503,7 +17501,7 @@
         "chalayi",
         "chauraha",
         "halka",
-        "ishaara",
+        "signal",
         "rokne",
         "traffic signal",
         "traffic",
@@ -17560,12 +17558,12 @@
     ],
     "1F6B2": [
         "saikil",
-        "cycle",
+        "bike",
         "jamaat",
         "chakkar",
         "cycle chalana",
         "cycle chalane wala",
-        "tolii",
+        "gang",
         "sawari karna",
         "ghoomna",
         "ghoomta hua"
@@ -17583,7 +17581,7 @@
         "cycle chalane wala shakhs",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17595,7 +17593,7 @@
         "cycle chalane wala shakhs: halki jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17608,7 +17606,7 @@
         "cycle chalane wala shakhs: darmiyani halki jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17621,7 +17619,7 @@
         "cycle chalane wala shakhs: darmiyani jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17634,7 +17632,7 @@
         "cycle chalane wala shakhs: darmiyani gehri jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17647,7 +17645,7 @@
         "cycle chalane wala shakhs: gehri jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17660,7 +17658,7 @@
         "pahaadi cycle chalane wala shakhs",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17673,7 +17671,7 @@
         "pahaadi cycle chalane wala shakhs: halki jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17687,7 +17685,7 @@
         "pahaadi cycle chalane wala shakhs: darmiyani halki jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17701,7 +17699,7 @@
         "pahaadi cycle chalane wala shakhs: darmiyani jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17715,7 +17713,7 @@
         "pahaadi cycle chalane wala shakhs: darmiyani gehri jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -17729,7 +17727,7 @@
         "pahaadi cycle chalane wala shakhs: gehri jild ka rang",
         "saikil",
         "cycle sawar",
-        "cycle",
+        "bike",
         "cycle chalana",
         "chakkar",
         "cycle chalane wala",
@@ -18062,10 +18060,10 @@
         "samandari",
         "rahnumaai",
         "samandar",
-        "ishaara"
+        "signal"
     ],
     "1F6DC": [
-        "taar ke baghair",
+        "wireless",
         "broadband",
         "computer",
         "rabta",
@@ -18141,7 +18139,7 @@
         "UFO"
     ],
     "1F6F9": ["skateboard", "takhta", "skeyt", "skeyter", "pahiye"],
-    "1F6FA": ["auto rikshaw", "khud kaar", "rikshaw", "tuk tuk"],
+    "1F6FA": ["auto rikshaw", "khud kaar", "rikshaw", "tuk"],
     "1F6FB": [
         "pikap truck",
         "motor car",
@@ -18464,7 +18462,7 @@
         "latkana",
         "dhila",
         "mujhe",
-        "shaka"
+        "Shaka"
     ],
     "1F919 1F3FB": [
         "mujhe phone karo wala haath: halki jild ka rang",
@@ -18474,7 +18472,7 @@
         "halki jildi rangat",
         "dhila",
         "mujhe",
-        "shaka"
+        "Shaka"
     ],
     "1F919 1F3FC": [
         "mujhe call karein ka haath: darmiyani halki jild ka rang",
@@ -18484,7 +18482,7 @@
         "dhila",
         "mujhe",
         "darmiyani halki jildi rangat",
-        "shaka"
+        "Shaka"
     ],
     "1F919 1F3FD": [
         "mujhe call karein ka haath: darmiyani jild ka rang",
@@ -18494,7 +18492,7 @@
         "dhila",
         "mujhe",
         "darmiyani jildi rangat",
-        "shaka"
+        "Shaka"
     ],
     "1F919 1F3FE": [
         "mujhe call karein ka haath: darmiyani gehri jild ka rang",
@@ -18504,7 +18502,7 @@
         "dhila",
         "mujhe",
         "darmiyani gehri jildi rangat",
-        "shaka"
+        "Shaka"
     ],
     "1F919 1F3FF": [
         "mujhe call karein ka haath: gehri jild ka rang",
@@ -18514,7 +18512,7 @@
         "latkana",
         "dhila",
         "mujhe",
-        "shaka"
+        "Shaka"
     ],
     "1F91A": [
         "uthaya hua haath ki pusht",
@@ -19998,7 +19996,7 @@
     ],
     "1F943": ["gilaas", "sharaab", "scotch", "teeka", "whiskey", "whisky"],
     "1F944": ["chamcha", "khaana", "khaane ke bartan"],
-    "1F945": ["goal ka jaal", "gol", "jaal"],
+    "1F945": ["goal ka jaal", "goal", "jaal"],
     "1F947": [
         "pehli position ka tamgha",
         "pehla",
@@ -20031,7 +20029,7 @@
         "wardi"
     ],
     "1F94C": ["curling ka pathar", "curling", "khel", "patthar"],
-    "1F94D": ["lacrosse", "gend", "gol", "khel", "chhadi"],
+    "1F94D": ["lacrosse", "gend", "goal", "khel", "chhadi"],
     "1F94E": [
         "softball",
         "gend",
@@ -20081,7 +20079,7 @@
     "1F95F": [
         "dumpling",
         "empanada",
-        "gyoza",
+        "gyōza",
         "jiaozi",
         "pierogi",
         "potsticker"
@@ -20090,14 +20088,14 @@
     "1F961": [
         "saath le jaane ka dabba",
         "dabba",
-        "chopstick",
+        "chopsticks",
         "tarseel",
         "khaana",
         "seep wali machhli",
         "baalti",
         "saath le jaane ka khaana"
     ],
-    "1F962": ["chopstick", "hashi", "jeotgarak", "kuaizi"],
+    "1F962": ["chopsticks", "hashi", "jeotgarak", "kuaizi"],
     "1F963": [
         "chamche wala katora",
         "katora",
@@ -20110,7 +20108,7 @@
     ],
     "1F964": [
         "naali wala glass",
-        "pyala",
+        "cup",
         "peena",
         "jooss",
         "molt",
@@ -20475,10 +20473,10 @@
         "sauropod",
         "brachiosaurus",
         "brontosaurus",
-        "dainasor",
+        "dinosaur",
         "diplodocus"
     ],
-    "1F996": ["T-Rex", "dainasor", "Rex", "T", "Tyrannosaurus"],
+    "1F996": ["T-Rex", "dinosaur", "Rex", "T", "Tyrannosaurus"],
     "1F997": ["cricket", "janwar", "keera", "tiddi", "hashara", "Orthoptera"],
     "1F998": ["kangaroo", "janwar", "joey", "chhalaang", "thailidaar jaanwar"],
     "1F999": ["lama", "alpaka", "janwar", "guanako", "vikuna", "oon"],
@@ -20503,7 +20501,7 @@
         "baat cheet"
     ],
     "1F99D": ["rakoon", "janwar", "tajassus bhara", "makkaar"],
-    "1F99E": ["jhinga machhli", "janwar", "bisk", "panje", "samandari khana"],
+    "1F99E": ["lobster", "janwar", "bisk", "panje", "samandari khana"],
     "1F99F": [
         "machhar",
         "kaatna",
@@ -20625,11 +20623,11 @@
         "taang",
         "anga"
     ],
-    "1F9B6": ["pair", "takhna", "paaun", "laat", "pair patakna"],
+    "1F9B6": ["pair", "takhna", "feet", "laat", "pair patakna"],
     "1F9B6 1F3FB": [
         "paaon: halke rang ki jild",
         "takhna",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "halki jildi rangat",
@@ -20638,7 +20636,7 @@
     "1F9B6 1F3FC": [
         "paaon: darmiyane halke rang ki jild",
         "takhna",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "darmiyani halki jildi rangat",
@@ -20647,7 +20645,7 @@
     "1F9B6 1F3FD": [
         "paaon: darmiyane rang ki jild",
         "takhna",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "darmiyani jildi rangat",
@@ -20656,7 +20654,7 @@
     "1F9B6 1F3FE": [
         "paaon: darmiyane gehre rang ki jild",
         "takhna",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "darmiyani gehri jildi rangat",
@@ -20666,7 +20664,7 @@
         "paaon: gehre rang ki jild",
         "takhna",
         "gehri jildi rangat",
-        "paaun",
+        "feet",
         "pair",
         "laat",
         "pair patakna"
@@ -20771,7 +20769,7 @@
         "super villain",
         "villain"
     ],
-    "1F9BA": ["hifazati vest", "hungaami haalat", "hifazat", "waistcoat"],
+    "1F9BA": ["hifazati vest", "hungaami haalat", "hifazat", "vest"],
     "1F9BB": [
         "sunne ki machine wala kaan",
         "rasaai",
@@ -21258,41 +21256,46 @@
         "graduate",
         "talib-e-ilm"
     ],
-    "1F9D1 200D 1F3EB": ["ustaad", "lecturer", "professor"],
+    "1F9D1 200D 1F3EB": ["ustaad", "instructor", "lecturer", "professor"],
     "1F9D1 1F3FB 200D 1F3EB": [
         "ustaad: halki rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "halki jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F9D1 1F3FC 200D 1F3EB": [
         "ustaad: darmiyani halki rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani halki jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F9D1 1F3FD 200D 1F3EB": [
         "ustaad: darmiyani jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F9D1 1F3FE 200D 1F3EB": [
         "ustaad: darmiyani gehra jild ka rang",
-        "ustaad",
+        "instructor",
         "lecturer",
         "darmiyani gehri jildi rangat",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F9D1 1F3FF 200D 1F3EB": [
         "ustaad: gehra jild ka rang",
         "gehri jildi rangat",
-        "ustaad",
+        "instructor",
         "lecturer",
-        "professor"
+        "professor",
+        "ustaad"
     ],
     "1F9D1 200D 1F33E": ["kisaan", "maali", "maweshi paalne wala"],
     "1F9D1 1F3FB 200D 1F33E": [
@@ -21682,36 +21685,36 @@
         "gulukaar",
         "sitara"
     ],
-    "1F9D1 200D 1F3A8": ["fankaar", "rangon ki takhti"],
+    "1F9D1 200D 1F3A8": ["fankaar", "palette"],
     "1F9D1 1F3FB 200D 1F3A8": [
         "fankaar: halki rangat",
         "fankaar",
         "halki jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F9D1 1F3FC 200D 1F3A8": [
         "fankaar: darmiyani halki rangat",
         "fankaar",
         "darmiyani halki jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F9D1 1F3FD 200D 1F3A8": [
         "fankaar: darmiyani rangat",
         "fankaar",
         "darmiyani jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F9D1 1F3FE 200D 1F3A8": [
         "fankaar: darmiyani gehri rangat",
         "fankaar",
         "darmiyani gehri jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F9D1 1F3FF 200D 1F3A8": [
         "fankaar: gehri rangat",
         "fankaar",
         "gehri jildi rangat",
-        "rangon ki takhti"
+        "palette"
     ],
     "1F9D1 200D 1F680": ["khala baaz", "raaket", "khaali jagah"],
     "1F9D1 1F3FB 200D 1F680": [
@@ -23980,72 +23983,72 @@
     "1F9D5": [
         "sar par dupatta orhe hui aurat",
         "bandana",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
-        "mantilla (lace ka sar ka doopatta)",
-        "tichel (sar ka rumaal)",
+        "mantilla",
+        "tichel",
         "aurat"
     ],
     "1F9D5 1F3FB": [
         "sar par dupatta orhe hui aurat: halki jild ka rang",
         "bandana",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
         "halki jildi rangat",
-        "mantilla (lace ka sar ka doopatta)",
-        "tichel (sar ka rumaal)",
+        "mantilla",
+        "tichel",
         "aurat"
     ],
     "1F9D5 1F3FC": [
         "sar par dupatta orhe hui aurat: darmiyani halki jild ka rang",
         "bandana",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
-        "mantilla (lace ka sar ka doopatta)",
+        "mantilla",
         "darmiyani halki jildi rangat",
-        "tichel (sar ka rumaal)",
+        "tichel",
         "aurat"
     ],
     "1F9D5 1F3FD": [
         "sar par dupatta orhe hui aurat: darmiyani jild ka rang",
         "bandana",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
-        "mantilla (lace ka sar ka doopatta)",
+        "mantilla",
         "darmiyani jildi rangat",
-        "tichel (sar ka rumaal)",
+        "tichel",
         "aurat"
     ],
     "1F9D5 1F3FE": [
         "sar par dupatta orhe hui aurat: darmiyani gehri jild ka rang",
         "bandana",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
-        "mantilla (lace ka sar ka doopatta)",
+        "mantilla",
         "darmiyani gehri jildi rangat",
-        "tichel (sar ka rumaal)",
+        "tichel",
         "aurat"
     ],
     "1F9D5 1F3FF": [
         "sar par dupatta orhe hui aurat: gehri jild ka rang",
         "bandana",
         "gehri jildi rangat",
-        "sar",
+        "head",
         "sar ka dupatta",
         "hijab",
         "sar ka rumaal",
-        "mantilla (lace ka sar ka doopatta)",
-        "tichel (sar ka rumaal)",
+        "mantilla",
+        "tichel",
         "aurat"
     ],
     "1F9D6": [
@@ -24596,8 +24599,8 @@
         "trishool"
     ],
     "1F9DD": [
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24607,8 +24610,8 @@
     ],
     "1F9DD 1F3FB": [
         "elf: halki jild ka rang",
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24619,8 +24622,8 @@
     ],
     "1F9DD 1F3FC": [
         "elf: darmiyani halki jild ka rang",
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24631,8 +24634,8 @@
     ],
     "1F9DD 1F3FD": [
         "elf: darmiyani jild ka rang",
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24643,8 +24646,8 @@
     ],
     "1F9DD 1F3FE": [
         "elf: darmiyani gehri jild ka rang",
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24656,8 +24659,8 @@
     "1F9DD 1F3FF": [
         "elf: gehri jild ka rang",
         "gehri jildi rangat",
-        "elf (jaadui chhota insaan)",
-        "elves (jaadui chhote insaan)",
+        "elf",
+        "elves",
         "jaadu",
         "khayaali kahani",
         "lok kahani",
@@ -24674,7 +24677,7 @@
         "khwahishein"
     ],
     "1F9DF": [
-        "zombie (chalti phirti laash)",
+        "zombie",
         "qayamat",
         "murda",
         "halloween",
@@ -24695,23 +24698,23 @@
     ],
     "1F9E3": ["muffler", "gathri", "thand", "gardan", "upar"],
     "1F9E4": ["dastaane", "haath"],
-    "1F9E5": ["coat", "brrr", "gathri", "thand", "jaikit", "upar"],
+    "1F9E5": ["coat", "brr", "gathri", "thand", "jaikit", "upar"],
     "1F9E6": ["moze", "lambe moze"],
     "1F9E7": [
         "surkh lifafa",
         "lifafa",
         "tohfa",
         "achha",
-        "hongbao (laal lifafa)",
-        "lai (phoolon ka haar)",
+        "hóngbāo",
+        "lai",
         "qismat",
         "paisa",
         "laal",
-        "dekhna"
+        "see"
     ],
     "1F9E8": [
         "patakha",
-        "dynamite (dhamaake ki chheri)",
+        "dynamite",
         "dhamaakhez",
         "aag",
         "aatishbazi",
@@ -24729,7 +24732,7 @@
         "paheli"
     ],
     "1F9EA": [
-        "test tube (shishe ki nali)",
+        "test tube",
         "keemiya daan",
         "keemiya",
         "tajurba",
@@ -24739,14 +24742,14 @@
         "nali"
     ],
     "1F9EB": [
-        "petri dish (jarasim ki tashtari)",
+        "petri dish",
         "bakteriya",
         "haiyatiyaat ka maahir",
         "hayaatiyaat",
         "kalchar",
         "dish",
         "laboratory",
-        "petri (jarasim ki tashtari)"
+        "petri"
     ],
     "1F9EC": [
         "dee en ay",
@@ -24763,11 +24766,7 @@
         "rahnumaai",
         "naqshe ke zariye raasta talaash karna"
     ],
-    "1F9EE": [
-        "abacus (ginti ka frame)",
-        "hisaab kitaab",
-        "calculator (hisaab ki machine)"
-    ],
+    "1F9EE": ["abacus", "hisaab kitaab", "calculator"],
     "1F9EF": [
         "aag bujhane ka aala",
         "bujhana",
@@ -24792,27 +24791,20 @@
         "thaila",
         "saaman baandhna",
         "roller",
-        "suitcase (safar ka sandooq)",
+        "suitcase",
         "safar"
     ],
     "1F9F4": [
         "lotion ki botal",
         "botal",
-        "lotion (jild ki kareem)",
-        "moisturizer (jild ko nam rakhne wali kareem)",
-        "shampoo (baal dhone ka sabun)",
-        "sunscreen (dhoop se bachane wali kareem)"
+        "lotion",
+        "moisturizer",
+        "shampoo",
+        "sunscreen"
     ],
     "1F9F5": ["dhaaga", "sui", "silaai", "dhaage ki charkhi", "dori"],
-    "1F9F6": ["oon ka dhaaga", "gend", "crochet (kaante se bunai)", "bunaai"],
-    "1F9F7": [
-        "safety pin (hifazati pin)",
-        "pampers",
-        "pin",
-        "punk",
-        "patthar",
-        "hifazat"
-    ],
+    "1F9F6": ["oon ka dhaaga", "gend", "crochet", "bunaai"],
+    "1F9F7": ["safety pin", "pampers", "pin", "punk", "patthar", "hifazat"],
     "1F9F8": [
         "teddy bear",
         "reechh",
@@ -24840,10 +24832,10 @@
         "tabeez",
         "manka",
         "neela",
-        "taweez",
+        "charm",
         "buri nazar",
         "nazar",
-        "tilismaan"
+        "talisman"
     ],
     "1FA70": ["ballet ke joote", "baile", "naach", "joote"],
     "1FA71": [
@@ -24932,7 +24924,7 @@
         "haiz"
     ],
     "1FA79": ["chipakne wali patti", "chipakne wala", "patti"],
-    "1FA7A": ["steth-o-scope", "doctor", "dil", "dawa"],
+    "1FA7A": ["stethoscope", "doctor", "dil", "dawa"],
     "1FA7B": ["ex-ray", "haddiyan", "doctor", "tibbi", "dhancha", "khopri"],
     "1FA7C": [
         "baisakhi",
@@ -24945,7 +24937,7 @@
     "1FA80": ["yo-yo", "uthna girna", "khilauna"],
     "1FA81": ["patang", "urna", "buland parwaaz karna"],
     "1FA82": [
-        "paraashoot",
+        "parachute",
         "hang-glide karna",
         "parasail karna",
         "skydive karna"
@@ -24984,7 +24976,7 @@
     ],
     "1FA87": [
         "maraakas",
-        "chai",
+        "cha",
         "naach",
         "saaz",
         "moseeqi",
@@ -25138,7 +25130,7 @@
     ],
     "1FAA0": [
         "pump wala dastah",
-        "pyala",
+        "cup",
         "zor",
         "plumber",
         "pakhana",
@@ -25290,7 +25282,7 @@
         "sadna"
     ],
     "1FAB1": ["keera", "janwar", "halqa dar keera", "kenchua", "tufaili"],
-    "1FAB2": ["kira", "janwar", "keera", "hashara"],
+    "1FAB2": ["beetle", "janwar", "keera", "hashara"],
     "1FAB3": ["tilchatta", "janwar", "hashara", "muzir keera", "tel chatta"],
     "1FAB4": [
         "gamle ka paudha",
@@ -25707,7 +25699,7 @@
         "khaana",
         "pighla hua",
         "deg",
-        "skee"
+        "ski"
     ],
     "1FAD6": ["chaaydaani", "chaay banana", "peena", "khaana", "deg", "chai"],
     "1FAD7": [
