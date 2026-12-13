@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ et \\max\\ s'arrêtent maintenant avec une erreur quand des nombres ont des unités différentes, comme \\(1m).min(2s)\\, au lieu de donner une réponse sans prévenir. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Une fonction qui accepte n'importe quel nombre d'entrées fonctionne maintenant quand on ne lui en donne aucune, donc \\5.min()\\ vaut \\5\\ au lieu de donner une erreur. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Dans Firefox, un curseur change maintenant de couleur quand vous l'atteignez avec le clavier, pour que vous voyiez où vous êtes. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Une case cochée s'affiche maintenant quand vous l'atteignez avec le clavier, et les cases à cocher, les interrupteurs et les curseurs ne restent plus en surbrillance après un clic. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Une case cochée s'affiche maintenant quand vous l'atteignez avec le clavier, et les cases à cocher, les interrupteurs et les curseurs ne restent plus en surbrillance après un clic. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Nous avons corrigé des erreurs dans les notes traduites de la page <Mises à jour@https://wordplay.dev/updates>."
     }
 }

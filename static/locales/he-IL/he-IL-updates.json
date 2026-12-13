@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ ו-\\max\\ עוצרים עכשיו עם שגיאה כשיש למספרים יחידות שונות, כמו \\(1m).מינימום(2s)\\, במקום לתת תשובה בשקט. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~פונקציה שמקבלת כל כמות של קלטים עובדת עכשיו גם כשלא נותנים לה אף קלט, ולכן \\5.מינימום()\\ הוא \\5\\ ולא שגיאה. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~ב-Firefox, מחוון משנה עכשיו צבע כשמגיעים אליו עם המקלדת, כדי שתוכלו לראות איפה אתם. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~תיבת סימון שסומנה מוצגת עכשיו כשמגיעים אליה עם המקלדת, ותיבות סימון, מתגים ומחוונים כבר לא נשארים מודגשים אחרי שלוחצים עליהם. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~תיבת סימון שסומנה מוצגת עכשיו כשמגיעים אליה עם המקלדת, ותיבות סימון, מתגים ומחוונים כבר לא נשארים מודגשים אחרי שלוחצים עליהם. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~תיקנו טעויות בהערות המתורגמות בדף <עדכונים@https://wordplay.dev/updates>."
     }
 }

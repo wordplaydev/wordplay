@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ dan \\max\\ sekarang berhenti dengan pesan kesalahan saat angka memiliki satuan yang berbeda, seperti \\(1m).minimal(2s)\\, bukan diam-diam memberikan jawaban. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Fungsi yang menerima masukan dalam jumlah berapa pun sekarang bisa bekerja saat tidak diberi masukan sama sekali, sehingga \\5.minimal()\\ bernilai \\5\\ dan bukan kesalahan. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Di Firefox, penggeser sekarang berubah warna saat kamu mencapainya dengan papan ketik, sehingga kamu bisa melihat posisimu. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Kotak centang yang dicentang sekarang terlihat saat kamu mencapainya dengan papan ketik, dan kotak centang, sakelar, serta penggeser tidak lagi tetap tersorot setelah kamu mengkliknya. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Kotak centang yang dicentang sekarang terlihat saat kamu mencapainya dengan papan ketik, dan kotak centang, sakelar, serta penggeser tidak lagi tetap tersorot setelah kamu mengkliknya. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Kami memperbaiki kesalahan pada catatan terjemahan di halaman <Pembaruan@https://wordplay.dev/updates>."
     }
 }

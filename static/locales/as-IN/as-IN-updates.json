@@ -1111,9 +1111,10 @@
         "e2f7e85964a12": "$~আমি স্থানীয়কৰণ পৃষ্ঠাৰ পৰা আপোনাৰ সম্পাদনা কেনেকৈ পঠাব লাগে সেয়া আৰু স্পষ্ট কৰিলোঁ। এতিয়া ধাপবোৰ বুজাই দিয়া আছে, বিৱৰণৰ বাকচটো সহজে পোৱা যায়, আৰু বুটামবোৰে কি কৰে সেয়া লিখা আছে। (<1583@https://github.com/wordplaydev/wordplay/issues/1583>)",
         "e9b2cff4f5b8c": "$~গতি বন্ধ থকা সময়ত বা পাঠ এৰি যোৱাৰ পিছত <শিকক@https://wordplay.dev/learn> পৃষ্ঠাৰ হাইলাইট বিন্দুবোৰে আপোনাৰ কম্পিউটাৰ আৰু লেহেমীয়া নকৰে।",
         "efcba4537210d": "$~স্থানীয়কৰণ পৃষ্ঠাৰ পৰা আপোনাৰ সম্পাদনা পঠিওৱাত এতিয়া এবাৰ টিপিলেই হয়, আৰু একেটা সম্পাদনা এবাৰতকৈ বেছি পঠিওৱা নহয়। (<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
-        "e5b2ca57915d8": "$~সংখ্যাবোৰৰ একক বেলেগ হ'লে, যেনে \\(1m).min(2s)\\, \\min\\ আৰু \\max\\ এতিয়া নীৰৱে উত্তৰ নিদি ভুল দেখুৱাই বন্ধ হয়। (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
+        "e5b2ca57915d8": "$~সংখ্যাবোৰৰ একক বেলেগ হ'লে, যেনে \\min\\, \\min\\ আৰু \\(1m).min(2s)\\ এতিয়া নীৰৱে উত্তৰ নিদি ভুল দেখুৱাই বন্ধ হয়। (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~যিকোনো সংখ্যক ইনপুট লোৱা ফাংচনে এতিয়া এটাও ইনপুট নিদিলেও কাম কৰে, সেয়ে \\5.min()\\ ভুল নহৈ \\5\\ হয়। (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox ত, কীব'ৰ্ডেৰে এটা স্লাইডাৰত পোৱাৰ সময়ত ইয়াৰ ৰং সলনি হয়, যাতে আপুনি ক'ত আছে সেয়া দেখিব পাৰে। (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~টিক দিয়া চেকবাকচ কীব'ৰ্ডেৰে পোৱাৰ সময়ত এতিয়া দেখা যায়, আৰু ক্লিক কৰাৰ পিছত চেকবাকচ, টগল আৰু স্লাইডাৰ আৰু হাইলাইট হৈ নাথাকে। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~টিক দিয়া চেকবাকচ কীব'ৰ্ডেৰে পোৱাৰ সময়ত এতিয়া দেখা যায়, আৰু ক্লিক কৰাৰ পিছত চেকবাকচ, টগল আৰু স্লাইডাৰ আৰু হাইলাইট হৈ নাথাকে। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~আমি <আপডেটসমূহ@https://wordplay.dev/updates> পৃষ্ঠাৰ অনুবাদ কৰা টোকাবোৰৰ ভুলবোৰ শুধৰাইছোঁ।"
     }
 }

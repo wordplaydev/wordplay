@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ и \\max\\ сада се заустављају са грешком када бројеви имају различите јединице, као што је \\(1m).мин(2s)\\, уместо да тихо дају одговор. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Функција која прима било који број улаза сада ради и када не добије ниједан, па је \\5.мин()\\ једнако \\5\\ уместо грешке. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~У Firefox-у клизач сада мења боју када до њега дођете тастатуром, па можете да видите где се налазите. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Означено поље за потврду сада се види када до њега дођете тастатуром, а поља за потврду, прекидачи и клизачи више не остају истакнути након што кликнете на њих. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Означено поље за потврду сада се види када до њега дођете тастатуром, а поља за потврду, прекидачи и клизачи више не остају истакнути након што кликнете на њих. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Исправили смо грешке у преведеним белешкама на страници <Ажурирања@https://wordplay.dev/updates>."
     }
 }
