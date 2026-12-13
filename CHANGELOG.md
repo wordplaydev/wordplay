@@ -12,6 +12,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ### Fixed
 
+- ⚡ The highlight dots on the [Learn](https://wordplay.dev/learn) page no longer slow down your computer when motion is off or after you leave the lesson.
 - 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
 - 🚦 `min` and `max` now stop with an error when numbers have different units, like `(1m).min(2s)`, instead of quietly giving an answer. (#1538, #1572)
 - 🐛 A function that takes any number of inputs now works when given none, so `5.min()` is `5` instead of an error. (#1572)

@@ -1092,6 +1092,11 @@ test('resolving a color needs no basis', () => {
 // loads faces, and a face that failed once used to stay in a fallback for the session.
 // The projects page moves by a hundredth too, for Physics' outline wait (its live
 // re-check, limit and status), which that page reaches through its previews.
+//
+// Stopping the tutorial highlight's re-measure loop is **+0 files** and moves the projects
+// page by a hundredth (`Page.svelte` fits in the hundredth #1586 took): `repeatUntilStopped`
+// lives in `deferToIdle.ts`, which every page already carries, and the highlight now clears
+// its timer and listens for scrolls.
 test.each([
     ['src/routes/+layout.svelte', 545, 4.33],
     // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
@@ -1099,7 +1104,7 @@ test.each([
     ['src/routes/[[locale]]/+page.svelte', 583, 4.68],
     ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.69],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.72],
+    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.73],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(
