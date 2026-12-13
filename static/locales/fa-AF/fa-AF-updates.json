@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ و \\max\\ اکنون وقتی عددها واحدهای متفاوت دارند، مثل \\(1m).کمینه(2s)\\، با یک خطا متوقف می‌شوند و بی‌صدا جواب نمی‌دهند. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>، <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~تابعی که هر تعداد ورودی می‌گیرد، اکنون وقتی هیچ ورودی نگیرد هم کار می‌کند. پس \\5.کمینه()\\ برابر \\5\\ است و خطا نمی‌دهد. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~در فایرفاکس، وقتی با صفحه‌کلید به یک لغزنده می‌رسید، رنگ آن تغییر می‌کند تا ببینید کجا هستید. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>، <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~یک چک‌باکسِ تیک‌خورده اکنون وقتی با صفحه‌کلید به آن می‌رسید نشان داده می‌شود، و چک‌باکس‌ها، کلیدهای تعویض و لغزنده‌ها بعد از کلیک دیگر برجسته نمی‌مانند. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>، <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~یک چک‌باکسِ تیک‌خورده اکنون وقتی با صفحه‌کلید به آن می‌رسید نشان داده می‌شود، و چک‌باکس‌ها، کلیدهای تعویض و لغزنده‌ها بعد از کلیک دیگر برجسته نمی‌مانند. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>، <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~ما اشتباهات یادداشت‌های ترجمه‌شده را در صفحهٔ <به‌روزرسانی‌ها@https://wordplay.dev/updates> درست کردیم."
     }
 }

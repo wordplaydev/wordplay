@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ ve \\max\\, sayıların birimleri farklı olduğunda (\\(1m).enKüçük(2s)\\ gibi) sessizce bir cevap vermek yerine artık hata vererek duruyor. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~İstediği kadar girdi alabilen bir fonksiyon, hiç girdi verilmediğinde de çalışıyor. Böylece \\5.enKüçük()\\ hata yerine \\5\\ oluyor. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox'ta bir kaydırıcıya klavyeyle ulaştığında artık rengi değişiyor, böylece nerede olduğunu görebiliyorsun. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~İşaretli bir onay kutusu, klavyeyle ona ulaştığında artık görünüyor. Ayrıca onay kutuları, anahtarlar ve kaydırıcılar, tıkladıktan sonra artık vurgulu kalmıyor. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~İşaretli bir onay kutusu, klavyeyle ona ulaştığında artık görünüyor. Ayrıca onay kutuları, anahtarlar ve kaydırıcılar, tıkladıktan sonra artık vurgulu kalmıyor. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~<Güncellemeler@https://wordplay.dev/updates> sayfasındaki çevrilmiş notlarda yer alan hataları düzelttik."
     }
 }

@@ -1111,9 +1111,10 @@
         "e2f7e85964a12": "$~हामीले Localize पृष्ठबाट तपाईंका सम्पादनहरू कसरी पठाउने भन्ने कुरा अझ स्पष्ट बनायौं। चरणहरू बुझाइएका छन्, विवरण लेख्ने बाकस सजिलै भेटिन्छ, र बटनहरूले आफू के गर्छन् भनेर बताउँछन्। (<1583@https://github.com/wordplaydev/wordplay/issues/1583>)",
         "e9b2cff4f5b8c": "$~<सिक्नुहोस्@https://wordplay.dev/learn> पृष्ठमा हाइलाइट थोप्लाहरूले अब गति बन्द हुँदा वा पाठ छोडेपछि तपाईंको कम्प्युटर ढिलो पार्दैनन्।",
         "efcba4537210d": "$~Localize पृष्ठबाट तपाईंका सम्पादनहरू पठाउन अब एक पटक थिच्नु पुग्छ, र एउटै सम्पादन एकभन्दा बढी पटक पठाउन सकिँदैन। (<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
-        "e5b2ca57915d8": "$~संख्याहरूका एकाइ फरक हुँदा, जस्तै \\(1m).min(2s)\\, \\min\\ र \\max\\ ले चुपचाप उत्तर दिनुको सट्टा अब त्रुटि देखाएर रोकिन्छन्। (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
+        "e5b2ca57915d8": "$~संख्याहरूका एकाइ फरक हुँदा, जस्तै \\min\\, \\min\\ र \\(1m).min(2s)\\ ले चुपचाप उत्तर दिनुको सट्टा अब त्रुटि देखाएर रोकिन्छन्। (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~जतिसुकै इनपुट लिने फङ्सनले अब कुनै इनपुट नदिँदा पनि काम गर्छ, त्यसैले \\5.min()\\ को मान त्रुटि होइन, \\5\\ हुन्छ। (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox मा, किबोर्डले स्लाइडरमा पुग्दा अब त्यसको रङ बदलिन्छ, ताकि तपाईं आफू कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्छ। (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~चिन्ह लगाइएको चेकबक्स अब किबोर्डले पुग्दा देखिन्छ, र चेकबक्स, टगल र स्लाइडर क्लिक गरेपछि अब हाइलाइट भइरहँदैनन्। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~चिन्ह लगाइएको चेकबक्स अब किबोर्डले पुग्दा देखिन्छ, र चेकबक्स, टगल र स्लाइडर क्लिक गरेपछि अब हाइलाइट भइरहँदैनन्। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~हामीले <अद्यावधिकहरू@https://wordplay.dev/updates> पृष्ठमा अनुवाद गरिएका टिप्पणीहरूका गल्तीहरू सच्यायौँ।"
     }
 }

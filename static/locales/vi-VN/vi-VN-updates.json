@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ và \\max\\ giờ sẽ dừng lại và báo lỗi khi các số có đơn vị khác nhau, như \\(1m).nhỏNhất(2s)\\, thay vì âm thầm đưa ra một câu trả lời. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Một hàm nhận số lượng đầu vào bất kỳ giờ hoạt động được khi không có đầu vào nào, nên \\5.nhỏNhất()\\ là \\5\\ thay vì báo lỗi. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Trong Firefox, thanh trượt giờ đổi màu khi bạn chuyển đến nó bằng bàn phím, để bạn thấy mình đang ở đâu. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Hộp kiểm đã chọn giờ hiện rõ khi bạn chuyển đến nó bằng bàn phím, và các hộp kiểm, nút bật tắt và thanh trượt không còn bị làm nổi bật sau khi bạn nhấp vào chúng. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Hộp kiểm đã chọn giờ hiện rõ khi bạn chuyển đến nó bằng bàn phím, và các hộp kiểm, nút bật tắt và thanh trượt không còn bị làm nổi bật sau khi bạn nhấp vào chúng. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Chúng tôi đã sửa các lỗi trong những ghi chú đã dịch trên trang <Cập nhật@https://wordplay.dev/updates>."
     }
 }
