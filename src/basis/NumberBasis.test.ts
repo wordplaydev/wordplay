@@ -59,6 +59,9 @@ test.each([
     ['3.max(1 2)', '3'],
     ['(1m).min(2m)', '1m'],
     ['(3m).max(1m 2m)', '3m'],
+    // With nothing to compare, the number is its own min and max.
+    ['(5m).min()', '5m'],
+    ['5.max()', '5'],
 ])('%s = %s', (code, expected) => {
     expect(evaluateCode(code)?.toString()).toBe(expected);
 });
