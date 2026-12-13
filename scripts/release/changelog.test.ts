@@ -1,6 +1,8 @@
 import { describe, expect, test } from 'vitest';
 import {
+    getRelease,
     getUnreleased,
+    isNewer,
     inferBump,
     nextVersion,
     rebaseUnreleased,
@@ -166,5 +168,34 @@ describe('rebaseUnreleased', () => {
         expect(getUnreleased(rebaseUnreleased(released, dev))?.entries).toEqual(
             ['- 🐛 An old fix.'],
         );
+    });
+});
+
+describe('getRelease', () => {
+    test("gives one version's entries without its heading", () => {
+        expect(getRelease(pending, '0.44.1')).toBe(
+            '### Fixed\n\n- 🐛 An old fix.',
+        );
+    });
+
+    test('is undefined for a version with no section', () => {
+        expect(getRelease(pending, '0.44.9')).toBeUndefined();
+    });
+
+    test('stops at the next release', () => {
+        const stamped = stampChangelog(pending, '0.44.2', '2026-12-13');
+        expect(getRelease(stamped, '0.44.2')).toBe('### Fixed\n\n- 🐛 A fix.');
+    });
+});
+
+describe('isNewer', () => {
+    test('compares each part as a number', () => {
+        expect(isNewer('0.44.10', '0.44.9')).toBe(true);
+        expect(isNewer('0.45.0', '0.44.3')).toBe(true);
+    });
+
+    test('is false for the same or an older version', () => {
+        expect(isNewer('0.44.3', '0.44.3')).toBe(false);
+        expect(isNewer('0.44.2', '0.44.3')).toBe(false);
     });
 });

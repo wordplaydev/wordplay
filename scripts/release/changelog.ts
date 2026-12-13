@@ -48,6 +48,17 @@ export function inferBump(unreleased: UnreleasedSummary): Bump {
     return unreleased.added ? 'minor' : 'patch';
 }
 
+/** Whether version `a` comes after version `b`. */
+export function isNewer(a: string, b: string): boolean {
+    const parts = (version: string) => version.split('.').map(Number);
+    const [x, y] = [parts(a), parts(b)];
+    for (let i = 0; i < 3; i++) {
+        const difference = (x[i] ?? 0) - (y[i] ?? 0);
+        if (difference !== 0) return difference > 0;
+    }
+    return false;
+}
+
 export function nextVersion(version: string, bump: Bump): string {
     const match = version.match(/^(\d+)\.(\d+)\.(\d+)$/);
     if (match === null) throw new Error(`"${version}" is not a version.`);
@@ -62,6 +73,30 @@ export function nextVersion(version: string, bump: Bump): string {
         : bump === 'minor'
           ? `${a}.${b + 1}.0`
           : `${a}.${b}.${c + 1}`;
+}
+
+/**
+ * The lines of one released version's section, without its heading, for the
+ * notes of a GitHub release; undefined when no section has that version.
+ */
+export function getRelease(
+    changelog: string,
+    version: string,
+): string | undefined {
+    const all = changelog.split('\n');
+    const heading = all.findIndex(
+        (line) =>
+            ReleaseHeading.test(line) &&
+            line.slice(3).split(' ')[0] === version,
+    );
+    if (heading < 0) return undefined;
+    const next = all.findIndex(
+        (line, index) =>
+            index > heading &&
+            (ReleaseHeading.test(line) || line.trim() === UnreleasedHeading),
+    );
+    const lines = tidy(all.slice(heading + 1, next < 0 ? all.length : next));
+    return lines.length > 0 ? lines.join('\n') : undefined;
 }
 
 /** The file around its Unreleased section: everything before the heading, the
