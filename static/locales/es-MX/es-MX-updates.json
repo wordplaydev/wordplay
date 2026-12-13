@@ -1115,6 +1115,6 @@
         "ec793ddc6de0e": "$~Una función que acepta cualquier cantidad de entradas ahora funciona cuando no recibe ninguna, así que \\5.mínimo()\\ es \\5\\ en lugar de un error. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~En Firefox, un control deslizante ahora cambia de color cuando llegas a él con el teclado, para que veas dónde estás. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~Una casilla marcada ahora se muestra cuando llegas a ella con el teclado, y las casillas, los interruptores y los controles deslizantes ya no se quedan resaltados después de hacer clic en ellos. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~Corregimos errores en las notas traducidas de la página <Actualizaciones@https://wordplay.dev/updates>."
+        "ede2265b2839a": "$~Corregimos errores en las notas traducidas de la página <Novedades@https://wordplay.dev/updates>."
     }
 }

@@ -1115,6 +1115,6 @@
         "ec793ddc6de0e": "$~जतिसुकै इनपुट लिने फङ्सनले अब कुनै इनपुट नदिँदा पनि काम गर्छ, त्यसैले \\5.min()\\ को मान त्रुटि होइन, \\5\\ हुन्छ। (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox मा, किबोर्डले स्लाइडरमा पुग्दा अब त्यसको रङ बदलिन्छ, ताकि तपाईं आफू कहाँ हुनुहुन्छ भनेर देख्न सक्नुहुन्छ। (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~चिन्ह लगाइएको चेकबक्स अब किबोर्डले पुग्दा देखिन्छ, र चेकबक्स, टगल र स्लाइडर क्लिक गरेपछि अब हाइलाइट भइरहँदैनन्। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~हामीले <अपडेटहरू@https://wordplay.dev/updates> पृष्ठमा अनुवाद गरिएका टिप्पणीहरूका गल्तीहरू सच्यायौँ।"
+        "ede2265b2839a": "$~हामीले <अद्यावधिकहरू@https://wordplay.dev/updates> पृष्ठमा अनुवाद गरिएका टिप्पणीहरूका गल्तीहरू सच्यायौँ।"
     }
 }
