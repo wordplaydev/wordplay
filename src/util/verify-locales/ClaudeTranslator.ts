@@ -29,6 +29,7 @@ import {
     mismatchedPluralBranch,
     mismatchedDelimiter,
     hasResidualLinkMask,
+    mismatchedExamples,
     protectMarkupUnit,
     repairMentionsPositional,
     restoreMarkupUnit,
@@ -298,7 +299,8 @@ export async function translateProtectedMarkup(
         if (
             mismatchedDelimiter(source, restored) !== undefined ||
             mismatchedWebLinks(source, restored) !== undefined ||
-            hasResidualLinkMask(restored)
+            hasResidualLinkMask(restored) ||
+            mismatchedExamples(unit, restored, (code) => code) !== undefined
         )
             return source;
         return restored;
@@ -1191,10 +1193,11 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
             // Put the links and examples back where the translation left their
             // placeholders — which may not be where they started, since
             // grammar reorders sentences.
+            const localize = (code: string) => codeMap.get(code) ?? code;
             const rebuilt = restoreMarkupUnit(
                 translated ?? unit.masked,
                 unit,
-                (code) => codeMap.get(code) ?? code,
+                localize,
             );
             // Safety belt (cross-backend repair): restore mangled @Concept
             // links and $name mentions. If the `\…\`/`` `…` `` delimiters no
@@ -1211,6 +1214,14 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
             if (mismatchedDelimiter(source, repaired) !== undefined)
                 return complain(
                     `A translation left an unbalanced delimiter; marking it unwritten (${targetLocale}).`,
+                );
+            // Checked on the rebuilt text: the repairs below work outside
+            // examples, and an example repeated in place of another is valid
+            // markup that only reads wrong.
+            const example = mismatchedExamples(unit, rebuilt, localize);
+            if (example !== undefined)
+                return complain(
+                    `A translation lost the example ${example} or repeated another in its place; marking it unwritten (${targetLocale}).`,
                 );
             // Masking should mean the links came back untouched. If one is
             // renamed or missing anyway — a dropped placeholder, or a link

@@ -10,10 +10,11 @@
  *                                      [--dry-run] [--no-translate]
  *
  * --dry-run stops before pushing, leaving the commits on a local `release`
- * branch to inspect. --no-translate skips the paid step, for a release whose
- * translations were bought by hand. Translation failures don't stop the run:
- * the pull request opens anyway and says what still needs repair, since that
- * is what a person reviewing it is for.
+ * branch to inspect. --no-translate skips the paid step, for an urgent release
+ * or one whose translations were bought by hand: what is new then shows in
+ * English until a later release buys it. Translation failures don't stop the
+ * run: the pull request opens anyway, and its strict locale check says what
+ * still needs repair, since that is what a person reviewing it is for.
  */
 import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -29,6 +30,7 @@ import {
     withVersion,
     type Bump,
 } from './changelog';
+import { translationCost, translationScope } from './scope';
 
 /** Releases are dated where the project's maintainers are, as the changelog
  *  always has been, not in the runner's UTC. */
@@ -63,12 +65,6 @@ function run(
         child.stderr.on('data', (chunk: Buffer) => take(chunk, process.stderr));
         child.on('close', (status) => resolve({ status: status ?? 1, output }));
     });
-}
-
-/** Last lines of a run's output, without color, for a pull request body. */
-function tail(output: string, lines: number): string {
-    const plain = output.replace(/\u001B\[[0-9;]*m/g, '');
-    return plain.trimEnd().split('\n').slice(-lines).join('\n');
 }
 
 function today(): string {
@@ -161,16 +157,35 @@ async function main(): Promise<void> {
     // 2. Translate. Drift is measured from the last release, not from dev,
     // which this branch was just cut from and so has no distance to.
     const fromRelease = { WORDPLAY_DRIFT_BASE: `origin/${MainBranch}` };
-    let translation = 'Skipped (--no-translate).';
+    const scope = translationScope(
+        git(
+            'diff',
+            '--name-only',
+            `origin/${MainBranch}...${ReleaseBranch}`,
+        ).split('\n'),
+    );
+    let translation: string[] = [
+        'Not translated: the release was started without translation. What is new shows in English until a later release buys it.',
+    ];
     if (translate) {
+        // Only dated entries are translated, so the updates bundle is rebuilt
+        // from the changelog just stamped.
         await run('npm', ['run', 'updates']);
-        const fixed = await run('npm', ['run', 'locales-fix'], fromRelease);
-        // locales-fix's drift marks land in the section files; the translator
-        // reads the assembly.
-        await run('npm', ['run', 'locales-assemble']);
+        let repaired = 0;
+        if (scope === 'everything') {
+            repaired = (await run('npm', ['run', 'locales-fix'], fromRelease))
+                .status;
+            // locales-fix's drift marks land in the section files; the
+            // translator reads the assembly.
+            await run('npm', ['run', 'locales-assemble']);
+        }
         const translated = await run(
             'npm',
-            ['run', 'locales-translate-parallel'],
+            [
+                'run',
+                'locales-translate-parallel',
+                ...(scope === 'changelog' ? ['--', '+changelog'] : []),
+            ],
             fromRelease,
         );
         await run('npx', [
@@ -179,31 +194,29 @@ async function main(): Promise<void> {
             'static/locales',
             'src/locale',
         ]);
-        const cost = translated.output
-            .split('\n')
-            .filter((line) => /Estimated cost/.test(line))
-            .map((line) => line.trim());
+        const cost = translationCost(translated.output);
         translation = [
-            fixed.status === 0
-                ? 'Repaired locale structure.'
-                : `⚠️ locales-fix exited ${fixed.status}.`,
-            translated.status === 0
-                ? 'Translated.'
-                : `⚠️ Translation exited ${translated.status}; see the workflow log.`,
-            ...cost,
-        ].join(' ');
+            scope === 'changelog'
+                ? `Translated the changelog only: nothing else translatable changed since \`${MainBranch}\`.`
+                : `Translated everything waiting since \`${MainBranch}\`.`,
+            ...(repaired === 0
+                ? []
+                : [
+                      `⚠️ \`locales-fix\` exited ${repaired}; see the workflow log.`,
+                  ]),
+            ...(translated.status === 0
+                ? []
+                : [
+                      `⚠️ Translation exited ${translated.status}; see the workflow log.`,
+                  ]),
+            ...(cost.length === 0
+                ? ['Nothing needed buying.']
+                : cost.map((line) => `- ${line}`)),
+        ];
         git('add', '-A', 'static/locales', 'src/locale');
         if (git('diff', '--cached', '--name-only') !== '')
             git('commit', '--no-verify', '-m', `Translate release ${version}`);
     }
-
-    // 3. Verify strictly, as the release pull request's own CI will, but keep
-    // going: what fails here is what the reviewer repairs.
-    const verified = await run('npm', ['run', 'locales'], {
-        // Never deferred here, whatever the environment says.
-        WORDPLAY_TRANSLATION: 'strict',
-        ...fromRelease,
-    });
 
     const body = [
         `Releases \`${DevBranch}\` to production as **${version}**. Merge with a **merge commit** (not squash): \`${DevBranch}\` and \`${MainBranch}\` have to keep sharing history. Merging deploys, and then merges \`${MainBranch}\` back into \`${DevBranch}\`.`,
@@ -216,13 +229,9 @@ async function main(): Promise<void> {
         '',
         '## Translation',
         '',
-        translation,
+        ...translation,
         '',
-        '## Locale check',
-        '',
-        verified.status === 0
-            ? '✓ `npm run locales` passes.'
-            : `✗ \`npm run locales\` found problems to repair before merging:\n\n\`\`\`\n${tail(verified.output, 40)}\n\`\`\``,
+        "The strict locale check is this pull request's `unit / locales` check.",
     ].join('\n');
 
     if (dryRun) {
