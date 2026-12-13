@@ -186,7 +186,7 @@
                         role="progressbar"
                         aria-valuemin={0}
                         aria-valuemax={100}
-                        aria-valuenow={percent ?? 0}
+                        aria-valuenow={percent}
                         aria-label={$locales.getPrimaryPlainText(
                             (l) => l.ui.output.download.title,
                         )}
@@ -427,18 +427,23 @@
     }
 
     /* Unknown total: sweep a partial fill back and forth instead of a fixed bar.
-       With motion turned down, the partial fill holds still at the start. */
+       The 40% width lives in the keyframes, so with motion turned down the bar
+       holds still as a full, dimmer fill rather than claiming 40% progress. */
     .bar.indeterminate {
-        width: 40% !important;
+        opacity: 0.6;
         animation: indeterminate calc(var(--animation-factor) * 1.2s)
             ease-in-out infinite;
     }
 
     @keyframes indeterminate {
         0% {
+            width: 40%;
+            opacity: 1;
             transform: translateX(-100%);
         }
         100% {
+            width: 40%;
+            opacity: 1;
             transform: translateX(250%);
         }
     }
