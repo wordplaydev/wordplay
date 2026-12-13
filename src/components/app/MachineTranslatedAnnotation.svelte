@@ -59,7 +59,10 @@
 
     .wiggle {
         display: inline-block;
-        animation: wiggle 0.6s ease-in-out infinite;
+        /* Sized when motion is off and the wiggle doesn't run. */
+        transform: scale(2);
+        animation: wiggle calc(var(--animation-factor) * 0.6s) ease-in-out
+            infinite;
         color: var(--wordplay-warning);
     }
 </style>
