@@ -13,8 +13,15 @@ export type TranslationScope = 'changelog' | 'everything';
 const TranslatableSource =
     /^(static\/locales\/|src\/locale\/|static\/examples\/|src\/db\/kits\/sources\/)/;
 
+/** A locale's changelog translations: editing them is changelog work, and a
+ *  hand repair of them would otherwise make the next release a full run. */
+const ChangelogTranslations = /^static\/locales\/[^/]+\/[^/]+-updates\.json$/;
+
 export function translationScope(changed: string[]): TranslationScope {
-    return changed.some((file) => TranslatableSource.test(file))
+    return changed.some(
+        (file) =>
+            TranslatableSource.test(file) && !ChangelogTranslations.test(file),
+    )
         ? 'everything'
         : 'changelog';
 }

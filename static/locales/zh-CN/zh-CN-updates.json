@@ -1114,6 +1114,6 @@
         "e5b2ca57915d8": "$~当数字的单位不同时，比如 \\(1m).min(2s)\\，\\min\\ 和 \\max\\ 现在会报错并停止，而不是悄悄地给出一个答案。（<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "ec793ddc6de0e": "$~可以接收任意数量输入的函数，现在在没有任何输入时也能正常工作，所以 \\5.最小()\\ 的结果是 \\5\\，而不是出错。（<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "e237cbd9c9b78": "$~在 Firefox 中，用键盘选中滑块时，滑块现在会变色，这样你就能看到自己选到了哪里。（<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>）",
-        "ed28b87174c93": "$~用键盘选中已勾选的复选框时，现在会显示出来。点击复选框、切换按钮和滑块之后，它们也不会再一直保持高亮。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>）"
+        "ed28b87174c93": "$~现在用键盘移到已勾选的复选框上时，它会突出显示，让你看到自己在哪里。点击复选框、切换按钮和滑块之后，它们也不会再一直保持高亮。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>）"
     }
 }

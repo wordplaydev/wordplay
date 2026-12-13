@@ -1114,6 +1114,6 @@
         "e5b2ca57915d8": "$~當數字嘅單位唔同，例如 \\(1m).min(2s)\\，\\min\\ 同 \\max\\ 而家會出錯並停低，唔會再靜靜雞畀個答案。(<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~可以接受任何數量輸入嘅函數，而家就算一個輸入都冇都用得，所以 \\5.最小()\\ 係 \\5\\，唔會再出錯。(<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~喺 Firefox 入面，用鍵盤揀到滑桿嘅時候，滑桿而家會轉顏色，等你睇到自己揀咗邊度。(<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~用鍵盤揀到已剔選嘅剔選框時，而家會顯示出嚟。剔選框、切換掣同滑桿喺你㩒完之後，亦都唔會再一直保持突出顯示。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~而家用鍵盤揀到已剔選嘅剔選框時，佢會突出顯示，等你睇到自己喺邊度。剔選框、切換掣同滑桿喺你㩒完之後，亦都唔會再一直保持突出顯示。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
     }
 }

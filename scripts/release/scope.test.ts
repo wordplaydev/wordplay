@@ -12,8 +12,19 @@ describe('translationScope', () => {
         ).toBe('changelog');
     });
 
+    test('repairing changelog translations is changelog work', () => {
+        expect(
+            translationScope([
+                'CHANGELOG.md',
+                'static/locales/zh-CN/zh-CN-updates.json',
+                'static/locales/nan-Latn-TW/nan-Latn-TW-updates.json',
+            ]),
+        ).toBe('changelog');
+    });
+
     test.each([
         'static/locales/fr-FR/sections/ui.json',
+        'static/locales/fr-FR/fr-FR-tutorial.json',
         'static/locales/en-US/how/blink.txt',
         'src/locale/UITexts.ts',
         'static/examples/Adventure.wp',
