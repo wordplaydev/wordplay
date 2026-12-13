@@ -129,9 +129,9 @@ At most one link per bullet — multiple links inside a single sentence read as 
 ### 6. Insert into CHANGELOG.md
 
 - Open [CHANGELOG.md](../../../CHANGELOG.md).
-- Find the **top** `## <version> - <date>` section. If a new version section is appropriate (e.g., the top one has already shipped), ask the user which version number to use before creating it.
-- Place the bullet under the right `### Added | Changed | Fixed | Removed` subsection.
-- **A new version section bumps the package version in the same change.** Set `"version"` in `package.json` and both top-level `"version"` fields in `package-lock.json` (the root and `packages[""]`) to the section's number, editing only those lines; `npm` must not rewrite the lockfile. A mismatch left "for release time" means a second commit, which re-runs the whole CI suite.
+- Find the `## Unreleased` section at the top, and create it above the first `## <version> - <date>` section if it isn't there.
+- Place the bullet under the right `### Added | Changed | Fixed | Removed` subsection of `## Unreleased`, creating the subsection if needed, in that order.
+- **Never add a version section and never bump the version.** Pull requests land on `dev`, and the release (`npm run release`) turns `## Unreleased` into the next version and bumps `package.json` itself, choosing minor when there is anything under `### Added` and patch otherwise.
 
 ### 7. Regenerate the in-app JSON
 
@@ -139,11 +139,11 @@ At most one link per bullet — multiple links inside a single sentence read as 
 npm run updates
 ```
 
-This rewrites `static/updates.json` from the changelog: the release structure, each entry's text converted to Wordplay markup, and a stable id per entry. The page fetches it, so the new entry appears on reload.
+This rewrites `static/updates.json` from the changelog: the release structure, each entry's text converted to Wordplay markup, and a stable id per entry. Entries under `## Unreleased` are left out until a release dates them, so a new entry won't appear on the page yet; running this still checks that the file parses.
 
 The id is a hash of the entry's Markdown, and each locale's translations are keyed by it (`static/locales/<code>/<code>-updates.json`). Two consequences worth knowing:
 
-- A new entry is untranslated until the next `npm run locales-translate` run, and falls back to English until then. That is expected; nothing needs doing.
+- A new entry is translated by the release that dates it. Nothing needs doing.
 - **Editing a published entry buys 29 new translations**, because the edit changes its id and the old translation becomes an orphan. Fix a wrong or broken entry freely — that is what the budget is for — but don't reword one for style alone.
 
 ### 8. Verify
@@ -160,7 +160,7 @@ npm run test:run
 Both must pass. Show the user:
 
 - The new bullet text (rendered, including any link target).
-- Files modified (CHANGELOG.md, plus `package.json` and `package-lock.json` if a version section was added; `static/updates.json` is generated and gitignored).
+- Files modified (CHANGELOG.md only; `static/updates.json` is generated and gitignored).
 
 **Do not commit.** Leave the working tree dirty for the user to review.
 

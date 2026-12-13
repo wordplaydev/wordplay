@@ -83,11 +83,26 @@ const SectionHeadings: Record<string, SectionKind> = {
     Removed: 'removed',
 };
 
-export function parseChangelog(changelog: string): Update[] {
+/** The heading pull requests write their entries under. A release turns it
+ *  into a dated version (scripts/release/changelog.ts), so production never has
+ *  one, and nothing under it is translated or shown until then. */
+export const UnreleasedHeading = '## Unreleased';
+
+/** The version an `## Unreleased` section parses as, when asked for. */
+export const UnreleasedVersion = 'Unreleased';
+
+export function parseChangelog(
+    changelog: string,
+    /** Whether to include the `## Unreleased` section, as an update with no
+     *  date. Off for the bundle: entries waiting for a release are not news. */
+    { unreleased = false }: { unreleased?: boolean } = {},
+): Update[] {
     const lines = changelog.split('\n');
     const updates: Update[] = [];
     let currentType: SectionKind | null = null;
     let currentUpdate: Update | null = null;
+    /** Inside an `## Unreleased` section that wasn't asked for. */
+    let skipping = false;
 
     // Prose lines that appear between structural markers (after a `##`
     // version or `###` section heading, between or after bullets) are
@@ -114,9 +129,19 @@ export function parseChangelog(changelog: string): Update[] {
     };
 
     lines.forEach((line) => {
+        const unreleasedMatch = line.trim() === UnreleasedHeading;
         const versionMatch =
             line.match(/^## (\d+\.\d+\.\d+) - (\d{4}-\d{2}-\d{2})$/) ??
             line.match(/^## (\d+\.\d+\.\d+)$/);
+
+        if (unreleasedMatch || versionMatch) {
+            flushProse();
+            if (currentUpdate) updates.push(currentUpdate);
+            currentUpdate = null;
+            currentType = null;
+            skipping = unreleasedMatch && !unreleased;
+            if (skipping) return;
+        } else if (skipping) return;
 
         // Accept 1–3 leading `#` so a mistyped heading (e.g. `# Added` instead
         // of `### Added`) still registers as a section rather than silently
@@ -134,19 +159,12 @@ export function parseChangelog(changelog: string): Update[] {
                 SectionHeadings[heading],
                 `a section kind for "${heading}"`,
             );
-        } else if (versionMatch) {
-            flushProse();
-            const version = must(versionMatch[1], 'a version');
-            const date = versionMatch[2] ?? null;
-
-            // Save the previous update before starting a new one
-            if (currentUpdate) {
-                updates.push(currentUpdate);
-            }
-            currentType = null;
+        } else if (unreleasedMatch || versionMatch) {
             currentUpdate = {
-                version,
-                date,
+                version: versionMatch
+                    ? must(versionMatch[1], 'a version')
+                    : UnreleasedVersion,
+                date: versionMatch?.[2] ?? null,
                 summary: '',
                 changes: { added: [], fixed: [], changed: [], removed: [] },
                 summaries: { added: '', fixed: '', changed: '', removed: '' },

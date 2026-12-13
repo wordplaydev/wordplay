@@ -138,8 +138,12 @@ describe('every locale is offered the tours the lessons point at', () => {
                 const without = locales.filter((locale) => {
                     const line = read(locale, suffix)?.acts[ai]?.scenes[si]
                         ?.lines[li];
-                    if (!Array.isArray(line) || line.length - 2 <= pi)
-                        return true;
+                    if (!Array.isArray(line)) return true;
+                    // A line queued for translation ($? or $!, on its first
+                    // paragraph) is translated at release, which the strict
+                    // locale check on the release PR holds to having happened.
+                    if (/^\$[?!]/.test(String(line[2]))) return false;
+                    if (line.length - 2 <= pi) return true;
                     return !String(line[pi + 2]).includes(ref);
                 });
                 expect(without).toEqual([]);

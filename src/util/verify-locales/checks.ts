@@ -172,6 +172,12 @@ export const Checks = {
         why: 'A how-to that no longer parses as markup renders truncated, silently.',
         fix: 'free',
     },
+    'howto-coverage': {
+        title: 'How-to coverage',
+        why: 'A how-to missing from a locale, or missing paragraphs its en-US source has, shows readers of that language less than English readers see.',
+        fix: 'translate',
+        how: 'Translate them ("npm run l10n -- translate <locale> +howto:<id>").',
+    },
     example: {
         title: 'Gallery examples',
         why: 'A localized example must stay the same program as its master, or it shows something else.',

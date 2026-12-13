@@ -1,16 +1,18 @@
 name: Deploy to Firebase dev
 
-# Manual only, and deliberately so: main goes to production, there is no dev
-# branch, and no PR needs a dev deploy. This exists for checking live behavior
-# that can't be checked locally — real App Check attestation, real mail, Cloud
-# Run rewrites, rules against real auth tokens — which is an on-demand thing, so
-# dispatch it against whatever branch you need to look at.
+# test.wordplay.dev follows dev: every merge into dev deploys it, so it is a
+# preview of the next release, to check before pressing Release. It is also the
+# place to check live behavior that can't be checked locally — real App Check
+# attestation, real mail, Cloud Run rewrites, rules against real auth tokens —
+# so it can still be dispatched by hand against any branch. The next merge into
+# dev replaces whatever was dispatched.
 #
-# Not gated on unit/playwright: dev is where you go to find out whether
-# something works, and waiting ~8 minutes on the gate for a release this isn't
-# part of would defeat the reason to deploy it. A broken build still fails at
-# the build:web predeploy hook.
+# Not gated on unit/playwright: every commit on dev was verified by its own pull
+# request, and a dispatched branch is being deployed to find out whether it
+# works. A broken build still fails at the build:web predeploy hook.
 on:
+    push:
+        branches: ['dev']
     workflow_dispatch:
         inputs:
             scope:
@@ -22,6 +24,12 @@ on:
                     - hosting
                     - functions
                     - 'hosting,firestore'
+
+# A merge that lands while the previous one is deploying makes that deploy
+# pointless; deploy only the newest.
+concurrency:
+    group: deploy-dev
+    cancel-in-progress: true
 
 jobs:
     deploy-dev:
@@ -43,18 +51,33 @@ jobs:
             - run: npm ci
               name: Install dependencies
 
+            # A backstop for the one thing translation can't be deferred past: a
+            # locale missing a key crashes the page in that language, so every
+            # string must at least be a $?-marked English placeholder. Pull
+            # requests into dev already check this; a direct push wouldn't.
+            # Translation itself is deferred, as on those pull requests.
+            - name: Check that every locale has every string
+              if: github.event_name == 'push'
+              env:
+                  WORDPLAY_TRANSLATION: deferred
+                  WORDPLAY_LOCALES_BASE: ${{ github.event.before }}
+              run: |
+                  git fetch --depth=1 origin "$WORDPLAY_LOCALES_BASE" || unset WORDPLAY_LOCALES_BASE
+                  npm run locales
+
             - run: echo "${{ secrets.FUNCTIONS_ENV_DEV }}" > functions/.env
               name: Copy function environment variables
             - run: echo "${{ secrets.ENV_DEV }}" > .env.wordplay-dev
               name: Copy environment variables
 
             # --force prunes functions that no longer exist in source, for the
-            # reason deploy.yml gives; on the first run it also clears out the
-            # June 2026 functions dev has been holding since it last deployed.
+            # reason deploy.yml gives.
             - name: Deploy
+              env:
+                  SCOPE: ${{ inputs.scope || 'everything' }}
               run: |
-                  if [ "${{ inputs.scope }}" = "everything" ]; then
+                  if [ "$SCOPE" = "everything" ]; then
                     npx firebase deploy --project wordplay-dev --force
                   else
-                    npx firebase deploy --project wordplay-dev --force --only "${{ inputs.scope }}"
+                    npx firebase deploy --project wordplay-dev --force --only "$SCOPE"
                   fi
