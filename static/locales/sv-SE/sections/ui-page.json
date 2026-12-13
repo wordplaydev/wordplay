@@ -1282,7 +1282,7 @@
             "localize": {
                 "header": "$~Lokalisera",
                 "description": [
-                    "$~Här kan du bläddra bland alla lokaliserbara strängar i plattformen och föreslå översättningar eller revideringar av oskriven och maskinöversatt text. Du kan skicka in dina revideringar för granskning när du är redo.",
+                    "$~Här kan du skriva eller rätta orden i Wordplay. Välj /Text/ för att hitta en text och redigera den. Varje ändring du sparar ligger kvar på den här enheten tills du skickar in den. När du är redo öppnar du /Skicka in/ för att skicka dina ändringar till granskarna.",
                     "När du skriver, kom ihåg att skriva på ett enkelt sätt som är anpassat till en ung publik som kanske ännu inte känner till avancerade ordförråd. Var också konsekvent och använd samma terminologi i olika texter, när det är tillämpligt."
                 ],
                 "workspaceLink": "$~se all text + skicka in",
@@ -1305,7 +1305,7 @@
                     "description": "$~Skicka in den här omgången redigeringar",
                     "prompt": "$~Överlämna"
                 },
-                "submitSuccess": "$~Tack! Dina redigeringar har skickats in och kommer att granskas snart.",
+                "submitSuccess": "$~Tack! Dina ändringar har skickats. En granskare tittar på dem. När de är godkända kan alla se dem i Wordplay.",
                 "submitError": "$~Något gick fel när det skickades. Dina redigeringar är fortfarande sparade på den här enheten – försök igen.",
                 "empty": "$~Inga strängar matchar detta filter.",
                 "prevEntry": "$~Redigera föregående sträng",
@@ -1357,7 +1357,7 @@
                     "moderation": "$~Måtta"
                 },
                 "singletonWordsWarning": "$~Vissa ord i ditt utkast förekommer bara en gång i hela språket. Är du säker på att de är rättstavade och stämmer med annan text?",
-                "viewPR": "$~Visa pull-förfrågan",
+                "viewPR": "$~Se ditt bidrag på GitHub",
                 "oneLocaleNote": "$~Varje bidrag täcker ett språk i taget. Denna bunt kommer att skickas in som redigeringar till $locale . Om du vill bidra till ett annat språk, byt språk först; redigeringar du sparar under varje språk sparas separat.",
                 "literalTermsWarning": "$~Ditt utkast använder ordlistans ord som vanlig text. Tryck på ett för att göra det till en ordlistelänk.",
                 "checkReadingLevel": "$~Kontrollera läsnivån för denna sträng",
@@ -1385,7 +1385,9 @@
                 "clear": {
                     "description": "$~radera alla dina osända ändringar för detta språk",
                     "prompt": "$~radera alla?"
-                }
+                },
+                "submitBlocked": "$~För att skicka in beskriver du dina ändringar och kryssar i rutan ovan.",
+                "submitting": "$~Dina ändringar skickas. Det kan ta en minut."
             },
             "breadcrumb": {
                 "label": "$~Ströbröd",
