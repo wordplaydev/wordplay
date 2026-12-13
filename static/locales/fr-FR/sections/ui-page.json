@@ -1282,7 +1282,7 @@
             "localize": {
                 "header": "$~Localiser",
                 "description": [
-                    "$~Ici, vous pouvez consulter toutes les chaînes localisables de la plateforme et proposer des traductions ou des corrections pour les textes non écrits et les traductions automatiques. Vous pouvez soumettre vos corrections pour examen lorsque vous serez prêt.",
+                    "$~Ici, tu peux écrire ou corriger les mots de Wordplay. Choisis /Texte/ pour trouver un texte et le modifier. Chaque modification que tu enregistres reste sur cet appareil jusqu'à ce que tu l'envoies. Quand tu es prêt, ouvre /Envoyer/ pour envoyer tes modifications aux relecteurs.",
                     "Lorsque vous écrivez, veillez à utiliser un langage simple, adapté à un jeune public qui ne maîtrise peut-être pas encore un vocabulaire soutenu. Soyez également cohérent et utilisez la même terminologie dans différents textes, lorsque cela est pertinent."
                 ],
                 "workspaceLink": "$~voir tout le texte + envoyer",
@@ -1305,7 +1305,7 @@
                     "description": "$~Soumettez ce lot de modifications",
                     "prompt": "$~Soumettre"
                 },
-                "submitSuccess": "$~Merci ! Vos modifications ont été soumises et seront examinées prochainement.",
+                "submitSuccess": "$~Merci ! Tes modifications ont été envoyées. Un relecteur va les regarder. Une fois qu'elles seront approuvées, tout le monde les verra dans Wordplay.",
                 "submitError": "$~Une erreur s'est produite lors de l'envoi. Vos modifications sont toujours enregistrées sur cet appareil ; veuillez réessayer.",
                 "empty": "$~Aucune chaîne ne correspond à ce filtre.",
                 "prevEntry": "$~Modifier la chaîne précédente",
@@ -1360,7 +1360,7 @@
                     "moderation": "$~Modération"
                 },
                 "singletonWordsWarning": "$~Certains mots de votre brouillon n'apparaissent qu'une seule fois dans tout le texte. Êtes-vous certain(e) de leur orthographe correcte et de leur cohérence avec le reste du texte ?",
-                "viewPR": "$~Consulter la demande de fusion",
+                "viewPR": "$~Voir ton envoi sur GitHub",
                 "oneLocaleNote": "$~Chaque contribution concerne une langue à la fois. Ce lot sera soumis sous forme de modifications à la variable $locale . Si vous souhaitez contribuer à une autre langue, veuillez d'abord la sélectionner ; les modifications enregistrées dans chaque langue sont conservées séparément.",
                 "literalTermsWarning": "$~Ton brouillon utilise des mots du glossaire comme texte simple. Touche-en un pour le transformer en lien vers le glossaire.",
                 "checkReadingLevel": "$~Vérifie le niveau de lecture de ce texte",
@@ -1388,7 +1388,9 @@
                 "clear": {
                     "description": "$~supprime toutes tes modifications non envoyées pour cette langue",
                     "prompt": "$~tout supprimer ?"
-                }
+                },
+                "submitBlocked": "$~Pour envoyer, décris tes modifications et coche la case ci-dessus.",
+                "submitting": "$~Envoi de tes modifications en cours. Cela peut prendre une minute."
             },
             "breadcrumb": {
                 "label": "$~chapelure",

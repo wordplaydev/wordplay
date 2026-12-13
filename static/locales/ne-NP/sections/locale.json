@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~how-to",
-            "definition": "$~छोटो @guide जसले एउटा कुरा कसरी गर्ने भनी देखाउँछ।"
+            "definition": "$~कुनै खास कुरा कसरी गर्ने भनेर देखाउने छोटो @guide।"
         },
         "gallery": {
             "word": "$~gallery",

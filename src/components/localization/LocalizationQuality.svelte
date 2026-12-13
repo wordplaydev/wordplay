@@ -169,8 +169,10 @@
             tip={(l) => l.ui.page.localize.checkReadingLevel}
             active={!checking && text.trim().length > 0}
             action={checkReadingLevel}
-            background>📖</Button
-        >
+            label={(l) => l.ui.page.localize.checkReadingLevel}
+            icon="📖"
+            background
+        />
     </div>
 {/if}
 

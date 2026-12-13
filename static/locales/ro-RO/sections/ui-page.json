@@ -205,7 +205,7 @@
             "localize": {
                 "header": "$~Localiza",
                 "description": [
-                    "$~Aici poți răsfoi fiecare șir localizabil din platformă și poți propune traduceri sau revizuiri pentru texte nescrise și traduse automat. Poți trimite revizuirile pentru revizuire atunci când ești gata.",
+                    "$~Aici poți scrie sau corecta cuvintele din Wordplay. Alege /Text/ ca să găsești un text și să îl editezi. Fiecare modificare pe care o salvezi rămâne pe acest dispozitiv până când o trimiți. Când ești gata, deschide /Trimite/ ca să trimiți modificările tale către cei care le verifică.",
                     "Pe măsură ce scrii, nu uita să scrii într-un mod simplu, pentru un public tânăr care s-ar putea să nu cunoască încă un vocabular avansat. De asemenea, fii consecvent, folosind aceeași terminologie în texte diferite, atunci când este cazul."
                 ],
                 "workspaceLink": "$~vezi tot textul + trimite",
@@ -230,8 +230,8 @@
                     "description": "$~Trimiteți acest lot de modificări",
                     "prompt": "$~Trimite"
                 },
-                "submitSuccess": "$~Mulțumesc! Modificările dvs. au fost trimise și vor fi revizuite în curând.",
-                "viewPR": "$~Vizualizați cererea de extragere",
+                "submitSuccess": "$~Mulțumim! Modificările tale au fost trimise. O persoană le va verifica, iar după ce vor fi aprobate, toată lumea le va vedea în Wordplay.",
+                "viewPR": "$~Vezi trimiterea ta pe GitHub",
                 "submitError": "$~A apărut o eroare la trimitere. Modificările sunt încă salvate pe acest dispozitiv — te rugăm să încerci din nou.",
                 "empty": "$~Niciun șir de caractere nu corespunde acestui filtru.",
                 "prevEntry": "$~Editați șirul anterior",
@@ -308,7 +308,9 @@
                 "clear": {
                     "description": "$~șterge toate modificările netrimise pentru această limbă",
                     "prompt": "$~ștergi tot?"
-                }
+                },
+                "submitBlocked": "$~Ca să trimiți, descrie modificările tale și bifează căsuța de mai sus.",
+                "submitting": "$~Se trimit modificările tale. Poate dura un minut."
             },
             "teach": {
                 "header": "$~Predă",

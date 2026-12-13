@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~nasıl yapılır kılavuzu",
-            "definition": "$~Tek bir şeyi nasıl yapacağını gösteren kısa bir @guide."
+            "definition": "$~Belirli bir şeyin nasıl yapılacağını gösteren kısa bir @guide."
         },
         "gallery": {
             "word": "$~galeri",

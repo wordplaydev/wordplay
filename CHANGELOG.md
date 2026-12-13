@@ -4,6 +4,19 @@ We'll note all notable changes in this file, including bug fixes, enhancements, 
 Dates are in `YYYY-MM-DD` format and versions are in [semantic versioning](http://semver.org/) format.
 These notes are publicly posted in [production](https://wordplay.dev/updates), so we write them to an audience of teachers and youth.
 
+## 0.44.1 - 2026-12-12
+
+### Changed
+
+- 🌐 We made it clearer how to send your edits from the Localize page, with the steps explained, a description box that's easy to find, and buttons that say what they do. (#1583)
+
+### Fixed
+
+- 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
+
+- 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
+- 🎨 A checked checkbox now shows when you reach it with the keyboard, and checkboxes, toggles, and sliders no longer stay highlighted after you click them. (#1526, #1567)
+
 ## 0.44.0 - 2026-12-06
 
 ### Added

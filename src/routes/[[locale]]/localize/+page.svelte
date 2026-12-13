@@ -12,7 +12,11 @@
     import TemplateInputsPanel from '#components/localization/TemplateInputsPanel.svelte';
     import GlossaryFormsEditor from '#components/localization/GlossaryFormsEditor.svelte';
     import TermsEditor from '#components/localization/TermsEditor.svelte';
-    import { getUser, isAuthenticated } from '#components/project/Contexts.ts';
+    import {
+        getAnnouncer,
+        getUser,
+        isAuthenticated,
+    } from '#components/project/Contexts.ts';
     import Button from '#components/widgets/Button.svelte';
     import Checkbox from '#components/widgets/Checkbox.svelte';
     import ConfirmButton from '#components/widgets/ConfirmButton.svelte';
@@ -28,7 +32,8 @@
     import TextBox from '#components/widgets/TextBox.svelte';
     import TextField from '#components/widgets/TextField.svelte';
     import Title from '#components/widgets/Title.svelte';
-    import { locales } from '#db/Database.ts';
+    import { scrollBehaviorFor } from '#components/app/scrollKeys.ts';
+    import { animationFactor, locales } from '#db/Database.ts';
     import { getFunctionsInstance } from '#db/firebase.ts';
     import LocaleEditStatus from '#components/localization/LocaleEditStatus.svelte';
     import {
@@ -39,6 +44,7 @@
         type LocaleEditResult,
     } from '#db/locales/LocalizationDexie.ts';
     import DefaultLocale from '#locale/DefaultLocale.ts';
+    import type { LocaleTextAccessor } from '#locale/Locales.ts';
     import {
         isMachineTranslated,
         isUnwritten,
@@ -756,13 +762,18 @@
     async function moveEntry(delta: -1 | 1) {
         if (filteredOptions.length === 0) return;
         if (!(await saveEdit())) return;
-        const next = Math.max(
-            0,
-            Math.min(
-                filteredOptions.length - 1,
-                (currentEntryIndex === -1 ? 0 : currentEntryIndex) + delta,
-            ),
-        );
+        // With nothing selected (a filter just dropped the selection), either
+        // direction starts at the first match.
+        const next =
+            currentEntryIndex === -1
+                ? 0
+                : Math.max(
+                      0,
+                      Math.min(
+                          filteredOptions.length - 1,
+                          currentEntryIndex + delta,
+                      ),
+                  );
         selectedPath = filteredOptions[next]?.value;
     }
 
@@ -828,10 +839,17 @@
         // here; the derived selectedIndex picks it up immediately, no microtask
         // dance required.
         manualIndex = index;
-        workspaceTop?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        // Wait for the Text tab to render: there's nothing to scroll to before that.
         await tick();
-        (editorView ?? textAreaView ?? textInputView)?.focus();
+        // Glide only when motion is on, as Page.svelte does.
+        workspaceTop?.scrollIntoView({
+            behavior: scrollBehaviorFor($animationFactor),
+            block: 'start',
+        });
+        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        (editorView ?? textAreaView ?? textInputView)?.focus({
+            preventScroll: true,
+        });
     }
 
     /** Submit the current bundle to the backend. On success, the function opens
@@ -877,10 +895,34 @@
         return { status: 'success', prUrl };
     }
 
-    /** Click handler for the ConfirmButton; runs `submitBundle` and surfaces the
-     *  result (or 'error' on a thrown exception) so the Notice below can render.
-     *  Captures the returned PR URL so the success Notice can link to it. */
+    /** True while a submission is in flight. Sending takes a while (the server
+     *  reviews the edits before opening the pull request), and a second press
+     *  in that time used to send the same edits again (#1586). */
+    let submitting = $state(false);
+
+    const announce = getAnnouncer();
+
+    /** Say a submission's progress aloud, in the primary locale. */
+    function announceSubmit(
+        kind: 'locale-edit' | 'ignored',
+        text: LocaleTextAccessor,
+    ) {
+        if (announce && $announce)
+            $announce(
+                kind,
+                $locales.getLanguages()[0],
+                $locales.getPrimaryPlainText(text),
+            );
+    }
+
+    /** Runs `submitBundle` once, however many times it's pressed, and surfaces
+     *  the result (or 'error' on a thrown exception). Captures the returned PR
+     *  URL so the success message can link to it. */
     async function handleSubmit() {
+        if (submitting) return;
+        submitting = true;
+        submitResult = undefined;
+        announceSubmit('locale-edit', (l) => l.ui.page.localize.submitting);
         try {
             const outcome = await submitBundle();
             submitResult = outcome.status;
@@ -889,8 +931,21 @@
         } catch {
             submitResult = 'error';
             submittedPrUrl = undefined;
+        } finally {
+            submitting = false;
         }
+        if (submitResult === 'success')
+            announceSubmit(
+                'locale-edit',
+                (l) => l.ui.page.localize.submitSuccess,
+            );
+        else announceSubmit('ignored', (l) => l.ui.page.localize.submitError);
     }
+
+    /** Whether the form has what a submission needs. */
+    let submittable = $derived(
+        bundleDescription.trim().length > 0 && notSpamConfirmed,
+    );
 
     /** Keep bundleViewIndex within bounds whenever the bundle changes (e.g., after a revert). */
     $effect(() => {
@@ -1042,9 +1097,8 @@
                                     <Button
                                         tip={(l) =>
                                             l.ui.page.localize.nextEntry}
-                                        active={currentEntryIndex !== -1 &&
-                                            currentEntryIndex <
-                                                filteredOptions.length - 1}
+                                        active={currentEntryIndex <
+                                            filteredOptions.length - 1}
                                         action={() => moveEntry(1)}
                                         background>→</Button
                                     >
@@ -1240,8 +1294,11 @@
                                                     (currentOverride ??
                                                         currentSourceText)}
                                             action={() => saveEdit()}
-                                            background>{CONFIRM_SYMBOL}</Button
-                                        >
+                                            label={(l) =>
+                                                l.ui.localize.button.submit}
+                                            icon={CONFIRM_SYMBOL}
+                                            background
+                                        />
                                         <Button
                                             tip={(l) =>
                                                 l.ui.localize.button.cancel}
@@ -1249,16 +1306,21 @@
                                                 (currentOverride ??
                                                     currentSourceText)}
                                             action={cancelEdit}
-                                            background>{CANCEL_SYMBOL}</Button
-                                        >
+                                            label={(l) =>
+                                                l.ui.localize.button.cancel}
+                                            icon={CANCEL_SYMBOL}
+                                            background
+                                        />
                                         {#if currentOverride !== undefined}
                                             <Button
                                                 tip={(l) =>
                                                     l.ui.localize.button.revert}
                                                 action={revertEdit}
+                                                label={(l) =>
+                                                    l.ui.localize.button.revert}
+                                                icon={REVERT_SYMBOL}
                                                 background
-                                                >{REVERT_SYMBOL}</Button
-                                            >
+                                            />
                                         {/if}
                                         {#if lastResult}<LocaleEditStatus
                                                 result={lastResult}
@@ -1326,46 +1388,9 @@
                                         </p>
                                     {/if}
                                 </Notice>
-                            {:else if submitResult === 'error'}
-                                <Notice
-                                    text={(l) => l.ui.page.localize.submitError}
-                                />
                             {/if}
 
                             {#if bundleCount > 0}
-                                <TextBox
-                                    id="localize-bundle-description"
-                                    description={(l) =>
-                                        l.ui.page.localize.descriptionField
-                                            .description}
-                                    placeholder={(l) =>
-                                        l.ui.page.localize.descriptionField
-                                            .placeholder}
-                                    noTipBadge
-                                    bind:text={bundleDescription}
-                                />
-
-                                <div class="spam-check">
-                                    <Checkbox
-                                        id="localize-not-spam"
-                                        label={(l) =>
-                                            l.ui.page.localize.notSpamLabel}
-                                        bind:on={notSpamConfirmed}
-                                    />
-                                    <label for="localize-not-spam">
-                                        <LocalizedText
-                                            path={(l) =>
-                                                l.ui.page.localize.notSpamLabel}
-                                        />
-                                    </label>
-                                </div>
-                                <Note>
-                                    <LocalizedText
-                                        path={(l) =>
-                                            l.ui.page.localize.notSpamNote}
-                                    />
-                                </Note>
-
                                 <h3>
                                     <LocalizedText
                                         path={(l) =>
@@ -1449,23 +1474,93 @@
                                     </div>
                                 {/if}
 
+                                <div class="describe">
+                                    <p class="field-label">
+                                        <LocalizedText
+                                            path={(l) =>
+                                                l.ui.page.localize
+                                                    .descriptionField
+                                                    .description}
+                                        />
+                                    </p>
+                                    <TextBox
+                                        id="localize-bundle-description"
+                                        description={(l) =>
+                                            l.ui.page.localize.descriptionField
+                                                .description}
+                                        placeholder={(l) =>
+                                            l.ui.page.localize.descriptionField
+                                                .placeholder}
+                                        noTipBadge
+                                        bind:text={bundleDescription}
+                                    />
+                                </div>
+
+                                <div class="spam-check">
+                                    <Checkbox
+                                        id="localize-not-spam"
+                                        label={(l) =>
+                                            l.ui.page.localize.notSpamLabel}
+                                        bind:on={notSpamConfirmed}
+                                    />
+                                    <label for="localize-not-spam">
+                                        <LocalizedText
+                                            path={(l) =>
+                                                l.ui.page.localize.notSpamLabel}
+                                        />
+                                    </label>
+                                </div>
+                                <Note>
+                                    <LocalizedText
+                                        path={(l) =>
+                                            l.ui.page.localize.notSpamNote}
+                                    />
+                                </Note>
+
                                 <div class="control-row submit-actions">
-                                    <ConfirmButton
+                                    <Button
                                         tip={(l) =>
                                             l.ui.page.localize.submit
                                                 .description}
                                         label={(l) =>
                                             l.ui.page.localize.submit.prompt}
-                                        prompt={(l) =>
-                                            l.ui.page.localize.submit.prompt}
-                                        action={handleSubmit}
-                                        enabled={bundleDescription.trim()
-                                            .length > 0 && notSpamConfirmed}
-                                        background
                                         icon={CONFIRM_SYMBOL}
+                                        action={handleSubmit}
+                                        active={submittable && !submitting}
+                                        loading={submitting}
+                                        background="salient"
                                     />
+                                    {#if submitting}
+                                        <Note>
+                                            <LocalizedText
+                                                path={(l) =>
+                                                    l.ui.page.localize
+                                                        .submitting}
+                                            />
+                                        </Note>
+                                    {:else if !submittable}
+                                        <Note>
+                                            <LocalizedText
+                                                path={(l) =>
+                                                    l.ui.page.localize
+                                                        .submitBlocked}
+                                            />
+                                        </Note>
+                                    {/if}
+                                </div>
+                                {#if submitResult === 'error'}
+                                    <Notice
+                                        text={(l) =>
+                                            l.ui.page.localize.submitError}
+                                    />
+                                {/if}
+
+                                <div class="discard">
                                     <ConfirmButton
                                         tip={(l) =>
+                                            l.ui.page.localize.clear
+                                                .description}
+                                        label={(l) =>
                                             l.ui.page.localize.clear
                                                 .description}
                                         prompt={(l) =>
@@ -1513,6 +1608,49 @@
         flex-direction: row;
         align-items: center;
         gap: var(--wordplay-spacing);
+    }
+
+    /* The batch description: its label above, and the box the full width. */
+    .describe {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wordplay-spacing-half);
+    }
+
+    .field-label {
+        font-weight: bold;
+    }
+
+    /* The description is required, so it is drawn as a box a first-time
+       contributor can find, not the usual leading rule (#1583). */
+    .describe :global(textarea) {
+        border: var(--wordplay-border-width) solid var(--wordplay-border-color);
+        border-radius: var(--wordplay-border-radius);
+        padding: var(--wordplay-spacing-half) var(--wordplay-spacing);
+        min-block-size: 3lh;
+    }
+
+    .describe :global(textarea:focus) {
+        border-color: var(--wordplay-focus-color);
+    }
+
+    /* The discard label is long, so it wraps on a narrow screen. */
+    .discard :global(button) {
+        white-space: normal;
+    }
+
+    /* The note beside Submit says why it can't be pressed, or that it's sending. */
+    .submit-actions {
+        align-items: center;
+    }
+
+    /* Discarding every edit is set apart from sending them, so neither is
+       pressed for the other. */
+    .discard {
+        margin-block-start: var(--wordplay-spacing-double);
+        padding-block-start: var(--wordplay-spacing);
+        border-block-start: var(--wordplay-border-width) solid
+            var(--wordplay-border-color);
     }
 
     .guidance {

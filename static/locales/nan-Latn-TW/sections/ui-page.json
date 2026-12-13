@@ -209,7 +209,7 @@
             "localize": {
                 "header": "$~Pian-ik",
                 "description": [
-                    "$~Tsia lí ē-sái khuànn tio̍h pênn-thâi lāi-té múi-tsi̍t-ê ē-sái huan-ik ê bûn-jī, mā ē-sái thê-tshut huan-ik iah-sī kái-tsìn, kàu-uī bē-tsia̍h-tio̍h sńg-tshiūnn koh kì-khì huan-ik ê bûn-jī. Lí chún-pī hó-ah, tō ē-sái kā lí ê kái-tsìn sàng-khì kiám-khuànn.",
+                    "$~Tsia lí ē-sái siá á-sī kái Wordplay ê jī. Kéng /Bûn-jī/ lâi tshuē bûn-jī, jiânhiō khai-sí pian-tsi̍p. Múi pái lí khǹg--lo̍h-khì ê kái-tsing, ē khǹg tī tsit-ê ki-khì, tán lí sàng-tshut-khì. Lí chun-pī hó ah, tō khui /Sàng-tsáu/, ka lí ê kái-tsing sàng hō phing-sin ê lâng khuànn.",
                     "Lí siá ê sî-tsūn, ài kì-tit iōng kán-tan ê uē, hō͘ siàu-liân ê tāi-ka lóng khuànn-lȧh bat. Mā ài tsiâu-tâi, ū-tsiah-ê tsì-tsūn tō iōng tsiok-tsâi ê tsu-gí."
                 ],
                 "tabs": {
@@ -261,8 +261,8 @@
                     "description": "$~Sàng-tshut chit-tsūn ê kái-tsit",
                     "prompt": "$~Sàng-tsáu"
                 },
-                "submitSuccess": "$~Kám-siā! Lí ê kái-tsit í-king sàng-tshut-khì, mā-ē-chiàⁿ kín ū lâng kiám-tsa.",
-                "viewPR": "$~Khuànn pull request",
+                "submitSuccess": "$~Todo-siā! Lí ê kái-tsing í-king sàng-tshut-khì ah. Ū lâng ē khuànn-khuànn--leh, tán i tong-ì liáu-āu, múi-ê lâng tī Wordplay tō ē khuànn-tio̍h.",
+                "viewPR": "$~Tī GitHub khuànn lí sàng-tshut-khì ê tsuē-liāu",
                 "submitError": "$~Sàng ê sî-tsūn tshut-būn-tê. Lí ê kái-tsit iáu pó-tsûn tī chit-ê kì-ki, chhiáⁿ koh tshì-khuànn.",
                 "empty": "$~Bô tsūn-tī ê bûn-jī hām chit-ê kuè-lī tsio-tî.",
                 "prevEntry": "$~Pian-tsi̍p téng-tsi̍t-tsuā bûn-jī",
@@ -315,7 +315,9 @@
                     "ui": "$~Iōng-tsiá kài-biān",
                     "gallery": "$~Tián-lám-kuán",
                     "moderation": "$~Kuán-lí"
-                }
+                },
+                "submitBlocked": "$~Beh sàng-tshut-khì, tshiánn suat-bîng lí ê kái-tsing, koh tī téng-bīn ê hōng-keh ìn-tsiàu hó.",
+                "submitting": "$~Teh sàng lí ê kái-tsing. Khó-lêng ài tán tsi̍t-hun-tsing."
             },
             "teach": {
                 "header": "$~Kà",
