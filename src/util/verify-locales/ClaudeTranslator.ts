@@ -21,6 +21,7 @@ import translateProjectContent, {
 import Source from '#nodes/Source.ts';
 import type Log from '#util/verify-locales/Log.ts';
 import { getLocaleJSON, LocaleValidator } from './LocaleSchema';
+import { namePageLinks } from './pageLinks';
 import {
     ConceptPattern,
     hasUnclosedText,
@@ -1203,10 +1204,16 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
             // links and $name mentions. If the `\…\`/`` `…` `` delimiters no
             // longer match the source, the string would break tokenization —
             // signal null instead of shipping a corrupt (or English) string.
-            const repaired = repairMentionsPositional(
+            const mended = repairMentionsPositional(
                 source,
                 restoreReferences(source, rebuilt, ConceptPattern),
             );
+            // A link named for one of our pages takes the name that page has
+            // here; the model saw only a placeholder for where the link goes.
+            const repaired =
+                targetText === undefined
+                    ? mended
+                    : namePageLinks(source, mended, DefaultLocale, targetText);
             const complain = (message: string) => {
                 if (!quiet) log.warning(message);
                 return null;
