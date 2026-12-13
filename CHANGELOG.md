@@ -12,6 +12,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ### Fixed
 
+- ⚡ The highlight dots on the [Learn](https://wordplay.dev/learn) page no longer slow down your computer when motion is off or after you leave the lesson.
 - 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
 
 - 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
