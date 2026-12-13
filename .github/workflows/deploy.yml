@@ -136,3 +136,24 @@ jobs:
                   npx tsx scripts/release/syncDev.ts
               env:
                   GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+    # Publish the release on GitHub, tagged v<version> with its changelog notes,
+    # so the repository's "Latest release" is what wordplay.dev runs.
+    publish:
+        needs: deploy
+        # `always()` for the same reason as sync-dev.
+        if: always() && needs.deploy.result == 'success'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'npm'
+            - uses: ./.github/actions/install
+            - name: Publish the GitHub release
+              run: npx tsx scripts/release/publish.ts
+              env:
+                  GH_TOKEN: ${{ github.token }}

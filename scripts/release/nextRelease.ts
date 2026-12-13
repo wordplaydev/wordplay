@@ -13,6 +13,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { DevBranch, MainBranch } from './branches';
 import { getUnreleased } from './changelog';
+import { pendingMerges } from './pending';
 
 function run(command: string, ...args: string[]): string {
     return execFileSync(command, args, {
@@ -24,9 +25,33 @@ function run(command: string, ...args: string[]): string {
 function main(): void {
     run('git', 'fetch', 'origin', DevBranch, MainBranch);
     const range = `origin/${MainBranch}..origin/${DevBranch}`;
-    const merges = run('git', 'log', '--first-parent', '--format=%cI', range)
+    const commits = run(
+        'git',
+        'log',
+        '--first-parent',
+        '--format=%cI %P',
+        range,
+    )
         .split('\n')
-        .filter((line) => line !== '');
+        .filter((line) => line !== '')
+        .map((line) => {
+            const [date = '', ...parents] = line.split(' ');
+            return { date, parents };
+        });
+    const merges = pendingMerges(commits, (hash) => {
+        try {
+            run(
+                'git',
+                'merge-base',
+                '--is-ancestor',
+                hash,
+                `origin/${MainBranch}`,
+            );
+            return true;
+        } catch {
+            return false;
+        }
+    });
     const existing = run(
         'gh',
         'pr',
@@ -56,7 +81,7 @@ function main(): void {
         return;
     }
 
-    const oldest = new Date(merges.at(-1) ?? Date.now());
+    const oldest = new Date(merges.at(-1)?.date ?? Date.now());
     const days = Math.floor((Date.now() - oldest.getTime()) / 86_400_000);
     const entries =
         getUnreleased(run('git', 'show', `origin/${DevBranch}:CHANGELOG.md`))
