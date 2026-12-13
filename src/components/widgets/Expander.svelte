@@ -38,8 +38,10 @@
         tabindex="0"
         aria-label={$locales.getPrimaryPlainText(label)}
         aria-expanded={expanded}
-        onpointerdown={(event) => {
-            if (event.button !== 0) return;
+        onpointerdown={(event) => event.stopPropagation()}
+        onclick={(event) => {
+            // A click, not a pointerdown: screen readers activate a button by
+            // dispatching a click alone, and a touch that starts a scroll shouldn't toggle.
             event.stopPropagation();
             toggle();
         }}
