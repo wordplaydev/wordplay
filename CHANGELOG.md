@@ -13,7 +13,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 ### Fixed
 
 - 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
-
+- 🚦 `min` and `max` now stop with an error when numbers have different units, like `(1m).min(2s)`, instead of quietly giving an answer. (#1538, #1572)
+- 🐛 A function that takes any number of inputs now works when given none, so `5.min()` is `5` instead of an error. (#1572)
 - 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
 - 🎨 A checked checkbox now shows when you reach it with the keyboard, and checkboxes, toggles, and sliders no longer stay highlighted after you click them. (#1526, #1567)
 
