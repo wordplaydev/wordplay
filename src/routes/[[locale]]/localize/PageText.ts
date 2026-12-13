@@ -67,6 +67,13 @@ type PageText = {
     readingLevelOk: string;
     /** The submit button shown after the contributor has reviewed their bundle */
     submit: ConfirmText;
+    /** [plain] Shown beside the submit button while it can't be pressed, naming
+     *  what is still needed: a description and the not-spam checkbox. */
+    submitBlocked: string;
+    /** [plain] Shown, and announced, while a submission is being sent; the
+     *  server reviews the edits before opening the pull request, which takes a
+     *  while. */
+    submitting: string;
     /** [formatted] Notice rendered after the server accepts a submitted batch.
      *  The backend opens a GitHub pull request and returns its URL; the success
      *  Notice combines this text with a link the contributor can click to view

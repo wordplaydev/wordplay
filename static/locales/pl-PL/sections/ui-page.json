@@ -1282,7 +1282,7 @@
             "localize": {
                 "header": "$~Zlokalizować",
                 "description": [
-                    "$~Tutaj możesz przeglądać każdy lokalizowalny ciąg znaków na platformie i proponować tłumaczenia lub poprawki do tekstów niepisanych i przetłumaczonych maszynowo. Możesz przesłać swoje poprawki do recenzji, gdy będziesz gotowy.",
+                    "$~Tutaj możesz napisać lub poprawić słowa w Wordplay. Wybierz /Tekst/, aby znaleźć jakiś tekst i go edytować. Każda zapisana zmiana zostaje na tym urządzeniu, dopóki jej nie wyślesz. Gdy będziesz gotowy, otwórz /Wyślij/, aby wysłać swoje zmiany do recenzentów.",
                     "Pisząc, pamiętaj, aby pisać w sposób prosty, z myślą o młodych odbiorcach, którzy mogą jeszcze nie znać zaawansowanego słownictwa. Zachowaj również spójność, używając tej samej terminologii w różnych tekstach, gdy jest to możliwe."
                 ],
                 "workspaceLink": "$~zobacz cały tekst + wyślij",
@@ -1305,7 +1305,7 @@
                     "description": "$~Prześlij tę partię edycji",
                     "prompt": "$~Składać"
                 },
-                "submitSuccess": "$~Dziękujemy! Twoje zmiany zostały przesłane i wkrótce zostaną sprawdzone.",
+                "submitSuccess": "$~Dziękujemy! Twoje zmiany zostały wysłane. Recenzent je przejrzy, a gdy zostaną zatwierdzone, wszyscy zobaczą je w Wordplay.",
                 "submitError": "$~Wystąpił błąd podczas przesyłania. Twoje zmiany są nadal zapisane na tym urządzeniu — spróbuj ponownie.",
                 "empty": "$~Żaden ciąg znaków nie pasuje do tego filtra.",
                 "prevEntry": "$~Edytuj poprzedni ciąg",
@@ -1360,7 +1360,7 @@
                     "moderation": "$~Umiar"
                 },
                 "singletonWordsWarning": "$~Niektóre słowa w Twoim szkicu pojawiają się tylko raz w całym języku. Czy jesteś pewien, że są poprawnie napisane i spójne z resztą tekstu?",
-                "viewPR": "$~Wyświetl żądanie ściągnięcia",
+                "viewPR": "$~Zobacz swoje zgłoszenie na GitHubie",
                 "oneLocaleNote": "$~Każde zgłoszenie dotyczy jednego języka na raz. Ta partia zostanie przesłana jako edycje do $locale . Jeśli chcesz dodać zmiany w innym języku, najpierw zmień język; zmiany zapisane w każdym języku są przechowywane osobno.",
                 "literalTermsWarning": "$~Twój szkic używa słów ze słowniczka jako zwykłego tekstu. Dotknij jednego, aby zmienić go w link do słowniczka.",
                 "checkReadingLevel": "$~Sprawdź poziom czytelności tego ciągu",
@@ -1388,7 +1388,9 @@
                 "clear": {
                     "description": "$~usuń wszystkie niewysłane zmiany dla tego języka",
                     "prompt": "$~usunąć wszystko?"
-                }
+                },
+                "submitBlocked": "$~Aby wysłać, opisz swoje zmiany i zaznacz pole powyżej.",
+                "submitting": "$~Wysyłanie Twoich zmian. To może potrwać minutę."
             },
             "breadcrumb": {
                 "label": "$~Bułka tarta",

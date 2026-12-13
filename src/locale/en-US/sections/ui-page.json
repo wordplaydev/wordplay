@@ -209,7 +209,7 @@
             "localize": {
                 "header": "Localize",
                 "description": [
-                    "Here you can browse every localizable string in the platform, and propose translationns or revisions to unwritten and machine translated text. You can submit your revisions for review when you're ready.",
+                    "Here you can write or fix the words in Wordplay. Choose /Text/ to find some text and edit it. Each edit you save stays on this device until you send it. When you're ready, open /Submit/ to send your edits to reviewers.",
                     "As you write, remember to write in ways that are simple, for a young audience that may not yet know advanced vocabulary. Also be consistent, using the same terminology across different text, when applicable."
                 ],
                 "tabs": {
@@ -255,8 +255,10 @@
                     "description": "Submit this batch of edits",
                     "prompt": "Submit"
                 },
-                "submitSuccess": "Thanks! Your edits were submitted and will be reviewed soon.",
-                "viewPR": "View the pull request",
+                "submitBlocked": "To submit, describe your edits and check the box above.",
+                "submitting": "Sending your edits. This can take a minute.",
+                "submitSuccess": "Thanks! Your edits were sent. A reviewer will look at them, and once they're approved, everyone will see them in Wordplay.",
+                "viewPR": "See your submission on GitHub",
                 "submitError": "Something went wrong while submitting. Your edits are still saved on this device — please try again.",
                 "empty": "No strings match this filter.",
                 "prevEntry": "Edit the previous string",
