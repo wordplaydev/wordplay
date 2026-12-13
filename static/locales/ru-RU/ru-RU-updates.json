@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ и \\max\\ теперь останавливаются с ошибкой, если у чисел разные единицы измерения, например \\(1m).мин(2s)\\, а не молча выдают ответ. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Функция, которая принимает любое количество входных значений, теперь работает и без них, поэтому \\5.мин()\\ равно \\5\\, а не ошибке. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~В Firefox ползунок теперь меняет цвет, когда ты переходишь к нему с помощью клавиатуры, и ты видишь, где находишься. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Отмеченный флажок теперь виден, когда ты переходишь к нему с помощью клавиатуры, а флажки, переключатели и ползунки больше не остаются подсвеченными после щелчка. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Отмеченный флажок теперь виден, когда ты переходишь к нему с помощью клавиатуры, а флажки, переключатели и ползунки больше не остаются подсвеченными после щелчка. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Мы исправили ошибки в переведённых заметках на странице <Обновления@https://wordplay.dev/updates>."
     }
 }

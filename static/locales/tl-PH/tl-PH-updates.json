@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~Ang \\min\\ at \\max\\ ay humihinto na ngayon na may error kapag magkaiba ang yunit ng mga numero, tulad ng \\(1m).pinakamaliit(2s)\\, sa halip na tahimik na magbigay ng sagot. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Gumagana na ngayon ang isang function na tumatanggap ng kahit ilang input kapag walang ibinigay, kaya ang \\5.pinakamaliit()\\ ay \\5\\ sa halip na error. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Sa Firefox, nagbabago na ng kulay ang isang slider kapag narating mo ito gamit ang keyboard, para makita mo kung nasaan ka. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Ang isang may-check na checkbox ay makikita na ngayon kapag narating mo ito gamit ang keyboard, at ang mga checkbox, toggle, at slider ay hindi na nananatiling naka-highlight pagkatapos mo silang i-click. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Ang isang may-check na checkbox ay makikita na ngayon kapag narating mo ito gamit ang keyboard, at ang mga checkbox, toggle, at slider ay hindi na nananatiling naka-highlight pagkatapos mo silang i-click. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Itinama namin ang mga pagkakamali sa isinaling mga tala sa pahina ng <Mga Update@https://wordplay.dev/updates>."
     }
 }

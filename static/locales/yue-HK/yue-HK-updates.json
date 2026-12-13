@@ -1111,9 +1111,10 @@
         "e2f7e85964a12": "$~我哋令你由本地化頁面送出修改嘅方法更清楚：加咗步驟說明，描述欄好易搵到，按鈕亦寫明有咩用。(<1583@https://github.com/wordplaydev/wordplay/issues/1583>)",
         "e9b2cff4f5b8c": "$~當動態效果關咗，或者你離開咗課堂，<學習頁面@https://wordplay.dev/learn>上面嘅螢光點唔會再拖慢你部電腦。",
         "efcba4537210d": "$~而家由本地化頁面送出修改，㩒一下就得，而且唔會再重複送出同一啲修改。(<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
-        "e5b2ca57915d8": "$~當數字嘅單位唔同，例如 \\(1m).min(2s)\\，\\min\\ 同 \\max\\ 而家會出錯並停低，唔會再靜靜雞畀個答案。(<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
+        "e5b2ca57915d8": "$~當數字嘅單位唔同，例如 \\min\\，\\min\\ 同 \\(1m).min(2s)\\ 而家會出錯並停低，唔會再靜靜雞畀個答案。(<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~可以接受任何數量輸入嘅函數，而家就算一個輸入都冇都用得，所以 \\5.最小()\\ 係 \\5\\，唔會再出錯。(<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~喺 Firefox 入面，用鍵盤揀到滑桿嘅時候，滑桿而家會轉顏色，等你睇到自己揀咗邊度。(<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~而家用鍵盤揀到已剔選嘅剔選框時，佢會突出顯示，等你睇到自己喺邊度。剔選框、切換掣同滑桿喺你㩒完之後，亦都唔會再一直保持突出顯示。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~而家用鍵盤揀到已剔選嘅剔選框時，佢會突出顯示，等你睇到自己喺邊度。剔選框、切換掣同滑桿喺你㩒完之後，亦都唔會再一直保持突出顯示。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~我哋喺<更新@https://wordplay.dev/updates>頁面改正咗翻譯好嘅說明入面嘅錯處。"
     }
 }

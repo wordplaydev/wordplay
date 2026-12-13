@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~이제 \\min\\ 과 \\max\\ 는 \\(1m).최소(2s)\\ 처럼 단위가 다른 수를 만나면 조용히 답을 주는 대신 오류를 내고 멈춥니다. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~입력을 몇 개든 받는 함수에 입력을 하나도 주지 않아도 이제 잘 작동합니다. 그래서 \\5.최소()\\ 는 오류가 아니라 \\5\\ 가 됩니다. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox에서 키보드로 슬라이더에 이동하면 이제 슬라이더의 색이 바뀝니다. 그래서 지금 어디에 있는지 볼 수 있습니다. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~선택된 체크박스도 키보드로 이동하면 이제 표시됩니다. 또 체크박스, 토글, 슬라이더는 클릭한 뒤에 더 이상 강조된 채로 남지 않습니다. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~선택된 체크박스도 키보드로 이동하면 이제 표시됩니다. 또 체크박스, 토글, 슬라이더는 클릭한 뒤에 더 이상 강조된 채로 남지 않습니다. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~<업데이트@https://wordplay.dev/updates> 페이지에서 번역된 안내문의 오류를 고쳤습니다."
     }
 }

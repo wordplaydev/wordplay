@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ și \\max\\ se opresc acum cu o eroare când numerele au unități diferite, cum ar fi \\(1m).min(2s)\\, în loc să dea în tăcere un răspuns. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~O funcție care primește oricâte intrări funcționează acum și când nu primește niciuna, așa că \\5.min()\\ este \\5\\ în loc de o eroare. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~În Firefox, un glisor își schimbă acum culoarea când ajungi la el cu tastatura, ca să vezi unde te afli. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~O casetă bifată se vede acum când ajungi la ea cu tastatura, iar casetele de bifat, comutatoarele și glisoarele nu mai rămân evidențiate după ce dai clic pe ele. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~O casetă bifată se vede acum când ajungi la ea cu tastatura, iar casetele de bifat, comutatoarele și glisoarele nu mai rămân evidențiate după ce dai clic pe ele. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Am corectat greșelile din notele traduse de pe pagina <Actualizări@https://wordplay.dev/updates>."
     }
 }

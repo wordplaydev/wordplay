@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ i \\max\\ zatrzymują się teraz z błędem, gdy liczby mają różne jednostki, na przykład \\(1m).min(2s)\\, zamiast po cichu podawać wynik. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Funkcja, która przyjmuje dowolną liczbę danych wejściowych, działa teraz także wtedy, gdy nie dostanie żadnej, więc \\5.min()\\ daje \\5\\ zamiast błędu. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~W Firefoksie suwak zmienia teraz kolor, gdy dojdziesz do niego klawiaturą, dzięki czemu widzisz, gdzie jesteś. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Zaznaczone pole wyboru jest teraz widoczne, gdy dojdziesz do niego klawiaturą, a pola wyboru, przełączniki i suwaki nie pozostają już podświetlone po kliknięciu. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Zaznaczone pole wyboru jest teraz widoczne, gdy dojdziesz do niego klawiaturą, a pola wyboru, przełączniki i suwaki nie pozostają już podświetlone po kliknięciu. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Poprawiliśmy błędy w przetłumaczonych notatkach na stronie <Aktualizacje@https://wordplay.dev/updates>."
     }
 }

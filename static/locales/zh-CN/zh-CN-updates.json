@@ -1111,9 +1111,10 @@
         "e2f7e85964a12": "$~我们让“本地化”页面上提交修改的方法更清楚了：步骤有了说明，描述框更容易找到，按钮上也写明了它的作用。（<1583@https://github.com/wordplaydev/wordplay/issues/1583>）",
         "e9b2cff4f5b8c": "$~<学习@https://wordplay.dev/learn>页面上的高亮圆点，在动画关闭时或你离开课程之后，不会再让你的电脑变慢。",
         "efcba4537210d": "$~现在，在“本地化”页面提交修改只需按一下，也不会再把同样的修改重复提交多次。（<1586@https://github.com/wordplaydev/wordplay/issues/1586>）",
-        "e5b2ca57915d8": "$~当数字的单位不同时，比如 \\(1m).min(2s)\\，\\min\\ 和 \\max\\ 现在会报错并停止，而不是悄悄地给出一个答案。（<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
+        "e5b2ca57915d8": "$~当数字的单位不同时，比如 \\min\\，\\min\\ 和 \\(1m).min(2s)\\ 现在会报错并停止，而不是悄悄地给出一个答案。（<1538@https://github.com/wordplaydev/wordplay/issues/1538>，<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "ec793ddc6de0e": "$~可以接收任意数量输入的函数，现在在没有任何输入时也能正常工作，所以 \\5.最小()\\ 的结果是 \\5\\，而不是出错。（<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "e237cbd9c9b78": "$~在 Firefox 中，用键盘选中滑块时，滑块现在会变色，这样你就能看到自己选到了哪里。（<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>）",
-        "ed28b87174c93": "$~现在用键盘移到已勾选的复选框上时，它会突出显示，让你看到自己在哪里。点击复选框、切换按钮和滑块之后，它们也不会再一直保持高亮。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>）"
+        "ed28b87174c93": "$~现在用键盘移到已勾选的复选框上时，它会突出显示，让你看到自己在哪里。点击复选框、切换按钮和滑块之后，它们也不会再一直保持高亮。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>）",
+        "ede2265b2839a": "$~我们修正了<更新@https://wordplay.dev/updates>页面中翻译说明里的错误。"
     }
 }

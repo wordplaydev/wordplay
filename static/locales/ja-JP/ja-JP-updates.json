@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\と\\max\\は、\\(1m).最小(2s)\\のように数の単位がちがうとき、だまって答えを出さず、エラーで止まるようになりました。(<1538@https://github.com/wordplaydev/wordplay/issues/1538>、<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~入力をいくつでも受け取れる関数が、入力が0個でも動くようになりました。そのため、\\5.最小()\\はエラーではなく\\5\\になります。(<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefoxでは、キーボードでスライダーに移動したときに、スライダーの色が変わるようになりました。今どこにいるかがわかります。(<1525@https://github.com/wordplaydev/wordplay/issues/1525>、<1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~チェックしたチェックボックスは、キーボードで移動したときにも表示されるようになりました。また、チェックボックス、切りかえボタン、スライダーは、クリックしたあとにハイライトされたままにならなくなりました。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>、<1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~チェックしたチェックボックスは、キーボードで移動したときにも表示されるようになりました。また、チェックボックス、切りかえボタン、スライダーは、クリックしたあとにハイライトされたままにならなくなりました。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>、<1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~<更新情報@https://wordplay.dev/updates>のページで、翻訳されたお知らせの間違いを直しました。"
     }
 }

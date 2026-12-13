@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ ਅਤੇ \\max\\ ਹੁਣ ਗਲਤੀ ਦੇ ਕੇ ਰੁਕ ਜਾਂਦੇ ਹਨ ਜਦੋਂ ਸੰਖਿਆਵਾਂ ਦੀਆਂ ਇਕਾਈਆਂ ਵੱਖਰੀਆਂ ਹੋਣ, ਜਿਵੇਂ \\(1m).ਘੱਟੋਘੱਟ(2s)\\, ਚੁੱਪਚਾਪ ਜਵਾਬ ਦੇਣ ਦੀ ਬਜਾਏ। (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~ਜੋ ਫੰਕਸ਼ਨ ਕਿੰਨੇ ਵੀ ਇਨਪੁੱਟ ਲੈ ਸਕਦਾ ਹੈ, ਉਹ ਹੁਣ ਕੋਈ ਇਨਪੁੱਟ ਨਾ ਦੇਣ ਉੱਤੇ ਵੀ ਚੱਲਦਾ ਹੈ, ਇਸ ਲਈ \\5.ਘੱਟੋਘੱਟ()\\ ਗਲਤੀ ਦੀ ਬਜਾਏ \\5\\ ਹੁੰਦਾ ਹੈ। (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox ਵਿੱਚ, ਜਦੋਂ ਤੁਸੀਂ ਕੀਬੋਰਡ ਨਾਲ ਸਲਾਈਡਰ ਉੱਤੇ ਪਹੁੰਚਦੇ ਹੋ ਤਾਂ ਉਸ ਦਾ ਰੰਗ ਬਦਲ ਜਾਂਦਾ ਹੈ, ਤਾਂ ਜੋ ਤੁਸੀਂ ਦੇਖ ਸਕੋ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਹੋ। (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~ਚੁਣਿਆ ਹੋਇਆ ਚੈੱਕਬਾਕਸ ਹੁਣ ਕੀਬੋਰਡ ਨਾਲ ਪਹੁੰਚਣ ਉੱਤੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਚੈੱਕਬਾਕਸ, ਟੌਗਲ ਅਤੇ ਸਲਾਈਡਰ ਤੁਹਾਡੇ ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਚਮਕੇ ਨਹੀਂ ਰਹਿੰਦੇ। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~ਚੁਣਿਆ ਹੋਇਆ ਚੈੱਕਬਾਕਸ ਹੁਣ ਕੀਬੋਰਡ ਨਾਲ ਪਹੁੰਚਣ ਉੱਤੇ ਦਿਖਾਈ ਦਿੰਦਾ ਹੈ, ਅਤੇ ਚੈੱਕਬਾਕਸ, ਟੌਗਲ ਅਤੇ ਸਲਾਈਡਰ ਤੁਹਾਡੇ ਕਲਿੱਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਚਮਕੇ ਨਹੀਂ ਰਹਿੰਦੇ। (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~ਅਸੀਂ <ਅੱਪਡੇਟ@https://wordplay.dev/updates> ਪੰਨੇ ਦੇ ਅਨੁਵਾਦ ਕੀਤੇ ਨੋਟਾਂ ਵਿੱਚ ਗਲਤੀਆਂ ਠੀਕ ਕੀਤੀਆਂ ਹਨ।"
     }
 }
