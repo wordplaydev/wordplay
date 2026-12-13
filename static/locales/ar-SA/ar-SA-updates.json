@@ -1113,7 +1113,8 @@
         "efcba4537210d": "$~أصبح إرسال تعديلاتك من صفحة الترجمة يحتاج إلى ضغطة واحدة، ولم يعد من الممكن إرسال التعديلات نفسها أكثر من مرة. (<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
         "e5b2ca57915d8": "$~أصبح \\min\\ و\\max\\ يتوقفان الآن مع رسالة خطأ عندما تكون للأعداد وحدات مختلفة، مثل \\(1m).الأصغر(2s)\\، بدل أن يعطيا إجابة بصمت. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>، <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~أصبحت الدالة التي تقبل أي عدد من المدخلات تعمل الآن عندما لا تُعطى أي مدخل، فيكون \\5.الأصغر()\\ هو \\5\\ بدل أن يكون خطأ. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
-        "e237cbd9c9b78": "$~في Firefox، يتغيّر لون شريط التمرير الآن عندما تصل إليه بلوحة المفاتيح، لتعرف أين أنت. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>، <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~يظهر مربع الاختيار المحدَّد الآن عندما تصل إليه بلوحة المفاتيح، ولم تعد مربعات الاختيار ومفاتيح التبديل وأشرطة التمرير تبقى مميّزة بعد أن تنقر عليها. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>، <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "e237cbd9c9b78": "$~في Firefox، يتغيّر لون المنزلق الآن عندما تصل إليه بلوحة المفاتيح، لتعرف أين أنت. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>، <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
+        "ed28b87174c93": "$~يظهر مربع الاختيار المحدَّد الآن عندما تصل إليه بلوحة المفاتيح، ولم تعد مربعات الاختيار ومفاتيح التبديل والمنزلقات تبقى مميّزة بعد أن تنقر عليها. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>، <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~صحّحنا الأخطاء في الملاحظات المترجمة في صفحة <التحديثات@https://wordplay.dev/updates>."
     }
 }

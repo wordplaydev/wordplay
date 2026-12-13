@@ -934,3 +934,31 @@ export function restoreMarkupUnit(
         },
     );
 }
+
+/**
+ * The first example a restored translation lost, if any. A model that writes one
+ * example's placeholder twice and drops another's leaves the `\` count unchanged,
+ * so `mismatchedDelimiter` can't see it; twelve locales shipped `\min\` twice and
+ * no `\max\` this way, all in languages that move an example ahead of what it
+ * illustrates. Compares what came back against what each placeholder stood for,
+ * after `codeFor` (localization) as `restoreMarkupUnit` applied it.
+ */
+export function mismatchedExamples(
+    unit: MaskedMarkup,
+    restored: string,
+    codeFor: (code: string) => string,
+): string | undefined {
+    const returned = new Map<string, number>();
+    for (const segment of splitMarkupAndCode(restored))
+        if (segment.kind === 'code')
+            returned.set(segment.text, (returned.get(segment.text) ?? 0) + 1);
+    for (const index of unit.code) {
+        const slot = unit.slots[index];
+        if (slot === undefined) continue;
+        const expected = codeFor(slot);
+        const left = returned.get(expected) ?? 0;
+        if (left === 0) return slot;
+        returned.set(expected, left - 1);
+    }
+    return undefined;
+}

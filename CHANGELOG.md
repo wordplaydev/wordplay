@@ -6,6 +6,12 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.44.3 - 2026-12-13
+
+### Fixed
+
+- 🌐 We fixed mistakes in the translated notes on the [Updates](https://wordplay.dev/updates) page.
+
 ## 0.44.2 - 2026-12-13
 
 ### Changed

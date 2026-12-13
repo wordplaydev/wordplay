@@ -1108,12 +1108,13 @@
         "e92eaa4b153c0": "$~이제 실행 중인 무대를 클릭하면 그룹 아래에 있는 선택 가능한 출력까지 클릭이 전달됩니다. 직접 만든 글자를 클릭하면 그 글자의 문구가 선택됩니다. 또 \\버튼\\은(는) 무대 밖에서 놓아도 풀립니다.",
         "e442003eff69e": "$~현지화 모드에서 <배우기@https://wordplay.dev/learn>의 수업 중 긴 줄을 고쳐도 더 이상 편집기가 화면 밖으로 밀리지 않습니다. 그래서 글을 모두 볼 수 있습니다. (<1556@https://github.com/wordplaydev/wordplay/issues/1556>)",
         "edbaa4074829d": "$~이제 Wordplay는 변경할 때마다 바로 업데이트하지 않고 계획된 릴리스로 업데이트합니다. 그래서 업데이트는 덜 자주 나오고, <업데이트@https://wordplay.dev/updates> 페이지의 안내문은 모든 언어로 준비됩니다. (<1590@https://github.com/wordplaydev/wordplay/issues/1590>)",
-        "e2f7e85964a12": "$~Localize 페이지에서 수정한 내용을 보내는 방법을 더 쉽게 바꿨습니다. 단계별 설명이 있고, 찾기 쉬운 설명 상자가 있으며, 하는 일을 알려 주는 버튼이 있습니다. (<1583@https://github.com/wordplaydev/wordplay/issues/1583>)",
+        "e2f7e85964a12": "$~현지화 페이지에서 수정한 내용을 보내는 방법을 더 명확하게 바꿨습니다. 단계별 설명이 있고, 찾기 쉬운 설명 상자가 있으며, 하는 일을 알려 주는 버튼이 있습니다. (<1583@https://github.com/wordplaydev/wordplay/issues/1583>)",
         "e9b2cff4f5b8c": "$~<배우기@https://wordplay.dev/learn> 페이지의 강조 점들은 움직임이 꺼져 있을 때나 수업을 떠난 뒤에도 더 이상 컴퓨터를 느리게 만들지 않습니다.",
-        "efcba4537210d": "$~이제 Localize 페이지에서 수정한 내용을 한 번만 눌러 보낼 수 있고, 같은 수정 내용을 여러 번 보내는 일도 없습니다. (<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
-        "e5b2ca57915d8": "$~이제 \\min\\ 와 \\max\\ 은 \\(1m).최소(2s)\\ 처럼 단위가 다른 수를 만나면 조용히 답을 주는 대신 오류를 내고 멈춥니다. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
-        "ec793ddc6de0e": "$~입력을 몇 개든 받는 함수에 입력을 하나도 주지 않아도 이제 잘 작동합니다. 그래서 \\5.최소()\\ 은 오류가 아니라 \\5\\ 이 됩니다. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
+        "efcba4537210d": "$~이제 현지화 페이지에서 수정한 내용을 한 번만 눌러 보낼 수 있고, 같은 수정 내용을 여러 번 보내는 일도 없습니다. (<1586@https://github.com/wordplaydev/wordplay/issues/1586>)",
+        "e5b2ca57915d8": "$~이제 \\min\\ 과 \\max\\ 는 \\(1m).최소(2s)\\ 처럼 단위가 다른 수를 만나면 조용히 답을 주는 대신 오류를 내고 멈춥니다. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
+        "ec793ddc6de0e": "$~입력을 몇 개든 받는 함수에 입력을 하나도 주지 않아도 이제 잘 작동합니다. 그래서 \\5.최소()\\ 는 오류가 아니라 \\5\\ 가 됩니다. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox에서 키보드로 슬라이더에 이동하면 이제 슬라이더의 색이 바뀝니다. 그래서 지금 어디에 있는지 볼 수 있습니다. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~선택된 체크박스도 키보드로 이동하면 이제 표시됩니다. 또 체크박스, 토글, 슬라이더는 클릭한 뒤에 더 이상 강조된 채로 남지 않습니다. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~선택된 체크박스도 키보드로 이동하면 이제 표시됩니다. 또 체크박스, 토글, 슬라이더는 클릭한 뒤에 더 이상 강조된 채로 남지 않습니다. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~<업데이트@https://wordplay.dev/updates> 페이지에 있는 번역된 안내문의 오류를 고쳤습니다."
     }
 }

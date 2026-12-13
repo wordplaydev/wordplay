@@ -1114,6 +1114,7 @@
         "e5b2ca57915d8": "$~\\min\\ і \\max\\ тепер зупиняються з помилкою, коли числа мають різні одиниці, як-от \\(1m).мін(2s)\\, замість того щоб тихо давати відповідь. (<1538@https://github.com/wordplaydev/wordplay/issues/1538>, <1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "ec793ddc6de0e": "$~Функція, яка приймає будь-яку кількість вхідних значень, тепер працює і тоді, коли їх немає. Тому \\5.мін()\\ дорівнює \\5\\, а не помилці. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~У Firefox повзунок тепер змінює колір, коли ти переходиш до нього клавіатурою, тож видно, де ти зараз. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
-        "ed28b87174c93": "$~Позначений прапорець тепер видно, коли ти переходиш до нього клавіатурою. А прапорці, перемикачі й повзунки більше не лишаються підсвіченими після кліку. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)"
+        "ed28b87174c93": "$~Позначений прапорець тепер видно, коли ти переходиш до нього клавіатурою. А прапорці, перемикачі й повзунки більше не лишаються підсвіченими після кліку. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
+        "ede2265b2839a": "$~Ми виправили помилки в перекладених нотатках на сторінці <Оновлення@https://wordplay.dev/updates>."
     }
 }

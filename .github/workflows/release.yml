@@ -14,7 +14,7 @@ on:
                 options: [auto, patch, minor, major]
                 default: auto
             translate:
-                description: 'Buy the machine translations waiting on dev (uncheck only if they were bought by hand)'
+                description: 'Buy the machine translations waiting on dev. Uncheck for an urgent fix: what is new shows in English until the next release.'
                 type: boolean
                 default: true
 
