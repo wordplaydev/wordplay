@@ -1048,7 +1048,7 @@
             "tour": {
                 "launch": "$~editor ka daura karein",
                 "editor": "$~Aapka saara /code/ *editor* mein jata hai. Har @wordplay program ek *qeemat* nikalta hai, aur wahi qeemat *stage* par nazar aati hai.",
-                "textBlocks": "$~Yeh toggle code badalne ke do tareeqon mein se ek chunta hai: /text/ aur /blocks/. *Text* zyada lachakdaar hai lekin is mein ghaltiyaan zyada hoti hain. *Blocks* mein ghaltiyaan kam hoti hain lekin yeh dheere aur sakht hain.",
+                "textBlocks": "$~Yeh toggle code badalne ke do tareeqon mein se ek chunta hai: /Matn/ aur /blocks/. *Text* zyada lachakdaar hai lekin is mein ghaltiyaan zyada hoti hain. *Blocks* mein ghaltiyaan kam hoti hain lekin yeh dheere aur sakht hain.",
                 "toolbar": "$~Yeh /toolbar/ ke control aapko *sab chunne*, *bara karne* aur *chhota karne*, *undo*, *redo*, *kaatne*, *copy* karne aur *paste* karne dete hain.",
                 "expand": "$~/expand/ toggle zyada *unchay darje* ke auzaar dikhata hai.",
                 "shortcuts": "$~/Shortcut/ button *keyboard shortcuts* ki fehrist kholta hai jo aapko jaldi code badalne mein madad dete hain."
