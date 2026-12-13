@@ -44,6 +44,28 @@ export function isGitRef(value: unknown): value is { object: { sha: string } } {
     );
 }
 
+/** The branches an automated pull request may be based on, preferred first:
+ *  contributors' work lands on `dev` and reaches `main` only in a release.
+ *  `main` is the fallback for a repository that has no `dev`. */
+export const PullRequestBases = ['dev', 'main'] as const;
+
+/** The branch an automated pull request should be based on, and its tip. */
+export async function getPullRequestBase(
+    token: string,
+    repo: string,
+    fetcher: (token: string, url: string) => Promise<unknown> = githubFetch,
+): Promise<{ branch: string; sha: string }> {
+    for (const branch of PullRequestBases) {
+        try {
+            const ref = await fetcher(token, `${repo}/git/ref/heads/${branch}`);
+            if (isGitRef(ref)) return { branch, sha: ref.object.sha };
+        } catch {
+            // No such branch; try the next.
+        }
+    }
+    throw new Error(`Could not read any of ${PullRequestBases.join(', ')}`);
+}
+
 /** The headers every GitHub request carries, over any the caller adds. */
 export function githubHeaders(token: string, extra?: HeadersInit): Headers {
     const headers = new Headers(extra);

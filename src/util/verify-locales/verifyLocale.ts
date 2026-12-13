@@ -171,7 +171,9 @@ export async function verifyLocale(
     let revisedText: LocaleText = text;
     const valid = LocaleValidator(text);
     if (!valid && LocaleValidator.errors) {
-        const schema = log.bad("Locale doesn't match the schema.");
+        const schema = log
+            .check('schema')
+            .bad("Locale doesn't match the schema.");
         for (const error of LocaleValidator.errors) {
             if (error.message)
                 schema.bad(`${error.instancePath}: ${error.message}`);

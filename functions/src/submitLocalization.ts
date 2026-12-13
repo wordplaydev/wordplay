@@ -27,7 +27,7 @@
  */
 
 import { HttpsError, onCall } from 'firebase-functions/v2/https';
-import { githubHeaders, hasHtmlUrl, isGitRef } from './github.js';
+import { getPullRequestBase, githubHeaders, hasHtmlUrl } from './github.js';
 import { isRecord, must } from './shared/guards.js';
 import { noProxy } from './proxyGuard.js';
 import prettier from 'prettier';
@@ -116,6 +116,7 @@ async function fetchLocaleSections(
     token: string,
     locale: string,
     sections: LocaleSection[],
+    ref: string,
 ): Promise<
     | {
           json: Record<string, unknown>;
@@ -128,6 +129,7 @@ async function fetchLocaleSections(
             const file = await fetchJsonFile(
                 token,
                 localeSectionPath(locale, section),
+                ref,
             );
             return file === undefined ? undefined : ([section, file] as const);
         }),
@@ -196,12 +198,14 @@ function isGitHubFile(value: unknown): value is GitHubFile {
     );
 }
 
-/** Fetch a file's JSON contents and its blob SHA from the repository's main
- *  branch. Returns undefined if the file doesn't exist (e.g., no tutorial yet
- *  for a new locale). */
+/** Fetch a file's JSON contents and its blob SHA from a branch: the one the
+ *  pull request will be based on, so the SHA is the one its commits replace.
+ *  Returns undefined if the file doesn't exist (e.g., no tutorial yet for a new
+ *  locale). */
 async function fetchJsonFile(
     token: string,
     filePath: string,
+    ref: string,
 ): Promise<{ json: Record<string, unknown>; sha: string } | undefined> {
     try {
         const file = await githubFetch(
@@ -209,7 +213,7 @@ async function fetchJsonFile(
             `${GITHUB_BASE}/contents/${encodeURIComponent(filePath).replace(
                 /%2F/g,
                 '/',
-            )}?ref=main`,
+            )}?ref=${encodeURIComponent(ref)}`,
         );
         if (!isGitHubFile(file))
             throw new Error(`${filePath} is not a readable file`);
@@ -222,29 +226,25 @@ async function fetchJsonFile(
     }
 }
 
-/** Create a branch from main, write a set of files to it, and open a PR.
+/** Create a branch from dev (main where there is none), write a set of files
+ *  to it, and open a PR into the same branch.
  *  Each file is committed individually (one commit per file) — small bundles
  *  produce a clean PR; large bundles produce a few extra commits but still
  *  one PR. */
 async function createPullRequest(
     token: string,
+    base: { branch: string; sha: string },
     branch: string,
     title: string,
     body: string,
     files: { path: string; content: string; existingSha?: string }[],
     commitMessage: string,
 ): Promise<string> {
-    const mainRef = await githubFetch(
-        token,
-        `${GITHUB_BASE}/git/ref/heads/main`,
-    );
-    if (!isGitRef(mainRef)) throw new Error('Could not read the main branch');
-
     await githubFetch(token, `${GITHUB_BASE}/git/refs`, {
         method: 'POST',
         body: JSON.stringify({
             ref: `refs/heads/${branch}`,
-            sha: mainRef.object.sha,
+            sha: base.sha,
         }),
     });
 
@@ -267,7 +267,7 @@ async function createPullRequest(
 
     const pr = await githubFetch(token, `${GITHUB_BASE}/pulls`, {
         method: 'POST',
-        body: JSON.stringify({ title, head: branch, base: 'main', body }),
+        body: JSON.stringify({ title, head: branch, base: base.branch, body }),
     });
     if (!hasHtmlUrl(pr)) throw new Error('The pull request has no URL');
 
@@ -526,6 +526,11 @@ export const submitLocalizationBundle = onCall<
 
             // Pull both target-locale files (we may not touch both) and the en-US
             // sources used for the "Original English" column.
+            const base = await getPullRequestBase(
+                token,
+                GITHUB_BASE,
+                githubFetch,
+            );
             const [
                 targetLocaleFile,
                 targetTutorialFile,
@@ -534,17 +539,35 @@ export const submitLocalizationBundle = onCall<
                 sourceTutorialFile,
             ] = await Promise.all([
                 localeEdits.length > 0
-                    ? fetchLocaleSections(token, locale, localeSections)
+                    ? fetchLocaleSections(
+                          token,
+                          locale,
+                          localeSections,
+                          base.branch,
+                      )
                     : Promise.resolve(undefined),
                 tutorialEdits.length > 0
-                    ? fetchJsonFile(token, tutorialFilePath(locale))
+                    ? fetchJsonFile(
+                          token,
+                          tutorialFilePath(locale),
+                          base.branch,
+                      )
                     : Promise.resolve(undefined),
                 updatesEdits.length > 0
-                    ? fetchJsonFile(token, updatesFilePath(locale))
+                    ? fetchJsonFile(token, updatesFilePath(locale), base.branch)
                     : Promise.resolve(undefined),
-                fetchLocaleSections(token, 'en-US', localeSections),
+                fetchLocaleSections(
+                    token,
+                    'en-US',
+                    localeSections,
+                    base.branch,
+                ),
                 tutorialEdits.length > 0
-                    ? fetchJsonFile(token, tutorialFilePath('en-US'))
+                    ? fetchJsonFile(
+                          token,
+                          tutorialFilePath('en-US'),
+                          base.branch,
+                      )
                     : Promise.resolve(undefined),
             ]);
 
@@ -805,6 +828,7 @@ export const submitLocalizationBundle = onCall<
 
             const prUrl = await createPullRequest(
                 token,
+                base,
                 branch,
                 title,
                 body,

@@ -7,7 +7,7 @@ import {
     REPO_BASE,
     type GitHubUser,
     isGitHubUserOrNull,
-    isGitRef,
+    getPullRequestBase,
 } from './github.js';
 
 type GitHubCommit = {
@@ -292,9 +292,10 @@ export async function createContributorsPR(
     // separate invocation whose branch is named differently — e.g. a stale
     // function deployment still minting timestamped branches — which a
     // head-only check would miss.
+    const target = await getPullRequestBase(token, base);
     const open = await githubFetch(
         token,
-        `${base}/pulls?base=main&state=open&per_page=100`,
+        `${base}/pulls?base=${target.branch}&state=open&per_page=100`,
     );
     if (
         Array.isArray(open) &&
@@ -302,23 +303,20 @@ export async function createContributorsPR(
     )
         return;
 
-    const ref = await githubFetch(token, `${base}/git/ref/heads/main`);
-    if (!isGitRef(ref)) throw new Error('Could not read the main branch');
-
     // Create the branch, tolerating a concurrent invocation that already made it.
     try {
         await githubFetch(token, `${base}/git/refs`, {
             method: 'POST',
             body: JSON.stringify({
                 ref: `refs/heads/${branch}`,
-                sha: ref.object.sha,
+                sha: target.sha,
             }),
         });
     } catch (e) {
         if (!alreadyExists(e)) throw e;
     }
 
-    // Read the existing blob SHA from the branch (not main): a concurrent run may
+    // Read the existing blob SHA from the branch (not its base): a concurrent run may
     // have already committed there, and PUT needs the current SHA to avoid 409.
     let existingSha: string | undefined;
     try {
@@ -351,7 +349,7 @@ export async function createContributorsPR(
             body: JSON.stringify({
                 title: PR_TITLE,
                 head: branch,
-                base: 'main',
+                base: target.branch,
                 body: `Automated refresh of \`${filePath}\` generated on ${data.created}.`,
             }),
         });

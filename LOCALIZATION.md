@@ -208,44 +208,45 @@ A run takes `+` flags or `-` flags, never both.
 
 Every problem a run reports is grouped under one of these in the summary at its end. `npm run l10n -- explain <check>` says more about one.
 
-| Check                | What it protects                                                                                                                   | Fixed by                         |
-| -------------------- | ---------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
-| `schema`             | A locale missing a key doesn't fall back to English, it crashes: the page stays on its loading screen in that language.            | `fix`, free                      |
-| `string-arrays`      | A positional list must be as long as en-US's, and a markup document can only break paragraphs between its elements.                | `fix`, free                      |
-| `annotations`        | A string carries exactly one of $?, $! or $~, or the tools misread whether it needs translating.                                   | `fix`, free                      |
-| `names`              | A name becomes an identifier a creator types, so it must be a single Wordplay name or operator.                                    | `fix`, free                      |
-| `degenerate-names`   | A name that is a mangled copy of an en-US symbol binds nothing a creator can type.                                                 | `fix`, free                      |
-| `redundant-names`    | en-US names bind in every locale already, so repeating one adds nothing and reads as translated when it is not.                    | `fix`, free                      |
-| `untranslated`       | A string identical to en-US with no write status reads as hand-written English, so it is never counted or queued.                  | `fix` queues, `translate` redoes |
-| `script-leak`        | A locale written in a non-default script (Roman Urdu) slipped back into the language's usual script.                               | `fix` queues, `translate` redoes |
-| `collapsed-spaces`   | A translation came back with its spaces stripped, which every other check accepts.                                                 | `fix` queues, `translate` redoes |
-| `link-targets`       | A link whose target was translated or mangled is a 404, or renders as text.                                                        | `fix`, free                      |
-| `italics`            | Italics name a control or input, and a reader looks for it by that name; English left in italics names nothing in their interface. | `fix`, free                      |
-| `reduced-templates`  | A translation that dropped the words around $input says nothing to a screen reader user.                                           | `fix` queues, `translate` redoes |
-| `opposite-strings`   | When "on" and "off" translate to identical text, the second announcement is silent.                                                | `fix` queues, `translate` redoes |
-| `plural-arms`        | Each plural arm must say its own number, not another input's.                                                                      | `fix` queues, `translate` redoes |
-| `example-docs`       | An example's own docs are localized separately and can fall out of step with its code.                                             | a person decides                 |
-| `operator-keywords`  | A locale's "and", "or", "not" must also name the Boolean functions, or a keyword means nothing as a call.                          | `fix`, free                      |
-| `terms`              | The locale's word list feeds template inputs, so a malformed or colliding term breaks every string using it.                       | a person decides                 |
-| `glossary-words`     | A glossary word has to be one this locale's text actually uses, or its links teach a word nobody reads.                            | a person decides                 |
-| `glossary-forms`     | Each inflected form must lead to exactly one term.                                                                                 | `fix`, free                      |
-| `pointed-names`      | Nobody types niqqud into code, so a pointed name is one no creator can enter.                                                      | `fix`, free                      |
-| `sibling-names`      | Two members of one definition sharing a name means only one of them can be reached.                                                | a person decides                 |
-| `typed-input-names`  | A type and the input that takes it (Bubble, Phrase.bubble) should be one word, or readers learn two words for one thing.           | a person decides                 |
-| `example-names`      | An example naming a word the locale no longer uses is code that would not run.                                                     | `fix`, free                      |
-| `basis-names`        | Two built-ins sharing a name in one locale make one of them unreachable.                                                           | a person decides                 |
-| `unwritten`          | An unwritten string falls back to English for every reader of this locale.                                                         | `fix` queues, `translate` redoes |
-| `machine-translated` | Machine translations are good enough to ship and worth a fluent reader's review; removing the $~ marks one reviewed.               | nothing to do                    |
-| `tutorial`           | Tutorial lines must keep their structure and delimiters aligned with en-US, or lessons break mid-scene.                            | `fix`, free                      |
-| `howto`              | A how-to that no longer parses as markup renders truncated, silently.                                                              | `fix`, free                      |
-| `example`            | A localized example must stay the same program as its master, or it shows something else.                                          | `fix`, free                      |
-| `kit`                | Kits are translated in place in a source every locale shares.                                                                      | `fix`, free                      |
-| `changelog`          | A changelog translation that lost its code or links misdescribes the change.                                                       | `fix`, free                      |
-| `datetimes`          | Date and time formats come from a pinned CLDR release and must match it.                                                           | `fix`, free                      |
-| `drift`              | When an en-US string is reworded, its translations still describe the old English, and nothing else notices.                       | `fix` queues, `translate` redoes |
-| `artifacts`          | names.json, the how-to bundles, choose prompts and manifests are built from locale text; a stale one blocks the deploy.            | `fix`, free                      |
-| `translation`        | A chunk the model refused, truncated or garbled. The string keeps what it had and is retried on the next run.                      | `fix` queues, `translate` redoes |
-| `other`              | A report not yet tagged with a check.                                                                                              | a person decides                 |
+| Check                | What it protects                                                                                                                          | Fixed by                         |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------- |
+| `schema`             | A locale missing a key doesn't fall back to English, it crashes: the page stays on its loading screen in that language.                   | `fix`, free                      |
+| `string-arrays`      | A positional list must be as long as en-US's, and a markup document can only break paragraphs between its elements.                       | `fix`, free                      |
+| `annotations`        | A string carries exactly one of $?, $! or $~, or the tools misread whether it needs translating.                                          | `fix`, free                      |
+| `names`              | A name becomes an identifier a creator types, so it must be a single Wordplay name or operator.                                           | `fix`, free                      |
+| `degenerate-names`   | A name that is a mangled copy of an en-US symbol binds nothing a creator can type.                                                        | `fix`, free                      |
+| `redundant-names`    | en-US names bind in every locale already, so repeating one adds nothing and reads as translated when it is not.                           | `fix`, free                      |
+| `untranslated`       | A string identical to en-US with no write status reads as hand-written English, so it is never counted or queued.                         | `fix` queues, `translate` redoes |
+| `script-leak`        | A locale written in a non-default script (Roman Urdu) slipped back into the language's usual script.                                      | `fix` queues, `translate` redoes |
+| `collapsed-spaces`   | A translation came back with its spaces stripped, which every other check accepts.                                                        | `fix` queues, `translate` redoes |
+| `link-targets`       | A link whose target was translated or mangled is a 404, or renders as text.                                                               | `fix`, free                      |
+| `italics`            | Italics name a control or input, and a reader looks for it by that name; English left in italics names nothing in their interface.        | `fix`, free                      |
+| `reduced-templates`  | A translation that dropped the words around $input says nothing to a screen reader user.                                                  | `fix` queues, `translate` redoes |
+| `opposite-strings`   | When "on" and "off" translate to identical text, the second announcement is silent.                                                       | `fix` queues, `translate` redoes |
+| `plural-arms`        | Each plural arm must say its own number, not another input's.                                                                             | `fix` queues, `translate` redoes |
+| `example-docs`       | An example's own docs are localized separately and can fall out of step with its code.                                                    | a person decides                 |
+| `operator-keywords`  | A locale's "and", "or", "not" must also name the Boolean functions, or a keyword means nothing as a call.                                 | `fix`, free                      |
+| `terms`              | The locale's word list feeds template inputs, so a malformed or colliding term breaks every string using it.                              | a person decides                 |
+| `glossary-words`     | A glossary word has to be one this locale's text actually uses, or its links teach a word nobody reads.                                   | a person decides                 |
+| `glossary-forms`     | Each inflected form must lead to exactly one term.                                                                                        | `fix`, free                      |
+| `pointed-names`      | Nobody types niqqud into code, so a pointed name is one no creator can enter.                                                             | `fix`, free                      |
+| `sibling-names`      | Two members of one definition sharing a name means only one of them can be reached.                                                       | a person decides                 |
+| `typed-input-names`  | A type and the input that takes it (Bubble, Phrase.bubble) should be one word, or readers learn two words for one thing.                  | a person decides                 |
+| `example-names`      | An example naming a word the locale no longer uses is code that would not run.                                                            | `fix`, free                      |
+| `basis-names`        | Two built-ins sharing a name in one locale make one of them unreachable.                                                                  | a person decides                 |
+| `unwritten`          | An unwritten string falls back to English for every reader of this locale.                                                                | `fix` queues, `translate` redoes |
+| `machine-translated` | Machine translations are good enough to ship and worth a fluent reader's review; removing the $~ marks one reviewed.                      | nothing to do                    |
+| `tutorial`           | Tutorial lines must keep their structure and delimiters aligned with en-US, or lessons break mid-scene.                                   | `fix`, free                      |
+| `howto`              | A how-to that no longer parses as markup renders truncated, silently.                                                                     | `fix`, free                      |
+| `howto-coverage`     | A how-to missing from a locale, or missing paragraphs its en-US source has, shows readers of that language less than English readers see. | `fix` queues, `translate` redoes |
+| `example`            | A localized example must stay the same program as its master, or it shows something else.                                                 | `fix`, free                      |
+| `kit`                | Kits are translated in place in a source every locale shares.                                                                             | `fix`, free                      |
+| `changelog`          | A changelog translation that lost its code or links misdescribes the change.                                                              | `fix`, free                      |
+| `datetimes`          | Date and time formats come from a pinned CLDR release and must match it.                                                                  | `fix`, free                      |
+| `drift`              | When an en-US string is reworded, its translations still describe the old English, and nothing else notices.                              | `fix` queues, `translate` redoes |
+| `artifacts`          | names.json, the how-to bundles, choose prompts and manifests are built from locale text; a stale one blocks the deploy.                   | `fix`, free                      |
+| `translation`        | A chunk the model refused, truncated or garbled. The string keeps what it had and is retried on the next run.                             | `fix` queues, `translate` redoes |
+| `other`              | A report not yet tagged with a check.                                                                                                     | a person decides                 |
 
 ## The pre-commit hook
 

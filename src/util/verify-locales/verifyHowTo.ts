@@ -104,7 +104,9 @@ export async function verifyHowTo(
             (filename) => !fs.existsSync(path.join(targetHowToDir, filename)),
         );
         if (missingFiles.length > 0) {
-            log.bad(`Missing ${missingFiles.length} files`);
+            log.check('howto-coverage').bad(
+                `Missing ${missingFiles.length} files`,
+            );
         }
         const behind = howTosBehindEnglish(
             englishHowToDir,
@@ -113,7 +115,9 @@ export async function verifyHowTo(
             locale,
         );
         if (behind.length > 0)
-            log[HowToCoverageIsFatal ? 'bad' : 'warning'](
+            log.check('howto-coverage')[
+                HowToCoverageIsFatal ? 'bad' : 'warning'
+            ](
                 `${behind.length} how-to(s) are missing content their en-US source has, so readers of this language can't see it: ${behind.join(', ')}. Re-translate with "+howto:<id>".`,
             );
         return;

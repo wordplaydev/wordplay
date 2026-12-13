@@ -80,7 +80,9 @@ export async function verifyTutorial(
     const validate = Validator.compile(TutorialSchema);
     const valid = validate(tutorial);
     if (!valid && validate.errors) {
-        const schema = log.bad("Tutorial doesn't match the schema.");
+        const schema = log
+            .check('tutorial')
+            .bad("Tutorial doesn't match the schema.");
         for (const error of validate.errors) {
             if (error.message)
                 schema.bad(`${error.instancePath}: ${error.message}`);
