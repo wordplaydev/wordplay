@@ -113,6 +113,9 @@ jobs:
     # itself, it opens a main → dev pull request for a person instead.
     sync-dev:
         needs: deploy
+        # `always()` because deploy's own skipped needs (unit, playwright, on a
+        # verified tree) would otherwise skip this job after every release.
+        if: always() && needs.deploy.result == 'success'
         runs-on: ubuntu-latest
         steps:
             # RELEASE_TOKEN: branch protection on dev lets it push, and a push

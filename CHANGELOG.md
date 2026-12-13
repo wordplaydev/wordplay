@@ -6,6 +6,12 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.44.2 - 2026-12-13
+
+### Changed
+
+- 🗓️ We now update Wordplay in planned releases instead of after every change, so updates come less often and their notes on the [Updates](https://wordplay.dev/updates) page are ready in every language. (#1590)
+
 ## 0.44.1 - 2026-12-12
 
 ### Changed
