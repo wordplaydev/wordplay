@@ -1109,11 +1109,11 @@
         "e442003eff69e": "$~在在地化模式裡，編輯<教學@https://wordplay.dev/learn>中課程的長句子時，編輯器不會再被推到看不見的地方，所以你可以看到所有的文字。（<1556@https://github.com/wordplaydev/wordplay/issues/1556>）",
         "edbaa4074829d": "$~我們現在會依照計畫發布版本來更新 Wordplay，而不是每次修改後就更新，所以更新比較不頻繁，而且 <更新@https://wordplay.dev/updates> 頁面上的更新說明會以每一種語言準備好。（<1590@https://github.com/wordplaydev/wordplay/issues/1590>）",
         "e2f7e85964a12": "$~我們讓「在在地化頁面送出你的編輯」變得更清楚：步驟有說明，說明欄很容易找到，按鈕也會寫出它的功能。（<1583@https://github.com/wordplaydev/wordplay/issues/1583>）",
-        "e9b2cff4f5b8c": "$~當動態效果關閉，或你離開課程之後，<學習@https://wordplay.dev/learn> 頁面上的亮點圓點不會再讓你的電腦變慢。",
+        "e9b2cff4f5b8c": "$~當動態效果關閉，或你離開課程之後，<學習@https://wordplay.dev/learn> 頁面上的亮點不會再讓你的電腦變慢。",
         "efcba4537210d": "$~現在在在地化頁面送出你的編輯只要按一次，而且不會再把同樣的編輯送出多次。（<1586@https://github.com/wordplaydev/wordplay/issues/1586>）",
         "e5b2ca57915d8": "$~當數字的單位不同時，例如 \\(1m).min(2s)\\，\\min\\ 和 \\max\\ 現在會停下來並顯示錯誤，而不是悄悄給出一個答案。（<1538@https://github.com/wordplaydev/wordplay/issues/1538>、<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "ec793ddc6de0e": "$~可以接受任意數量輸入的函式，現在即使沒有給任何輸入也能正常運作，所以 \\5.最小()\\ 會是 \\5\\，而不是錯誤。（<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "e237cbd9c9b78": "$~在 Firefox 中，當你用鍵盤移到滑桿上時，滑桿現在會改變顏色，讓你看得出自己在哪裡。（<1525@https://github.com/wordplaydev/wordplay/issues/1525>、<1566@https://github.com/wordplaydev/wordplay/issues/1566>）",
-        "ed28b87174c93": "$~現在用鍵盤移到已勾選的核取方塊上時會顯示出來；而核取方塊、切換鈕和滑桿在你點擊之後，也不會再一直保持醒目提示。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>、<1567@https://github.com/wordplaydev/wordplay/issues/1567>）"
+        "ed28b87174c93": "$~現在用鍵盤移到已勾選的核取方塊上時，它會顯示醒目提示，讓你看到自己在哪裡；而核取方塊、切換鈕和滑桿在你點擊之後，也不會再一直保持醒目提示。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>、<1567@https://github.com/wordplaydev/wordplay/issues/1567>）"
     }
 }
