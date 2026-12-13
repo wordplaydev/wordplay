@@ -1094,7 +1094,8 @@ test('resolving a color needs no basis', () => {
 // re-check, limit and status), which that page reaches through its previews.
 test.each([
     ['src/routes/+layout.svelte', 545, 4.33],
-    ['src/components/app/Page.svelte', 568, 4.58],
+    // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
+    ['src/components/app/Page.svelte', 568, 4.59],
     ['src/routes/[[locale]]/+page.svelte', 583, 4.68],
     ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.69],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.

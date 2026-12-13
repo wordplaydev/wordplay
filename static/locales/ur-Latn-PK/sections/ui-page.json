@@ -209,7 +209,7 @@
             "localize": {
                 "header": "$~Zubaan ke mutabiq banayein",
                 "description": [
-                    "$~yahan aap platform ke har woh matn ko dekh sakte hain jiska tarjuma ho sakta hai. Aap un matn ke liye naye tarjume ya tabdeeliyan bhi pesh kar sakte hain jo abhi likhe nahin gaye ya jo machine se tarjuma hue hain. Jab aap tayyar hon, to apni tabdeeliyan jaanch ke liye bhej sakte hain.",
+                    "$~Yahan aap Wordplay ke alfaaz likh sakte hain ya theek kar sakte hain. Kuch matn dhoondne aur use badalne ke liye /Matn/ chunein. Aap jo bhi tabdeeli mehfooz karte hain, woh bhejne tak is device par rehti hai. Jab aap tayyar hon, apni tabdeeliyan jaanchne walon ko bhejne ke liye /Bhejein/ kholein.",
                     "Likhte waqt yaad rakhein ke aasaan andaaz mein likhein, kyunke parhne wale chhote bachche ho sakte hain jo mushkil alfaaz nahin jaante. Saath hi ek jaisa andaaz rakhein, aur jahan mumkin ho, alag alag matn mein ek hi istilaah istemaal karein."
                 ],
                 "tabs": {
@@ -261,8 +261,8 @@
                     "description": "$~Tarmeemon ka yeh majmooa jama karwaein",
                     "prompt": "$~Bhejein"
                 },
-                "submitSuccess": "$~Shukriya! Aap ki tarmeemein jama ho gayi hain aur jaldi dekhi jayengi.",
-                "viewPR": "$~Pull request dekhein",
+                "submitSuccess": "$~Shukriya! Aapki tabdeeliyan bhej di gayin. Ek jaanchne wala unhein dekhega, aur manzoor hone ke baad har koi unhein Wordplay mein dekhega.",
+                "viewPR": "$~Apni jama karwai hui tabdeeliyan GitHub par dekhein",
                 "submitError": "$~Jama karwate hue koi masla ho gaya. Aap ki tarmeemein is device par mehfooz hain, dobara koshish karein.",
                 "empty": "$~Is filter se koi matn mel nahin khaata.",
                 "prevEntry": "$~Pichhla matn badlein",
@@ -315,7 +315,9 @@
                     "ui": "$~User interface",
                     "gallery": "$~Numaish gah",
                     "moderation": "$~Nigraani"
-                }
+                },
+                "submitBlocked": "$~Jama karwane ke liye apni tabdeeliyon ka bayaan likhein aur oopar diye gaye dabbe par nishaan lagayein.",
+                "submitting": "$~Aapki tabdeeliyan bheji ja rahi hain. Ismein ek minute lag sakta hai."
             },
             "teach": {
                 "header": "$~Parhaayein",

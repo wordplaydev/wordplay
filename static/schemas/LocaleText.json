@@ -26094,6 +26094,10 @@
                                             "$ref": "#/definitions/ConfirmText",
                                             "description": "The submit button shown after the contributor has reviewed their bundle"
                                         },
+                                        "submitBlocked": {
+                                            "description": "[plain] Shown beside the submit button while it can't be pressed, naming what is still needed: a description and the not-spam checkbox.",
+                                            "type": "string"
+                                        },
                                         "submitEmpty": {
                                             "description": "[plain] Note shown on the submission tab when there are no pending edits to submit",
                                             "type": "string"
@@ -26113,6 +26117,10 @@
                                         "submitSuccess": {
                                             "$ref": "#/definitions/FormattedText",
                                             "description": "[formatted] Notice rendered after the server accepts a submitted batch. The backend opens a GitHub pull request and returns its URL; the success Notice combines this text with a link the contributor can click to view and comment on the PR."
+                                        },
+                                        "submitting": {
+                                            "description": "[plain] Shown, and announced, while a submission is being sent; the server reviews the edits before opening the pull request, which takes a while.",
+                                            "type": "string"
                                         },
                                         "tabs": {
                                             "$ref": "#/definitions/ModeText%3C%5Bstring%2Cstring%2Cstring%2Cstring%2Cstring%5D%3E",
@@ -26162,6 +26170,8 @@
                                         "readingLevelComplex",
                                         "readingLevelOk",
                                         "submit",
+                                        "submitBlocked",
+                                        "submitting",
                                         "submitSuccess",
                                         "viewPR",
                                         "submitError",
