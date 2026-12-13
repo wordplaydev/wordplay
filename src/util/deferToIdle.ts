@@ -27,3 +27,23 @@ export default function deferToIdle(
     const handle = setTimeout(fn, 0);
     return () => clearTimeout(handle);
 }
+
+/**
+ * Run `fn` now and then every `delay` milliseconds until the returned stop function is called.
+ * Lives beside `deferToIdle` because both are cancellable background work that every page carries.
+ */
+export function repeatUntilStopped(fn: () => void, delay: number): () => void {
+    let timer: ReturnType<typeof setTimeout> | undefined = undefined;
+    let stopped = false;
+    function step() {
+        if (stopped) return;
+        fn();
+        // fn may have stopped the chain itself.
+        if (!stopped) timer = setTimeout(step, delay);
+    }
+    step();
+    return () => {
+        stopped = true;
+        if (timer !== undefined) clearTimeout(timer);
+    };
+}
