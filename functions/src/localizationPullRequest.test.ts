@@ -52,3 +52,11 @@ test('sections appear only when they have something in them', () => {
     expect(body).not.toContain('### Edits');
     expect(body).not.toContain('### Left out');
 });
+
+test('a backslash beside a pipe or backtick cannot break out of its cell', () => {
+    const body = composeBody({
+        ...common,
+        reviews: [{ key: 'ui.a', sourceEnglish: 'a\\|b', text: '\\`c`\\' }],
+    });
+    expect(body).toContain('| a\\\\\\|b | \\\\\\`c\\`\\\\ |');
+});

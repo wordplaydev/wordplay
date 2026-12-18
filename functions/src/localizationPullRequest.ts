@@ -21,9 +21,11 @@ export type SkippedRow = { key: string; kind: 'edit' | 'review'; text: string };
  *  closing lines and for how GitHub counts. */
 export const MaxBodyLength = 60000;
 
-/** Escape what would break a cell out of a Markdown table. */
+/** Escape what would break a cell out of a Markdown table. Backslashes go first:
+ *  examples are full of them, and one before a `|` would undo its escape. */
 function escapeCell(text: string): string {
     return text
+        .replace(/\\/g, '\\\\')
         .replace(/\|/g, '\\|')
         .replace(/\r?\n/g, ' ')
         .replace(/`/g, '\\`');
