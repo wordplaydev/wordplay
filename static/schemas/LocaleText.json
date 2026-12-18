@@ -22218,6 +22218,14 @@
                                 "button": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "approve": {
+                                            "description": "[plain] Label for the button that approves a machine translation as it is, after reading it. Short, like \"Looks good\".",
+                                            "type": "string"
+                                        },
+                                        "approveTip": {
+                                            "description": "[plain] Tooltip for the button that approves a machine translation as it is",
+                                            "type": "string"
+                                        },
                                         "cancel": {
                                             "description": "[plain] Tooltip for the button that cancels the suggested edit",
                                             "type": "string"
@@ -22251,6 +22259,8 @@
                                         "edit",
                                         "editTip",
                                         "submit",
+                                        "approve",
+                                        "approveTip",
                                         "cancel",
                                         "revert",
                                         "prev",
@@ -22478,6 +22488,10 @@
                                     "additionalProperties": false,
                                     "description": "Feedback after a localization edit is saved, removed, or fails to save",
                                     "properties": {
+                                        "approvedAnnouncement": {
+                                            "$ref": "#/definitions/Template%3C%5B%22text%22%5D%3E",
+                                            "description": "[plain] Shown and announced after a machine translation is approved, naming the approved text"
+                                        },
                                         "failed": {
                                             "description": "[plain] Shown beside a field when its edit could not be saved",
                                             "type": "string"
@@ -22504,6 +22518,7 @@
                                         "reverted",
                                         "failed",
                                         "savedAnnouncement",
+                                        "approvedAnnouncement",
                                         "revertedAnnouncement"
                                     ],
                                     "type": "object"
@@ -25941,6 +25956,10 @@
                                     "additionalProperties": false,
                                     "description": "Localization workspace page text",
                                     "properties": {
+                                        "approvedSummary": {
+                                            "description": "[plain] Header above the list of machine translations approved as they are",
+                                            "type": "string"
+                                        },
                                         "bundleSummary": {
                                             "description": "[plain] Header above the bundle review viewer",
                                             "type": "string"
@@ -26090,6 +26109,10 @@
                                             "description": "[plain] Warning shown below the editor when the draft contains words that occur only once across the entire locale, hinting at possible typos or inconsistent vocabulary. The actual word list is rendered separately.",
                                             "type": "string"
                                         },
+                                        "skipped": {
+                                            "$ref": "#/definitions/FormattedText",
+                                            "description": "[formatted] Notice shown after submitting when some edits were left out because the official text changed after they were written. They are still saved on this device."
+                                        },
                                         "submit": {
                                             "$ref": "#/definitions/ConfirmText",
                                             "description": "The submit button shown after the contributor has reviewed their bundle"
@@ -26130,6 +26153,10 @@
                                             "description": "[plain] Tooltip/label for the button at the bottom of the string editor that jumps to the submission tab",
                                             "type": "string"
                                         },
+                                        "unapprove": {
+                                            "description": "[plain] Tooltip for the button that takes back an approval",
+                                            "type": "string"
+                                        },
                                         "viewPR": {
                                             "description": "[plain] Label for the link in the success Notice that opens the freshly created GitHub pull request.",
                                             "type": "string"
@@ -26156,6 +26183,9 @@
                                         "submitPrompt",
                                         "oneLocaleNote",
                                         "bundleSummary",
+                                        "approvedSummary",
+                                        "unapprove",
+                                        "skipped",
                                         "editEntry",
                                         "revertEntry",
                                         "prevBundleItem",

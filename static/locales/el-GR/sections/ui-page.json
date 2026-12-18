@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~ελέγξτε και υποβάλετε τις αλλαγές σας",
-                "submitEmpty": "$~Δεν έχετε ακόμα καμία αλλαγή. Επιλέξτε την καρτέλα Κείμενο για να γράψετε μερικές ή επεξεργαστείτε το κείμενο απευθείας με τη λειτουργία επεξεργασίας.",
+                "submitEmpty": "$!Δεν έχετε ακόμα καμία αλλαγή. Επιλέξτε την καρτέλα Κείμενο για να γράψετε μερικές ή επεξεργαστείτε το κείμενο απευθείας με τη λειτουργία επεξεργασίας.",
                 "clear": {
                     "description": "$~διαγράψτε όλες τις μη σταλμένες αλλαγές σας για αυτή τη γλώσσα",
                     "prompt": "$~διαγραφή όλων;"
                 },
                 "submitBlocked": "$~Για να κάνεις υποβολή, περίγραψε τις αλλαγές σου και τσέκαρε το πλαίσιο παραπάνω.",
-                "submitting": "$~Στέλνονται οι αλλαγές σου. Αυτό μπορεί να πάρει ένα λεπτό."
+                "submitting": "$~Στέλνονται οι αλλαγές σου. Αυτό μπορεί να πάρει ένα λεπτό.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Τριμμένη φρυγανιά",

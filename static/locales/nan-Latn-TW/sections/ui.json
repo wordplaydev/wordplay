@@ -2860,7 +2860,9 @@
                 "cancel": "$~Pàng-sak thê-ì ê siu-kái",
                 "revert": "$~Huê-kàu kuan-hong ê bûn-jī",
                 "prev": "$~Siu-kái téng tsi̍t-hāng",
-                "next": "$~Siu-kái ē tsi̍t-hāng"
+                "next": "$~Siu-kái ē tsi̍t-hāng",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2906,7 +2908,8 @@
                 "reverted": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k",
                 "failed": "$~Tsit-ê kái-tsi̍p khǹg bô-sêng. Koh tshì-khuànn-māi.",
                 "savedAnnouncement": "$~Í-king khǹg tī tsit-tsut tsí-tsāi-tsū: $text",
-                "revertedAnnouncement": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k: $text"
+                "revertedAnnouncement": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "edit": {

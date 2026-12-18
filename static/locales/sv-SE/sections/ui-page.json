@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~granska och skicka in dina ändringar",
-                "submitEmpty": "$~Du har inga ändringar ännu. Välj fliken Text för att skriva några, eller redigera text direkt med redigeringsläget.",
+                "submitEmpty": "$!Du har inga ändringar ännu. Välj fliken Text för att skriva några, eller redigera text direkt med redigeringsläget.",
                 "clear": {
                     "description": "$~radera alla dina osända ändringar för detta språk",
                     "prompt": "$~radera alla?"
                 },
                 "submitBlocked": "$~För att skicka in beskriver du dina ändringar och kryssar i rutan ovan.",
-                "submitting": "$~Dina ändringar skickas. Det kan ta en minut."
+                "submitting": "$~Dina ändringar skickas. Det kan ta en minut.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Ströbröd",

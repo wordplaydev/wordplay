@@ -17,8 +17,12 @@
     import TextField from '#components/widgets/TextField.svelte';
     import { locales } from '#db/Database.ts';
     import {
+        approveLocaleText,
         commitLocaleEdit,
+        isApprovable,
+        isApproved,
         localeEdits,
+        localeReviews,
         type LocaleEditResult,
     } from '#db/locales/LocalizationDexie.ts';
     import type LocaleText from '#locale/LocaleText.ts';
@@ -29,6 +33,7 @@
     } from '#locale/LocaleText.ts';
     import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
     import {
+        APPROVE_SYMBOL,
         CANCEL_SYMBOL,
         CONFIRM_SYMBOL,
         EDIT_SYMBOL,
@@ -204,6 +209,27 @@
         return typeof value === 'string' ? value : undefined;
     });
 
+    // Asked only in localization mode, since this is on every page.
+    const approved = $derived(
+        localizing?.on === true &&
+            storageKey !== undefined &&
+            isApproved(
+                $localeReviews.get(activeLocaleString),
+                storageKey,
+                text,
+            ),
+    );
+
+    async function approve() {
+        if (storageKey === undefined) return;
+        lastResult = await approveLocaleText(
+            activeLocaleString,
+            storageKey,
+            text,
+        );
+        editing = lastResult.kind === 'failed';
+    }
+
     async function startEditing() {
         editedText = override ?? withoutAnnotationsText;
         editing = true;
@@ -282,7 +308,16 @@
                 fieldView?.blur();
             }}
             background>{CANCEL_SYMBOL}</Button
-        >{#if override}<Button
+        >{#if override === undefined && !approved && isApprovable(text)}<Button
+                tip={(l) => l.ui.localize.button.approveTip}
+                action={approve}
+                active={editedText === withoutAnnotationsText}
+                background
+                ><!-- Not a label, which localization mode would turn into an edit button. -->{APPROVE_SYMBOL}
+                {$locales.getPrimaryPlainText(
+                    (l) => l.ui.localize.button.approve,
+                )}</Button
+            >{/if}{#if override}<Button
                 tip={(l) => l.ui.localize.button.revert}
                 action={() => {
                     commitEdit(withoutAnnotationsText);
@@ -316,7 +351,7 @@
     <!-- Inside a Link: render plain text only. The parent Link renders the
          edit affordance beside the anchor so it stays a real hyperlink. -->
     {#if markup}<MarkupHTMLView markup={text}
-        ></MarkupHTMLView>{:else}{displayText}{/if}{#if isMT}<MachineTranslatedAnnotation
+        ></MarkupHTMLView>{:else}{displayText}{/if}{#if isMT && !approved}<MachineTranslatedAnnotation
         />{/if}
 {:else if localizing?.on && storageKey !== undefined}
     <span
@@ -342,7 +377,7 @@
                 background="salient"
                 size="inherit"
                 >{#if tipIcon}{TOOLTIP_SYMBOL}{:else}{#if override}{EDIT_SYMBOL}{/if}{override ??
-                        withoutAnnotationsText}{/if}{#if isMT && !override}<MachineTranslatedAnnotation
+                        withoutAnnotationsText}{/if}{#if isMT && !override && !approved}<MachineTranslatedAnnotation
                     />{/if}{#if override}<LocallyRevisedAnnotation
                     />{/if}</Button
             >

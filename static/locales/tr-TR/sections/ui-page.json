@@ -1388,13 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~düzenlemelerinizi gözden geçirin ve gönderin",
-                "submitEmpty": "$~Henüz hiç düzenlemeniz yok. Bazıları yazmak için Metin sekmesini seçin ya da düzenleme kipiyle metni yerinde düzenleyin.",
+                "submitEmpty": "$!Henüz hiç düzenlemeniz yok. Bazıları yazmak için Metin sekmesini seçin ya da düzenleme kipiyle metni yerinde düzenleyin.",
                 "clear": {
                     "description": "$~bu dil için gönderilmemiş tüm düzenlemelerinizi silin",
                     "prompt": "$~hepsi silinsin mi?"
                 },
                 "submitBlocked": "$~Göndermek için düzenlemelerini anlat ve yukarıdaki kutuyu işaretle.",
-                "submitting": "$~Düzenlemelerin gönderiliyor. Bu bir dakika sürebilir."
+                "submitting": "$~Düzenlemelerin gönderiliyor. Bu bir dakika sürebilir.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Ekmek kırıntıları",

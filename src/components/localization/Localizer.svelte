@@ -10,7 +10,10 @@
     import Switch from '#components/widgets/Switch.svelte';
     import Note from '#components/widgets/Note.svelte';
     import { locales } from '#db/Database.ts';
-    import { localeEdits } from '#db/locales/LocalizationDexie.ts';
+    import {
+        localeEdits,
+        localeReviews,
+    } from '#db/locales/LocalizationDexie.ts';
     import DefaultLocale from '#locale/DefaultLocale.ts';
     import { toLocaleString } from '#locale/LocaleText.ts';
 
@@ -54,11 +57,16 @@
         return textAt(accessor($locales.getLocale())) ?? '';
     });
 
-    /** Number of pending edits for the currently-active locale. Edits made
+    /** Number of pending edits and approvals for the currently-active locale. Those made
      *  under other locales aren't counted here; submissions are one locale
      *  at a time. */
     const activeLocaleEditCount = $derived(
-        $localeEdits.get(toLocaleString($locales.getLocale()))?.size ?? 0,
+        [$localeEdits, $localeReviews].reduce(
+            (count, each) =>
+                count +
+                (each.get(toLocaleString($locales.getLocale()))?.size ?? 0),
+            0,
+        ),
     );
 
     /** True when the active locale is the source locale (en-US). Its English

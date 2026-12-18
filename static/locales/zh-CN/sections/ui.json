@@ -2621,7 +2621,9 @@
                 "revert": "$~还原为官方文字",
                 "editTip": "$~为这个控件的提示建议修改",
                 "prev": "$~编辑上一项",
-                "next": "$~编辑下一项"
+                "next": "$~编辑下一项",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2709,7 +2711,8 @@
                 "reverted": "$~已恢复官方文本",
                 "failed": "$~这次修改没能保存。请再试一次。",
                 "savedAnnouncement": "$~已保存在这台设备上：$text",
-                "revertedAnnouncement": "$~已恢复官方文本：$text"
+                "revertedAnnouncement": "$~已恢复官方文本：$text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~прегледај и пошаљи своје измене",
-                "submitEmpty": "$~Још немаш измене. Изабери картицу Текст да напишеш неке, или уреди текст у контексту помоћу режима уређивања.",
+                "submitEmpty": "$!Још немаш измене. Изабери картицу Текст да напишеш неке, или уреди текст у контексту помоћу режима уређивања.",
                 "clear": {
                     "description": "$~обриши све своје непослате измене за овај језик",
                     "prompt": "$~обрисати све?"
                 },
                 "submitBlocked": "$~Да бисте послали, опишите своје измене и означите поље изнад.",
-                "submitting": "$~Шаљемо ваше измене. Ово може потрајати минут."
+                "submitting": "$~Шаљемо ваше измене. Ово може потрајати минут.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Хлебне мрвице",

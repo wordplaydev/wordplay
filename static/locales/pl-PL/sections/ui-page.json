@@ -1384,13 +1384,16 @@
                     ]
                 },
                 "toSubmit": "$~sprawdź i wyślij swoje zmiany",
-                "submitEmpty": "$~Nie masz jeszcze żadnych zmian. Wybierz kartę Tekst, aby coś napisać, albo edytuj tekst w kontekście w trybie edycji.",
+                "submitEmpty": "$!Nie masz jeszcze żadnych zmian. Wybierz kartę Tekst, aby coś napisać, albo edytuj tekst w kontekście w trybie edycji.",
                 "clear": {
                     "description": "$~usuń wszystkie niewysłane zmiany dla tego języka",
                     "prompt": "$~usunąć wszystko?"
                 },
                 "submitBlocked": "$~Aby wysłać, opisz swoje zmiany i zaznacz pole powyżej.",
-                "submitting": "$~Wysyłanie Twoich zmian. To może potrwać minutę."
+                "submitting": "$~Wysyłanie Twoich zmian. To może potrwać minutę.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Bułka tarta",

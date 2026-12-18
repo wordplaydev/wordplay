@@ -2657,7 +2657,9 @@
                 "revert": "$~Powrót do oficjalnego tekstu",
                 "editTip": "$~Zaproponuj edycję podpowiedzi tego elementu sterującego",
                 "prev": "$~Edytuj poprzedni element",
-                "next": "$~Edytuj następny element"
+                "next": "$~Edytuj następny element",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2745,7 +2747,8 @@
                 "reverted": "$~Przywrócono oficjalny tekst",
                 "failed": "$~Nie udało się zapisać tej zmiany. Spróbuj ponownie.",
                 "savedAnnouncement": "$~Zapisano na tym urządzeniu: $text",
-                "revertedAnnouncement": "$~Przywrócono oficjalny tekst: $text"
+                "revertedAnnouncement": "$~Przywrócono oficjalny tekst: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

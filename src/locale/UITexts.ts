@@ -2905,6 +2905,8 @@ type UITexts = {
             failed: string;
             /** [plain] Announced after an edit is saved, naming the saved text */
             savedAnnouncement: Template<['text']>;
+            /** [plain] Shown and announced after a machine translation is approved, naming the approved text */
+            approvedAnnouncement: Template<['text']>;
             /** [plain] Announced after an edit is removed, naming the text that is back */
             revertedAnnouncement: Template<['text']>;
         };
@@ -2919,6 +2921,10 @@ type UITexts = {
             editTip: string;
             /** [plain] Tooltip for the button that submits the suggested edit */
             submit: string;
+            /** [plain] Label for the button that approves a machine translation as it is, after reading it. Short, like "Looks good". */
+            approve: string;
+            /** [plain] Tooltip for the button that approves a machine translation as it is */
+            approveTip: string;
             /** [plain] Tooltip for the button that cancels the suggested edit */
             cancel: string;
             /** [plain] Tooltip for the button that reverts to the official text */

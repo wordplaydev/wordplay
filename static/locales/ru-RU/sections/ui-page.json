@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~проверить и отправить свои правки",
-                "submitEmpty": "$~У тебя пока нет правок. Открой вкладку /Текст/, чтобы что-нибудь написать, или правь текст прямо на месте в режиме правки.",
+                "submitEmpty": "$!У тебя пока нет правок. Открой вкладку /Текст/, чтобы что-нибудь написать, или правь текст прямо на месте в режиме правки.",
                 "clear": {
                     "description": "$~удалить все неотправленные правки для этого языка",
                     "prompt": "$~удалить всё?"
@@ -314,7 +314,10 @@
                     "moderation": "$~Модерация"
                 },
                 "submitBlocked": "$~Чтобы отправить, опиши свои правки и поставь галочку выше.",
-                "submitting": "$~Отправляем твои правки. Это может занять минуту."
+                "submitting": "$~Отправляем твои правки. Это может занять минуту.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~Обучение",

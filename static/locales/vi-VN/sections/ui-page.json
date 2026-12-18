@@ -1388,13 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~xem lại và gửi đi các chỉnh sửa của bạn",
-                "submitEmpty": "$~Bạn chưa có chỉnh sửa nào. Chọn thẻ Văn bản để viết, hoặc chỉnh sửa văn bản ngay tại chỗ bằng chế độ chỉnh sửa.",
+                "submitEmpty": "$!Bạn chưa có chỉnh sửa nào. Chọn thẻ Văn bản để viết, hoặc chỉnh sửa văn bản ngay tại chỗ bằng chế độ chỉnh sửa.",
                 "clear": {
                     "description": "$~xóa tất cả các chỉnh sửa chưa gửi của bạn cho ngôn ngữ này",
                     "prompt": "$~xóa tất cả?"
                 },
                 "submitBlocked": "$~Để gửi, hãy mô tả các chỉnh sửa của bạn và đánh dấu vào ô ở trên.",
-                "submitting": "$~Đang gửi các chỉnh sửa của bạn. Việc này có thể mất một phút."
+                "submitting": "$~Đang gửi các chỉnh sửa của bạn. Việc này có thể mất một phút.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~Vụn bánh mì",

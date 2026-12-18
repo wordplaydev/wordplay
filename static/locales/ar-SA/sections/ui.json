@@ -2647,7 +2647,9 @@
                 "revert": "$~العودة إلى النص الرسمي",
                 "editTip": "$~اقترح تعديلاً على تلميح هذا العنصر",
                 "prev": "$~تعديل العنصر السابق",
-                "next": "$~تعديل العنصر التالي"
+                "next": "$~تعديل العنصر التالي",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2735,7 +2737,8 @@
                 "reverted": "$~تمت استعادة النص الرسمي",
                 "failed": "$~تعذّر حفظ هذا التعديل. حاول مرة أخرى.",
                 "savedAnnouncement": "$~محفوظ على هذا الجهاز: $text",
-                "revertedAnnouncement": "$~تمت استعادة النص الرسمي: $text"
+                "revertedAnnouncement": "$~تمت استعادة النص الرسمي: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

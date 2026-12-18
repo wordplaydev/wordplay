@@ -2652,7 +2652,9 @@
                 "revert": "$~Врати се на званични текст",
                 "editTip": "$~Предложите измену за објашњење ове контроле",
                 "prev": "$~Измени претходну ставку",
-                "next": "$~Измени следећу ставку"
+                "next": "$~Измени следећу ставку",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2740,7 +2742,8 @@
                 "reverted": "$~Службени текст је враћен",
                 "failed": "$~Ова измена није могла да се сачува. Покушајте поново.",
                 "savedAnnouncement": "$~Сачувано на овом уређају: $text",
-                "revertedAnnouncement": "$~Службени текст је враћен: $text"
+                "revertedAnnouncement": "$~Службени текст је враћен: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

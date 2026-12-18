@@ -2653,7 +2653,9 @@
                 "revert": "$~સત્તાવાર ટેક્સ્ટ પર પાછા ફરો",
                 "editTip": "$~આ નિયંત્રણની ટૂલટિપમાં ફેરફાર સૂચવો",
                 "prev": "$~પાછલી આઇટમ સંપાદિત કરો",
-                "next": "$~આગલી આઇટમ સંપાદિત કરો"
+                "next": "$~આગલી આઇટમ સંપાદિત કરો",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2741,7 +2743,8 @@
                 "reverted": "$~સત્તાવાર લખાણ પાછું લાવવામાં આવ્યું",
                 "failed": "$~આ ફેરફાર સાચવી શકાયો નથી. ફરી પ્રયાસ કરો.",
                 "savedAnnouncement": "$~આ ઉપકરણ પર સાચવ્યું: $text",
-                "revertedAnnouncement": "$~સત્તાવાર લખાણ પાછું લાવવામાં આવ્યું: $text"
+                "revertedAnnouncement": "$~સત્તાવાર લખાણ પાછું લાવવામાં આવ્યું: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

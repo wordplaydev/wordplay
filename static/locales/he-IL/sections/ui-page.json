@@ -1378,13 +1378,16 @@
                     ]
                 },
                 "toSubmit": "$~בדקו ושלחו את העריכות שלכם",
-                "submitEmpty": "$~עדיין אין לכם עריכות. בחרו בכרטיסייה טקסט כדי לכתוב, או ערכו טקסט בהקשר שלו במצב העריכה.",
+                "submitEmpty": "$!עדיין אין לכם עריכות. בחרו בכרטיסייה טקסט כדי לכתוב, או ערכו טקסט בהקשר שלו במצב העריכה.",
                 "clear": {
                     "description": "$~מחקו את כל העריכות שלא נשלחו עבור השפה הזאת",
                     "prompt": "$~למחוק הכול?"
                 },
                 "submitBlocked": "$~כדי להגיש, תארו את העריכות שלכם וסמנו את התיבה שלמעלה.",
-                "submitting": "$~שולחים את העריכות שלכם. זה יכול לקחת דקה."
+                "submitting": "$~שולחים את העריכות שלכם. זה יכול לקחת דקה.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~פירורי לחם",

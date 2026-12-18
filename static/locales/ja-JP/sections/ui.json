@@ -2650,7 +2650,9 @@
                 "revert": "$~公式の文章に戻す",
                 "editTip": "$~このコントロールのツールチップの編集を提案する",
                 "prev": "$~前の項目を編集する",
-                "next": "$~次の項目を編集する"
+                "next": "$~次の項目を編集する",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2738,7 +2740,8 @@
                 "reverted": "$~公式のテキストを元に戻しました",
                 "failed": "$~この編集を保存できませんでした。もう一度試してください。",
                 "savedAnnouncement": "$~このデバイスに保存済み: $text",
-                "revertedAnnouncement": "$~公式のテキストを元に戻しました: $text"
+                "revertedAnnouncement": "$~公式のテキストを元に戻しました: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

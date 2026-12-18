@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~apni tabdeeliyan dekhein aur jama karayein",
-                "submitEmpty": "$~abhi aapki koi tabdeeli nahin hai. Kuch likhne ke liye /Text/ tab chunein, ya edit mode se matn ko usi jagah par badlein.",
+                "submitEmpty": "$!abhi aapki koi tabdeeli nahin hai. Kuch likhne ke liye /Text/ tab chunein, ya edit mode se matn ko usi jagah par badlein.",
                 "clear": {
                     "description": "$~is zubaan ki apni tamam na bheji gayi tabdeeliyan mita dein",
                     "prompt": "$~sab mita dein?"
@@ -317,7 +317,10 @@
                     "moderation": "$~Nigraani"
                 },
                 "submitBlocked": "$~Jama karwane ke liye apni tabdeeliyon ka bayaan likhein aur oopar diye gaye dabbe par nishaan lagayein.",
-                "submitting": "$~Aapki tabdeeliyan bheji ja rahi hain. Ismein ek minute lag sakta hai."
+                "submitting": "$~Aapki tabdeeliyan bheji ja rahi hain. Ismein ek minute lag sakta hai.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~Parhaayein",

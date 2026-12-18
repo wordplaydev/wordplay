@@ -2848,7 +2848,9 @@
                 "cancel": "$~Отменить предложенную правку",
                 "revert": "$~Вернуть официальный текст",
                 "prev": "$~Править предыдущий элемент",
-                "next": "$~Править следующий элемент"
+                "next": "$~Править следующий элемент",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2894,7 +2896,8 @@
                 "reverted": "$~Официальный текст восстановлен",
                 "failed": "$~Не удалось сохранить эту правку. Попробуй ещё раз.",
                 "savedAnnouncement": "$~Сохранено на этом устройстве: $text",
-                "revertedAnnouncement": "$~Официальный текст восстановлен: $text"
+                "revertedAnnouncement": "$~Официальный текст восстановлен: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "edit": {

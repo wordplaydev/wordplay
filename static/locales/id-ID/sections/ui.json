@@ -2569,7 +2569,9 @@
                 "cancel": "$~Abaikan saran pengeditan.",
                 "revert": "$~Kembali ke teks resmi",
                 "prev": "$~Edit item sebelumnya",
-                "next": "$~Edit item berikutnya"
+                "next": "$~Edit item berikutnya",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2656,7 +2658,8 @@
                 "reverted": "$~Teks resmi dikembalikan",
                 "failed": "$~Suntingan ini tidak bisa disimpan. Coba lagi.",
                 "savedAnnouncement": "$~Disimpan di perangkat ini: $text",
-                "revertedAnnouncement": "$~Teks resmi dikembalikan: $text"
+                "revertedAnnouncement": "$~Teks resmi dikembalikan: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "edit": {

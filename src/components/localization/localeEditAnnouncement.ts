@@ -1,11 +1,21 @@
 import type { LocaleEditResult } from '#db/locales/LocalizationDexie.ts';
 import type Locales from '#locale/Locales.ts';
+import type { LocaleTextAccessor } from '#locale/Locales.ts';
 
 /** The first words of the text, enough to say which field an edit was in. */
-function snippet(text: string) {
+export function snippet(text: string) {
     const words = text.trim().replace(/\s+/g, ' ');
     return words.length > 60 ? `${words.slice(0, 60)}…` : words;
 }
+
+const Messages: Record<
+    Exclude<LocaleEditResult['kind'], 'failed'>,
+    LocaleTextAccessor
+> = {
+    saved: (l) => l.ui.localize.save.savedAnnouncement,
+    reverted: (l) => l.ui.localize.save.revertedAnnouncement,
+    approved: (l) => l.ui.localize.save.approvedAnnouncement,
+};
 
 /**
  * What to announce about a localization edit. A save names the text it saved, so saving two
@@ -26,12 +36,7 @@ export function localeEditAnnouncement(
     return {
         kind: 'locale-edit',
         message: locales
-            .concretize(
-                result.kind === 'saved'
-                    ? (l) => l.ui.localize.save.savedAnnouncement
-                    : (l) => l.ui.localize.save.revertedAnnouncement,
-                { text: snippet(result.text) },
-            )
+            .concretize(Messages[result.kind], { text: snippet(result.text) })
             .toText(),
     };
 }

@@ -1378,13 +1378,16 @@
                     ]
                 },
                 "toSubmit": "$~檢查並送出你的編輯",
-                "submitEmpty": "$~你還沒有任何編輯。選擇「文字」分頁來撰寫，或用編輯模式在情境中編輯文字。",
+                "submitEmpty": "$!你還沒有任何編輯。選擇「文字」分頁來撰寫，或用編輯模式在情境中編輯文字。",
                 "clear": {
                     "description": "$~刪除這個語言中所有尚未送出的編輯",
                     "prompt": "$~全部刪除？"
                 },
                 "submitBlocked": "$~要提交的話，請描述你的編輯，並勾選上方的方塊。",
-                "submitting": "$~正在送出你的編輯。這可能需要一分鐘。"
+                "submitting": "$~正在送出你的編輯。這可能需要一分鐘。",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~路徑導覽",

@@ -308,13 +308,16 @@
                     ]
                 },
                 "toSubmit": "$~तपाईंका सम्पादनहरू जाँच्नुहोस् र पेस गर्नुहोस्",
-                "submitEmpty": "$~तपाईंसँग अझै कुनै सम्पादन छैन। केही लेख्न पाठ ट्याब छान्नुहोस्, वा सम्पादन मोडमा पाठलाई त्यहीँ सम्पादन गर्नुहोस्।",
+                "submitEmpty": "$!तपाईंसँग अझै कुनै सम्पादन छैन। केही लेख्न पाठ ट्याब छान्नुहोस्, वा सम्पादन मोडमा पाठलाई त्यहीँ सम्पादन गर्नुहोस्।",
                 "clear": {
                     "description": "$~यो भाषाका लागि तपाईंका सबै नपठाइएका सम्पादनहरू मेटाउनुहोस्",
                     "prompt": "$~सबै मेटाउने?"
                 },
                 "submitBlocked": "$~बुझाउन, आफ्ना सम्पादनहरूको वर्णन गर्नुहोस् र माथिको बाकसमा चिन्ह लगाउनुहोस्।",
-                "submitting": "$~तपाईंका सम्पादनहरू पठाइँदैछ। यसमा एक मिनेट लाग्न सक्छ।"
+                "submitting": "$~तपाईंका सम्पादनहरू पठाइँदैछ। यसमा एक मिनेट लाग्न सक्छ।",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~सिकाउनुहोस्",
