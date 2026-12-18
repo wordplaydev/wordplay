@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~तुमची संपादने तपासा आणि पाठवा",
-                "submitEmpty": "$~तुमच्याकडे अजून कोणतीही संपादने नाहीत. काही लिहिण्यासाठी मजकूर टॅब निवडा, किंवा संपादन पद्धतीने मजकूर त्याच्या संदर्भात संपादित करा.",
+                "submitEmpty": "$!तुमच्याकडे अजून कोणतीही संपादने नाहीत. काही लिहिण्यासाठी मजकूर टॅब निवडा, किंवा संपादन पद्धतीने मजकूर त्याच्या संदर्भात संपादित करा.",
                 "clear": {
                     "description": "$~या भाषेसाठी तुमची सर्व न पाठवलेली संपादने काढून टाका",
                     "prompt": "$~सर्व काढून टाकायचे?"
                 },
                 "submitBlocked": "$~सादर करण्यासाठी, तुमच्या बदलांचे वर्णन करा आणि वरील चौकटीत खूण करा.",
-                "submitting": "$~तुमचे बदल पाठवत आहे. यास एक मिनिट लागू शकतो."
+                "submitting": "$~तुमचे बदल पाठवत आहे. यास एक मिनिट लागू शकतो.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~मार्गखुणा",

@@ -2655,7 +2655,9 @@
                 "revert": "$~Resmi metne geri dön",
                 "editTip": "$~Bu denetimin ipucu metnine bir düzenleme önerin.",
                 "prev": "$~Önceki öğeyi düzenle",
-                "next": "$~Sonraki öğeyi düzenle"
+                "next": "$~Sonraki öğeyi düzenle",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2743,7 +2745,8 @@
                 "reverted": "$~Resmi metin geri yüklendi",
                 "failed": "$~Bu düzenleme kaydedilemedi. Tekrar dene.",
                 "savedAnnouncement": "$~Bu cihaza kaydedildi: $text",
-                "revertedAnnouncement": "$~Resmi metin geri yüklendi: $text"
+                "revertedAnnouncement": "$~Resmi metin geri yüklendi: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

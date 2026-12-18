@@ -1380,13 +1380,16 @@
                     ]
                 },
                 "toSubmit": "$~अपने बदलावों को देखें और भेजें",
-                "submitEmpty": "$~आपने अभी तक कोई बदलाव नहीं किया है। कुछ लिखने के लिए टेक्स्ट टैब चुनें, या एडिट मोड में टेक्स्ट को उसके संदर्भ में बदलें।",
+                "submitEmpty": "$!आपने अभी तक कोई बदलाव नहीं किया है। कुछ लिखने के लिए टेक्स्ट टैब चुनें, या एडिट मोड में टेक्स्ट को उसके संदर्भ में बदलें।",
                 "clear": {
                     "description": "$~इस भाषा के लिए अपने सभी बिना भेजे बदलाव हटाएं",
                     "prompt": "$~सब हटाएं?"
                 },
                 "submitBlocked": "$~जमा करने के लिए अपने बदलावों के बारे में लिखें और ऊपर का बॉक्स चुनें।",
-                "submitting": "$~आपके बदलाव भेजे जा रहे हैं। इसमें एक मिनट लग सकता है।"
+                "submitting": "$~आपके बदलाव भेजे जा रहे हैं। इसमें एक मिनट लग सकता है।",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~रास्ते के निशान",

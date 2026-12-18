@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~檢查同提交你嘅修改",
-                "submitEmpty": "$~你仲未有任何修改。㩒「文字」分頁嚟寫啲嘢，或者用編輯模式喺原本嘅位置直接修改文字。",
+                "submitEmpty": "$!你仲未有任何修改。㩒「文字」分頁嚟寫啲嘢，或者用編輯模式喺原本嘅位置直接修改文字。",
                 "clear": {
                     "description": "$~刪除你喺呢種語言入面所有未送出嘅修改",
                     "prompt": "$~全部刪除？"
@@ -314,7 +314,10 @@
                     "moderation": "$~內容審核"
                 },
                 "submitBlocked": "$~要提交嘅話，請描述你嘅修改，再剔上面個格。",
-                "submitting": "$~送緊你嘅修改。呢個過程可能要一分鐘。"
+                "submitting": "$~送緊你嘅修改。呢個過程可能要一分鐘。",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~教學",

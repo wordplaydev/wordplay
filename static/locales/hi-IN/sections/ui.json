@@ -2648,7 +2648,9 @@
                 "revert": "$~आधिकारिक टेक्स्ट पर वापस जाएँ",
                 "editTip": "$~इस कंट्रोल के टूलटिप में बदलाव सुझाएँ",
                 "prev": "$~पिछली चीज़ में बदलाव करें",
-                "next": "$~अगली चीज़ में बदलाव करें"
+                "next": "$~अगली चीज़ में बदलाव करें",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2736,7 +2738,8 @@
                 "reverted": "$~आधिकारिक टेक्स्ट वापस लाया गया",
                 "failed": "$~यह बदलाव सहेजा नहीं जा सका। फिर से कोशिश करें।",
                 "savedAnnouncement": "$~इस डिवाइस पर सहेजा गया: $text",
-                "revertedAnnouncement": "$~आधिकारिक टेक्स्ट वापस लाया गया: $text"
+                "revertedAnnouncement": "$~आधिकारिक टेक्स्ट वापस लाया गया: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

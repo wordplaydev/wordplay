@@ -2652,7 +2652,9 @@
                 "revert": "$~అధికారిక పాఠ్యానికి తిరిగి వెళ్లండి",
                 "editTip": "$~ఈ నియంత్రణ యొక్క టూల్‌టిప్‌కు సవరణను సూచించండి",
                 "prev": "$~మునుపటి అంశాన్ని సవరించండి",
-                "next": "$~తదుపరి అంశాన్ని సవరించండి"
+                "next": "$~తదుపరి అంశాన్ని సవరించండి",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2740,7 +2742,8 @@
                 "reverted": "$~అధికారిక టెక్స్ట్ తిరిగి వచ్చింది",
                 "failed": "$~ఈ మార్పును సేవ్ చేయడం కుదరలేదు. మళ్లీ ప్రయత్నించండి.",
                 "savedAnnouncement": "$~ఈ పరికరంలో సేవ్ అయింది: $text",
-                "revertedAnnouncement": "$~అధికారిక టెక్స్ట్ తిరిగి వచ్చింది: $text"
+                "revertedAnnouncement": "$~అధికారిక టెక్స్ట్ తిరిగి వచ్చింది: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~ویرایش‌های خود را بازبینی و ارسال کنید",
-                "submitEmpty": "$~شما هنوز هیچ ویرایشی ندارید. برگهٔ متن را انتخاب کنید تا چیزی بنویسید، یا با حالت ویرایش، متن را در جای خودش ویرایش کنید.",
+                "submitEmpty": "$!شما هنوز هیچ ویرایشی ندارید. برگهٔ متن را انتخاب کنید تا چیزی بنویسید، یا با حالت ویرایش، متن را در جای خودش ویرایش کنید.",
                 "clear": {
                     "description": "$~همهٔ ویرایش‌های نفرستادهٔ خود برای این زبان را پاک کنید",
                     "prompt": "$~همه پاک شود؟"
@@ -314,7 +314,10 @@
                     "moderation": "$~نظارت"
                 },
                 "submitBlocked": "$~برای ارسال، ویرایش‌های خود را توضیح دهید و کادر بالا را علامت بزنید.",
-                "submitting": "$~ویرایش‌های شما در حال ارسال است. این کار ممکن است یک دقیقه طول بکشد."
+                "submitting": "$~ویرایش‌های شما در حال ارسال است. این کار ممکن است یک دقیقه طول بکشد.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~آموزش دادن",

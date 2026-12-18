@@ -2852,7 +2852,9 @@
                 "cancel": "$~Скасувати запропоновану правку",
                 "revert": "$~Повернути офіційний текст",
                 "prev": "$~Редагувати попередній елемент",
-                "next": "$~Редагувати наступний елемент"
+                "next": "$~Редагувати наступний елемент",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2898,7 +2900,8 @@
                 "reverted": "$~Офіційний текст відновлено",
                 "failed": "$~Цю правку не вдалося зберегти. Спробуй ще раз.",
                 "savedAnnouncement": "$~Збережено на цьому пристрої: $text",
-                "revertedAnnouncement": "$~Офіційний текст відновлено: $text"
+                "revertedAnnouncement": "$~Офіційний текст відновлено: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "edit": {

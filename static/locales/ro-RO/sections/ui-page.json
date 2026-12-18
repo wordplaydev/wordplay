@@ -304,13 +304,16 @@
                     ]
                 },
                 "toSubmit": "$~verifică și trimite modificările tale",
-                "submitEmpty": "$~Nu ai încă nicio modificare. Alege fila Text ca să scrii câteva sau modifică textul direct cu modul de editare.",
+                "submitEmpty": "$!Nu ai încă nicio modificare. Alege fila Text ca să scrii câteva sau modifică textul direct cu modul de editare.",
                 "clear": {
                     "description": "$~șterge toate modificările netrimise pentru această limbă",
                     "prompt": "$~ștergi tot?"
                 },
                 "submitBlocked": "$~Ca să trimiți, descrie modificările tale și bifează căsuța de mai sus.",
-                "submitting": "$~Se trimit modificările tale. Poate dura un minut."
+                "submitting": "$~Se trimit modificările tale. Poate dura un minut.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~Predă",

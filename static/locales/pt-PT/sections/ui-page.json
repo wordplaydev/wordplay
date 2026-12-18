@@ -1375,13 +1375,16 @@
                     ]
                 },
                 "toSubmit": "$~revê e envia as tuas edições",
-                "submitEmpty": "$~Ainda não tens edições. Escolhe o separador Texto para escrever algumas, ou edita o texto no contexto com o modo de edição.",
+                "submitEmpty": "$!Ainda não tens edições. Escolhe o separador Texto para escrever algumas, ou edita o texto no contexto com o modo de edição.",
                 "clear": {
                     "description": "$~apaga todas as tuas edições não enviadas para este idioma",
                     "prompt": "$~apagar tudo?"
                 },
                 "submitBlocked": "$~Para submeter, descreva as suas edições e assinale a caixa acima.",
-                "submitting": "$~A enviar as suas edições. Isto pode demorar um minuto."
+                "submitting": "$~A enviar as suas edições. Isto pode demorar um minuto.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "Migalhas de pão",

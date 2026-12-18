@@ -2647,7 +2647,9 @@
                 "revert": "$~공식 텍스트로 되돌리기",
                 "editTip": "$~이 컨트롤의 툴팁에 대한 수정 사항을 제안해 주세요.",
                 "prev": "$~이전 항목을 수정하세요",
-                "next": "$~다음 항목을 편집하세요"
+                "next": "$~다음 항목을 편집하세요",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2735,7 +2737,8 @@
                 "reverted": "$~공식 문구로 되돌렸습니다",
                 "failed": "$~이 수정 내용을 저장하지 못했습니다. 다시 시도해 주세요.",
                 "savedAnnouncement": "$~이 기기에 저장됨: $text",
-                "revertedAnnouncement": "$~공식 문구로 되돌렸습니다: $text"
+                "revertedAnnouncement": "$~공식 문구로 되돌렸습니다: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

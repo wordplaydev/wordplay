@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~راجع تعديلاتك وأرسلها",
-                "submitEmpty": "$~ليس لديك أي تعديلات بعد. اختر علامة تبويب النص لتكتب بعضها، أو عدّل النص في مكانه باستخدام وضع التعديل.",
+                "submitEmpty": "$!ليس لديك أي تعديلات بعد. اختر علامة تبويب النص لتكتب بعضها، أو عدّل النص في مكانه باستخدام وضع التعديل.",
                 "clear": {
                     "description": "$~احذف كل تعديلاتك غير المرسلة لهذه اللغة",
                     "prompt": "$~حذف الكل؟"
                 },
                 "submitBlocked": "$~للإرسال، صِف تعديلاتك وحدّد المربع أعلاه.",
-                "submitting": "$~جارٍ إرسال تعديلاتك. قد يستغرق هذا دقيقة."
+                "submitting": "$~جارٍ إرسال تعديلاتك. قد يستغرق هذا دقيقة.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~مسار التنقل",

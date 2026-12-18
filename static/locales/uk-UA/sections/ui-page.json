@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~переглянути й надіслати свої правки",
-                "submitEmpty": "$~У тебе ще немає правок. Відкрий вкладку «Текст», щоб щось написати, або редагуй текст на місці в режимі редагування.",
+                "submitEmpty": "$!У тебе ще немає правок. Відкрий вкладку «Текст», щоб щось написати, або редагуй текст на місці в режимі редагування.",
                 "clear": {
                     "description": "$~видалити всі твої ненадіслані правки для цієї мови",
                     "prompt": "$~видалити все?"
@@ -314,7 +314,10 @@
                     "moderation": "$~Модерація"
                 },
                 "submitBlocked": "$~Щоб надіслати, опиши свої правки й познач прапорець вище.",
-                "submitting": "$~Надсилаємо твої правки. Це може тривати хвилину."
+                "submitting": "$~Надсилаємо твої правки. Це може тривати хвилину.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "teach": {
                 "header": "$~Навчання",

@@ -32,6 +32,12 @@ type PageText = {
     oneLocaleNote: Template<['locale']>;
     /** [plain] Header above the bundle review viewer */
     bundleSummary: string;
+    /** [plain] Header above the list of machine translations approved as they are */
+    approvedSummary: string;
+    /** [plain] Tooltip for the button that takes back an approval */
+    unapprove: string;
+    /** [formatted] Notice shown after submitting when some edits were left out because the official text changed after they were written. They are still saved on this device. */
+    skipped: FormattedText;
     /** [plain] Tooltip for the bundle-item viewer body that jumps back to the editor and scrolls to the top */
     editEntry: string;
     /** [plain] Tooltip for the button that discards a single edit from the bundle */

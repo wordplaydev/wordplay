@@ -1381,13 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~તમારા ફેરફારો તપાસો અને મોકલો",
-                "submitEmpty": "$~તમારી પાસે હજુ કોઈ ફેરફાર નથી. થોડા લખવા માટે લખાણ ટૅબ પસંદ કરો, અથવા સંપાદન મોડ સાથે સંદર્ભમાં લખાણ સંપાદિત કરો.",
+                "submitEmpty": "$!તમારી પાસે હજુ કોઈ ફેરફાર નથી. થોડા લખવા માટે લખાણ ટૅબ પસંદ કરો, અથવા સંપાદન મોડ સાથે સંદર્ભમાં લખાણ સંપાદિત કરો.",
                 "clear": {
                     "description": "$~આ ભાષા માટે તમારા બધા ન મોકલેલા ફેરફારો કાઢી નાખો",
                     "prompt": "$~બધું કાઢી નાખવું?"
                 },
                 "submitBlocked": "$~સબમિટ કરવા માટે તમારા ફેરફારોનું વર્ણન લખો અને ઉપરનું બૉક્સ ચેક કરો.",
-                "submitting": "$~તમારા ફેરફારો મોકલાઈ રહ્યા છે. આમાં એક મિનિટ લાગી શકે છે."
+                "submitting": "$~તમારા ફેરફારો મોકલાઈ રહ્યા છે. આમાં એક મિનિટ લાગી શકે છે.",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~બ્રેડક્રમ્સ",

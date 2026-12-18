@@ -1375,13 +1375,16 @@
                     ]
                 },
                 "toSubmit": "$~ਆਪਣੇ ਬਦਲਾਵ ਵੇਖੋ ਅਤੇ ਭੇਜੋ",
-                "submitEmpty": "$~ਤੁਹਾਡੇ ਕੋਲ ਹਾਲੇ ਕੋਈ ਬਦਲਾਵ ਨਹੀਂ ਹਨ। ਕੁਝ ਲਿਖਣ ਲਈ ਲਿਖਤ ਟੈਬ ਚੁਣੋ, ਜਾਂ ਸੋਧ ਮੋਡ ਨਾਲ ਲਿਖਤ ਨੂੰ ਸੰਦਰਭ ਵਿੱਚ ਬਦਲੋ।",
+                "submitEmpty": "$!ਤੁਹਾਡੇ ਕੋਲ ਹਾਲੇ ਕੋਈ ਬਦਲਾਵ ਨਹੀਂ ਹਨ। ਕੁਝ ਲਿਖਣ ਲਈ ਲਿਖਤ ਟੈਬ ਚੁਣੋ, ਜਾਂ ਸੋਧ ਮੋਡ ਨਾਲ ਲਿਖਤ ਨੂੰ ਸੰਦਰਭ ਵਿੱਚ ਬਦਲੋ।",
                 "clear": {
                     "description": "$~ਇਸ ਭਾਸ਼ਾ ਲਈ ਆਪਣੇ ਸਾਰੇ ਬਿਨ-ਭੇਜੇ ਬਦਲਾਵ ਮਿਟਾਓ",
                     "prompt": "$~ਸਭ ਮਿਟਾਉਣਾ ਹੈ?"
                 },
                 "submitBlocked": "$~ਜਮ੍ਹਾਂ ਕਰਨ ਲਈ, ਆਪਣੀਆਂ ਸੋਧਾਂ ਬਾਰੇ ਦੱਸੋ ਅਤੇ ਉੱਪਰ ਦਿੱਤੇ ਡੱਬੇ ਨੂੰ ਚੁਣੋ।",
-                "submitting": "$~ਤੁਹਾਡੀਆਂ ਸੋਧਾਂ ਭੇਜੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਲੱਗ ਸਕਦਾ ਹੈ।"
+                "submitting": "$~ਤੁਹਾਡੀਆਂ ਸੋਧਾਂ ਭੇਜੀਆਂ ਜਾ ਰਹੀਆਂ ਹਨ। ਇਸ ਵਿੱਚ ਇੱਕ ਮਿੰਟ ਲੱਗ ਸਕਦਾ ਹੈ।",
+                "approvedSummary": "$?Translations you marked as good",
+                "unapprove": "$?Don't mark this as good",
+                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
             },
             "breadcrumb": {
                 "label": "$~ਬਰੈੱਡਕ੍ਰੰਬਸ",

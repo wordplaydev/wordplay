@@ -2652,7 +2652,9 @@
                 "revert": "$~ಅಧಿಕೃತ ಪಠ್ಯಕ್ಕೆ ಹಿಂತಿರುಗಿ",
                 "editTip": "$~ಈ ನಿಯಂತ್ರಣದ ಟೂಲ್‌ಟಿಪ್‌ಗೆ ಎಡಿಟ್ ಅನ್ನು ಸೂಚಿಸಿ",
                 "prev": "$~ಹಿಂದಿನ ಐಟಂ ಅನ್ನು ಸಂಪಾದಿಸಿ",
-                "next": "$~ಮುಂದಿನ ಐಟಂ ಅನ್ನು ಸಂಪಾದಿಸಿ"
+                "next": "$~ಮುಂದಿನ ಐಟಂ ಅನ್ನು ಸಂಪಾದಿಸಿ",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2740,7 +2742,8 @@
                 "reverted": "$~ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಮರಳಿ ತರಲಾಗಿದೆ",
                 "failed": "$~ಈ ಬದಲಾವಣೆಯನ್ನು ಉಳಿಸಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
                 "savedAnnouncement": "$~ಈ ಸಾಧನದಲ್ಲಿ ಉಳಿಸಲಾಗಿದೆ: $text",
-                "revertedAnnouncement": "$~ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಮರಳಿ ತರಲಾಗಿದೆ: $text"
+                "revertedAnnouncement": "$~ಅಧಿಕೃತ ಪಠ್ಯವನ್ನು ಮರಳಿ ತರಲಾಗಿದೆ: $text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {

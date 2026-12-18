@@ -2634,7 +2634,9 @@
                 "revert": "$~還原成官方文字",
                 "editTip": "$~為這個控制項的提示文字建議編輯",
                 "prev": "$~編輯上一個項目",
-                "next": "$~編輯下一個項目"
+                "next": "$~編輯下一個項目",
+                "approve": "$?Looks good",
+                "approveTip": "$?Mark this machine translation as good, with no changes"
             },
             "field": {
                 "plain": {
@@ -2722,7 +2724,8 @@
                 "reverted": "$~已還原為官方文字",
                 "failed": "$~無法儲存這項編輯。請再試一次。",
                 "savedAnnouncement": "$~已儲存在這個裝置上：$text",
-                "revertedAnnouncement": "$~已還原為官方文字：$text"
+                "revertedAnnouncement": "$~已還原為官方文字：$text",
+                "approvedAnnouncement": "$?Marked as good: $text"
             }
         },
         "tour": {
