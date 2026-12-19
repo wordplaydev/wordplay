@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Fixed
+
+- 🎭 Angry characters now shake smoothly instead of flickering. (#1456)
+
 ## 0.45.0 - 2026-12-18
 
 ### Added

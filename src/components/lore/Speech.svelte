@@ -601,7 +601,8 @@
 
     .emotion-angry {
         animation: angry linear infinite;
-        /* Animation durations shorter than ~105ms can result in too few display frames per cycle and cause strobing. */
+        /* A cycle needs several display frames, or the pose jumps at random
+           and flickers: 25ms was under two frames at 60Hz. */
         animation-duration: calc(var(--animation-factor) * 145ms);
         transform-origin: center;
     }
