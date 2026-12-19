@@ -101,3 +101,19 @@ test('a drawing edit does not rewrite the projects that use the character', asyn
     );
     expect(loadProjects).not.toHaveBeenCalled();
 });
+
+test('an edit made while an earlier save is in flight stays unsaved', async () => {
+    let land: () => void = () => undefined;
+    vi.mocked(setDoc).mockImplementationOnce(
+        () => new Promise<void>((resolve) => (land = resolve)),
+    );
+    await db.updateCharacter(character('a', 1), true);
+    const saving = db.persistUnsavedCharacters();
+    await db.updateCharacter(character('a', 2), true);
+    land();
+    await saving;
+    expect(db.unsavedIDs.has('a')).toBe(true);
+
+    await db.persistUnsavedCharacters();
+    expect(db.unsavedIDs.has('a')).toBe(false);
+});
