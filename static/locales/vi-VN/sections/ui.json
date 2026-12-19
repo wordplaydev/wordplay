@@ -2660,7 +2660,9 @@
                 "revert": "$~Trở lại văn bản chính thức",
                 "editTip": "$~Đề xuất chỉnh sửa chú thích công cụ của điều khiển này.",
                 "prev": "$~Chỉnh sửa mục trước đó",
-                "next": "$~Chỉnh sửa mục tiếp theo"
+                "next": "$~Chỉnh sửa mục tiếp theo",
+                "approve": "$~Trông ổn",
+                "approveTip": "$~Đánh dấu bản dịch máy này là tốt, không sửa gì"
             },
             "field": {
                 "plain": {
@@ -2748,7 +2750,8 @@
                 "reverted": "$~Đã khôi phục văn bản chính thức",
                 "failed": "$~Không thể lưu bản sửa này. Hãy thử lại.",
                 "savedAnnouncement": "$~Đã lưu trên thiết bị này: $text",
-                "revertedAnnouncement": "$~Đã khôi phục văn bản chính thức: $text"
+                "revertedAnnouncement": "$~Đã khôi phục văn bản chính thức: $text",
+                "approvedAnnouncement": "$~Đã đánh dấu là tốt: $text"
             }
         },
         "tour": {

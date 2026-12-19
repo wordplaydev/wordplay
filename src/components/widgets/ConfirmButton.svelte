@@ -29,6 +29,8 @@
     }: Props = $props();
 
     let confirming = $state(false);
+    /** Blocks re-arming while the confirmed action is pending (#1586). */
+    let acting = $state(false);
 </script>
 
 <div class="prompt" class:confirming class:background>
@@ -37,7 +39,8 @@
         icon={confirming ? undefined : icon}
         tip={confirming ? (l) => l.ui.widget.confirm.cancel : tip}
         action={() => (confirming = !confirming)}
-        active={enabled}
+        active={enabled && !acting}
+        loading={acting}
         {label}
         {testid}
         >{#if confirming}{CANCEL_SYMBOL}{:else}{#if children}{@render children()}{:else if label}<LocalizedText
@@ -58,7 +61,12 @@
                 // projects page — would otherwise stay armed, so the next
                 // press cancels instead of confirming.
                 confirming = false;
-                return action();
+                const result = action();
+                if (result instanceof Promise) {
+                    acting = true;
+                    result.finally(() => (acting = false));
+                }
+                return result;
             }}
             label={prompt}
         />

@@ -171,6 +171,9 @@ test.each([
     ['x: ƒ(a•#:1 b•#:1) a - b\nx(4 3 2 1)', '1'],
     ['x: ƒ(a•#:1 b…•#:1) [ a b ]\nx(1 5)', '[1 [5]]'],
     ['x: ƒ(a•#:1 b…•#:1) [ a b ]\nx(5 1)', '[5 [1]]'],
+    // A variable length input given no values is an empty list, not a missing input.
+    ['x: ƒ(num…•#) num\nx()', '[]'],
+    ['x: ƒ(a•# num…•#) [ a num ]\nx(1)', '[1 []]'],
 ])('%s = %s', (code: string, value: string) => {
     expect(evaluateCode(code)?.toString()).toBe(value);
 });

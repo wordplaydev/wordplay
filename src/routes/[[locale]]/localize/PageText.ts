@@ -32,6 +32,12 @@ type PageText = {
     oneLocaleNote: Template<['locale']>;
     /** [plain] Header above the bundle review viewer */
     bundleSummary: string;
+    /** [plain] Header above the list of machine translations approved as they are */
+    approvedSummary: string;
+    /** [plain] Tooltip for the button that takes back an approval */
+    unapprove: string;
+    /** [formatted] Notice shown after submitting when some edits were left out because the official text changed after they were written. They are still saved on this device. */
+    skipped: FormattedText;
     /** [plain] Tooltip for the bundle-item viewer body that jumps back to the editor and scrolls to the top */
     editEntry: string;
     /** [plain] Tooltip for the button that discards a single edit from the bundle */
@@ -67,6 +73,13 @@ type PageText = {
     readingLevelOk: string;
     /** The submit button shown after the contributor has reviewed their bundle */
     submit: ConfirmText;
+    /** [plain] Shown beside the submit button while it can't be pressed, naming
+     *  what is still needed: a description and the not-spam checkbox. */
+    submitBlocked: string;
+    /** [plain] Shown, and announced, while a submission is being sent; the
+     *  server reviews the edits before opening the pull request, which takes a
+     *  while. */
+    submitting: string;
     /** [formatted] Notice rendered after the server accepts a submitted batch.
      *  The backend opens a GitHub pull request and returns its URL; the success
      *  Notice combines this text with a link the contributor can click to view

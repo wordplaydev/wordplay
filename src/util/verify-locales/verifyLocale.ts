@@ -39,6 +39,8 @@ import checkUntranslated from '#util/verify-locales/checkUntranslated.ts';
 import checkScriptLeak from '#util/verify-locales/checkScriptLeak.ts';
 import checkCollapsedSpaces from '#util/verify-locales/checkCollapsedSpaces.ts';
 import checkLinkTargets from '#util/verify-locales/checkLinkTargets.ts';
+import { withoutAddedItalics } from '#db/projects/addedItalics.ts';
+import checkAddedSlashes from '#util/verify-locales/checkAddedSlashes.ts';
 import checkItalicSpans from '#util/verify-locales/checkItalicSpans.ts';
 import checkReducedTemplates from '#util/verify-locales/checkReducedTemplates.ts';
 import checkOppositeStrings from '#util/verify-locales/checkOppositeStrings.ts';
@@ -171,7 +173,9 @@ export async function verifyLocale(
     let revisedText: LocaleText = text;
     const valid = LocaleValidator(text);
     if (!valid && LocaleValidator.errors) {
-        const schema = log.bad("Locale doesn't match the schema.");
+        const schema = log
+            .check('schema')
+            .bad("Locale doesn't match the schema.");
         for (const error of LocaleValidator.errors) {
             if (error.message)
                 schema.bad(`${error.instancePath}: ${error.message}`);
@@ -267,6 +271,15 @@ export async function verifyLocale(
     if (locale !== 'en-US')
         revisedText = checkItalicSpans(
             log.check('italics'),
+            DefaultLocale,
+            revisedText,
+            fix,
+        );
+
+    // Slashes a translation put around a name in plain text, which shows them.
+    if (locale !== 'en-US')
+        revisedText = checkAddedSlashes(
+            log.check('added-slashes'),
             DefaultLocale,
             revisedText,
             fix,
@@ -1156,7 +1169,12 @@ export async function translateLocale(
                         }
                         const next = translations.shift();
                         if (next != null) {
-                            const t = nameify ? toValidName(next) : next;
+                            const t = nameify
+                                ? toValidName(next)
+                                : withoutAddedItalics(
+                                      stripMarkers(element),
+                                      next,
+                                  );
                             value.push(`${MachineTranslated}${t.trim()}`);
                             wroteAny = true;
                         } else {
@@ -1176,7 +1194,13 @@ export async function translateLocale(
                 if (translation != null) {
                     const t = isNameTextPath([...path.path, path.key])
                         ? toValidName(translation)
-                        : translation;
+                        : classifyPair(path) === 'plain'
+                          ? // Plain text shows a slash rather than italicizing.
+                            withoutAddedItalics(
+                                stripMarkers(match),
+                                translation,
+                            )
+                          : translation;
                     path.repair(revised, `${MachineTranslated}${t.trim()}`);
                     translatedPaths?.add(path.toString());
                 } else {

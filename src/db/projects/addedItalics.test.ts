@@ -19,6 +19,16 @@ test.each([
         'est The Star-Spangled Banner —',
     ],
     ['Press Enter', '(/Enter/)', '(Enter)'],
+    // Scripts that put no space after a name.
+    ['Choose the Text tab', '/テキスト/タブを選んで', 'テキストタブを選んで'],
+    [
+        'Choose the Text tab',
+        '먼저 /텍스트/를 고르세요',
+        '먼저 텍스트를 고르세요',
+    ],
+    // Slashes between words are the translation's own.
+    ['Ask them', '问他/她/它吧', '问他/她/它吧'],
+    ['read the message', 'קרא/י את ההודעה/ות', 'קרא/י את ההודעה/ות'],
     // English had a slash, so the translation's slashes may be real.
     ['half is 1/2', 'la mitad es 1/2', 'la mitad es 1/2'],
     ['this and/or that', 'esto y/o /eso/', 'esto y/o /eso/'],

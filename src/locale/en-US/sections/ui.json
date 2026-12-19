@@ -2820,6 +2820,7 @@
                 "reverted": "Official text restored",
                 "failed": "This edit couldn't be saved. Try again.",
                 "savedAnnouncement": "Saved on this device: $text",
+                "approvedAnnouncement": "Marked as good: $text",
                 "revertedAnnouncement": "Official text restored: $text"
             },
             "toggle": {
@@ -2832,6 +2833,8 @@
                 "edit": "Suggest an edit to this text",
                 "editTip": "Suggest an edit to this control's tooltip",
                 "submit": "Save this edit on this device",
+                "approve": "Looks good",
+                "approveTip": "Mark this machine translation as good, with no changes",
                 "cancel": "Discard suggested edit",
                 "revert": "Revert to official text",
                 "prev": "Edit the previous item",

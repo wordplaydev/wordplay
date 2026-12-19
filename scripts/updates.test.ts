@@ -4,6 +4,7 @@ import {
     BundleFormat,
     parseChangelog,
     parseEntry,
+    UnreleasedVersion,
     toBundle,
     toMarkup,
     textId,
@@ -68,6 +69,40 @@ describe('parseEntry', () => {
 });
 
 describe('parseChangelog', () => {
+    const withUnreleased = [
+        '# Change Log',
+        '',
+        '## Unreleased',
+        '',
+        '### Added',
+        '',
+        '- 🎨 Something not yet released.',
+        '',
+        '## 0.18.1 - 2026-05-23',
+        '',
+        '### Fixed',
+        '',
+        '- 🐛 Something released.',
+    ].join('\n');
+
+    test('leaves the Unreleased section out of the bundle by default', () => {
+        const updates = parseChangelog(withUnreleased);
+        expect(updates.map((update) => update.version)).toEqual(['0.18.1']);
+        expect(updates[0]?.changes.added).toEqual([]);
+        expect(updates[0]?.changes.fixed).toHaveLength(1);
+    });
+
+    test('includes the Unreleased section, undated, when asked', () => {
+        const updates = parseChangelog(withUnreleased, { unreleased: true });
+        expect(updates.map((update) => [update.version, update.date])).toEqual([
+            [UnreleasedVersion, null],
+            ['0.18.1', '2026-05-23'],
+        ]);
+        expect(updates[0]?.changes.added[0]?.text).toBe(
+            'Something not yet released.',
+        );
+    });
+
     test('captures a leading version-level summary', () => {
         const md = [
             '## 0.18.1 - 2026-05-23',

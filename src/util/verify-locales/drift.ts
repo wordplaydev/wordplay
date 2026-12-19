@@ -695,14 +695,32 @@ export function markStale(
 }
 
 /**
+ * The branches a contributor's work starts from, nearest first: `dev` is where
+ * pull requests land, and `main` is the last release, used where there is no
+ * `dev` (a fork that predates it).
+ */
+export const DriftBaseBranches = ['origin/dev', 'dev', 'origin/main', 'main'];
+
+/**
  * The commit a branch diverged from, for scoping "what drift did I introduce?".
  *
+ * `WORDPLAY_DRIFT_BASE` names the branch to compare against instead; a release
+ * sets it to `origin/main` so it marks everything reworded since the last
+ * release rather than nothing (it is cut from `dev`, so its merge-base with
+ * `dev` is itself).
+ *
  * Returns undefined when there is nothing to compare against — a shallow clone,
- * a repo without `origin/main`, or no git at all — so callers report nothing
+ * a repo without either branch, or no git at all — so callers report nothing
  * rather than failing. CI's own gate passes an explicit base instead.
  */
-export function getDriftBase(cwd?: string): string | undefined {
-    for (const ref of ['origin/main', 'main']) {
+export function getDriftBase(
+    cwd?: string,
+    env: NodeJS.ProcessEnv = process.env,
+): string | undefined {
+    const chosen = env.WORDPLAY_DRIFT_BASE;
+    const refs =
+        chosen !== undefined && chosen !== '' ? [chosen] : DriftBaseBranches;
+    for (const ref of refs) {
         try {
             return execFileSync('git', ['merge-base', 'HEAD', ref], {
                 cwd,

@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~操作指南",
-            "definition": "$~一份簡短的@guide，示範怎麼做一件事情。"
+            "definition": "$~一個簡短的 @guide，說明如何做某件特定的事。"
         },
         "gallery": {
             "word": "$~作品集",

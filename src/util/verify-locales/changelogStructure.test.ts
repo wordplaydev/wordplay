@@ -1,4 +1,9 @@
-import { parseChangelog, textId, toMarkup } from '../../../scripts/updates';
+import {
+    parseChangelog,
+    textId,
+    toMarkup,
+    UnreleasedVersion,
+} from '../../../scripts/updates';
 import { withoutColorSelector } from '#unicode/emoji.ts';
 import { toMarkup as parseMarkup } from '#parser/toMarkup.ts';
 import fs from 'fs';
@@ -23,9 +28,14 @@ import { expect, test } from 'vitest';
  */
 
 const entries = (() => {
-    const releases = parseChangelog(
-        fs.readFileSync('CHANGELOG.md', 'utf-8'),
-    ).filter((release) => release.date !== null);
+    // Unreleased entries too: they are translated at the next release, and a
+    // broken one is cheapest to catch in the pull request that wrote it.
+    const releases = parseChangelog(fs.readFileSync('CHANGELOG.md', 'utf-8'), {
+        unreleased: true,
+    }).filter(
+        (release) =>
+            release.date !== null || release.version === UnreleasedVersion,
+    );
     const texts: string[] = [];
     for (const release of releases) {
         if (release.summary) texts.push(release.summary);

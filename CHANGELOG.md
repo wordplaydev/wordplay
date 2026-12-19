@@ -4,6 +4,45 @@ We'll note all notable changes in this file, including bug fixes, enhancements, 
 Dates are in `YYYY-MM-DD` format and versions are in [semantic versioning](http://semver.org/) format.
 These notes are publicly posted in [production](https://wordplay.dev/updates), so we write them to an audience of teachers and youth.
 
+## Unreleased
+
+## 0.45.0 - 2026-12-18
+
+### Added
+
+- 🌐 We added a "Looks good" button for people who check our translations, so you can tell us a computer's translation is right without changing it.
+
+### Fixed
+
+- 🌐 When you help translate Wordplay, your edits to the tutorial and the update notes are now sent to us with the rest of your edits, instead of staying on your device.
+
+## 0.44.3 - 2026-12-13
+
+### Fixed
+
+- 🌐 We fixed mistakes in the translated notes on the [Updates](https://wordplay.dev/updates) page.
+
+## 0.44.2 - 2026-12-13
+
+### Changed
+
+- 🗓️ We now update Wordplay in planned releases instead of after every change, so updates come less often and their notes on the [Updates](https://wordplay.dev/updates) page are ready in every language. (#1590)
+
+## 0.44.1 - 2026-12-12
+
+### Changed
+
+- 🌐 We made it clearer how to send your edits from the Localize page, with the steps explained, a description box that's easy to find, and buttons that say what they do. (#1583)
+
+### Fixed
+
+- ⚡ The highlight dots on the [Learn](https://wordplay.dev/learn) page no longer slow down your computer when motion is off or after you leave the lesson.
+- 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
+- 🚦 `min` and `max` now stop with an error when numbers have different units, like `(1m).min(2s)`, instead of quietly giving an answer. (#1538, #1572)
+- 🐛 A function that takes any number of inputs now works when given none, so `5.min()` is `5` instead of an error. (#1572)
+- 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
+- 🎨 A checked checkbox now shows when you reach it with the keyboard, and checkboxes, toggles, and sliders no longer stay highlighted after you click them. (#1526, #1567)
+
 ## 0.44.0 - 2026-12-06
 
 ### Added

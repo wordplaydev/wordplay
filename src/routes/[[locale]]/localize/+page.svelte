@@ -1,7 +1,7 @@
 <script lang="ts">
     import { isExternalURL } from '#util/appPath.ts';
     import { includesString } from '#util/nullable.ts';
-    import { isRecord } from '#util/guards.ts';
+    import { isRecord, isStringArray } from '#util/guards.ts';
     import Link from '#components/app/Link.svelte';
     import Notice from '#components/app/Notice.svelte';
     import PageHeader from '#components/app/PageHeader.svelte';
@@ -12,7 +12,11 @@
     import TemplateInputsPanel from '#components/localization/TemplateInputsPanel.svelte';
     import GlossaryFormsEditor from '#components/localization/GlossaryFormsEditor.svelte';
     import TermsEditor from '#components/localization/TermsEditor.svelte';
-    import { getUser, isAuthenticated } from '#components/project/Contexts.ts';
+    import {
+        getAnnouncer,
+        getUser,
+        isAuthenticated,
+    } from '#components/project/Contexts.ts';
     import Button from '#components/widgets/Button.svelte';
     import Checkbox from '#components/widgets/Checkbox.svelte';
     import ConfirmButton from '#components/widgets/ConfirmButton.svelte';
@@ -28,17 +32,25 @@
     import TextBox from '#components/widgets/TextBox.svelte';
     import TextField from '#components/widgets/TextField.svelte';
     import Title from '#components/widgets/Title.svelte';
-    import { locales } from '#db/Database.ts';
+    import { scrollBehaviorFor } from '#components/app/scrollKeys.ts';
+    import { animationFactor, Locales, locales } from '#db/Database.ts';
     import { getFunctionsInstance } from '#db/firebase.ts';
     import LocaleEditStatus from '#components/localization/LocaleEditStatus.svelte';
     import {
+        approveLocaleText,
         commitLocaleEdit,
         deleteAllLocaleEdits,
         deleteLocaleEdit,
+        isApprovable,
+        isApproved,
         localeEdits,
+        localeEditSources,
+        localeReviews,
+        unapproveLocaleText,
         type LocaleEditResult,
     } from '#db/locales/LocalizationDexie.ts';
     import DefaultLocale from '#locale/DefaultLocale.ts';
+    import type { LocaleTextAccessor } from '#locale/Locales.ts';
     import {
         isMachineTranslated,
         isUnwritten,
@@ -51,6 +63,7 @@
     import { getPluralCount } from '#locale/plurals.ts';
     import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
     import {
+        APPROVE_SYMBOL,
         CANCEL_SYMBOL,
         CONFIRM_SYMBOL,
         MACHINE_TRANSLATED_SYMBOL,
@@ -60,11 +73,20 @@
     import { debounced } from '#util/debounce.svelte.ts';
     import { searchItems } from '#util/search.ts';
     import { getKeyTemplatePairs } from '#util/verify-locales/LocalePath.ts';
+    import { FirebaseError } from 'firebase/app';
     import { httpsCallable } from 'firebase/functions';
-    import { onMount, tick } from 'svelte';
+    import { onMount, tick, untrack } from 'svelte';
     import { Emotion } from '../../../lore/Emotion';
     import { isUpdatesKey } from '#locale/UpdatesBundle.ts';
-    import { isTutorialKey } from '../../../tutorial/TutorialPath';
+    import { localeGoto } from '#util/localeGoto.ts';
+    import { SvelteMap } from 'svelte/reactivity';
+    import type Tutorial from '../../../tutorial/Tutorial';
+    import type { TutorialMode } from '../../../tutorial/TutorialMode';
+    import {
+        tutorialModeOf,
+        tutorialProgressAt,
+        tutorialTextAt,
+    } from '../../../tutorial/tutorialTextAt';
     import { isDefined } from '#util/nullable.ts';
     import { localizeFields } from './localizeSearch';
     import parseOverrideKey from './overrideKey';
@@ -89,7 +111,12 @@
     let tab = $state(0);
 
     /** Result of the last submit attempt. */
-    let submitResult = $state<'success' | 'error' | undefined>(undefined);
+    let submitResult = $state<'success' | 'error' | 'skipped' | undefined>(
+        undefined,
+    );
+
+    /** True when a submission left out edits whose official text has changed. */
+    let someSkipped = $state(false);
 
     /** URL of the GitHub pull request opened by the most recent successful
      *  submit. Shown as a clickable link in the success Notice so contributors
@@ -224,9 +251,15 @@
     }
 
     /** True if a pair needs translator attention — i.e. any of its strings are
-     *  unwritten or machine-translated. Used by the quality filter and counts. */
+     *  unwritten, or machine-translated and not approved here. Used by the
+     *  quality filter and counts. */
     function needsWork(pair: (typeof allPaths)[number]) {
         const val = pair.value;
+        if (
+            (typeof val === 'string' || isStringArray(val)) &&
+            isApproved(activeReviews, pair.toString(), val)
+        )
+            return false;
         if (typeof val === 'string')
             return isMachineTranslated(val) || isUnwritten(val);
         if (Array.isArray(val))
@@ -692,6 +725,44 @@
             new Map<string, string | string[]>(),
     );
 
+    /** Texts approved for the active locale (path → the text approved). */
+    const activeReviews = $derived($localeReviews.get(activeLocaleString));
+
+    /** The official text each edit for the active locale replaced. */
+    const activeSources = $derived($localeEditSources.get(activeLocaleString));
+
+    /** Everything at the selected path, when a person could approve it. */
+    const approvable = $derived.by(() => {
+        const value = selectedPair?.value;
+        return (typeof value === 'string' || isStringArray(value)) &&
+            isApprovable(value)
+            ? value
+            : undefined;
+    });
+
+    const selectedApproved = $derived(
+        approvable !== undefined &&
+            selectedPath !== undefined &&
+            isApproved(activeReviews, selectedPath, approvable),
+    );
+
+    /** Approve everything at the selected path, and move on to the next one,
+     *  since reading through a list is what this is for. */
+    async function approveSelected() {
+        if (selectedPath === undefined || approvable === undefined) return;
+        const approved = selectedPath;
+        const index = currentEntryIndex;
+        // Read before approving, which can take this entry out of the list.
+        const next = (filteredOptions[index + 1] ?? filteredOptions[index - 1])
+            ?.value;
+        lastResult = await approveLocaleText(
+            activeLocaleString,
+            approved,
+            approvable,
+        );
+        if (lastResult.kind !== 'failed') selectedPath = next ?? approved;
+    }
+
     const currentOverride = $derived.by(() => {
         if (currentKey === undefined) return undefined;
         const value = activeLocaleEdits.get(currentKey);
@@ -756,13 +827,18 @@
     async function moveEntry(delta: -1 | 1) {
         if (filteredOptions.length === 0) return;
         if (!(await saveEdit())) return;
-        const next = Math.max(
-            0,
-            Math.min(
-                filteredOptions.length - 1,
-                (currentEntryIndex === -1 ? 0 : currentEntryIndex) + delta,
-            ),
-        );
+        // With nothing selected (a filter just dropped the selection), either
+        // direction starts at the first match.
+        const next =
+            currentEntryIndex === -1
+                ? 0
+                : Math.max(
+                      0,
+                      Math.min(
+                          filteredOptions.length - 1,
+                          currentEntryIndex + delta,
+                      ),
+                  );
         selectedPath = filteredOptions[next]?.value;
     }
 
@@ -773,19 +849,50 @@
         return resolveLocaleString($locales.getLocale(), path, index);
     }
 
-    /** Edits visible in the submit-section bundle viewer. Tutorial- and
-     *  changelog-keyed edits are filtered out: their source text lives in the
-     *  tutorial JSON and the updates bundle (not the LocaleText tree) and the
-     *  "jump back to edit" affordance can't route into the workspace. Those
-     *  edits remain in storage and continue to be editable inline on /learn and
-     *  /updates; they'll get their own submission path later. */
+    /** The tutorials that edits or approvals are in, loaded to find the text
+     *  they're about, since it isn't in the locale. */
+    const tutorials = new SvelteMap<TutorialMode, Tutorial>();
+
+    /** Every tutorial this batch touches, as one string so that loading them
+     *  happens when the set changes and not on every edit. */
+    const batchModes = $derived(
+        [
+            ...new Set(
+                [...activeLocaleEdits.keys(), ...(activeReviews?.keys() ?? [])]
+                    .map(tutorialModeOf)
+                    .filter(isDefined),
+            ),
+        ].sort(),
+    );
+    const batchModesKey = $derived(batchModes.join());
+    $effect(() => {
+        const locale = $locales.getLocale();
+        if (batchModesKey === '') return;
+        for (const mode of untrack(() => batchModes))
+            Locales.getTutorial(locale, mode).then((tutorial) => {
+                if (tutorial) tutorials.set(mode, tutorial);
+            });
+    });
+
+    /** The official text a pending edit replaces: what it was when the edit was
+     *  saved, or for an edit older than that record, what it is now. */
+    function originalOf(key: string): string {
+        const source = activeSources?.get(key);
+        if (source !== undefined) return source;
+        const mode = tutorialModeOf(key);
+        const tutorial = mode === undefined ? undefined : tutorials.get(mode);
+        return tutorial === undefined
+            ? sourceTextFor(key)
+            : (tutorialTextAt(tutorial, key) ?? '');
+    }
+
+    /** Edits visible in the submit-section bundle viewer. */
     const bundleItems = $derived.by(() =>
         [...activeLocaleEdits.entries()]
-            .filter(([key]) => !isTutorialKey(key) && !isUpdatesKey(key))
             .sort(([a], [b]) => a.localeCompare(b))
             .map(([key, value]) => ({
                 key,
-                source: sourceTextFor(key),
+                source: originalOf(key),
                 // A list reads as words rather than as the array the wire
                 // carries, so a contributor can review what they wrote…
                 value: Array.isArray(value) ? value.join(', ') : value,
@@ -794,12 +901,23 @@
             })),
     );
 
-    /** Count of non-tutorial edits — what the submit section shows and gates on. */
-    const bundleCount = $derived(bundleItems.length);
+    /** Approvals in this batch. */
+    const approvals = $derived(
+        [...(activeReviews ?? [])]
+            .sort(([a], [b]) => a.localeCompare(b))
+            .map(([key, text]) => ({ key, text })),
+    );
 
-    // Clear the submit-result notice as soon as the contributor starts a new bundle.
+    /** How much there is to submit — what the submit section shows and gates on. */
+    const bundleCount = $derived(bundleItems.length + approvals.length);
+
+    // Clear the submit-result notice as soon as the contributor starts a new
+    // bundle. What a submission left behind isn't a new one.
+    let lastBundleCount = 0;
     $effect(() => {
-        if (bundleCount > 0) submitResult = undefined;
+        const count = bundleCount;
+        if (count > lastBundleCount) submitResult = undefined;
+        lastBundleCount = count;
     });
 
     /** Jump from the bundle viewer back to the editor for that entry, and scroll the
@@ -816,6 +934,18 @@
             tab = 3;
             return;
         }
+        // Tutorial and changelog text is edited on the page that shows it.
+        const mode = tutorialModeOf(overrideKey);
+        if (mode !== undefined) {
+            const tutorial = tutorials.get(mode);
+            const place = tutorial && tutorialProgressAt(tutorial, overrideKey);
+            if (place) await localeGoto(place.getURL());
+            return;
+        }
+        if (isUpdatesKey(overrideKey)) {
+            await localeGoto('/updates');
+            return;
+        }
         const { path, index } = parseOverrideKey(overrideKey);
         // Switch to the Text tab so the editor is on screen.
         tab = 1;
@@ -828,18 +958,27 @@
         // here; the derived selectedIndex picks it up immediately, no microtask
         // dance required.
         manualIndex = index;
-        workspaceTop?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        // Wait for the Text tab to render: there's nothing to scroll to before that.
         await tick();
-        (editorView ?? textAreaView ?? textInputView)?.focus();
+        // Glide only when motion is on, as Page.svelte does.
+        workspaceTop?.scrollIntoView({
+            behavior: scrollBehaviorFor($animationFactor),
+            block: 'start',
+        });
+        // Focus the editor so it's clearly in edit mode for the chosen entry.
+        (editorView ?? textAreaView ?? textInputView)?.focus({
+            preventScroll: true,
+        });
     }
 
     /** Submit the current bundle to the backend. On success, the function opens
-     *  a GitHub PR and clears the submitted edits from local storage; we keep
-     *  tutorial-keyed edits in place (they're not part of this workspace's
-     *  bundle). On failure, leave everything as-is so the contributor can retry. */
+     *  a GitHub PR and what it took is cleared from local storage. Edits it left
+     *  out, because the official text changed, stay to be looked at again; an
+     *  approval it left out was of text that is gone, so there's nothing to keep.
+     *  On failure, leave everything as-is so the contributor can retry. */
     async function submitBundle(): Promise<
-        { status: 'success'; prUrl: string } | { status: 'error' }
+        | { status: 'success'; prUrl: string; someSkipped: boolean }
+        | { status: 'error' | 'skipped' }
     > {
         const functions = await getFunctionsInstance();
         if (functions === undefined) {
@@ -853,44 +992,110 @@
                 locale: string;
                 description: string;
                 edits: Record<string, string | string[]>;
+                sources: Record<string, string>;
+                reviews: Record<string, string>;
             },
-            { prUrl: string }
+            { prUrl: string; skipped?: string[] }
         >(functions, 'submitLocalizationBundle');
 
         const edits: Record<string, string | string[]> = {};
-        for (const { key, revision } of bundleItems) edits[key] = revision;
+        const sources: Record<string, string> = {};
+        for (const { key, source, revision } of bundleItems) {
+            edits[key] = revision;
+            if (source !== '') sources[key] = source;
+        }
+        const reviews = Object.fromEntries(
+            approvals.map(({ key, text }) => [key, text]),
+        );
         let prUrl: string;
+        let skipped: Set<string>;
         try {
             const response = await submitLocalizationBundle({
                 locale: toLocaleString($locales.getLocale()),
                 description: bundleDescription,
                 edits,
+                sources,
+                reviews,
             });
             prUrl = response.data.prUrl;
+            skipped = new Set(response.data.skipped ?? []);
         } catch (e) {
+            if (e instanceof FirebaseError && e.code === 'functions/aborted')
+                return { status: 'skipped' };
             console.error('Localization submit failed', e);
             return { status: 'error' };
         }
         for (const key of Object.keys(edits))
-            await deleteLocaleEdit(activeLocaleString, key);
+            if (!skipped.has(key))
+                await deleteLocaleEdit(activeLocaleString, key);
+        for (const key of Object.keys(reviews))
+            await unapproveLocaleText(activeLocaleString, key);
         bundleDescription = '';
-        return { status: 'success', prUrl };
+        return {
+            status: 'success',
+            prUrl,
+            someSkipped: Object.keys(edits).some((key) => skipped.has(key)),
+        };
     }
 
-    /** Click handler for the ConfirmButton; runs `submitBundle` and surfaces the
-     *  result (or 'error' on a thrown exception) so the Notice below can render.
-     *  Captures the returned PR URL so the success Notice can link to it. */
+    /** True while a submission is in flight. Sending takes a while (the server
+     *  reviews the edits before opening the pull request), and a second press
+     *  in that time used to send the same edits again (#1586). */
+    let submitting = $state(false);
+
+    const announce = getAnnouncer();
+
+    /** Say a submission's progress aloud, in the primary locale. */
+    function announceSubmit(
+        kind: 'locale-edit' | 'ignored',
+        text: LocaleTextAccessor,
+    ) {
+        if (announce && $announce)
+            $announce(
+                kind,
+                $locales.getLanguages()[0],
+                $locales.getPrimaryPlainText(text),
+            );
+    }
+
+    /** Runs `submitBundle` once, however many times it's pressed, and surfaces
+     *  the result (or 'error' on a thrown exception). Captures the returned PR
+     *  URL so the success message can link to it. */
     async function handleSubmit() {
+        if (submitting) return;
+        submitting = true;
+        submitResult = undefined;
+        someSkipped = false;
+        announceSubmit('locale-edit', (l) => l.ui.page.localize.submitting);
         try {
             const outcome = await submitBundle();
             submitResult = outcome.status;
             submittedPrUrl =
                 outcome.status === 'success' ? outcome.prUrl : undefined;
+            someSkipped =
+                outcome.status === 'skipped' ||
+                (outcome.status === 'success' && outcome.someSkipped);
         } catch {
             submitResult = 'error';
             submittedPrUrl = undefined;
+        } finally {
+            submitting = false;
         }
+        if (submitResult === 'success')
+            announceSubmit(
+                'locale-edit',
+                (l) => l.ui.page.localize.submitSuccess,
+            );
+        else if (submitResult === 'error')
+            announceSubmit('ignored', (l) => l.ui.page.localize.submitError);
+        if (someSkipped)
+            announceSubmit('ignored', (l) => l.ui.page.localize.skipped);
     }
+
+    /** Whether the form has what a submission needs. */
+    let submittable = $derived(
+        bundleDescription.trim().length > 0 && notSpamConfirmed,
+    );
 
     /** Keep bundleViewIndex within bounds whenever the bundle changes (e.g., after a revert). */
     $effect(() => {
@@ -1042,9 +1247,8 @@
                                     <Button
                                         tip={(l) =>
                                             l.ui.page.localize.nextEntry}
-                                        active={currentEntryIndex !== -1 &&
-                                            currentEntryIndex <
-                                                filteredOptions.length - 1}
+                                        active={currentEntryIndex <
+                                            filteredOptions.length - 1}
                                         action={() => moveEntry(1)}
                                         background>→</Button
                                     >
@@ -1071,7 +1275,9 @@
                                             (p) =>
                                                 p.toString() === option.value,
                                         )}
-                                        {@const mt = pair ? isMT(pair) : false}
+                                        {@const mt = pair
+                                            ? isMT(pair) && needsWork(pair)
+                                            : false}
                                         <span class="option-item">
                                             <span class="option-label"
                                                 >{typePrefix}{mt
@@ -1240,8 +1446,27 @@
                                                     (currentOverride ??
                                                         currentSourceText)}
                                             action={() => saveEdit()}
-                                            background>{CONFIRM_SYMBOL}</Button
-                                        >
+                                            label={(l) =>
+                                                l.ui.localize.button.submit}
+                                            icon={CONFIRM_SYMBOL}
+                                            background
+                                        />
+                                        {#if approvable !== undefined && !selectedApproved}
+                                            <Button
+                                                tip={(l) =>
+                                                    l.ui.localize.button
+                                                        .approveTip}
+                                                active={editedText ===
+                                                    (currentOverride ??
+                                                        currentSourceText)}
+                                                action={approveSelected}
+                                                label={(l) =>
+                                                    l.ui.localize.button
+                                                        .approve}
+                                                icon={APPROVE_SYMBOL}
+                                                background
+                                            />
+                                        {/if}
                                         <Button
                                             tip={(l) =>
                                                 l.ui.localize.button.cancel}
@@ -1249,16 +1474,21 @@
                                                 (currentOverride ??
                                                     currentSourceText)}
                                             action={cancelEdit}
-                                            background>{CANCEL_SYMBOL}</Button
-                                        >
+                                            label={(l) =>
+                                                l.ui.localize.button.cancel}
+                                            icon={CANCEL_SYMBOL}
+                                            background
+                                        />
                                         {#if currentOverride !== undefined}
                                             <Button
                                                 tip={(l) =>
                                                     l.ui.localize.button.revert}
                                                 action={revertEdit}
+                                                label={(l) =>
+                                                    l.ui.localize.button.revert}
+                                                icon={REVERT_SYMBOL}
                                                 background
-                                                >{REVERT_SYMBOL}</Button
-                                            >
+                                            />
                                         {/if}
                                         {#if lastResult}<LocaleEditStatus
                                                 result={lastResult}
@@ -1326,54 +1556,27 @@
                                         </p>
                                     {/if}
                                 </Notice>
-                            {:else if submitResult === 'error'}
+                            {/if}
+
+                            {#if someSkipped}
                                 <Notice
-                                    text={(l) => l.ui.page.localize.submitError}
+                                    text={(l) => l.ui.page.localize.skipped}
                                 />
                             {/if}
 
                             {#if bundleCount > 0}
-                                <TextBox
-                                    id="localize-bundle-description"
-                                    description={(l) =>
-                                        l.ui.page.localize.descriptionField
-                                            .description}
-                                    placeholder={(l) =>
-                                        l.ui.page.localize.descriptionField
-                                            .placeholder}
-                                    noTipBadge
-                                    bind:text={bundleDescription}
-                                />
-
-                                <div class="spam-check">
-                                    <Checkbox
-                                        id="localize-not-spam"
-                                        label={(l) =>
-                                            l.ui.page.localize.notSpamLabel}
-                                        bind:on={notSpamConfirmed}
-                                    />
-                                    <label for="localize-not-spam">
+                                {#if currentBundleItem}
+                                    <h3>
                                         <LocalizedText
                                             path={(l) =>
-                                                l.ui.page.localize.notSpamLabel}
+                                                l.ui.page.localize
+                                                    .bundleSummary}
                                         />
-                                    </label>
-                                </div>
-                                <Note>
-                                    <LocalizedText
-                                        path={(l) =>
-                                            l.ui.page.localize.notSpamNote}
-                                    />
-                                </Note>
+                                        <span class="header-count"
+                                            >({bundleItems.length})</span
+                                        >
+                                    </h3>
 
-                                <h3>
-                                    <LocalizedText
-                                        path={(l) =>
-                                            l.ui.page.localize.bundleSummary}
-                                    />
-                                </h3>
-
-                                {#if currentBundleItem}
                                     {@const tipText = $locales.getPlainText(
                                         (l) => l.ui.page.localize.editEntry,
                                     )}
@@ -1382,11 +1585,6 @@
                                             type="button"
                                             class="bundle-item"
                                             title={tipText}
-                                            aria-label={$locales.getPrimaryPlainText(
-                                                (l) =>
-                                                    l.ui.page.localize
-                                                        .editEntry,
-                                            )}
                                             onclick={() =>
                                                 editFromBundle(
                                                     currentBundleItem.key,
@@ -1449,23 +1647,132 @@
                                     </div>
                                 {/if}
 
+                                {#if approvals.length > 0}
+                                    <h3>
+                                        <LocalizedText
+                                            path={(l) =>
+                                                l.ui.page.localize
+                                                    .approvedSummary}
+                                        />
+                                        <span class="header-count"
+                                            >({approvals.length})</span
+                                        >
+                                    </h3>
+                                    <ul class="approvals">
+                                        {#each approvals as { key, text } (key)}
+                                            <li>
+                                                <Button
+                                                    tip={(l) =>
+                                                        l.ui.page.localize
+                                                            .unapprove}
+                                                    action={() =>
+                                                        unapproveLocaleText(
+                                                            activeLocaleString,
+                                                            key,
+                                                        )}
+                                                    background
+                                                    >{REVERT_SYMBOL}</Button
+                                                >
+                                                <span class="approval"
+                                                    ><code class="bundle-key"
+                                                        >{key}</code
+                                                    >
+                                                    <span class="approval-text"
+                                                        >{text}</span
+                                                    ></span
+                                                >
+                                            </li>
+                                        {/each}
+                                    </ul>
+                                {/if}
+
+                                <div class="describe">
+                                    <p class="field-label">
+                                        <LocalizedText
+                                            path={(l) =>
+                                                l.ui.page.localize
+                                                    .descriptionField
+                                                    .description}
+                                        />
+                                    </p>
+                                    <TextBox
+                                        id="localize-bundle-description"
+                                        description={(l) =>
+                                            l.ui.page.localize.descriptionField
+                                                .description}
+                                        placeholder={(l) =>
+                                            l.ui.page.localize.descriptionField
+                                                .placeholder}
+                                        noTipBadge
+                                        bind:text={bundleDescription}
+                                    />
+                                </div>
+
+                                <div class="spam-check">
+                                    <Checkbox
+                                        id="localize-not-spam"
+                                        label={(l) =>
+                                            l.ui.page.localize.notSpamLabel}
+                                        bind:on={notSpamConfirmed}
+                                    />
+                                    <label for="localize-not-spam">
+                                        <LocalizedText
+                                            path={(l) =>
+                                                l.ui.page.localize.notSpamLabel}
+                                        />
+                                    </label>
+                                </div>
+                                <Note>
+                                    <LocalizedText
+                                        path={(l) =>
+                                            l.ui.page.localize.notSpamNote}
+                                    />
+                                </Note>
+
                                 <div class="control-row submit-actions">
-                                    <ConfirmButton
+                                    <Button
                                         tip={(l) =>
                                             l.ui.page.localize.submit
                                                 .description}
                                         label={(l) =>
                                             l.ui.page.localize.submit.prompt}
-                                        prompt={(l) =>
-                                            l.ui.page.localize.submit.prompt}
-                                        action={handleSubmit}
-                                        enabled={bundleDescription.trim()
-                                            .length > 0 && notSpamConfirmed}
-                                        background
                                         icon={CONFIRM_SYMBOL}
+                                        action={handleSubmit}
+                                        active={submittable && !submitting}
+                                        loading={submitting}
+                                        background="salient"
                                     />
+                                    {#if submitting}
+                                        <Note>
+                                            <LocalizedText
+                                                path={(l) =>
+                                                    l.ui.page.localize
+                                                        .submitting}
+                                            />
+                                        </Note>
+                                    {:else if !submittable}
+                                        <Note>
+                                            <LocalizedText
+                                                path={(l) =>
+                                                    l.ui.page.localize
+                                                        .submitBlocked}
+                                            />
+                                        </Note>
+                                    {/if}
+                                </div>
+                                {#if submitResult === 'error'}
+                                    <Notice
+                                        text={(l) =>
+                                            l.ui.page.localize.submitError}
+                                    />
+                                {/if}
+
+                                <div class="discard">
                                     <ConfirmButton
                                         tip={(l) =>
+                                            l.ui.page.localize.clear
+                                                .description}
+                                        label={(l) =>
                                             l.ui.page.localize.clear
                                                 .description}
                                         prompt={(l) =>
@@ -1507,12 +1814,90 @@
         gap: var(--wordplay-spacing-double);
     }
 
+    /* Approvals can run to hundreds, so they scroll rather than push the form
+       away. */
+    .approvals {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wordplay-spacing-half);
+        max-block-size: 50dvh;
+        overflow-y: auto;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+    }
+
+    .approvals li {
+        display: flex;
+        flex-direction: row;
+        align-items: flex-start;
+        gap: var(--wordplay-spacing);
+    }
+
+    .approval {
+        display: flex;
+        flex-direction: column;
+        min-inline-size: 0;
+        overflow-wrap: anywhere;
+    }
+
+    .approval-text {
+        display: -webkit-box;
+        line-clamp: 2;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
     /* Anti-spam confirmation row: checkbox + its accompanying label. */
     .spam-check {
         display: flex;
         flex-direction: row;
         align-items: center;
         gap: var(--wordplay-spacing);
+    }
+
+    /* The batch description: its label above, and the box the full width. */
+    .describe {
+        display: flex;
+        flex-direction: column;
+        gap: var(--wordplay-spacing-half);
+    }
+
+    .field-label {
+        font-weight: bold;
+    }
+
+    /* The description is required, so it is drawn as a box a first-time
+       contributor can find, not the usual leading rule (#1583). */
+    .describe :global(textarea) {
+        border: var(--wordplay-border-width) solid var(--wordplay-border-color);
+        border-radius: var(--wordplay-border-radius);
+        padding: var(--wordplay-spacing-half) var(--wordplay-spacing);
+        min-block-size: 3lh;
+    }
+
+    .describe :global(textarea:focus) {
+        border-color: var(--wordplay-focus-color);
+    }
+
+    /* The discard label is long, so it wraps on a narrow screen. */
+    .discard :global(button) {
+        white-space: normal;
+    }
+
+    /* The note beside Submit says why it can't be pressed, or that it's sending. */
+    .submit-actions {
+        align-items: center;
+    }
+
+    /* Discarding every edit is set apart from sending them, so neither is
+       pressed for the other. */
+    .discard {
+        margin-block-start: var(--wordplay-spacing-double);
+        padding-block-start: var(--wordplay-spacing);
+        border-block-start: var(--wordplay-border-width) solid
+            var(--wordplay-border-color);
     }
 
     .guidance {
@@ -1556,6 +1941,12 @@
         flex-direction: row;
         align-items: baseline;
         gap: var(--wordplay-spacing);
+    }
+
+    /* app.html bolds every h3 but a section's first, which would make the two
+       lists of one batch look unequal. */
+    section h3 {
+        font-weight: normal;
     }
 
     .header-count {
@@ -1629,9 +2020,18 @@
 
     .bundle-texts {
         display: grid;
-        grid-template-columns: 1fr auto 1fr;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
         gap: var(--wordplay-spacing);
         align-items: baseline;
+        /* Changelog text is full of long links. */
+        overflow-wrap: anywhere;
+    }
+
+    /* Two columns of a phone's width break words in half. */
+    @media (max-width: 600px) {
+        .bundle-texts {
+            grid-template-columns: minmax(0, 1fr);
+        }
     }
 
     .bundle-source {

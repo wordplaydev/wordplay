@@ -1276,7 +1276,7 @@
             "localize": {
                 "header": "Localizar",
                 "description": [
-                    "Aqui pode navegar por todas as strings localizáveis na plataforma e sugerir traduções ou revisões para textos não escritos e traduzidos automaticamente. Pode enviar as suas revisões para análise quando estiver pronto.",
+                    "$~Aqui pode escrever ou corrigir as palavras do Wordplay. Escolha /Texto/ para encontrar um texto e editá-lo. Cada edição que guardar fica neste dispositivo até a enviar. Quando estiver pronto(a), abra /Enviar/ para enviar as suas edições aos revisores.",
                     "Ao escrever, lembre-se de utilizar uma linguagem simples, adequada a um público jovem que pode ainda não dominar vocabulário avançado. Além disso, seja consistente, utilizando a mesma terminologia em diferentes textos, quando aplicável."
                 ],
                 "workspaceLink": "ver todo o texto + enviar",
@@ -1301,8 +1301,8 @@
                     "description": "Enviar este lote de edições",
                     "prompt": "Submeter"
                 },
-                "submitSuccess": "Obrigado! As suas edições foram enviadas e serão analisadas em breve.",
-                "viewPR": "Veja a solicitação de pull request",
+                "submitSuccess": "$~Obrigado! As suas edições foram enviadas. Um(a) revisor(a) vai analisá-las e, depois de aprovadas, todos as vão ver no Wordplay.",
+                "viewPR": "$~ver a sua submissão no GitHub",
                 "submitError": "Ocorreu um erro ao enviar. As suas edições ainda estão guardadas neste dispositivo — tente novamente.",
                 "empty": "Nenhuma sequência de caracteres corresponde a este filtro.",
                 "prevEntry": "Edite a string anterior",
@@ -1375,11 +1375,16 @@
                     ]
                 },
                 "toSubmit": "$~revê e envia as tuas edições",
-                "submitEmpty": "$~Ainda não tens edições. Escolhe o separador Texto para escrever algumas, ou edita o texto no contexto com o modo de edição.",
+                "submitEmpty": "$~Ainda não tem nada para enviar. Escolha o separador Texto para escrever edições ou marcar traduções como boas, ou faça-o em contexto com o modo de edição.",
                 "clear": {
                     "description": "$~apaga todas as tuas edições não enviadas para este idioma",
                     "prompt": "$~apagar tudo?"
-                }
+                },
+                "submitBlocked": "$~Para submeter, descreva as suas edições e assinale a caixa acima.",
+                "submitting": "$~A enviar as suas edições. Isto pode demorar um minuto.",
+                "approvedSummary": "$~Traduções que marcou como boas",
+                "unapprove": "$~não marcar isto como bom",
+                "skipped": "$~Alguns textos oficiais mudaram depois de o(a) utilizador(a) os editar, por isso essas edições não foram enviadas. Continuam guardadas aqui. Abra cada uma, confirme que ainda serve e guarde-a outra vez."
             },
             "breadcrumb": {
                 "label": "Migalhas de pão",

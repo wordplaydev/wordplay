@@ -1,5 +1,6 @@
 import { expect, test } from 'vitest';
 import {
+    mismatchedExamples,
     ConceptPattern,
     hasOutOfExampleBreak,
     hasUnclosedText,
@@ -494,4 +495,33 @@ test('restoring references keeps an in-app link target', () => {
             ConceptPattern,
         ),
     ).toBe('@wordplay muft hai. <Atiyaat@://donate> se.');
+});
+
+test('an example repeated in place of another is caught, though the delimiters balance', () => {
+    const unit = protectMarkupUnit(
+        '\\min\\ and \\max\\ stop, like \\(1m).min(2s)\\.',
+    );
+    const same = (code: string) => code;
+    // What zh-CN shipped: the model wrote ⟦0⟧ twice and dropped ⟦1⟧.
+    const scrambled = restoreMarkupUnit(
+        '比如 ⟦0⟧，⟦0⟧ 和 ⟦2⟧ 会停止。',
+        unit,
+        same,
+    );
+    expect(mismatchedExamples(unit, scrambled, same)).toBe('\\max\\');
+    // Reordered by grammar but complete is fine.
+    const reordered = restoreMarkupUnit(
+        '比如 ⟦2⟧，⟦0⟧ 和 ⟦1⟧ 会停止。',
+        unit,
+        same,
+    );
+    expect(mismatchedExamples(unit, reordered, same)).toBeUndefined();
+    // Localized examples are compared as localized.
+    const localize = (code: string) => code.replace('min', '最小');
+    const localized = restoreMarkupUnit(
+        '⟦0⟧ 和 ⟦1⟧，比如 ⟦2⟧。',
+        unit,
+        localize,
+    );
+    expect(mismatchedExamples(unit, localized, localize)).toBeUndefined();
 });
