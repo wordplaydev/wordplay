@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~kiám-khuànn kap sàng-tsáu lí ê kái-tsìn",
-                "submitEmpty": "$~Lí iáu-bē ū kái-tsìn. Kái-tsit-tsiah Bûn-jī ê tsiap-á tsit-ē lâi siá, iah-sī iōng pian-tsi̍p mô-sik tsāi-lāi kái bûn-jī.",
+                "submitEmpty": "$~Lí tsit-má iáu-bô tāi-tsì ē-tàng sàng-tsáu. Kéng Bûn-jī ê tsiah-á lâi siá kái-ê, á-sī pa̍h hoan-ik piau-sī hó; mā ē-tàng tī pian-tsi̍p mō͘-sik lāi-té tsò.",
                 "clear": {
                     "description": "$~kā tsit-ê gí-giân lí iáu-bē sàng-khì ê kái-tsìn lóng thâi-tiāu",
                     "prompt": "$~lóng thâi-tiāu?"
@@ -317,7 +317,10 @@
                     "moderation": "$~Kuán-lí"
                 },
                 "submitBlocked": "$~Beh sàng-tshut-khì, tshiánn suat-bîng lí ê kái-tsing, koh tī téng-bīn ê hōng-keh ìn-tsiàu hó.",
-                "submitting": "$~Teh sàng lí ê kái-tsing. Khó-lêng ài tán tsi̍t-hun-tsing."
+                "submitting": "$~Teh sàng lí ê kái-tsing. Khó-lêng ài tán tsi̍t-hun-tsing.",
+                "approvedSummary": "$~Lí piau-sī hó ê hoan-ik",
+                "unapprove": "$~Mài piau-sī tse hó",
+                "skipped": "$~Ū-kuá kuan-hong ê bûn-jī tī lí pian-tsi̍p liáu-āu ū piàn-uānn, số-í hia ê kái-ê bô sàng-tshut-khì. Kái-ê iáu-sī khǹg tī tsia. Mi̍h-á tsi̍t-ê khui, khuànn-khuànn iáu-ū hap--bô, koh khǹg-ma̍h-leh."
             },
             "teach": {
                 "header": "$~Kà",

@@ -20,8 +20,12 @@
         locales,
     } from '#db/Database.ts';
     import {
+        approveLocaleText,
         commitLocaleEdit,
+        isApprovable,
+        isApproved,
         localeEdits,
+        localeReviews,
         type LocaleEditResult,
     } from '#db/locales/LocalizationDexie.ts';
     import type Locales from '#locale/Locales.ts';
@@ -45,6 +49,7 @@
     } from '#parser/parseExpression.ts';
     import type Spaces from '#parser/Spaces.ts';
     import {
+        APPROVE_SYMBOL,
         CANCEL_SYMBOL,
         CONFIRM_SYMBOL,
         DOCS_SYMBOL,
@@ -273,6 +278,8 @@
         /** Annotation-free template text: the editor's seed, and the baseline that decides
          *  whether an edit is stored or the override deleted. */
         raw: string;
+        /** The text as the locale has it, write status included. */
+        marked: string | string[];
         /** The accessor, for the Localizer's English reference and input chips. Undefined for
          *  `overrideKey` callers, whose text has no place in the locale tree. */
         accessor: LocaleTextsAccessor | undefined;
@@ -286,7 +293,8 @@
         if (overrideKey !== undefined)
             return {
                 key: overrideKey,
-                raw: sourceText ?? '',
+                raw: withoutAnnotations(sourceText ?? ''),
+                marked: sourceText ?? '',
                 accessor: undefined,
                 inputs: undefined,
             };
@@ -313,6 +321,7 @@
             raw: withoutAnnotations(
                 Array.isArray(text) ? text.join('\n\n') : text,
             ),
+            marked: text,
             accessor,
             inputs,
         };
@@ -330,6 +339,17 @@
         const value = $localeEdits.get(activeLocaleString)?.get(storageKey);
         return typeof value === 'string' ? value : undefined;
     });
+
+    // Asked only in localization mode, as the effect below explains.
+    const approved = $derived(
+        localizing?.on === true &&
+            source !== undefined &&
+            isApproved(
+                $localeReviews.get(activeLocaleString),
+                source.key,
+                source.marked,
+            ),
+    );
 
     /** Parsed markup for display in localizing mode, using the override if one exists. An
      *  override goes through the same transformation `parsed` applied to the locale string —
@@ -463,6 +483,17 @@
         editing = result?.kind === 'failed';
     }
 
+    /** Record that this machine translation is good as it is. */
+    async function approve() {
+        if (source === undefined) return;
+        lastResult = await approveLocaleText(
+            activeLocaleString,
+            source.key,
+            source.marked,
+        );
+        editing = lastResult.kind === 'failed';
+    }
+
     function confirmEditing() {
         commit(editedText);
     }
@@ -591,6 +622,16 @@
                     action={cancelEditing}
                     background>{CANCEL_SYMBOL}</Button
                 >
+                {#if override === undefined && !approved && source !== undefined && isApprovable(source.marked)}<Button
+                        tip={(l) => l.ui.localize.button.approveTip}
+                        action={approve}
+                        active={editedText === rawText}
+                        background
+                        ><!-- Not a label, which localization mode would turn into an edit button. -->{APPROVE_SYMBOL}
+                        {$locales.getPrimaryPlainText(
+                            (l) => l.ui.localize.button.approve,
+                        )}</Button
+                    >{/if}
                 {#if override}<Button
                         tip={(l) => l.ui.localize.button.revert}
                         action={() => commit(rawText)}
@@ -617,7 +658,7 @@
                             {@render paragraphsView(
                                 displayParagraphsAndLists,
                                 displaySpaces,
-                            )}{#if displayParsed.isMachineTranslated() && !override}<MachineTranslatedAnnotation
+                            )}{#if displayParsed.isMachineTranslated() && !override && !approved}<MachineTranslatedAnnotation
                                 />{/if}
                         </div>{/if}{:else}unable to render markup without spaces{/if}{#if override}<LocallyRevisedAnnotation
                     />{/if}<span class="edit-button"

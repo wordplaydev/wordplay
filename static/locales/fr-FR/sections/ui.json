@@ -2666,7 +2666,9 @@
                 "revert": "$~Retour au texte officiel",
                 "editTip": "$~Suggérer une modification de l'infobulle de cette commande",
                 "prev": "$~Modifier l'élément précédent",
-                "next": "$~Modifier l'élément suivant"
+                "next": "$~Modifier l'élément suivant",
+                "approve": "$~Ça me va",
+                "approveTip": "$~Marquer cette traduction automatique comme bonne, sans aucun changement"
             },
             "field": {
                 "plain": {
@@ -2754,7 +2756,8 @@
                 "reverted": "$~Texte officiel rétabli",
                 "failed": "$~Cette modification n'a pas pu être enregistrée. Réessayez.",
                 "savedAnnouncement": "$~Enregistré sur cet appareil : $text",
-                "revertedAnnouncement": "$~Texte officiel rétabli : $text"
+                "revertedAnnouncement": "$~Texte officiel rétabli : $text",
+                "approvedAnnouncement": "$~Marquée comme bonne : $text"
             }
         },
         "tour": {

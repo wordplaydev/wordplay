@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~En funktion som tar emot valfritt antal indata fungerar nu när den inte får några alls, så \\5.min()\\ blir \\5\\ i stället för ett fel. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~I Firefox byter ett reglage nu färg när du kommer till det med tangentbordet, så att du ser var du är. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~En ikryssad kryssruta syns nu när du kommer till den med tangentbordet, och kryssrutor, växlare och reglage förblir inte längre markerade efter att du har klickat på dem. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~Vi har rättat fel i de översatta anteckningarna på sidan <Uppdateringar@https://wordplay.dev/updates>."
+        "ede2265b2839a": "$~Vi har rättat fel i de översatta anteckningarna på sidan <Uppdateringar@https://wordplay.dev/updates>.",
+        "e29bf2d6d1f0b": "$~Vi har lagt till en knapp, \"Ser bra ut\", för dig som granskar våra översättningar. Då kan du berätta för oss att en dators översättning är rätt, utan att ändra den.",
+        "ea35ef6a2da59": "$~När du hjälper till att översätta Wordplay skickas nu dina ändringar i handledningen och i uppdateringsnotiserna till oss, tillsammans med dina andra ändringar. Förut stannade de kvar på din enhet."
     }
 }

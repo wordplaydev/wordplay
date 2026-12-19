@@ -224,7 +224,7 @@
                     ]
                 },
                 "toSubmit": "review and submit your edits",
-                "submitEmpty": "You have no edits yet. Choose the Text tab to write some, or edit text in context with the edit mode.",
+                "submitEmpty": "You have nothing to submit yet. Choose the Text tab to write edits or mark translations as good, or do it in context with the edit mode.",
                 "clear": {
                     "description": "delete all of your unsent edits for this language",
                     "prompt": "delete all?"
@@ -235,6 +235,9 @@
                 "submitPrompt": "When you are ready to propose this batch of edits, you can submit below.",
                 "oneLocaleNote": "Each submission covers one language at a time. This batch will be submitted as edits to $locale. If you want to contribute to a different language, switch languages first; edits you save under each language are kept separately.",
                 "bundleSummary": "Edits in this batch",
+                "approvedSummary": "Translations you marked as good",
+                "unapprove": "Don't mark this as good",
+                "skipped": "Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again.",
                 "editEntry": "Jump back to edit this string",
                 "revertEntry": "Discard this edit from the batch",
                 "prevBundleItem": "Review the previous edit",

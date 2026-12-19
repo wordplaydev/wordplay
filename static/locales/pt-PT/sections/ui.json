@@ -2558,7 +2558,9 @@
                 "revert": "Voltar ao texto oficial",
                 "editTip": "Sugira uma alteração na dica de ferramenta deste controlo.",
                 "prev": "Editar o item anterior",
-                "next": "Edite o próximo item"
+                "next": "Edite o próximo item",
+                "approve": "$~parece bem",
+                "approveTip": "$~marcar esta tradução automática como boa, sem alterações"
             },
             "field": {
                 "plain": {
@@ -2646,7 +2648,8 @@
                 "reverted": "$~texto oficial restaurado",
                 "failed": "$~Não foi possível guardar esta edição. Tente novamente.",
                 "savedAnnouncement": "$~Guardado neste dispositivo: $text",
-                "revertedAnnouncement": "$~Texto oficial restaurado: $text"
+                "revertedAnnouncement": "$~Texto oficial restaurado: $text",
+                "approvedAnnouncement": "$~Marcada como boa: $text"
             }
         },
         "edit": {

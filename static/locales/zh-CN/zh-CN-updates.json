@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~可以接收任意数量输入的函数，现在在没有任何输入时也能正常工作，所以 \\5.最小()\\ 的结果是 \\5\\，而不是出错。（<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "e237cbd9c9b78": "$~在 Firefox 中，用键盘选中滑块时，滑块现在会变色，这样你就能看到自己选到了哪里。（<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>）",
         "ed28b87174c93": "$~现在用键盘移到已勾选的复选框上时，它会突出显示，让你看到自己在哪里。点击复选框、切换按钮和滑块之后，它们也不会再一直保持高亮。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>）",
-        "ede2265b2839a": "$~我们修正了<更新@https://wordplay.dev/updates>页面中翻译说明里的错误。"
+        "ede2265b2839a": "$~我们修正了<更新@https://wordplay.dev/updates>页面中翻译说明里的错误。",
+        "e29bf2d6d1f0b": "$~我们为审核翻译的人新增了一个“看起来不错”按钮。如果你觉得电脑翻译得对，不用修改，点一下就能告诉我们。",
+        "ea35ef6a2da59": "$~当你帮忙翻译 Wordplay 时，你对教程和更新说明所做的修改，现在会和你的其他修改一起发送给我们，而不是只留在你的设备上。"
     }
 }

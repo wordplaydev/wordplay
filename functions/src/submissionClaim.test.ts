@@ -30,6 +30,12 @@ describe('submissionKey', () => {
     });
 });
 
+test('different approvals are different submissions', () => {
+    const one = submissionKey('u', 'es-MX', {}, { 'ui.a': 'uno' });
+    expect(submissionKey('u', 'es-MX', {}, { 'ui.b': 'dos' })).not.toBe(one);
+    expect(submissionKey('u', 'es-MX', { 'ui.a': 'uno' }, {})).not.toBe(one);
+});
+
 describe('decideClaim', () => {
     const now = 10 * DoneWindowMS;
 
@@ -40,7 +46,7 @@ describe('decideClaim', () => {
     test('a recent finished submission answers with its pull request', () => {
         expect(
             decideClaim({ at: now - 1000, prUrl: 'https://pr' }, now),
-        ).toEqual({ kind: 'done', prUrl: 'https://pr' });
+        ).toEqual({ kind: 'done', prUrl: 'https://pr', skipped: [] });
     });
 
     test('a submission still in flight refuses another', () => {
@@ -64,6 +70,9 @@ describe('readClaim', () => {
         expect(readClaim(undefined)).toBeUndefined();
         expect(readClaim({ prUrl: 'https://pr' })).toBeUndefined();
         expect(readClaim({ at: 5, prUrl: 7 })).toEqual({ at: 5 });
+        expect(
+            readClaim({ at: 5, prUrl: 'https://pr', skipped: ['ui.a'] }),
+        ).toEqual({ at: 5, prUrl: 'https://pr', skipped: ['ui.a'] });
         expect(readClaim({ at: 5, prUrl: 'https://pr' })).toEqual({
             at: 5,
             prUrl: 'https://pr',

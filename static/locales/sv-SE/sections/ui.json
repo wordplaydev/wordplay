@@ -2657,7 +2657,9 @@
                 "revert": "$~Återgå till officiell text",
                 "editTip": "$~Föreslå en redigering av den här kontrollens verktygstips",
                 "prev": "$~Redigera föregående objekt",
-                "next": "$~Redigera nästa objekt"
+                "next": "$~Redigera nästa objekt",
+                "approve": "$~Ser bra ut",
+                "approveTip": "$~Markera den här maskinöversättningen som bra, utan ändringar"
             },
             "field": {
                 "plain": {
@@ -2745,7 +2747,8 @@
                 "reverted": "$~Den officiella texten är återställd",
                 "failed": "$~Ändringen kunde inte sparas. Försök igen.",
                 "savedAnnouncement": "$~Sparad på den här enheten: $text",
-                "revertedAnnouncement": "$~Den officiella texten är återställd: $text"
+                "revertedAnnouncement": "$~Den officiella texten är återställd: $text",
+                "approvedAnnouncement": "$~Markerad som bra: $text"
             }
         },
         "tour": {

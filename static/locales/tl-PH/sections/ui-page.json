@@ -1388,13 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~suriin at ipasa ang iyong mga pagbabago",
-                "submitEmpty": "$~Wala ka pang mga pagbabago. Piliin ang tab na Teksto upang sumulat, o baguhin ang teksto sa konteksto gamit ang edit mode.",
+                "submitEmpty": "$~Wala ka pang maipapasa. Piliin ang tab na Teksto para magsulat ng mga pagbabago o markahan na maayos ang mga pagsasalin, o gawin ito sa mismong konteksto gamit ang edit mode.",
                 "clear": {
                     "description": "$~burahin lahat ng iyong hindi pa naipapadalang mga pagbabago para sa wikang ito",
                     "prompt": "$~burahin lahat?"
                 },
                 "submitBlocked": "$~Para magsumite, ilarawan ang iyong mga pag-edit at lagyan ng tsek ang kahon sa itaas.",
-                "submitting": "$~Ipinapadala ang iyong mga pag-edit. Maaari itong tumagal ng isang minuto."
+                "submitting": "$~Ipinapadala ang iyong mga pag-edit. Maaari itong tumagal ng isang minuto.",
+                "approvedSummary": "$~Mga pagsasaling minarkahan mong maayos",
+                "unapprove": "$~Huwag markahan na maayos ito",
+                "skipped": "$~May ilang opisyal na teksto na nagbago matapos mo itong i-edit, kaya hindi naipadala ang mga pagbabago mo. Nakaimbak pa rin ang mga ito rito. Buksan ang bawat isa, tingnan kung bagay pa rin ito, at i-save itong muli."
             },
             "breadcrumb": {
                 "label": "$~Mga breadcrumb",

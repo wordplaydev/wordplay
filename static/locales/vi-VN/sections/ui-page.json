@@ -1388,13 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~xem lại và gửi đi các chỉnh sửa của bạn",
-                "submitEmpty": "$~Bạn chưa có chỉnh sửa nào. Chọn thẻ Văn bản để viết, hoặc chỉnh sửa văn bản ngay tại chỗ bằng chế độ chỉnh sửa.",
+                "submitEmpty": "$~Bạn chưa có gì để gửi. Hãy chọn thẻ văn bản để viết chỉnh sửa hoặc đánh dấu bản dịch là tốt, hoặc làm ngay trong ngữ cảnh bằng chế độ chỉnh sửa.",
                 "clear": {
                     "description": "$~xóa tất cả các chỉnh sửa chưa gửi của bạn cho ngôn ngữ này",
                     "prompt": "$~xóa tất cả?"
                 },
                 "submitBlocked": "$~Để gửi, hãy mô tả các chỉnh sửa của bạn và đánh dấu vào ô ở trên.",
-                "submitting": "$~Đang gửi các chỉnh sửa của bạn. Việc này có thể mất một phút."
+                "submitting": "$~Đang gửi các chỉnh sửa của bạn. Việc này có thể mất một phút.",
+                "approvedSummary": "$~Các bản dịch bạn đã đánh dấu là tốt",
+                "unapprove": "$~Đừng đánh dấu bản này là tốt",
+                "skipped": "$~Một số văn bản chính thức đã thay đổi sau khi bạn chỉnh sửa, nên các chỉnh sửa đó chưa được gửi. Chúng vẫn được lưu ở đây. Hãy mở từng bản, kiểm tra xem còn phù hợp không, rồi lưu lại."
             },
             "breadcrumb": {
                 "label": "$~Vụn bánh mì",

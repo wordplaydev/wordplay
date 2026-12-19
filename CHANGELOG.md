@@ -6,6 +6,16 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.45.0 - 2026-12-18
+
+### Added
+
+- 🌐 We added a "Looks good" button for people who check our translations, so you can tell us a computer's translation is right without changing it.
+
+### Fixed
+
+- 🌐 When you help translate Wordplay, your edits to the tutorial and the update notes are now sent to us with the rest of your edits, instead of staying on your device.
+
 ## 0.44.3 - 2026-12-13
 
 ### Fixed

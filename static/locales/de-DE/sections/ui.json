@@ -2662,7 +2662,9 @@
                 "revert": "$~Zum offiziellen Text zurückkehren",
                 "editTip": "$~Schlagen Sie eine Änderung am Tooltip dieses Steuerelements vor.",
                 "prev": "$~Bearbeiten Sie den vorherigen Eintrag",
-                "next": "$~Bearbeiten Sie den nächsten Eintrag"
+                "next": "$~Bearbeiten Sie den nächsten Eintrag",
+                "approve": "$~Sieht gut aus",
+                "approveTip": "$~Diese maschinelle Übersetzung ohne Änderungen als gut markieren"
             },
             "field": {
                 "plain": {
@@ -2750,7 +2752,8 @@
                 "reverted": "$~Offizieller Text wiederhergestellt",
                 "failed": "$~Diese Änderung konnte nicht gespeichert werden. Versuche es noch einmal.",
                 "savedAnnouncement": "$~Auf diesem Gerät gespeichert: $text",
-                "revertedAnnouncement": "$~Offizieller Text wiederhergestellt: $text"
+                "revertedAnnouncement": "$~Offizieller Text wiederhergestellt: $text",
+                "approvedAnnouncement": "$~Als gut markiert: $text"
             }
         },
         "tour": {

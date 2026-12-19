@@ -20,11 +20,13 @@ import { spawn, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { z } from 'zod';
 import { DevBranch, MainBranch, ReleaseBranch } from './branches';
 import {
     getUnreleased,
     inferBump,
     isBump,
+    isNewer,
     nextVersion,
     stampChangelog,
     withVersion,
@@ -132,6 +134,17 @@ async function main(): Promise<void> {
     const current = pkg.match(/"version": "(\d+\.\d+\.\d+)"/)?.[1];
     if (current === undefined) throw new Error('package.json has no version.');
     const version = nextVersion(current, bump);
+    // A release cut before the last one was merged back into dev would number
+    // itself the same as what is live, and replace a release branch under review.
+    const shipped = z
+        .object({ version: z.string() })
+        .parse(
+            JSON.parse(git('show', `origin/${MainBranch}:package.json`)),
+        ).version;
+    if (!isNewer(version, shipped))
+        throw new Error(
+            `${MainBranch} already has ${shipped}, but ${DevBranch} would release ${version}. Wait for the deploy to merge ${MainBranch} back into ${DevBranch}, then press Release again.`,
+        );
     const date = today();
 
     fs.writeFileSync('CHANGELOG.md', stampChangelog(changelog, version, date));

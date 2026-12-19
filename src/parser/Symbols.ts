@@ -253,5 +253,7 @@ export const DROP_DOWN_SYMBOL = '▾';
 export const MACHINE_TRANSLATED_SYMBOL = withMonoEmoji('🤖');
 export const LOCALLY_REVISED_SYMBOL = withMonoEmoji('✏️');
 export const REVERT_SYMBOL = UNDO_SYMBOL;
+/** Marks a machine translation a person has read and approved. */
+export const APPROVE_SYMBOL = withMonoEmoji('✅');
 
 export const INFO_SYMBOL = withMonoEmoji('❓');

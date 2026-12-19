@@ -1097,12 +1097,17 @@ test('resolving a color needs no basis', () => {
 // page by a hundredth (`Page.svelte` fits in the hundredth #1586 took): `repeatUntilStopped`
 // lives in `deferToIdle.ts`, which every page already carries, and the highlight now clears
 // its timer and listens for scrolls.
+//
+// Approving a machine translation where it is shown is **+0 files** and moves the
+// layout, Page, home and galleries by a hundredth: the approval records in
+// `LocalizationDexie.ts`, the button in the two text components every page renders,
+// and seven strings in en-US.json.
 test.each([
-    ['src/routes/+layout.svelte', 545, 4.33],
+    ['src/routes/+layout.svelte', 545, 4.34],
     // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
-    ['src/components/app/Page.svelte', 568, 4.59],
-    ['src/routes/[[locale]]/+page.svelte', 583, 4.68],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.69],
+    ['src/components/app/Page.svelte', 568, 4.6],
+    ['src/routes/[[locale]]/+page.svelte', 583, 4.69],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.7],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
     ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.73],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
