@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.45.0 - 2026-12-18
+
 ### Added
 
 - 🌐 We added a "Looks good" button for people who check our translations, so you can tell us a computer's translation is right without changing it.
