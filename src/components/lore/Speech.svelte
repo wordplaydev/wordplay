@@ -601,19 +601,36 @@
 
     .emotion-angry {
         animation: angry linear infinite;
-        animation-duration: calc(var(--animation-factor) * 25ms);
+        /* A cycle needs several display frames, or the pose jumps at random
+           and flickers: 25ms was under two frames at 60Hz. */
+        animation-duration: calc(var(--animation-factor) * 145ms);
         transform-origin: center;
     }
 
     @keyframes angry {
         0% {
-            transform: translateY(-1px);
+            transform: translateX(-1px) scale(1);
         }
-        50% {
-            transform: scale(1.3) translateY(2px);
+        15% {
+            transform: translateX(0px) scale(1);
+        }
+        30% {
+            transform: translateX(1px) scale(1.005);
+        }
+        45% {
+            transform: translateX(1.5px) scale(1.02);
+        }
+        60% {
+            transform: translateX(0.5px) scale(1.005);
+        }
+        75% {
+            transform: translateX(-0.5px) scale(1);
         }
         90% {
-            transform: translateY(-1px);
+            transform: translateX(-1px) scale(1);
+        }
+        100% {
+            transform: translateX(-1px) scale(1);
         }
     }
 
