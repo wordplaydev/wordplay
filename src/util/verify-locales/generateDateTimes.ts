@@ -50,7 +50,9 @@ import {
 import writeFormatted from '#util/verify-locales/writeFormatted.ts';
 import {
     namesNeedTranslation,
+    readKeptNames,
     translateNames,
+    writeKeptNames,
     type NameTranslator,
 } from '#util/verify-locales/scriptVariantNames.ts';
 import Log from '#util/verify-locales/Log.ts';
@@ -592,8 +594,16 @@ export async function generateDateTimesForLocale(
         new Set(await canonicalTimeZones()),
     );
     if (Object.keys(zones).length > 0) data.zones = zones;
-    if (nameDirectories !== directories)
-        await translateDateTimeNames(data, readDateTimesFor(locale), translate);
+    if (nameDirectories !== directories) {
+        const kept = readKeptNames(locale);
+        await translateDateTimeNames(
+            data,
+            readDateTimesFor(locale),
+            translate,
+            kept,
+        );
+        await writeKeptNames(locale, kept);
+    }
     return data;
 }
 
@@ -626,6 +636,7 @@ async function translateDateTimeNames(
     data: DateTimeData,
     previous: DateTimeData | undefined,
     translate: NameTranslator | undefined,
+    kept: Set<string>,
 ): Promise<void> {
     const names = dateTimeNames(data);
     // The previous file has the same shape when it was generated from the same
@@ -638,6 +649,8 @@ async function translateDateTimeNames(
         names.map((name) => name.get()),
         prior.length === names.length ? prior : [],
         translate,
+        Infinity,
+        kept,
     );
     names.forEach((name, index) => {
         const value = translated[index];
