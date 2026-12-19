@@ -1,13 +1,15 @@
 name: Verify and deploy to Firebase
+# main moves only when a release pull request is merged (release.yml opens it),
+# so every push here is a release.
 on:
     push:
         branches:
             - main
 jobs:
     # Has a PR run already passed the whole suite on exactly this tree? Merging
-    # a PR whose base was current produces the very tree its run tested (pr.yml's
-    # `record` job names it), and re-running ten minutes of tests on identical
-    # code can only repeat the answer. Anything else — main moved before the
+    # a release PR whose base was current produces the very tree its run tested
+    # (pr.yml's `record` job names it), and re-running ten minutes of tests on
+    # identical code can only repeat the answer. Anything else — main moved before the
     # merge, a conflict was resolved, a direct push — is a different tree, finds
     # no record, and is verified in full as before.
     #
@@ -104,3 +106,54 @@ jobs:
             # contributor-update PRs.
             - run: npx firebase deploy --project wordplay-prod --force
               name: Deploy to Firebase
+
+    # Merge what shipped back into dev, so the next release starts from its
+    # translations, dated changelog and version (scripts/release/syncDev.ts).
+    # When that conflicts anywhere but CHANGELOG.md, which the script resolves
+    # itself, it opens a main → dev pull request for a person instead.
+    sync-dev:
+        needs: deploy
+        # `always()` because deploy's own skipped needs (unit, playwright, on a
+        # verified tree) would otherwise skip this job after every release.
+        if: always() && needs.deploy.result == 'success'
+        runs-on: ubuntu-latest
+        steps:
+            # RELEASE_TOKEN: branch protection on dev lets it push, and a push
+            # made with it starts dev's own workflows (deploying the test site).
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+                  token: ${{ secrets.RELEASE_TOKEN }}
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'npm'
+            - uses: ./.github/actions/install
+            - name: Merge main into dev
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+                  npx tsx scripts/release/syncDev.ts
+              env:
+                  GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
+
+    # Publish the release on GitHub, tagged v<version> with its changelog notes,
+    # so the repository's "Latest release" is what wordplay.dev runs.
+    publish:
+        needs: deploy
+        # `always()` for the same reason as sync-dev.
+        if: always() && needs.deploy.result == 'success'
+        runs-on: ubuntu-latest
+        permissions:
+            contents: write
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'npm'
+            - uses: ./.github/actions/install
+            - name: Publish the GitHub release
+              run: npx tsx scripts/release/publish.ts
+              env:
+                  GH_TOKEN: ${{ github.token }}

@@ -4,6 +4,88 @@ We'll note all notable changes in this file, including bug fixes, enhancements, 
 Dates are in `YYYY-MM-DD` format and versions are in [semantic versioning](http://semver.org/) format.
 These notes are publicly posted in [production](https://wordplay.dev/updates), so we write them to an audience of teachers and youth.
 
+## Unreleased
+
+## 0.45.0 - 2026-12-18
+
+### Added
+
+- 🌐 We added a "Looks good" button for people who check our translations, so you can tell us a computer's translation is right without changing it.
+
+### Fixed
+
+- 🌐 When you help translate Wordplay, your edits to the tutorial and the update notes are now sent to us with the rest of your edits, instead of staying on your device.
+
+## 0.44.3 - 2026-12-13
+
+### Fixed
+
+- 🌐 We fixed mistakes in the translated notes on the [Updates](https://wordplay.dev/updates) page.
+
+## 0.44.2 - 2026-12-13
+
+### Changed
+
+- 🗓️ We now update Wordplay in planned releases instead of after every change, so updates come less often and their notes on the [Updates](https://wordplay.dev/updates) page are ready in every language. (#1590)
+
+## 0.44.1 - 2026-12-12
+
+### Changed
+
+- 🌐 We made it clearer how to send your edits from the Localize page, with the steps explained, a description box that's easy to find, and buttons that say what they do. (#1583)
+
+### Fixed
+
+- ⚡ The highlight dots on the [Learn](https://wordplay.dev/learn) page no longer slow down your computer when motion is off or after you leave the lesson.
+- 🌐 Sending your edits from the Localize page now takes one press, and can no longer send the same edits more than once. (#1586)
+- 🚦 `min` and `max` now stop with an error when numbers have different units, like `(1m).min(2s)`, instead of quietly giving an answer. (#1538, #1572)
+- 🐛 A function that takes any number of inputs now works when given none, so `5.min()` is `5` instead of an error. (#1572)
+- 🎨 In Firefox, a slider now changes color when you reach it with the keyboard, so you can see where you are. (#1525, #1566)
+- 🎨 A checked checkbox now shows when you reach it with the keyboard, and checkboxes, toggles, and sliders no longer stay highlighted after you click them. (#1526, #1567)
+
+## 0.44.0 - 2026-12-06
+
+### Added
+
+- 🧱 We added `Formation`, an arrangement that puts each output in a group wherever a function says, so you can make circles, spirals, and other shapes, and it tells screen readers what shape you made.
+- 🧲 We made it possible for a `Group` to bump into things by the shapes of what is inside it, instead of by the box around it, by turning on `outline` in its `Matter`.
+- 🌊 We added a new example called Contour Wave to the [galleries](https://wordplay.dev/galleries), where a big letter made of little letters falls, bounces, and tumbles as one while waves of turning ripple around it, and a click tosses it back up as the next letter.
+
+### Changed
+
+- ⚡ We made projects with lots of moving words play much more smoothly, especially while the code is showing beside the stage.
+
+## 0.43.2 - 2026-12-03
+
+### Fixed
+
+- 🎬 A `Scene` that waits for a click now stops at each click, instead of letting one click pass two of them.
+- 📖 In the [Guide](https://wordplay.dev/guide), code now shows names like `Scene` instead of their emoji, types no longer have a stray `>` after them, and stepping back to the start of an example no longer makes it very tall.
+- 🖱️ While a project plays, a click on the stage now passes through output that can't be chosen, like a phrase that follows the pointer, and no longer selects its words.
+- 🖱️ A click on a playing stage now reaches selectable output beneath a group, a click on a custom character chooses its phrase, and `Button` lets go even when released off the stage.
+- 🌐 In localization mode, editing a long line of a lesson in [Learn](https://wordplay.dev/learn) no longer pushes the editor out of view, so you can see all of its words. (#1556)
+
+## 0.43.1 - 2026-11-28
+
+### Added
+
+- 🛠️ We added `npm run l10n`, a guided way for translators to see what each language still needs, fix it, and translate it.
+
+### Changed
+
+- ⌨️ On a touch screen, the keys shown under a stage now say what each one does, using the names of the functions in your code.
+- ☑️ Checkboxes are bigger and easier to tap, and each one now lines up with the middle of its label.
+- 🎨 The [Characters](https://wordplay.dev/characters) page now tells you when you haven't made any characters yet.
+- 🌐 The function you give to a set's `translate` is now called `translator`, as it is for lists and maps, and its old name still works.
+
+### Fixed
+
+- 💬 In the feedback list, an arrow button now opens and closes each entry, and screen readers say whether it is open.
+- 📱 We fixed the Building Blocks example on tablets: what you're carrying stays on screen, the instructions sit above the keys, and a stray tap no longer skips them.
+- 🌐 We removed stray slashes, like the ones in `/Enter/`, from the words on stage in some translated examples. (#1522)
+- 🌐 In localization mode, the banner at the top of the page now scrolls instead of growing, so the project below it stays usable on short screens.
+- 🧲 We fixed text that collides by its shape acting like a box after a dropped connection: the stage now waits for its letters and tries the download again.
+
 ## 0.43.0 - 2026-11-21
 
 ### Changed

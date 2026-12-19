@@ -63,7 +63,7 @@
                         <div class="card">
                             <img
                                 src={contributor.avatar_url}
-                                alt={contributor.login}
+                                alt=""
                                 width="48"
                                 height="48"
                             />

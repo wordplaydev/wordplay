@@ -1353,6 +1353,11 @@
                     "name": "$~未實作",
                     "explanation": "$~我實作了 $interface，但還沒實作 $function",
                     "resolution": "$~在這個結構上搭建缺少的 *$function*"
+                },
+                "ClosedInterface": {
+                    "name": "$~只有內建的",
+                    "explanation": "$~只有 Wordplay 自己的結構才能成為一種 $interface，因為 @Stage 必須知道如何畫出每一種。$arrangement[ 如果想用你自己的方式排列，可以做一個會回傳 @Formation 的 @FunctionDefinition。|]",
+                    "resolution": "$~從介面清單中移除這個"
                 }
             },
             "label": {

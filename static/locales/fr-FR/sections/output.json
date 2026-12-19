@@ -231,7 +231,11 @@
                 "doc": "$~Identique à @Phrase.style!",
                 "names": "$~style"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Là où un @Formation qu'on m'a donné place chaque @Output de mon contenu, ou rien si mon @Arrangement est autre chose.",
+                "names": "$~positions"
+            }
         },
         "Phrase": {
             "names": ["$~💬", "$~Phrase"],
@@ -385,7 +389,7 @@
         },
         "Arrangement": {
             "names": ["Arrangement"],
-            "doc": "$~Je suis une inspiration pour les nombreux autres types d'agencement dans Verse, y compris @Row, @Stack, @Grid et @Free. Je travaille en étroite collaboration avec @Group pour décider où va chaque @Output : je déplace chacun là où je le dis, en gardant sa taille et sa forme. @Free est celui d'entre nous qui ne décide de rien, donc là chaque @Output reste à son propre @Place. Si tu veux légèrement déplacer quelque chose par rapport à l'endroit où je l'ai placé, donne-lui un @Phrase/offset plutôt qu'un @Place."
+            "doc": "$~Je suis une source d'inspiration pour les nombreux autres genres d'organisation du Verse, dont @Row, @Stack, @Grid, @Free et @Formation. Je travaille en étroite collaboration avec @Group pour décider où va chaque @Output : je déplace chacun là où je le dis, en gardant sa taille et sa forme. @Free est celui d'entre nous qui ne décide de rien, donc là, chaque @Output reste à son propre @Place. Si tu veux bouger un peu quelque chose par rapport à l'endroit où je l'ai mis, donne-lui un @Phrase/offset plutôt qu'un @Place. Pour créer ta propre organisation, utilise @Formation."
         },
         "Row": {
             "names": ["$~Rangée"],
@@ -1237,7 +1241,7 @@
                 "names": "$~tirer"
             },
             "outline": {
-                "doc": "$~Choisis si les collisions suivent la forme de mes lettres, plutôt que le rectangle autour d'elles. ⊤ veut dire qu'un petit @Phrase peut se glisser dans le creux d'un grand. Cela marche aussi pour les émojis.",
+                "doc": "$~Indique s'il faut se heurter selon la forme de mes lettres plutôt que selon le rectangle qui les entoure. ⊤ veut dire qu'un petit @Phrase peut se glisser dans le creux d'un grand. Cela marche aussi avec les émojis. Sur un @Group, je me heurte selon les formes de tout ce qu'il contient, où que son organisation les place.",
                 "names": "$~contour"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~La @Color vers laquelle les bords s'estompent. Si \\ø\\, ils s'estompent vers le noir.",
                 "names": "$~couleur"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Je suis un @Arrangement pour toute forme que tu peux décrire avec des maths. Donne-moi un @FunctionDefinition qui prend la position d'un @Output dans le contenu du @Group et combien il y en a, et qui renvoie un @Place, et je placerai chacun à cet endroit. Anneaux, spirales, vagues, cadrans d'horloge : tout ce que tu peux imaginer !",
+                "Voici les douze nombres d'un cadran d'horloge, en partant du haut et en tournant dans le sens des aiguilles d'une montre :",
+                "\\Groupe(\n\tFormation(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tLieu(4m × a.cos() 4m × a.sin()))\n\t\t\"cadran d'horloge\"\n\t)\n\t[:1 ‥ 12].transformer(ƒ(i) Phrase(i → ''))\n)\\",
+                "J'ai aussi besoin d'une description de la forme, comme « cadran d'horloge » ou « spirale », pour que les personnes qui ne voient pas la scène sachent ce que tu as créé. Je lis tes @Output dans l'ordre où tu les as listés, alors mets-les dans l'ordre où ils doivent être lus.",
+                "Tu veux réutiliser la même forme ? Crée un @FunctionDefinition qui me fabrique, et donne-lui les entrées dont ta forme a besoin. Je ne peux pas savoir quelle est la taille de chaque @Output, donc je suis meilleur pour les formes qui ne dépendent pas de la taille."
+            ],
+            "names": ["$~✺", "$~Formation"],
+            "place": {
+                "doc": "$~Où va chaque @Output. Je lui donne la position du @Output dans le contenu, en commençant à 1, et combien il y en a.",
+                "names": "$~position"
+            },
+            "description": {
+                "doc": "$~Quelle forme les emplacements dessinent, comme « cadran d'horloge » ou « spirale », pour que les personnes qui ne voient pas la scène puissent l'entendre.",
+                "names": "$~description"
+            },
+            "index": {
+                "doc": "$~La position d'un @Output dans le contenu, en commençant à 1.",
+                "names": "$~indice"
+            },
+            "count": {
+                "doc": "$~Combien de @Output il y a dans le contenu.",
+                "names": "$~nombre"
+            },
+            "summary": "$~$description de $#count[$count sortie|$count sorties|$count sorties]"
         }
     }
 }

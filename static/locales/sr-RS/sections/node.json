@@ -1353,6 +1353,11 @@
                     "name": "$~неимплементирано",
                     "explanation": "$~Имплементирао сам $interface, али нисам имплементирао $function",
                     "resolution": "$~Направите скелу недостајуће * $function * на овој структури"
+                },
+                "ClosedInterface": {
+                    "name": "$~само уграђено",
+                    "explanation": "$~Само Wordplay-јеве сопствене структуре могу бити врста $interface, јер @Stage мора да зна како да нацрта сваку од њих.$arrangement[ Да распоредиш ствари на свој начин, направи @FunctionDefinition који враћа @Formation.|]",
+                    "resolution": "$~Избаци ово са листе интерфејса"
                 }
             },
             "label": {

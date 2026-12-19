@@ -1,0 +1,34 @@
+Ułóż rzeczy w dowolny kształt
+
+Element @Row, element @Stack i element @Grid tworzą po jednym rodzaju kształtu. A co, jeśli chcemy schody, koło albo spiralę? @Formation pozwala nam samodzielnie zaprojektować kształt.
+
+Element @Formation prosi o @FunctionDefinition i opis. Funkcja dostaje pozycję każdej rzeczy na liście, licząc od 1, oraz liczbę wszystkich rzeczy. Zwraca @Place , w którym rzecz ma się znaleźć:
+
+\
+Grupa(Formacja(ƒ(i n) Miejsce(i × 1m (n - i) × 1m) 'schody') [
+    Fraza('🐢') Fraza('🐇') Fraza('🦊') Fraza('🦉')
+])
+\
+
+ Tutaj / i / to pozycja, a / n / to liczba wszystkich rzeczy. Każde zwierzę jest o jeden metr dalej w prawo i o jeden metr niżej niż poprzednie.
+
+Odrobina matematyki pozwala nam stworzyć koło. Ten kod układa liczby tarczy zegara w okrąg, zaczynając od góry i idąc zgodnie z ruchem wskazówek zegara:
+
+\
+Grupa(Formacja(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Miejsce(4m × a.cosinus() 4m × a.sinus())) 'tarcza zegara') [:1‥12].przekształć(ƒ(i) Fraza(i → '')))
+\
+
+ Chcesz użyć tego samego kształtu jeszcze raz? Stwórz @FunctionDefinition , która zwraca @Formation, z danymi wejściowymi dla wszystkiego, czego potrzebuje twój kształt. Tutaj jedna funkcja okręgu tworzy dwa okręgi o różnych rozmiarach:
+
+\
+ƒ Pierścień(p•#m)•Formacja Formacja(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Miejsce(p × a.cosinus() p × a.sinus())) 'pierścień')
+
+Scena([
+    Grupa(Pierścień(2m) [Fraza('🌸') Fraza('🌼') Fraza('🌺')])
+    Grupa(Pierścień(4m) [Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐') Fraza('⭐')])
+])
+\
+
+ Dzięki opisowi osoby, które nie widzą sceny, dowiadują się, co stworzyłeś, więc napisz, jaki to kształt, na przykład \'schody'\ lub \'tarcza zegara'\. Słyszą rzeczy w takiej kolejności, w jakiej je wypisałeś, więc ułóż je w kolejności, w której mają być czytane.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

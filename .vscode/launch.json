@@ -1,7 +1,7 @@
 {
     "version": "0.2.0",
     "configurations": [
-        // To use this debug configuration, first run this on the command line: node --inspect-brk node_modules/.bin/jest --runInBand
+        // To use this debug configuration, first run this on the command line: npx vitest run --inspect-brk --no-file-parallelism <test file>
         {
             "type": "node",
             "request": "attach",

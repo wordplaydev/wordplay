@@ -1697,6 +1697,11 @@
                     "explanation": "I am not an interface; a structure can only implement interfaces, not other structures",
                     "resolution": "Drop this from the interface list"
                 },
+                "ClosedInterface": {
+                    "name": "only built in",
+                    "explanation": "Only Wordplay's own structures can be a kind of $interface, because the @Stage has to know how to draw each one.$arrangement[ To arrange things your own way, make a @FunctionDefinition that gives back a @Formation.|]",
+                    "resolution": "Drop this from the interface list"
+                },
                 "UnimplementedInterface": {
                     "name": "unimplemented",
                     "explanation": "I implement $interface but haven't implemented $function",

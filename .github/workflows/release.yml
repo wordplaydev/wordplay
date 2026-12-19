@@ -1,0 +1,61 @@
+name: Release
+# The Release button. Cuts `release` from `dev`, dates the CHANGELOG, bumps the
+# version, buys every translation waiting on `dev`, and opens the release pull
+# request into `main` (scripts/release/prepare.ts). Nothing here deploys: a
+# person reviews and repairs that pull request, and merging it deploys
+# (deploy.yml). `npm run release` dispatches this and follows it, and
+# `npm run release -- --local` runs the same script on your own machine.
+on:
+    workflow_dispatch:
+        inputs:
+            bump:
+                description: 'Version bump. auto = minor if the changelog has anything under Added, patch otherwise.'
+                type: choice
+                options: [auto, patch, minor, major]
+                default: auto
+            translate:
+                description: 'Buy the machine translations waiting on dev. Uncheck for an urgent fix: what is new shows in English until the next release.'
+                type: boolean
+                default: true
+
+# One release at a time; a second press waits rather than racing the first for
+# the same branch.
+concurrency:
+    group: release
+    cancel-in-progress: false
+
+permissions:
+    contents: read
+
+jobs:
+    prepare:
+        # Releases are cut from dev; dispatching from any other branch is a
+        # mistake the Run workflow dropdown makes easy.
+        if: github.ref == 'refs/heads/dev'
+        runs-on: ubuntu-latest
+        timeout-minutes: 240
+        steps:
+            # RELEASE_TOKEN rather than GITHUB_TOKEN: a branch pushed and a pull
+            # request opened with GITHUB_TOKEN start no workflows, so the release
+            # pull request would sit with no checks. Full history, because drift
+            # marking walks it and the merge-base with main is the last release.
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+                  token: ${{ secrets.RELEASE_TOKEN }}
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'npm'
+            - uses: ./.github/actions/install
+
+            - name: Commit as the Actions bot
+              run: |
+                  git config user.name "github-actions[bot]"
+                  git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+            - name: Prepare the release pull request
+              run: npx tsx scripts/release/prepare.ts --bump ${{ inputs.bump }} ${{ !inputs.translate && '--no-translate' || '' }}
+              env:
+                  ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+                  GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}

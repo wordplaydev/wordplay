@@ -1353,6 +1353,11 @@
                     "name": "$~अंमलात न आणलेले",
                     "explanation": "$~मी $interface अंमलात आणतो पण $function अंमलात आणलेले नाही",
                     "resolution": "$~या रचनेवर हरवलेले *$function* चा ढाचा तयार करा"
+                },
+                "ClosedInterface": {
+                    "name": "$~फक्त अंगभूत",
+                    "explanation": "$~फक्त Wordplay च्या स्वतःच्या रचनाच $interface चा प्रकार असू शकतात, कारण @Stage ला प्रत्येक रचना कशी काढायची हे माहीत असावे लागते.$arrangement[ गोष्टींची मांडणी स्वतःच्या पद्धतीने करण्यासाठी, @Formation परत देणारे @FunctionDefinition बनवा.|]",
+                    "resolution": "$~हे इंटरफेस यादीतून काढून टाका"
                 }
             },
             "label": {

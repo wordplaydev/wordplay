@@ -55,7 +55,10 @@
     {#if concept.inter.length > 0}
         <HeaderAndExplanation text={(l) => l.ui.docs.header.interfaces} sub />
         {#each concept.inter as inter}
-            <ConceptPreview concept={inter} node={inter.getRepresentation()} />
+            <ConceptPreview
+                concept={inter}
+                node={inter.getRepresentation($locales, true)}
+            />
         {/each}
     {/if}
 
@@ -91,10 +94,16 @@
     {#if concept.functions.length > 0 || concept.staticFunctions.length > 0}
         <HeaderAndExplanation text={(l) => l.ui.docs.header.functions} sub />
         {#each concept.functions as fun}
-            <ConceptPreview node={fun.getRepresentation()} concept={fun} />
+            <ConceptPreview
+                node={fun.getRepresentation($locales, true)}
+                concept={fun}
+            />
         {/each}
         {#each concept.staticFunctions as fun}
-            <ConceptPreview node={fun.getRepresentation()} concept={fun} />
+            <ConceptPreview
+                node={fun.getRepresentation($locales, true)}
+                concept={fun}
+            />
         {/each}
     {/if}
 

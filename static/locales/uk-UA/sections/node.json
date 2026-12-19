@@ -1701,6 +1701,11 @@
                     "name": "$~не реалізовано",
                     "explanation": "$~Я реалізую $interface, але не реалізував $function",
                     "resolution": "$~Додати відсутню *$function* до цієї структури"
+                },
+                "ClosedInterface": {
+                    "name": "$~лише вбудовані",
+                    "explanation": "$~Лише власні структури Wordplay можуть бути різновидом $interface, бо @Stage має знати, як намалювати кожну з них.$arrangement[ Щоб розташувати речі по-своєму, створи @FunctionDefinition, яка повертає @Formation.|]",
+                    "resolution": "$~Прибрати це зі списку інтерфейсу"
                 }
             }
         },

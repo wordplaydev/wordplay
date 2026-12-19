@@ -118,9 +118,13 @@
 
     /** The code area element, and a high-water mark of its content height.
      *  Inline step values change each line's height as you step; locking the
-     *  code area to the tallest height seen (never shrinking) keeps the tools
-     *  row — and its step buttons — from jumping as you click repeatedly. */
+     *  code to the tallest height seen (never shrinking) keeps the tools
+     *  row — and its step buttons — from jumping as you click repeatedly.
+     *  The floor is measured on the code alone: `.code` is stretched to the
+     *  annotations beside it, so measuring it fed the row's height back into
+     *  itself and an example grew a screen tall as soon as stepping opened them. */
     let codeEl: HTMLDivElement | undefined = $state(undefined);
+    let codeContentEl: HTMLDivElement | undefined = $state(undefined);
     let codeFloor = $state(0);
 
     // The surrounding page's index, where this example is registered for dragging.
@@ -378,20 +382,22 @@
     // Grow the code area's floor to the tallest content height seen so inline
     // step values can't shrink it (and jump the tools row) between steps.
     $effect(() => {
-        const el = codeEl;
+        const el = codeContentEl;
         if (el === undefined) return;
         const observer = new ResizeObserver(() => {
-            if (el.scrollHeight > codeFloor) codeFloor = el.scrollHeight;
+            if (el.offsetHeight > codeFloor) codeFloor = el.offsetHeight;
         });
         observer.observe(el);
         return () => observer.disconnect();
     });
 
     // Reset the floor when the example (or code layout) changes so a new,
-    // shorter example isn't stuck at a previous height.
+    // shorter example isn't stuck at a previous height, and when play starts or
+    // stops, since the floor is only there to hold still while stepping.
     $effect(() => {
         example;
         $blocks;
+        playing;
         codeFloor = 0;
     });
 </script>
@@ -400,27 +406,30 @@
     <div class="example">
         <div class="code-panel" class:evaluated>
             <div class="code-row">
-                <div
-                    class="code"
-                    bind:this={codeEl}
-                    style:min-height={codeFloor ? `${codeFloor}px` : undefined}
-                >
-                    {#if project && evaluator}
-                        <Editor
-                            source={project.getMain()}
-                            {project}
-                            locale={null}
-                            {evaluator}
-                            autofocus={false}
-                            editable={editableExample.editing}
-                            requestEditable={editableExample.edit}
-                            values={evaluated}
-                            dragSource={draggable}
-                            bind:caretSnapshot={currentCaret}
-                            bind:menu
-                        />
-                        <FloatingMenu bind:menu scope={codeEl} />
-                    {/if}
+                <div class="code" bind:this={codeEl}>
+                    <div
+                        bind:this={codeContentEl}
+                        style:min-height={codeFloor
+                            ? `${codeFloor}px`
+                            : undefined}
+                    >
+                        {#if project && evaluator}
+                            <Editor
+                                source={project.getMain()}
+                                {project}
+                                locale={null}
+                                {evaluator}
+                                autofocus={false}
+                                editable={editableExample.editing}
+                                requestEditable={editableExample.edit}
+                                values={evaluated}
+                                dragSource={draggable}
+                                bind:caretSnapshot={currentCaret}
+                                bind:menu
+                            />
+                            <FloatingMenu bind:menu scope={codeEl} />
+                        {/if}
+                    </div>
                 </div>
                 {#if project}
                     <Annotations

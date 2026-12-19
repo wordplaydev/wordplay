@@ -68,7 +68,7 @@
 
         return undefined;
     }
-    let node = $derived(concept.getRepresentation($locales));
+    let node = $derived(concept.getRepresentation($locales, true));
 
     // When locales or the concept change, retrieve the tutorial scene for this concept.
     $effect(() => {

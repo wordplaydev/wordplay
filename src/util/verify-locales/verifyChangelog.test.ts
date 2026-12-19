@@ -1,6 +1,51 @@
 import { MachineTranslated, Unwritten } from '#locale/Annotations.ts';
+import type { UpdatesBundle } from '#locale/UpdatesBundle.ts';
 import { describe, expect, test } from 'vitest';
-import { changelogNeedsTranslation } from './verifyChangelog';
+import { changelogNeedsTranslation, changelogScope } from './verifyChangelog';
+
+describe('changelogScope', () => {
+    const release = (version: string, ids: string[]) => ({
+        version,
+        date: '2026-12-03',
+        summary: null,
+        changes: {
+            added: [],
+            changed: [],
+            fixed: ids.map((id) => ({
+                id,
+                markup: `entry ${id}`,
+                emoji: null,
+            })),
+            removed: [],
+        },
+        summaries: { added: null, changed: null, fixed: null, removed: null },
+    });
+    const bundle: UpdatesBundle = {
+        format: 1,
+        updates: [release('0.2.0', ['a', 'b']), release('0.1.0', ['c'])],
+    };
+    const ids = (versions: string[] | undefined) =>
+        changelogScope(bundle, versions).texts.map(([id]) => id);
+
+    test('a named release is all a pass acts on', () => {
+        // The estimate once ignored the name and priced every release.
+        expect(ids(['0.2.0'])).toEqual(['a', 'b']);
+        expect([...changelogScope(bundle, ['0.2.0']).named]).toEqual([
+            'a',
+            'b',
+        ]);
+    });
+
+    test('naming a release that does not exist acts on nothing', () => {
+        // It used to fall back to every release, so a typo bought the backlog.
+        expect(ids(['0.9.9'])).toEqual([]);
+    });
+
+    test('naming nothing acts on every dated release', () => {
+        expect(ids(undefined)).toEqual(['a', 'b', 'c']);
+        expect(ids([])).toEqual(['a', 'b', 'c']);
+    });
+});
 
 describe('changelogNeedsTranslation', () => {
     const translated = `${MachineTranslated}Agregamos una sección.`;

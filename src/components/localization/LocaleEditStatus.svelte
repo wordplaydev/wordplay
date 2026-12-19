@@ -4,7 +4,11 @@
     save button (#1495). Loaded on demand by the always-present text components.
 -->
 <script lang="ts">
-    import { localeEditAnnouncement } from '#components/localization/localeEditAnnouncement.ts';
+    import MarkupHTMLView from '#components/concepts/MarkupHTMLView.svelte';
+    import {
+        localeEditAnnouncement,
+        snippet,
+    } from '#components/localization/localeEditAnnouncement.ts';
     import {
         getAnnouncer,
         setLocalizing,
@@ -53,6 +57,14 @@
             >{#if result.kind === 'saved'}{CONFIRM_SYMBOL}
                 <LocalizedText
                     path={(l) => l.ui.localize.save.saved}
+                />{:else if result.kind === 'approved'}{CONFIRM_SYMBOL}
+                <!-- Names the text, since the workspace has moved on to the next one. -->
+                <MarkupHTMLView
+                    inline
+                    markup={[
+                        (l) => l.ui.localize.save.approvedAnnouncement,
+                        { text: snippet(result.text) },
+                    ]}
                 />{:else if result.kind === 'reverted'}<LocalizedText
                     path={(l) => l.ui.localize.save.reverted}
                 />{:else}<LocalizedText

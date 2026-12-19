@@ -87,20 +87,24 @@
     {:else}
         <NewCharacterButton></NewCharacterButton>
 
-        <div class="characters">
-            {#each owned as character (character.id)}
-                {#if character !== null}
-                    {@render preview(character)}
-                {/if}
-            {/each}
-        </div>
+        {#if owned.length === 0}
+            <Notice markup={false} text={(l) => l.ui.page.characters.empty} />
+        {:else}
+            <div class="characters">
+                {#each owned as character (character.id)}
+                    {#if character !== null}
+                        {@render preview(character)}
+                    {/if}
+                {/each}
+            </div>
+        {/if}
 
         {#if shared.length > 0}
             <Subheader text={(l) => l.ui.page.characters.subheader.shared}
             ></Subheader>
 
             <div class="characters">
-                {#each shared as character}
+                {#each shared as character (character.id)}
                     {#if character !== null}
                         {@render preview(character)}
                     {/if}

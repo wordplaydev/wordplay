@@ -516,7 +516,8 @@
                     "noauth": "$~Dapat ay <login@://login> ang iyong mga karakter para makita at makagawa ng mga bago.",
                     "create": "$~Hindi makagawa ng bagong karakter."
                 },
-                "unnamed": "$~Karakter na walang pangalan"
+                "unnamed": "$~Karakter na walang pangalan",
+                "empty": "$~Wala ka pang nagagawang karakter. Gumawa ng isa para iguhit ang sarili mong emoji o simbolo, at gamitin ito sa alinman sa iyong mga proyekto."
             },
             "character": {
                 "header": "$~Karakter",
@@ -1285,7 +1286,7 @@
             "localize": {
                 "header": "$~I-localize",
                 "description": [
-                    "$~Dito mo mababasa ang bawat lokalisadong string sa platform, at makapagmungkahi ng mga pagsasalin o rebisyon sa mga hindi nakasulat at isinalin ng makinang teksto. Maaari mong isumite ang iyong mga rebisyon para sa pagsusuri kapag handa ka na.",
+                    "$~Dito, maaari mong isulat o ayusin ang mga salita sa Wordplay. Piliin ang /Teksto/ para humanap ng teksto at i-edit ito. Ang bawat pag-edit na iyong sine-save ay mananatili sa device na ito hanggang ipadala mo ito. Kapag handa ka na, buksan ang /Ipasa/ para ipadala ang iyong mga pag-edit sa mga tagasuri.",
                     "Habang nagsusulat ka, tandaan na magsulat sa mga simpleng paraan, para sa mga batang mambabasa na maaaring hindi pa nakakaalam ng mga advanced na bokabularyo. Maging pare-pareho rin, gamit ang parehong terminolohiya sa iba't ibang teksto, kung naaangkop."
                 ],
                 "workspaceLink": "$~tingnan lahat ng teksto + isumite",
@@ -1308,7 +1309,7 @@
                     "description": "$~Isumite ang batch na ito ng mga pag-edit",
                     "prompt": "$~Isumite"
                 },
-                "submitSuccess": "$~Salamat! Naisumite na ang iyong mga pag-edit at susuriin ito sa lalong madaling panahon.",
+                "submitSuccess": "$~Salamat! Naipadala na ang iyong mga pag-edit. Titingnan ito ng isang tagasuri, at kapag naaprubahan na ito, makikita ito ng lahat sa Wordplay.",
                 "submitError": "$~May nangyaring mali habang nagsusumite. Naka-save pa rin ang iyong mga pag-edit sa device na ito — pakisubukang muli.",
                 "empty": "$~Walang mga string na tumutugma sa filter na ito.",
                 "prevEntry": "$~I-edit ang nakaraang string",
@@ -1363,7 +1364,7 @@
                     "moderation": "$~Moderasyon"
                 },
                 "singletonWordsWarning": "$~Ang ilang salita sa iyong draft ay lumilitaw nang isang beses lamang sa buong wika. Sigurado ka bang tama ang baybay ng mga ito at naaayon sa ibang teksto?",
-                "viewPR": "$~Tingnan ang kahilingan sa paghila",
+                "viewPR": "$~Tingnan ang iyong isinumite sa GitHub",
                 "oneLocaleNote": "$~Ang bawat pagsusumite ay sumasaklaw sa isang wika sa bawat pagkakataon. Ang batch na ito ay isusumite bilang mga pag-edit sa $locale . Kung gusto mong mag-ambag sa ibang wika, magpalit muna ng wika; ang mga pag-edit na iyong sine-save sa ilalim ng bawat wika ay itatago nang hiwalay.",
                 "literalTermsWarning": "$~Ang iyong draft ay gumagamit ng mga salita ng glosaryo bilang payak na teksto. I-tap ang isa upang gawing link ng glosaryo ito.",
                 "checkReadingLevel": "$~Suriin ang antas ng pagbabasa ng string na ito",
@@ -1387,11 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~suriin at ipasa ang iyong mga pagbabago",
-                "submitEmpty": "$~Wala ka pang mga pagbabago. Piliin ang tab na Teksto upang sumulat, o baguhin ang teksto sa konteksto gamit ang edit mode.",
+                "submitEmpty": "$~Wala ka pang maipapasa. Piliin ang tab na Teksto para magsulat ng mga pagbabago o markahan na maayos ang mga pagsasalin, o gawin ito sa mismong konteksto gamit ang edit mode.",
                 "clear": {
                     "description": "$~burahin lahat ng iyong hindi pa naipapadalang mga pagbabago para sa wikang ito",
                     "prompt": "$~burahin lahat?"
-                }
+                },
+                "submitBlocked": "$~Para magsumite, ilarawan ang iyong mga pag-edit at lagyan ng tsek ang kahon sa itaas.",
+                "submitting": "$~Ipinapadala ang iyong mga pag-edit. Maaari itong tumagal ng isang minuto.",
+                "approvedSummary": "$~Mga pagsasaling minarkahan mong maayos",
+                "unapprove": "$~Huwag markahan na maayos ito",
+                "skipped": "$~May ilang opisyal na teksto na nagbago matapos mo itong i-edit, kaya hindi naipadala ang mga pagbabago mo. Nakaimbak pa rin ang mga ito rito. Buksan ang bawat isa, tingnan kung bagay pa rin ito, at i-save itong muli."
             },
             "breadcrumb": {
                 "label": "$~Mga breadcrumb",

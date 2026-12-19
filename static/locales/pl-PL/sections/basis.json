@@ -334,7 +334,7 @@
                         "\\'2026-08-21'.zamień('-' '/')\\",
                         "Zmienia się każde wystąpienie, nie tylko pierwsze:",
                         "\\'ha ha ha'.zamień('ha' 'ho')\\",
-                        "Jeśli poprosisz mnie o zastąpienie pustego @Text, oddaję siebie bez zmian."
+                        "Jeśli poprosisz mnie o zamianę pustego @Text, zwrócę siebie bez zmian."
                     ],
                     "names": ["$~zamień"],
                     "inputs": [
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ jeśli I jest większe od podanej @Number:",
+                        "$~\\⊤\\, jeśli jestem większy niż podany @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Oblicz mój sinus.", "\\π.cosinus()\\"],
-                    "names": ["$~grzech", "$~sinus"],
+                    "doc": ["$~Oblicz mój sinus.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~grzech"],
                     "inputs": []
                 },
                 "min": {
@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Podaj mi @Set, a stworzę nowy @Set, który będzie zawierał tylko te elementy, które mamy wspólne.",
+                        "$~Daj mi @Set, a ja utworzę nową @Set, która zawiera tylko te elementy, które mam, a których w niej nie ma.",
                         "\\{1 2 3}.różnica({3 4 5})\\"
                     ],
                     "names": "$~różnica",
@@ -1543,7 +1543,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition tłumaczy jeden z moich elementów na nowy @element, którego potrzebujesz.",
-                            "names": "zbiór"
+                            "names": ["$~tłumacz", "zbiór"]
                         }
                     ],
                     "translator": [

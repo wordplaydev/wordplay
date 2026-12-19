@@ -1341,6 +1341,11 @@
                     "name": "$~nichtimplementiert",
                     "explanation": "$~Ich habe $interface implementiert, aber $function noch nicht.",
                     "resolution": "$~Erstelle ein Gerüst für die fehlende * $function * in dieser Struktur"
+                },
+                "ClosedInterface": {
+                    "name": "$~nur eingebaute",
+                    "explanation": "$~Nur die eigenen Strukturen von Wordplay können eine Art von $interface sein, weil die @Stage wissen muss, wie sie jede davon zeichnet.$arrangement[ Um Dinge auf deine eigene Art anzuordnen, mache eine @FunctionDefinition, die eine @Formation zurückgibt.|]",
+                    "resolution": "$~Dies aus der Schnittstellenliste entfernen"
                 }
             },
             "label": {

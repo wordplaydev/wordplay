@@ -4,6 +4,7 @@ import { getKeywordShadowConflicts } from '#conflicts/ShadowsKeyword.ts';
 import { DisallowedInputs } from '#conflicts/DisallowedInputs.ts';
 import { IncompleteImplementation } from '#conflicts/IncompleteImplementation.ts';
 import NotAnInterface from '#conflicts/NotAnInterface.ts';
+import ClosedInterface from '#conflicts/ClosedInterface.ts';
 import { UnimplementedInterface } from '#conflicts/UnimplementedInterface.ts';
 import type LocaleText from '#locale/LocaleText.ts';
 import type { NodeDescriptor } from '#locale/NodeTexts.ts';
@@ -479,6 +480,21 @@ export default class StructureDefinition extends DefinitionExpression {
             )
                 conflicts.push(new NotAnInterface(def, int));
         }
+
+        // Only Wordplay's own structures may implement an interface the stage must know every
+        // implementation of to draw, or the output would vanish with nothing saying why.
+        const { Arrangement, Form, Effect } = context.project.shares.output;
+        if (!Object.values(context.project.shares.output).includes(this))
+            for (const int of this.interfaces) {
+                const def = int.resolve(context);
+                if (
+                    def instanceof StructureDefinition &&
+                    (def === Arrangement || def === Form || def === Effect)
+                )
+                    conflicts.push(
+                        new ClosedInterface(int, def, def === Arrangement),
+                    );
+            }
 
         // If the structure has unimplemented functions, it can't have any implemented functions or any inputs.
         if (this.getAbstractFunctions().length > 0) {

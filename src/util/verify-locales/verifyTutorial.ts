@@ -80,7 +80,9 @@ export async function verifyTutorial(
     const validate = Validator.compile(TutorialSchema);
     const valid = validate(tutorial);
     if (!valid && validate.errors) {
-        const schema = log.bad("Tutorial doesn't match the schema.");
+        const schema = log
+            .check('tutorial')
+            .bad("Tutorial doesn't match the schema.");
         for (const error of validate.errors) {
             if (error.message)
                 schema.bad(`${error.instancePath}: ${error.message}`);
@@ -637,7 +639,7 @@ async function checkTutorial(
     );
 
     if (automated.length > 0)
-        log.warning(
+        log.check('machine-translated').warning(
             `${automated.length} machine translated ("${MachineTranslated}") strings to review.`,
         );
 
@@ -663,7 +665,7 @@ function reportUnwritten(log: Log, tutorial: Tutorial): void {
     );
 
     if (unwritten.length > 0)
-        log.bad(
+        log.check('unwritten').bad(
             `${unwritten.length} unwritten ("${Unwritten}") string(s) would fall back to English. Run "npm run locales-translate" to fill them.`,
         );
 }

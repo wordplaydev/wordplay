@@ -144,7 +144,7 @@ test.each([
     ['1.max(0)', '1'],
     ['1.max(2 3)', '3'],
     ['1.max(0 -1)', '1'],
-    ['1m.max()', '!ValueException'],
+    ['1m.max()', '1m'],
     ['1 = ø', '⊥'],
     ['1 ≠ ø', '⊤'],
 ])('Expect %s to be %s', (code, value) => {

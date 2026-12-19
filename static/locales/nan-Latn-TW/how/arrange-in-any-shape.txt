@@ -1,0 +1,34 @@
+Kā mih-kiānn pâi tshéng-tshiūnn ê hîng-á
+
+Tsi̍t ê @Row、tsi̍t ê @Stack、kap tsi̍t ê @Grid lóng-sī tsò tsi̍t-khuán hîng-á. Nā lán siūnn-beh ê sī lâu-thui, îⁿ-khuan, á-sī lô-sûn-sèng ê, tio̍h án-nuá? Tsi̍t ê @Formation ē-tàng hōo lán ka-tī siat-kè hîng-á.
+
+Tsi̍t ê @Formation ài tsi̍t ê @FunctionDefinition kap tsi̍t-ê suat-bîng. Hâm-sik ē tiònh-tio̍h múi-ê mih-kiānn tī lia̍t-pió ê uī-tì (tùi 1 khai-sí), kap kui-nā ê mih-kiānn, jiân-āu tńg-tsiūnn it-ê @Place kā in tio̍h khǹg tī toh:
+
+\
+Kûntsoo(Tīnhîng(ƒ(i n) Uītì(i × 1m (n - i) × 1m) 'lô-thui') [
+    Kù('🐢') Kù('🐇') Kù('🦊') Kù('🦉')
+])
+\
+
+ Tsia ê / i / sī uī-tì, / n / sī kui-nā ê. Múi tsiah tōng-bu̍t lóng pí tsîng-tsi̍t-tsiah koh-khah-tsiànn tsi̍t kong-tshiáng, koh khah-lòh tsi̍t kong-tshiáng.
+
+Iōng tsi̍t-sut-á sǹg-ha̍k, lán ē-tàng tsò îⁿ-khuan. Tsit-ê kā sî-tsìn-pió ê sò-jī pâi tsiâu tsi̍t-khuan, tùi téng-bīn khai-sí, tùi-iōng sî-tsìn ê hong-hiòng:
+
+\
+Kûntsoo(Tīnhîng(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Uītì(4m × a.îhiân() 4m × a.tsìnghiân())) 'sî-cheng ê bīn') [:1‥12].huani̍k(ƒ(i) Kù(i → '')))
+\
+
+ Beh koh iōng kāng-khuán ê hîng-á? Tsò tsi̍t ê @FunctionDefinition ē tńg-tsiūnn tsi̍t ê @Formation, ū ín-sòo hōo lí ê hîng-á ài ê mih. Tsia, tsi̍t ê îⁿ-khuan hâm-sik tsò-tshut nn̄g-khuan bô-kāng tuā-sè ê:
+
+\
+ƒ Khuân(k2•#m)•Tīnhîng Tīnhîng(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Uītì(k2 × a.îhiân() k2 × a.tsìnghiân())) 'khuân')
+
+Bútâi([
+    Kûntsoo(Khuân(2m) [Kù('🌸') Kù('🌼') Kù('🌺')])
+    Kûntsoo(Khuân(4m) [Kù('⭐') Kù('⭐') Kù('⭐') Kù('⭐') Kù('⭐') Kù('⭐')])
+])
+\
+
+ Suat-bîng sī hōo khuànn bô bú-tâi ê lâng tsai-iáⁿ lí tsò siáⁿ, só͘-í kóng-tshut sī siáⁿ-khuán hîng-á, tshiūnn \'lô-thui'\ á-sī \'sî-cheng ê bīn'\. In ē sūn lí lia̍t ê sūn-sī thiann mih-kiānn, só͘-í tio̍h kā in sūn in ài tuāh ê sūn-sī lia̍t.
+
+arrange-in-a-row, stack-up-and-down, make-a-grid

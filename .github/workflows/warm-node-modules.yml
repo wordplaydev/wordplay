@@ -1,11 +1,11 @@
 name: Warm the node_modules cache
 # CI jobs restore node_modules from a cache keyed on the lockfile
-# (.github/actions/install), and a pull request can only restore what main
-# saved. Main no longer runs the suite on a merge a PR already verified, so
-# nothing else there would save it; this does, whenever the key changes.
+# (.github/actions/install), and a pull request can only restore what its base
+# branch (or the default branch) saved. Neither dev nor main runs the suite on a
+# push, so nothing else there would save it; this does, whenever the key changes.
 on:
     push:
-        branches: ['main']
+        branches: ['dev', 'main']
         paths:
             - package-lock.json
             - .nvmrc

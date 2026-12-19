@@ -8,6 +8,7 @@ import TextValue from '#values/TextValue.ts';
 import type Value from '#values/Value.ts';
 import Arrangement from '#output/Arrangement/Arrangement.ts';
 import Color, { toColor } from '#output/Color/Color.ts';
+import { toFormation } from '#output/Arrangement/Formation.ts';
 import { toFree } from '#output/Arrangement/Free.ts';
 import { toGrid } from '#output/Arrangement/Grid.ts';
 import { toGroup } from '#output/Output/Group.ts';
@@ -78,9 +79,11 @@ export function toOutputList(
     return phrases;
 }
 
+/** An arrangement, given the places its group computed, which only a `Formation` reads. */
 export function toArrangement(
     project: Project,
     value: Value | undefined,
+    places: Value | undefined = undefined,
 ): Arrangement | undefined {
     if (!(value instanceof StructureValue)) return undefined;
     switch (value.type) {
@@ -92,6 +95,8 @@ export function toArrangement(
             return toGrid(value);
         case project.shares.output.Free:
             return toFree(value);
+        case project.shares.output.Formation:
+            return toFormation(value, places);
     }
     return undefined;
 }

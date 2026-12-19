@@ -76,7 +76,7 @@
                     locale="symbolic"
                     blocks={$blocks}
                 /></span
-            >{/if} >{/each}
+            >{/if}{/each}
 </span>
 
 <style>

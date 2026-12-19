@@ -1,6 +1,6 @@
 name: Defect
 description: Report something not working as intended.
-labels: ['defect', 'needs triage']
+labels: ['needs triage']
 type: 'defect'
 projects: ['wordplaydev/7']
 body:

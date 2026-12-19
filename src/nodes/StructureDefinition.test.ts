@@ -6,8 +6,9 @@ import DuplicateTypeVariable from '#conflicts/DuplicateTypeVariable.ts';
 import { IncompleteImplementation } from '#conflicts/IncompleteImplementation.ts';
 import { MisplacedShare } from '#conflicts/MisplacedShare.ts';
 import NotAnInterface from '#conflicts/NotAnInterface.ts';
+import ClosedInterface from '#conflicts/ClosedInterface.ts';
 import RequiredAfterOptional from '#conflicts/RequiredAfterOptional.ts';
-import { testConflict } from '#conflicts/TestUtilities.ts';
+import { conflictsIn, testConflict } from '#conflicts/TestUtilities.ts';
 import { UnimplementedInterface } from '#conflicts/UnimplementedInterface.ts';
 import { DB } from '#db/Database.ts';
 import Project from '#db/projects/Project.ts';
@@ -345,4 +346,24 @@ test('a StructureDefinition whose ( was deleted is still one, and says so', () =
         StructureDefinition,
         UnopenedDelimiter,
     );
+});
+
+// A creator's own interface is open; the three the stage draws by kind are closed, since a
+// structure implementing one used to type-check and then vanish (a custom Form took the
+// whole stage with it).
+test.each([
+    ['•Kind()\n•Spiral Kind()', '•Spiral Arrangement()'],
+    ['•Kind()\n•Blob Kind()', '•Blob Form()'],
+    ['•Kind()\n•Fuzz Kind()', '•Fuzz Effect()'],
+])('no conflict for %s, conflict for %s', (good, bad) => {
+    // The implementing structure is the second definition in each good program.
+    testConflict(good, bad, StructureDefinition, ClosedInterface, 1, 0);
+});
+
+test('built-in arrangements, forms, and effects still draw', () => {
+    expect(
+        conflictsIn(
+            `Stage([Group(Formation(ƒ(i _) Place(i × 1m 0m) 'line') [Shape(Circle(1m))])] effects: [Blur()])`,
+        ),
+    ).toEqual([]);
 });

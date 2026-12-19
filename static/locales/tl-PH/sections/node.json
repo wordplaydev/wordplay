@@ -1359,6 +1359,11 @@
                     "name": "$~hindinaipatupad",
                     "explanation": "$~Ipinapatupad ko ang $interface ngunit hindi ko pa naipatupad ang $function",
                     "resolution": "$~Ilagay ang nawawalang * $function * sa istrukturang ito"
+                },
+                "ClosedInterface": {
+                    "name": "$~built-in lang",
+                    "explanation": "$~Ang mga istruktura lang ng Wordplay ang maaaring maging isang uri ng $interface, dahil kailangang alam ng @Stage kung paano iguhit ang bawat isa.$arrangement[ Para ayusin ang mga bagay sa sarili mong paraan, gumawa ng @FunctionDefinition na nagbibigay ng @Formation.|]",
+                    "resolution": "$~Alisin ito sa listahan ng interface"
                 }
             }
         },

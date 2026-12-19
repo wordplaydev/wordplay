@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~panduan cara",
-            "definition": "$~@guide singkat yang menunjukkan cara melakukan satu hal."
+            "definition": "$~@guide singkat yang menunjukkan cara melakukan satu hal tertentu."
         },
         "gallery": {
             "word": "$~galeri",

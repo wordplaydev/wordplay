@@ -152,6 +152,13 @@
         "related": ["make-a-grid", "arrange-in-a-row"]
     },
     {
+        "id": "arrange-in-any-shape",
+        "title": "Ordna saker i vilken form som helst",
+        "category": "layout",
+        "body": "En @Row, en @Stack och en @Grid gör var och en en sorts form. Men tänk om vi vill ha trappsteg, en cirkel eller en spiral? Med en @Formation kan vi designa formen själva.\n\nEn @Formation ber om en @FunctionDefinition och en beskrivning. Funktionen får varje sak position i listan, med start på 1, och hur många saker det finns, och ger tillbaka @Place där den ska placeras:\n\n\\\nGrupp(Formation(ƒ(i n) Plats(i × 1m (n - i) × 1m) 'trappa') [\n    Fras('🐢') Fras('🐇') Fras('🦊') Fras('🦉')\n])\n\\\n\n Här är / i / positionen och / n / hur många det finns. Varje djur hamnar en meter längre åt höger och en meter längre ner än det förra.\n\nMed lite matte kan vi göra en cirkel. Här placeras siffrorna från en urtavla runt en ring, med start högst upp och medurs:\n\n\\\nGrupp(Formation(ƒ(i n) (a: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0) Plats(4m × a.cosinus() 4m × a.sinus())) 'urtavla') [:1‥12].omvandla(ƒ(i) Fras(i → '')))\n\\\n\n Vill du använda samma form igen? Gör en @FunctionDefinition som ger tillbaka en @Formation, med indata för det som din form behöver. Här gör en ringfunktion två ringar i olika storlek:\n\n\\\nƒ Ring(r•#m)•Formation Formation(ƒ(i n) (a: (2 × π × i) ÷ n ?? 0 Plats(r × a.cosinus() r × a.sinus())) 'ring')\n\nEstrad([\n    Grupp(Ring(2m) [Fras('🌸') Fras('🌼') Fras('🌺')])\n    Grupp(Ring(4m) [Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐') Fras('⭐')])\n])\n\\\n\n Beskrivningen är hur personer som inte kan se scenen får veta vad du har gjort, så berätta vilken form det är, till exempel \\'trappa'\\ eller \\'urtavla'\\. De hör sakerna i den ordning du listade dem, så lista dem i den ordning de ska läsas.",
+        "related": ["arrange-in-a-row", "stack-up-and-down", "make-a-grid"]
+    },
+    {
         "id": "follow-the-pointer",
         "title": "Få en karaktär att följa ditt finger",
         "category": "characters",

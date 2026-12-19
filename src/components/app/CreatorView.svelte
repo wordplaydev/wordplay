@@ -83,8 +83,8 @@
 
     .chrome {
         border-radius: var(--wordplay-border-radius);
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
         border: var(--wordplay-border-color) solid var(--wordplay-border-width);
     }
 
@@ -106,24 +106,6 @@
         }
         100% {
             transform: rotate(360deg);
-        }
-    }
-
-    @keyframes rotate {
-        0% {
-            transform: rotate(10deg);
-        }
-        20% {
-            transform: rotate(70deg);
-        }
-        50% {
-            transform: rotate(-50deg);
-        }
-        80% {
-            transform: rotate(10deg);
-        }
-        100% {
-            transform: rotate(0deg);
         }
     }
 </style>

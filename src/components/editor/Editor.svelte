@@ -1494,7 +1494,10 @@
     function getNodeView(node: Node): HTMLElement | undefined {
         if (editor === null) return undefined;
         const cache = nodeViewCache.get(node);
-        if (cache !== undefined) return cache ?? undefined;
+        // A view can remount without the source changing (a reference's
+        // reaction pop wraps it anew), so a detached one is looked up again.
+        if (cache === null) return undefined;
+        if (cache !== undefined && cache.isConnected) return cache;
         // See if there's a node or value view that corresponds to this node.
         const view =
             document.getElementById(`node-${node.id}`) ??
@@ -4297,17 +4300,19 @@
     // and conflict outlines would otherwise stick to the previous layout — most
     // visibly, the matching-delimiter highlight ends up out of place after
     // pausing/playing. Refresh (which drops the cached node rects and bumps the
-    // outline revision so the outlines remeasure) on every evaluator broadcast.
-    // We refresh on ALL broadcasts, not just the play/pause transition or step
+    // outline revision so the outlines remeasure) on every broadcast that can
+    // change them. We refresh on all of those, not just the play/pause transition or step
     // advances, because the values that reflow the editor can appear on a later
     // broadcast than the one that flips the state — so a single
-    // transition-time remeasure can read the pre-reflow layout. The per-frame
-    // cost during play is the accepted tradeoff for outlines that stay put.
+    // transition-time remeasure can read the pre-reflow layout. It follows the
+    // stepped evaluation those values render from, rather than the raw store,
+    // which emits every frame while playing and made a long animating outline
+    // re-measure every token of it per frame.
     // Untrack the call: refreshHighlights does `outlineRevision++`, whose
     // implicit read would otherwise register outlineRevision as a dep of this
     // effect and the subsequent write would re-trigger us — infinite loop.
     $effect(() => {
-        if ($evaluation !== undefined) untrack(refreshHighlights);
+        if ($steppedEvaluation !== undefined) untrack(refreshHighlights);
     });
 
     // Folding/unfolding (including auto-expand/re-fold) collapses or expands code,

@@ -12093,6 +12093,30 @@
                                     "additionalProperties": false,
                                     "description": "Conflicts that this node can generate",
                                     "properties": {
+                                        "ClosedInterface": {
+                                            "additionalProperties": false,
+                                            "description": "When a creator's structure implements an interface only built-in structures may, because the stage must know each one to draw it. $interface = its name, $arrangement = whether it is Arrangement, which can point to Formation.",
+                                            "properties": {
+                                                "explanation": {
+                                                    "$ref": "#/definitions/Template%3C%5B%22interface%22%2C%22arrangement%22%5D%3E",
+                                                    "description": "[formatted] The text that describes this conflict on the node which generated it."
+                                                },
+                                                "name": {
+                                                    "description": "[plain] The short header to describe the conflict; a label, not a Wordplay identifier, so spaces are fine",
+                                                    "type": "string"
+                                                },
+                                                "resolution": {
+                                                    "$ref": "#/definitions/Template%3C%5B%5D%3E",
+                                                    "description": "[formatted] Action description for the repair this conflict offers"
+                                                }
+                                            },
+                                            "required": [
+                                                "explanation",
+                                                "name",
+                                                "resolution"
+                                            ],
+                                            "type": "object"
+                                        },
                                         "DisallowedInputs": {
                                             "additionalProperties": false,
                                             "description": "When inputs are declared on a structure with unimplemented functions",
@@ -12194,6 +12218,7 @@
                                         "DisallowedInputs",
                                         "IncompleteImplementation",
                                         "NotAnInterface",
+                                        "ClosedInterface",
                                         "UnimplementedInterface"
                                     ],
                                     "type": "object"
@@ -14151,6 +14176,50 @@
                             "$ref": "#/definitions/NameAndDoc",
                             "description": "The base form type"
                         },
+                        "Formation": {
+                            "additionalProperties": false,
+                            "description": "An arrangement whose places a program computes from each output's position in the content",
+                            "properties": {
+                                "count": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "How many outputs the content has, the second input of the place function"
+                                },
+                                "description": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "What shape the places make, for screen readers"
+                                },
+                                "doc": {
+                                    "$ref": "#/definitions/DocText",
+                                    "description": "[formatted] Documentation for this definition, to appear in the documentation browser."
+                                },
+                                "index": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "The position of an output in the content, the first input of the place function"
+                                },
+                                "names": {
+                                    "$ref": "#/definitions/NameText",
+                                    "description": "[name] One or more names for this definition. Be careful not to introduce duplicates."
+                                },
+                                "place": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "The function that says where each output goes"
+                                },
+                                "summary": {
+                                    "$ref": "#/definitions/Template%3C%5B%22description%22%2C%22%23count%22%5D%3E",
+                                    "description": "[formatted] A description of the formation for screen readers. $description: the creator's description of its shape $count: output count"
+                                }
+                            },
+                            "required": [
+                                "count",
+                                "description",
+                                "doc",
+                                "index",
+                                "names",
+                                "place",
+                                "summary"
+                            ],
+                            "type": "object"
+                        },
                         "Free": {
                             "additionalProperties": false,
                             "description": "An arrangement where locations are specified by content",
@@ -14441,6 +14510,10 @@
                                     "$ref": "#/definitions/NameAndDoc",
                                     "description": "The place on stage of a phrase, group, or stage"
                                 },
+                                "places": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Where a Formation put each item of the content, computed by the group itself"
+                                },
                                 "resting": {
                                     "$ref": "#/definitions/NameAndDoc",
                                     "description": "Pose or sequence for when a phrase, group, or stage is not moving"
@@ -14487,6 +14560,7 @@
                                 "offset",
                                 "opacity",
                                 "place",
+                                "places",
                                 "resting",
                                 "rotation",
                                 "scale",
@@ -17006,6 +17080,7 @@
                         "Stack",
                         "Grid",
                         "Free",
+                        "Formation",
                         "Easing",
                         "TextEffect",
                         "Source"
@@ -18386,6 +18461,10 @@
                                                     "$ref": "#/definitions/ConfirmText",
                                                     "description": "Delete"
                                                 },
+                                                "expand": {
+                                                    "description": "[plain] Tooltip and ARIA-label for the toggle that shows or hides one feedback entry's details and comments",
+                                                    "type": "string"
+                                                },
                                                 "like": {
                                                     "description": "[plain] Like feedback",
                                                     "type": "string"
@@ -18404,6 +18483,7 @@
                                                 "submit",
                                                 "delete",
                                                 "like",
+                                                "expand",
                                                 "close",
                                                 "comment"
                                             ],
@@ -22138,6 +22218,14 @@
                                 "button": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "approve": {
+                                            "description": "[plain] Label for the button that approves a machine translation as it is, after reading it. Short, like \"Looks good\".",
+                                            "type": "string"
+                                        },
+                                        "approveTip": {
+                                            "description": "[plain] Tooltip for the button that approves a machine translation as it is",
+                                            "type": "string"
+                                        },
                                         "cancel": {
                                             "description": "[plain] Tooltip for the button that cancels the suggested edit",
                                             "type": "string"
@@ -22171,6 +22259,8 @@
                                         "edit",
                                         "editTip",
                                         "submit",
+                                        "approve",
+                                        "approveTip",
                                         "cancel",
                                         "revert",
                                         "prev",
@@ -22398,6 +22488,10 @@
                                     "additionalProperties": false,
                                     "description": "Feedback after a localization edit is saved, removed, or fails to save",
                                     "properties": {
+                                        "approvedAnnouncement": {
+                                            "$ref": "#/definitions/Template%3C%5B%22text%22%5D%3E",
+                                            "description": "[plain] Shown and announced after a machine translation is approved, naming the approved text"
+                                        },
                                         "failed": {
                                             "description": "[plain] Shown beside a field when its edit could not be saved",
                                             "type": "string"
@@ -22424,6 +22518,7 @@
                                         "reverted",
                                         "failed",
                                         "savedAnnouncement",
+                                        "approvedAnnouncement",
                                         "revertedAnnouncement"
                                     ],
                                     "type": "object"
@@ -22947,6 +23042,10 @@
                                     "additionalProperties": false,
                                     "description": "The buttons offered on a touch screen in place of the on-screen keyboard, for a project that responds to a known set of keys",
                                     "properties": {
+                                        "action": {
+                                            "$ref": "#/definitions/Template%3C%5B%22key%22%2C%22action%22%5D%3E",
+                                            "description": "[plain] Accessible name of a key whose purpose was found in the project's code; $key is the key's name, $action the name of the project's function it runs (e.g. \"j: jump\")"
+                                        },
                                         "any": {
                                             "description": "[plain] Label for the single button shown when a project responds to any key",
                                             "type": "string"
@@ -22956,7 +23055,7 @@
                                             "type": "string"
                                         }
                                     },
-                                    "required": ["label", "any"],
+                                    "required": ["label", "any", "action"],
                                     "type": "object"
                                 },
                                 "label": {
@@ -23036,6 +23135,22 @@
                                         }
                                     },
                                     "required": ["locale", "default"],
+                                    "type": "object"
+                                },
+                                "outline": {
+                                    "additionalProperties": false,
+                                    "description": "Chips explaining why output that collides by its letter shapes hasn't started moving, or why it collides by boxes instead",
+                                    "properties": {
+                                        "boxes": {
+                                            "description": "[plain] Chip shown when letter shapes couldn't download, so output collides by its boxes instead",
+                                            "type": "string"
+                                        },
+                                        "loading": {
+                                            "description": "[plain] Chip shown while letter shapes download; nothing that collides by them moves until they arrive",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": ["loading", "boxes"],
                                     "type": "object"
                                 },
                                 "permission": {
@@ -23354,6 +23469,7 @@
                                 "download",
                                 "sensor",
                                 "sound",
+                                "outline",
                                 "keypad"
                             ],
                             "type": "object"
@@ -24397,6 +24513,10 @@
                                             ],
                                             "type": "object"
                                         },
+                                        "empty": {
+                                            "description": "[plain] Shown in place of the character list when the creator has made no characters yet",
+                                            "type": "string"
+                                        },
                                         "error": {
                                             "additionalProperties": false,
                                             "properties": {
@@ -24450,6 +24570,7 @@
                                         "button",
                                         "subheader",
                                         "unnamed",
+                                        "empty",
                                         "error"
                                     ],
                                     "type": "object"
@@ -25835,6 +25956,10 @@
                                     "additionalProperties": false,
                                     "description": "Localization workspace page text",
                                     "properties": {
+                                        "approvedSummary": {
+                                            "description": "[plain] Header above the list of machine translations approved as they are",
+                                            "type": "string"
+                                        },
                                         "bundleSummary": {
                                             "description": "[plain] Header above the bundle review viewer",
                                             "type": "string"
@@ -25984,9 +26109,17 @@
                                             "description": "[plain] Warning shown below the editor when the draft contains words that occur only once across the entire locale, hinting at possible typos or inconsistent vocabulary. The actual word list is rendered separately.",
                                             "type": "string"
                                         },
+                                        "skipped": {
+                                            "$ref": "#/definitions/FormattedText",
+                                            "description": "[formatted] Notice shown after submitting when some edits were left out because the official text changed after they were written. They are still saved on this device."
+                                        },
                                         "submit": {
                                             "$ref": "#/definitions/ConfirmText",
                                             "description": "The submit button shown after the contributor has reviewed their bundle"
+                                        },
+                                        "submitBlocked": {
+                                            "description": "[plain] Shown beside the submit button while it can't be pressed, naming what is still needed: a description and the not-spam checkbox.",
+                                            "type": "string"
                                         },
                                         "submitEmpty": {
                                             "description": "[plain] Note shown on the submission tab when there are no pending edits to submit",
@@ -26008,12 +26141,20 @@
                                             "$ref": "#/definitions/FormattedText",
                                             "description": "[formatted] Notice rendered after the server accepts a submitted batch. The backend opens a GitHub pull request and returns its URL; the success Notice combines this text with a link the contributor can click to view and comment on the PR."
                                         },
+                                        "submitting": {
+                                            "description": "[plain] Shown, and announced, while a submission is being sent; the server reviews the edits before opening the pull request, which takes a while.",
+                                            "type": "string"
+                                        },
                                         "tabs": {
                                             "$ref": "#/definitions/ModeText%3C%5Bstring%2Cstring%2Cstring%2Cstring%2Cstring%5D%3E",
                                             "description": "Tab switcher for the workspace: about/guidance, the string editor, the word list (terms), the glossary's per-locale written forms, and submission."
                                         },
                                         "toSubmit": {
                                             "description": "[plain] Tooltip/label for the button at the bottom of the string editor that jumps to the submission tab",
+                                            "type": "string"
+                                        },
+                                        "unapprove": {
+                                            "description": "[plain] Tooltip for the button that takes back an approval",
                                             "type": "string"
                                         },
                                         "viewPR": {
@@ -26042,6 +26183,9 @@
                                         "submitPrompt",
                                         "oneLocaleNote",
                                         "bundleSummary",
+                                        "approvedSummary",
+                                        "unapprove",
+                                        "skipped",
                                         "editEntry",
                                         "revertEntry",
                                         "prevBundleItem",
@@ -26056,6 +26200,8 @@
                                         "readingLevelComplex",
                                         "readingLevelOk",
                                         "submit",
+                                        "submitBlocked",
+                                        "submitting",
                                         "submitSuccess",
                                         "viewPR",
                                         "submitError",
@@ -31993,7 +32139,7 @@
                 },
                 "unmoderated": {
                     "$ref": "#/definitions/HeaderAndExplanationText",
-                    "description": "What to sa when content has not yet been moderated"
+                    "description": "What to say when content has not yet been moderated"
                 },
                 "warning": {
                     "$ref": "#/definitions/HeaderAndExplanationText",
@@ -32707,6 +32853,9 @@
         "Template<[\"delimiter\"]>": {
             "type": "string"
         },
+        "Template<[\"description\",\"#count\"]>": {
+            "type": "string"
+        },
         "Template<[\"description\",\"columns\",\"rows\"]>": {
             "type": "string"
         },
@@ -32800,10 +32949,16 @@
         "Template<[\"instruments\"]>": {
             "type": "string"
         },
+        "Template<[\"interface\",\"arrangement\"]>": {
+            "type": "string"
+        },
         "Template<[\"interface\",\"function\"]>": {
             "type": "string"
         },
         "Template<[\"jumping\"]>": {
+            "type": "string"
+        },
+        "Template<[\"key\",\"action\"]>": {
             "type": "string"
         },
         "Template<[\"key\",\"value\"]>": {

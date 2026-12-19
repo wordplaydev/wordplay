@@ -4,6 +4,7 @@ import Log, {
     resolveColor,
     resolveSymbols,
     stripAnsi,
+    translationDeferred,
 } from '#util/verify-locales/Log.ts';
 import { must } from '#util/nullable.ts';
 
@@ -157,6 +158,43 @@ describe('errorCount', () => {
         expect(lines).toEqual(['✗ fatal']);
         expect(log.errorCount).toBe(1);
         expect(exit).toHaveBeenCalledExactlyOnceWith(1);
+    });
+});
+
+describe('deferred translation', () => {
+    test('a problem only translation fixes warns instead of failing', () => {
+        const { log, lines } = collectingLog(false, { deferTranslation: true });
+        log.check('unwritten').bad('3 unwritten strings');
+        log.check('howto-coverage').bad('Missing 1 files');
+        expect(log.errorCount).toBe(0);
+        expect(lines).toEqual([
+            '! 3 unwritten strings (translated at release)',
+            '! Missing 1 files (translated at release)',
+        ]);
+    });
+
+    test('a missing key still fails, so dev always has placeholders', () => {
+        const { log } = collectingLog(false, { deferTranslation: true });
+        log.check('schema').bad('missing ui.export.label');
+        log.check('tutorial').bad('structure out of step');
+        log.bad('untagged');
+        expect(log.errorCount).toBe(3);
+    });
+
+    test('translation problems fail when not deferred', () => {
+        const { log } = collectingLog(false, { deferTranslation: false });
+        log.check('unwritten').bad('3 unwritten strings');
+        expect(log.errorCount).toBe(1);
+    });
+
+    test('only WORDPLAY_TRANSLATION=deferred defers', () => {
+        expect(translationDeferred({ WORDPLAY_TRANSLATION: 'deferred' })).toBe(
+            true,
+        );
+        expect(translationDeferred({})).toBe(false);
+        expect(translationDeferred({ WORDPLAY_TRANSLATION: 'strict' })).toBe(
+            false,
+        );
     });
 });
 

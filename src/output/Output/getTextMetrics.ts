@@ -1,7 +1,51 @@
+import Fonts from '#basis/faces/Fonts.ts';
 import type { WritingLayout } from '#locale/Scripts.ts';
 
 let canvas: HTMLCanvasElement | null = null;
 let context: CanvasRenderingContext2D | null = null;
+/** The font last assigned, since the context reports a normalized form. */
+let assignedFont: string | undefined = undefined;
+
+/**
+ * Remembers what was measured, oldest forgotten first once full. Text on stage
+ * is laid out every frame, and almost all of it is the same text in the same
+ * font as the frame before.
+ */
+export class MeasureCache<Value> {
+    readonly limit: number;
+    private readonly values = new Map<string, Value>();
+
+    constructor(limit: number) {
+        this.limit = limit;
+    }
+
+    get size() {
+        return this.values.size;
+    }
+
+    get(key: string, measure: () => Value): Value {
+        const known = this.values.get(key);
+        if (known !== undefined) return known;
+        const value = measure();
+        if (this.values.size >= this.limit) {
+            const oldest = this.values.keys().next();
+            if (!oldest.done) this.values.delete(oldest.value);
+        }
+        this.values.set(key, value);
+        return value;
+    }
+
+    clear() {
+        this.values.clear();
+    }
+}
+
+/** A measurement taken before its face arrived is wrong once it does, so
+ *  every font load forgets everything. Keyed to the generation Fonts bumps
+ *  first thing on a load, rather than a listener of our own, so a re-measure
+ *  the load triggers can never run before the cache is cleared. */
+const measured = new MeasureCache<TextMetrics>(4000);
+let measuredGeneration = 0;
 
 function getRenderingContext() {
     // Make it if we don't have it.
@@ -18,9 +62,8 @@ function getRenderingContext() {
     return context;
 }
 
-// There are almost certainly faster ways to do this. I'm going to do this here for now
-// and save this for a performance task later. Note that this assumes a font is loaded;
-// it's up to callers to track whether the measurement is wrong.
+// Note that this assumes a font is loaded; a load clears the cache, and it's up
+// to callers to re-measure when one arrives.
 export default function getTextMetrics(
     text: string,
     cssFont: string,
@@ -33,6 +76,19 @@ export default function getTextMetrics(
     // segment, and a style write per measurement is the shape of the recalc
     // regression that animation already had once.
     if (canvas.style.writingMode !== layout) canvas.style.writingMode = layout;
-    context.font = cssFont;
-    return context.measureText(text);
+    const generation = Fonts.getLoadGeneration();
+    if (generation !== measuredGeneration) {
+        measured.clear();
+        measuredGeneration = generation;
+    }
+    const key = `${layout}\u0000${cssFont}\u0000${text}`;
+    return measured.get(key, () => {
+        // Assigning a font parses it, and a stage's font lists two hundred
+        // families, so only assign one that differs.
+        if (assignedFont !== cssFont) {
+            context.font = cssFont;
+            assignedFont = cssFont;
+        }
+        return context.measureText(text);
+    });
 }

@@ -232,10 +232,10 @@ something you put in the wrong place by standing level with it.¶
 ƒ building(game•Game)
 	columnHeight(game.blocks (game.x + game.facingX) (game.z + game.facingZ)) ≤ game.y
 
-ƒ act(game•Game) building(game) ? place(game) hit(game)
+ƒ use(game•Game) building(game) ? place(game) hit(game)
 
 ¶Switch which material you'd stack.¶
-ƒ toggle(game•Game) game.selected: ((game.selected = '🪵') ? '🧱' '🪵')
+ƒ swap(game•Game) game.selected: ((game.selected = '🪵') ? '🧱' '🪵')
 
 ¶A key press while playing. The key arrives as plain text here rather than being
 compared out in the reaction, which keeps the reaction's ∆ tests looking at the
@@ -245,8 +245,8 @@ stream itself.¶
 		((key = 'ArrowRight') ? move(game 1 0)
 			((key = 'ArrowUp') ? move(game 0 1)
 				((key = 'ArrowDown') ? move(game 0 -1)
-					((key = 'Space') ? act(game)
-						((key = 'Shift') ? toggle(game)
+					((key = 'Space') ? use(game)
+						((key = 'Shift') ? swap(game)
 							((key = 'j') ? jump(game) game))))))
 
 ¶A fresh round.¶
@@ -281,15 +281,15 @@ tap: Button()
 
 ¶The heartbeat, driven by three inputs. While playing, a tick advances the world,
 keys do everything else, and a click swings. From the title or the win screen,
-Enter or a click starts a fresh round.¶
+only Enter starts a fresh round: a tap meant for something else shouldn't sweep
+the instructions away before anyone has read them.¶
 game•Game: Game(1 0 0 0 0 1 0 0 0 '🪵' 0 1 spawnGoal() spawnWorld() [])
 	… (∆ tick | ∆ key | ∆ tap) …
 	(game.phase = 2)
 		? (∆ tick ? advanceWorld(game)
-			(∆ key ? applyKeyPress(game key) act(game)))
+			(∆ key ? applyKeyPress(game key) use(game)))
 		(∆ tick ? game
-			(∆ key ? ((key = 'Enter') ? newGame() game)
-				(∆ tap ? newGame() game)))
+			(∆ key ? ((key = 'Enter') ? newGame() game) game))
 
 ¶Everything in the world is drawn with no easing, so a step lands on the frame
 you press rather than sliding after you, and every piece carries a name built
@@ -366,29 +366,41 @@ cursorView: Phrase((buildingHere ? '🔨' '🪏') 0.85m duration: 0.12s name: "c
 cursorList: inBounds(targetX targetZ) ? [cursorView] []
 
 ¶Pockets and current material, pinned flat to the screen so depth never shrinks
-them.¶
+them. The overlay doesn't scale with the stage, so this sits near the middle
+and the top rather than in a corner, where a phone or tablet's narrower stage
+would cut it off. Its backing keeps it readable over the trees.¶
 hud: [Phrase("🪵 \game.wood\   🧱 \game.brick\   🔨 \game.selected\" 0.5m
-	place: Place(-6.6m 4.3m))]
+	background: Color(90% 10 240°)
+	place: Place(-2.2m 3.2m))]
 
 screenTitle: (game.phase = 3) ? "🎉 You built it! 🎉" "🔨 BUILDING BLOCKS 🔨"
-startLine: (game.phase = 3) ? "Press Enter or click to build again" "Press Enter or click to start"
+startLine: (game.phase = 3) ? "Press Enter to build again" "Press Enter to start"
 
-¶The screens sit flat on top of a field full of trees and figures, so the group
+¶The screens sit flat on top of a field full of trees and figures, so the panel
 carries its own opaque backing — dark words over branches and rooftops are hard to
 read, and a solid panel keeps them legible while still leaving the world in view
-around it.¶
+around it. The overlay doesn't scale with the stage, so the panel is kept compact
+enough for a tablet, and an invisible spacer stacked beneath it lifts it clear of
+the keys a touch screen shows along the bottom. The spacer is a tall bar rather
+than a space, because a phrase is as tall as the ink of its letters.¶
 screenView: [
 	Group(
-		Stack()
+		Stack(padding: 0m)
 		[
-			Phrase(screenTitle 1.1m name: "s1")
-			Phrase("Arrows walk · you face the way you walked" 0.5m name: "s2")
-			Phrase("Space acts on the cursor: 🪏 breaks · 🔨 builds" 0.5m name: "s3")
-			Phrase("Shift swaps 🪵 🧱 · j hops up to reach" 0.5m name: "s4")
-			Phrase("Reach one block up · match the faded blocks" 0.5m name: "s5")
-			Phrase(startLine 0.7m name: "s6")
+			Group(
+				Stack(padding: 0.3m)
+				[
+					Phrase(screenTitle 0.8m name: "s1")
+					Phrase("Arrows walk · you face the way you walked" 0.4m name: "s2")
+					Phrase("Space acts on the cursor: 🪏 breaks · 🔨 builds" 0.4m name: "s3")
+					Phrase("Shift swaps 🪵 🧱 · j hops up to reach" 0.4m name: "s4")
+					Phrase("Reach one block up · match the faded blocks" 0.4m name: "s5")
+					Phrase(startLine 0.55m name: "s6")
+				]
+				background: Color(90% 10 240°)
+			)
+			Phrase("|" 3m opacity: 0% name: "s7")
 		]
-		background: Color(90% 10 240°)
 	)
 ]
 

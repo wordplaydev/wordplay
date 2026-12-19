@@ -56,7 +56,7 @@ export const SweepMarker =
 export const SweepTriggers = [
     'static/examples/',
     'static/locales/',
-    'src/locale/en-US\\.json',
+    'src/locale/en-US/sections/',
     'src/util/verify-locales/',
     'src/examples/',
 ];

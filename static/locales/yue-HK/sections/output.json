@@ -109,7 +109,11 @@
                 "doc": "$~同 @Phrase.style 一樣！",
                 "names": "$~樣式"
             },
-            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$~$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~喺我收到嘅 @Formation 入面，將每個 @Output 擺入我嘅內容；如果我嘅 @Arrangement 係其他嘢，就乜都唔擺。",
+                "names": "$~位置列表"
+            }
         },
         "Phrase": {
             "doc": [
@@ -260,7 +264,7 @@
             "defaultDescription": "$~$size[$size 米 |]詞組 $text $name[名叫 $name|] $face[$face|] $animation $color[$color|] $bubble[講 $bubble|]"
         },
         "Arrangement": {
-            "doc": "$~我係宇宙入面好多其他排列方式嘅靈感來源，包括 @Row、@Stack、@Grid 同 @Free。我會同 @Group 緊密合作，決定每個 @Output 放喺邊度：我會將每一個移去我指定嘅位置，同時保持佢嘅大小同形狀。@Free 係我哋之中乜都唔決定嗰個，所以喺嗰度每個 @Output 都坐喺自己嘅 @Place。如果你想將某樣嘢由我放嘅位置微調一啲，就畀佢一個 @Phrase/offset，唔好畀 @Place。",
+            "doc": "$~我係 Verse 入面好多其他排列方式嘅靈感來源，包括 @Row、@Stack、@Grid、@Free 同 @Formation。我同 @Group 緊密合作，決定每個 @Output 去邊度：我會將每一個移去我指定嘅位置，同時保持佢嘅大細同形狀。@Free 係我哋之中乜都唔決定嘅一個，所以喺嗰度每個 @Output 都坐喺自己嘅 @Place。如果你想將某樣嘢由我擺嘅位置微調少少，就畀佢一個 @Phrase/offset，而唔好用 @Place。想整你自己嘅排列，就用 @Formation。",
             "names": ["$~排列"]
         },
         "Row": {
@@ -1989,7 +1993,7 @@
                 "names": "$~引力"
             },
             "outline": {
-                "doc": "$~決定我碰撞嘅時候，係跟住我啲字母嘅形狀，定係跟住佢哋外面嘅長方形。⊤ 嘅意思係，一個細嘅 @Phrase 可以停喺一個大字母嘅彎位入面。emoji 表情符號都得㗎。",
+                "doc": "$~係咪跟住我啲字母嘅形狀碰撞，而唔係跟住佢哋四周嘅長方形。⊤ 即係細細個嘅 @Phrase 可以安定落大個嗰個嘅勾位入面。Emoji 都得。喺 @Group 上面，我會跟住入面所有嘢嘅形狀碰撞，不論排列方式將佢哋擺喺邊。",
                 "names": "$~外框"
             }
         },
@@ -2220,6 +2224,33 @@
                 "description": "$~專案大小上限",
                 "explanation": "$~呢個專案嘅文字太多，所以我哋儲存唔到。"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~我係一個 @Arrangement，可以畀你用數學描述嘅任何形狀。畀我一個 @FunctionDefinition，佢會拎一個 @Output 喺 @Group 內容入面嘅位置同總共有幾多個，然後畀返一個 @Place，我就會將每一個擺去嗰度。圓環、螺旋、波浪、鐘面，你諗到嘅都得！",
+                "呢度係鐘面嘅十二個數字，由最頂開始順時針轉：",
+                "\\組合(\n\t隊形(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\t地點(4m × a.餘弦() 4m × a.正弦()))\n\t\t'鐘面'\n\t)\n\t[:1 ‥ 12].轉換(ƒ(i) 短語(i → ''))\n)\\",
+                "我仲需要一段形狀描述，例如「鐘面」或者「螺旋」，等睇唔到舞台嘅人知道你整咗乜嘢。我會按你列出嘅次序讀你嘅 @Output，所以請按應該讀嘅次序擺好佢哋。",
+                "想再用同一個形狀？整一個 @FunctionDefinition 嚟整我，再畀佢你個形狀需要嘅任何輸入。我唔知每個 @Output 有幾大，所以我最啱同大細冇關嘅形狀。"
+            ],
+            "names": ["$~隊形"],
+            "place": {
+                "doc": "$~每個 @Output 去邊度。我會畀佢 @Output 喺內容入面嘅位置（由 1 開始），同埋總共有幾多個。",
+                "names": "$~位置"
+            },
+            "description": {
+                "doc": "$~啲位置組成乜嘢形狀，例如「鐘面」或者「螺旋」，等睇唔到舞台嘅人都聽得到。",
+                "names": "$~描述"
+            },
+            "index": {
+                "doc": "$~一個 @Output 喺內容入面嘅位置，由 1 開始。",
+                "names": "$~索引"
+            },
+            "count": {
+                "doc": "$~內容入面有幾多個 @Output。",
+                "names": "$~數量"
+            },
+            "summary": "$~$#count[$count 個輸出]嘅$description"
         }
     }
 }

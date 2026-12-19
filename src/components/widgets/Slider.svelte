@@ -189,15 +189,22 @@
         border-radius: 50%;
     }
 
-    input[type='range']:focus::-webkit-slider-thumb {
+    input[type='range']:focus-visible::-webkit-slider-thumb {
         background: var(--wordplay-focus-color);
     }
 
     input[type='range']::-moz-range-thumb {
         height: 1em;
         width: 1em;
-        margin-top: -0.45em;
+        border: none;
         background: var(--wordplay-foreground);
         border-radius: 50%;
+    }
+
+    /* Firefox styles the thumb through its own pseudo-element, so it needs its
+       own focus rule. Keep it separate from the WebKit one: a browser drops a
+       whole rule when it doesn't know one of its selectors. */
+    input[type='range']:focus-visible::-moz-range-thumb {
+        background: var(--wordplay-focus-color);
     }
 </style>

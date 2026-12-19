@@ -64,6 +64,7 @@ export const ExampleGalleries: Record<string, ExampleGalleryInfo> = {
             'FloatingFoods',
             'AnimatedName',
             'WordplayTrace',
+            'ContourWave',
             'Colors',
         ],
     },

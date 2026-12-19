@@ -872,7 +872,8 @@
             },
             "keypad": {
                 "label": "$~Touches utilisées par ce projet",
-                "any": "$~Appuie pour jouer"
+                "any": "$~Appuie pour jouer",
+                "action": "$~$key : $action"
             },
             "announce": {
                 "zoom": "$~zoom de la scène $percent pour cent",
@@ -908,6 +909,10 @@
                 "added": "$~point $number ajouté",
                 "removed": "$~point $number supprimé",
                 "last": "$~un chemin a besoin d'au moins deux points"
+            },
+            "outline": {
+                "loading": "$~J'attends les formes des lettres avant de faire bouger quoi que ce soit…",
+                "boxes": "$~Les formes des lettres n'ont pas été téléchargées, donc ces mots se heurtent comme des boîtes."
             }
         },
         "timeline": {
@@ -1839,7 +1844,8 @@
                     "comment": {
                         "label": "$~soumettre",
                         "tip": "$~envoyer un commentaire sur ces retours."
-                    }
+                    },
+                    "expand": "$~montrer ou cacher les détails et les commentaires de ce retour"
                 },
                 "mode": {
                     "label": "$~commentaires",
@@ -2660,7 +2666,9 @@
                 "revert": "$~Retour au texte officiel",
                 "editTip": "$~Suggérer une modification de l'infobulle de cette commande",
                 "prev": "$~Modifier l'élément précédent",
-                "next": "$~Modifier l'élément suivant"
+                "next": "$~Modifier l'élément suivant",
+                "approve": "$~Ça me va",
+                "approveTip": "$~Marquer cette traduction automatique comme bonne, sans aucun changement"
             },
             "field": {
                 "plain": {
@@ -2748,7 +2756,8 @@
                 "reverted": "$~Texte officiel rétabli",
                 "failed": "$~Cette modification n'a pas pu être enregistrée. Réessayez.",
                 "savedAnnouncement": "$~Enregistré sur cet appareil : $text",
-                "revertedAnnouncement": "$~Texte officiel rétabli : $text"
+                "revertedAnnouncement": "$~Texte officiel rétabli : $text",
+                "approvedAnnouncement": "$~Marquée comme bonne : $text"
             }
         },
         "tour": {

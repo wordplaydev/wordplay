@@ -25,7 +25,7 @@ basketbol: Parirala(
 	)
 
 ¶Gumagalaw nang tuluy-tuloy ang basket paikot-ikot, base sa sine ng oras¶
-lugarNgBasketX: (Oras() ÷ 600ms).kasalanan() · 6m
+lugarNgBasketX: (Oras() ÷ 600ms).seno() · 6m
 
 ¶Basahin ang kasalukuyang posisyon ng bola nang isang beses para sa pagsusuri ng iskor¶
 bolaX: (basketbol.lugar ?? Lugar()).x

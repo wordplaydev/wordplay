@@ -268,7 +268,6 @@
     }
 
     dialog::backdrop {
-        transition: backdrop-filter;
         backdrop-filter: blur(2px);
     }
 

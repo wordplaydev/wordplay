@@ -105,8 +105,8 @@ export default function bootstrapNumber(locales: Locales) {
      *
      * `createBinaryOp` above does this for exactly one input; `limit`, `toward` and
      * `rescale` take two to four, and were each writing their own copy of the same two
-     * guards. (`min`/`max` omit the unit guard entirely, so `(1m).min(2s)` is `1m`; that
-     * is a gap, not a pattern.)
+     * guards. (`min`/`max` take a list of inputs instead, and check each one's unit in
+     * `createVariableOp`.)
      */
     function createNumberOp(
         text: (locale: LocaleText) => FunctionText<NameAndDoc[]>,
@@ -364,6 +364,15 @@ export default function bootstrapNumber(locales: Locales) {
                                 return evaluation.getValueOrTypeException(
                                     evaluation.getDefinition(),
                                     NumberType.make(),
+                                    num,
+                                );
+                            // Comparing a distance with a duration is a mistake,
+                            // as it is for `+` and `limit`.
+                            if (!left.unit.accepts(num.unit))
+                                return new TypeException(
+                                    evaluation.getDefinition(),
+                                    evaluation.getEvaluator(),
+                                    left.getType(),
                                     num,
                                 );
                             numbers.push(num);

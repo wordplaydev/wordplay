@@ -1147,7 +1147,8 @@
             },
             "keypad": {
                 "label": "$~Teclas que este projeto usa",
-                "any": "$~Toca para jogar"
+                "any": "$~Toca para jogar",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom do palco $percent por cento",
@@ -1183,6 +1184,10 @@
                 "added": "$~ponto $number adicionado",
                 "removed": "$~ponto $number removido",
                 "last": "$~um caminho precisa de pelo menos dois pontos"
+            },
+            "outline": {
+                "loading": "$~A aguardar pelas formas das letras antes de qualquer coisa se mover…",
+                "boxes": "$~As formas das letras não foram transferidas, por isso estas palavras batem nas coisas como se fossem caixas."
             }
         },
         "timeline": {
@@ -2143,7 +2148,8 @@
                     "comment": {
                         "label": "submeter",
                         "tip": "Envie os seus comentários sobre este feedback."
-                    }
+                    },
+                    "expand": "$~mostrar ou ocultar os detalhes e os comentários deste feedback"
                 },
                 "mode": {
                     "label": "feedback",
@@ -2552,7 +2558,9 @@
                 "revert": "Voltar ao texto oficial",
                 "editTip": "Sugira uma alteração na dica de ferramenta deste controlo.",
                 "prev": "Editar o item anterior",
-                "next": "Edite o próximo item"
+                "next": "Edite o próximo item",
+                "approve": "$~parece bem",
+                "approveTip": "$~marcar esta tradução automática como boa, sem alterações"
             },
             "field": {
                 "plain": {
@@ -2640,7 +2648,8 @@
                 "reverted": "$~texto oficial restaurado",
                 "failed": "$~Não foi possível guardar esta edição. Tente novamente.",
                 "savedAnnouncement": "$~Guardado neste dispositivo: $text",
-                "revertedAnnouncement": "$~Texto oficial restaurado: $text"
+                "revertedAnnouncement": "$~Texto oficial restaurado: $text",
+                "approvedAnnouncement": "$~Marcada como boa: $text"
             }
         },
         "edit": {

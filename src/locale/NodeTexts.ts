@@ -1198,6 +1198,15 @@ type NodeTexts = {
                 resolution: Template<[]>;
             };
             /**
+             * When a creator's structure implements an interface only built-in structures may,
+             * because the stage must know each one to draw it. $interface = its name,
+             * $arrangement = whether it is Arrangement, which can point to Formation.
+             */
+            ClosedInterface: ConflictText<['interface', 'arrangement']> & {
+                /** [formatted] Action description for the repair this conflict offers */
+                resolution: Template<[]>;
+            };
+            /**
              * When a structure implements an interface, but not all of its functions
              * Description inputs: $1 = Interface, $2 = Function
              */

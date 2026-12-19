@@ -1352,6 +1352,11 @@
                     "name": "$~구현되지않은",
                     "explanation": "$~$interface 구현했지만 $function 아직 구현하지 않았습니다.",
                     "resolution": "$~이 구조에 누락된 * $function *을 스캐폴딩하세요"
+                },
+                "ClosedInterface": {
+                    "name": "$~기본 제공만",
+                    "explanation": "$~$interface의 한 종류가 될 수 있는 것은 Wordplay가 직접 만든 구조뿐입니다. @Stage이(가) 각각을 어떻게 그릴지 알아야 하기 때문입니다.$arrangement[ 나만의 방식으로 배치하려면 @Formation을(를) 돌려주는 @FunctionDefinition을(를) 만드세요.|]",
+                    "resolution": "$~인터페이스 목록에서 이것을 빼기"
                 }
             },
             "label": {

@@ -1,7 +1,7 @@
 /**
  * fontkit path commands with the arity each command implies.
  *
- * `@types/fontkit` declares a command's `args` as `number[]`, so reading
+ * fontkit's types declare a command's `args` as `number[]`, so reading
  * `args[0]` says nothing about whether it is there. fontkit always emits two
  * numbers for a `moveTo`, six for a `bezierCurveTo`, and so on, and both the
  * Contour stream and the character editor's glyph tracer destructure on that

@@ -1367,7 +1367,12 @@
             },
             "keypad": {
                 "label": "$~呢個專案用到嘅鍵",
-                "any": "$~撳一下就播放"
+                "any": "$~撳一下就播放",
+                "action": "$~$key：$action"
+            },
+            "outline": {
+                "loading": "$~等緊字母形狀，之後先會郁動…",
+                "boxes": "$~字母形狀冇下載到，所以啲字會當做箱仔咁撞嘢。"
             }
         },
         "timeline": {
@@ -2330,7 +2335,8 @@
                     "comment": {
                         "label": "$~提交",
                         "tip": "$~提交對呢個意見嘅留言。"
-                    }
+                    },
+                    "expand": "$~顯示或者隱藏呢個回饋嘅詳情同留言"
                 },
                 "mode": {
                     "label": "$~意見回饋",
@@ -2816,7 +2822,9 @@
                 "cancel": "$~放棄建議嘅修改",
                 "revert": "$~還原做官方文字",
                 "prev": "$~編輯上一個項目",
-                "next": "$~編輯下一個項目"
+                "next": "$~編輯下一個項目",
+                "approve": "$~睇落冇問題",
+                "approveTip": "$~將呢個機器翻譯標記為冇問題，唔使改動"
             },
             "field": {
                 "plain": {
@@ -2862,7 +2870,8 @@
                 "reverted": "$~已還原官方文字",
                 "failed": "$~呢個修改儲存唔到。請再試一次。",
                 "savedAnnouncement": "$~已儲存喺呢部裝置：$text",
-                "revertedAnnouncement": "$~已還原官方文字：$text"
+                "revertedAnnouncement": "$~已還原官方文字：$text",
+                "approvedAnnouncement": "$~已標記為冇問題：$text"
             }
         },
         "edit": {

@@ -519,3 +519,32 @@ test('a key name already in the locale display form is left alone', () => {
         'unchanged',
     );
 });
+
+test('a text literal loses italics a translation added to it (#1522)', () => {
+    const en = [{ names: 'start', code: "hint: 'Press Enter 🚶🏻‍♀️'\nhint\n" }];
+    const lo = [{ names: 'start', code: "hint: 'Πάτα /Enter/ 🚶🏻‍♀️'\nhint\n" }];
+    const result = retargetSerializedExample(en, lo, Greek, 'el');
+    expect(result.kind).toBe('retargeted');
+    if (result.kind !== 'retargeted') return;
+    expect(must(result.sources[0], 'a source').code).toBe(
+        "hint: 'Πάτα Enter 🚶🏻‍♀️'\nhint\n",
+    );
+});
+
+test('a text literal whose English has a slash keeps its slashes', () => {
+    const en = [{ names: 'start', code: "hint: 'yes/no'\nhint\n" }];
+    const lo = [{ names: 'start', code: "hint: 'ναι/όχι /τώρα/'\nhint\n" }];
+    expect(retargetSerializedExample(en, lo, Greek, 'el').kind).toBe(
+        'unchanged',
+    );
+});
+
+test('italics in a doc are markup, and stay', () => {
+    const en = [
+        { names: 'start', code: "¶Press /Enter/.¶\nhint: 'x'\nhint\n" },
+    ];
+    const lo = [{ names: 'start', code: "¶Πάτα /Enter/.¶\nhint: 'x'\nhint\n" }];
+    expect(retargetSerializedExample(en, lo, Greek, 'el').kind).toBe(
+        'unchanged',
+    );
+});

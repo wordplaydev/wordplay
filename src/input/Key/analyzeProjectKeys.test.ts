@@ -158,6 +158,81 @@ n: 0 … ∆ key … (${comparisons}) ? n + 1 n`),
     ).toBe('unbounded');
 });
 
+/** Each key's action, as the first name of the function it was traced to. */
+function actions(analysis: KeyAnalysis): Record<string, string> {
+    if (analysis.kind === 'any') return {};
+    return Object.fromEntries(
+        Array.from(analysis.actions, ([key, fun]) => [
+            key,
+            fun.names.getNames()[0] ?? '',
+        ]),
+    );
+}
+
+test('A key deciding a call to a creator function is labeled with it', () => {
+    expect(
+        actions(
+            analyze(`
+ƒ jump(n•#) n + 1
+ƒ duck(n•#) n - 1
+key: Key()
+n: 0 … ∆ key … (key = 'j') ? jump(n) ((key = 'd') ? duck(n) n)`),
+        ),
+    ).toEqual({ j: 'jump', d: 'duck' });
+});
+
+test('An action is found through a helper the key is passed to', () => {
+    // The Building Blocks shape: comparisons in a helper, against its parameter.
+    expect(
+        actions(
+            analyze(`
+ƒ jump(n•#) n + 1
+ƒ press(n•# k•'') (k = 'Space') ? jump(n) n
+key: Key()
+n: 0 … ∆ key … press(n key)`),
+        ),
+    ).toEqual({ ' ': 'jump' });
+});
+
+test('A key leading to two different functions gets no label', () => {
+    expect(
+        actions(
+            analyze(`
+ƒ jump(n•#) n + 1
+ƒ duck(n•#) n - 1
+key: Key()
+a: 0 … ∆ key … (key = 'j') ? jump(a) a
+b: 0 … ∆ key … (key = 'j') ? duck(b) b
+c: 0 … ∆ key … (key = 'j') ? jump(c) c`),
+        ),
+    ).toEqual({});
+});
+
+test('Calling a basis function, or no function, labels nothing', () => {
+    expect(
+        actions(
+            analyze(`
+key: Key()
+n: 0 … ∆ key … (key = 'a') ? n.add(1) ((key = 'b') ? 2 ((key ≠ 'c') ? n 3))`),
+        ),
+    ).toEqual({});
+});
+
+test('A comparison combined with others labels nothing', () => {
+    expect(
+        actions(
+            analyze(`
+ƒ jump(n•#) n + 1
+key: Key()
+n: 0 … ∆ key … ((key = 'j') & (n < 3)) ? jump(n) n`),
+        ),
+    ).toEqual({});
+});
+
+test('A filtered stream labels nothing', () => {
+    expect(actions(analyze(`ƒ go() 1\nn: Key('j') ? go() 0`))).toEqual({});
+});
+
 /**
  * The examples that motivated the key pad. These pin the analysis against
  * real programs rather than the reductions above, since each one combines
@@ -192,4 +267,26 @@ test.each([
     const project = await Project.deserialize(Locales, serialized);
     const analysis = analyzeProjectKeys(project);
     expect(describeAnalysis(analysis)).toEqual(expected);
+});
+
+test('Building Blocks labels its keys with the functions they run', async () => {
+    const serialized = readProjects('examples').find(
+        (example) => example.id === 'BuildingBlocks',
+    );
+    expect(serialized).toBeDefined();
+    if (serialized === undefined) return;
+    const project = await Project.deserialize(Locales, serialized);
+    const labels = actions(analyzeProjectKeys(project));
+    // Arrows all call `move`; the pad shows them as arrows, but the analysis
+    // still records what they do.
+    expect(labels).toEqual({
+        ArrowLeft: 'move',
+        ArrowRight: 'move',
+        ArrowUp: 'move',
+        ArrowDown: 'move',
+        ' ': 'use',
+        Shift: 'swap',
+        j: 'jump',
+        Enter: 'newGame',
+    });
 });

@@ -1149,7 +1149,8 @@
             },
             "keypad": {
                 "label": "$~Tastele pe care le folosește acest proiect",
-                "any": "$~Atinge pentru a reda"
+                "any": "$~Atinge pentru a reda",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom scenă $percent la sută",
@@ -1185,6 +1186,10 @@
                 "added": "$~punct adăugat $number",
                 "removed": "$~punct eliminat $number",
                 "last": "$~un traseu are nevoie de cel puțin două puncte"
+            },
+            "outline": {
+                "loading": "$~Se așteaptă formele literelor înainte să se miște ceva…",
+                "boxes": "$~Formele literelor nu s-au descărcat, așa că aceste cuvinte se lovesc de lucruri ca niște cutii."
             }
         },
         "timeline": {
@@ -2158,7 +2163,8 @@
                     "comment": {
                         "label": "$~trimite",
                         "tip": "$~trimiteți un comentariu la acest feedback."
-                    }
+                    },
+                    "expand": "$~arată sau ascunde detaliile și comentariile acestui feedback"
                 },
                 "mode": {
                     "label": "$~feedback",
@@ -2568,7 +2574,9 @@
                 "cancel": "$~Renunță la editarea sugerată",
                 "revert": "$~Reveniți la textul oficial",
                 "prev": "$~Editați elementul anterior",
-                "next": "$~Editați următorul element"
+                "next": "$~Editați următorul element",
+                "approve": "$~Arată bine",
+                "approveTip": "$~Marchează această traducere automată ca fiind bună, fără modificări"
             },
             "field": {
                 "plain": {
@@ -2655,7 +2663,8 @@
                 "reverted": "$~Textul oficial a fost restaurat",
                 "failed": "$~Această modificare nu a putut fi salvată. Încearcă din nou.",
                 "savedAnnouncement": "$~Salvat pe acest dispozitiv: $text",
-                "revertedAnnouncement": "$~Textul oficial a fost restaurat: $text"
+                "revertedAnnouncement": "$~Textul oficial a fost restaurat: $text",
+                "approvedAnnouncement": "$~Marcat ca bun: $text"
             }
         },
         "edit": {

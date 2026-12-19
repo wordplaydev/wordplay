@@ -1353,6 +1353,11 @@
                     "name": "$~oimplementerad",
                     "explanation": "$~Jag implementerar $interface men har inte implementerat $function",
                     "resolution": "$~Bygg upp den saknade * $function * på denna struktur"
+                },
+                "ClosedInterface": {
+                    "name": "$~bara inbyggda",
+                    "explanation": "$~Bara Wordplays egna strukturer kan vara en sorts $interface, eftersom @Stage måste veta hur varje struktur ska ritas.$arrangement[ Om du vill ordna saker på ditt eget sätt, gör en @FunctionDefinition som ger tillbaka en @Formation.|]",
+                    "resolution": "$~Ta bort detta från gränssnittslistan"
                 }
             },
             "label": {

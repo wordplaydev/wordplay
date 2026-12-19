@@ -1149,7 +1149,8 @@
             },
             "keypad": {
                 "label": "$~Kunci yang dipakai proyek ini",
-                "any": "$~Ketuk untuk bermain"
+                "any": "$~Ketuk untuk bermain",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~zoom panggung $percent persen",
@@ -1185,6 +1186,10 @@
                 "added": "$~menambahkan titik $number",
                 "removed": "$~menghapus titik $number",
                 "last": "$~sebuah jalur membutuhkan setidaknya dua titik"
+            },
+            "outline": {
+                "loading": "$~Menunggu bentuk huruf sebelum ada yang bergerak…",
+                "boxes": "$~Bentuk huruf gagal diunduh, jadi kata-kata ini menabrak benda seperti kotak."
             }
         },
         "timeline": {
@@ -2153,7 +2158,8 @@
                     "comment": {
                         "label": "$~kirim",
                         "tip": "$~Kirimkan komentar Anda mengenai tanggapan ini."
-                    }
+                    },
+                    "expand": "$~tampilkan atau sembunyikan detail dan komentar umpan balik ini"
                 },
                 "mode": {
                     "label": "$~masukan",
@@ -2563,7 +2569,9 @@
                 "cancel": "$~Abaikan saran pengeditan.",
                 "revert": "$~Kembali ke teks resmi",
                 "prev": "$~Edit item sebelumnya",
-                "next": "$~Edit item berikutnya"
+                "next": "$~Edit item berikutnya",
+                "approve": "$~Terlihat bagus",
+                "approveTip": "$~Tandai terjemahan mesin ini sebagai bagus, tanpa perubahan"
             },
             "field": {
                 "plain": {
@@ -2650,7 +2658,8 @@
                 "reverted": "$~Teks resmi dikembalikan",
                 "failed": "$~Suntingan ini tidak bisa disimpan. Coba lagi.",
                 "savedAnnouncement": "$~Disimpan di perangkat ini: $text",
-                "revertedAnnouncement": "$~Teks resmi dikembalikan: $text"
+                "revertedAnnouncement": "$~Teks resmi dikembalikan: $text",
+                "approvedAnnouncement": "$~Ditandai bagus: $text"
             }
         },
         "edit": {

@@ -54,6 +54,7 @@ import { createPartType } from '#output/Music/Part.ts';
 import { createTrackType } from '#output/Music/Track.ts';
 import { createDirectionType } from '#output/physics/Direction.ts';
 import { createExpressionType } from '#output/Expression/Expression.ts';
+import { createFormationType } from '#output/Arrangement/Formation.ts';
 import { createFreeType } from '#output/Arrangement/Free.ts';
 import { createGridType } from '#output/Arrangement/Grid.ts';
 import { createGroupType } from '#output/Output/Group.ts';
@@ -162,6 +163,7 @@ export default function createDefaultShares(locales: Locales) {
         Row: createRowType(locales),
         Grid: createGridType(locales),
         Free: createFreeType(locales),
+        Formation: createFormationType(locales),
         Data: createSourceType(locales),
         Say: createSayType(locales),
         Music: createMusicType(locales),

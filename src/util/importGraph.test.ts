@@ -774,6 +774,16 @@ test('resolving a color needs no basis', () => {
  * region name checked against the script it is shown in (`tagNames.ts`). All of
  * it is in modules every page already carried, because every page decides its
  * `dir` and `lang` from its locale, which is exactly what this changes.
+ *
+ * `Formation`, the arrangement whose places a program computes, is **+0 files**: the
+ * arrangement and the `Group` body that computes its places are basis, which no page
+ * reaches. What moves is its documentation and `Group.places` in `en-US.json`, which every
+ * page resolves; the two entries with no slack move by a hundredth.
+ *
+ * Refusing a creator's structure that implements `Arrangement`, `Form` or `Effect` is
+ * **+1 file** on every graph, `ClosedInterface`: a conflict is constructed synchronously
+ * during analysis, so `StructureDefinition`, which raises it, imports it statically, the
+ * same rule `DuplicateBorrow` follows. `galleries` had no byte slack for it either.
  */
 // These are ceilings, not measurements: raise one only for code that genuinely belongs on
 // the page's graph, never to quiet a leak. Bytes creeping is usually `en-US.json` growing,
@@ -1076,13 +1086,30 @@ test('resolving a color needs no basis', () => {
 // tokenizer's rereading of a damaged source and its splitting of a definition's name
 // from the input it ran into when their `(` was deleted, and three strings in `en-US.json`. `causes.ts`, which groups and filters conflicts and imports a
 // dozen of them, is reached only by the project and the editor, and is on none of these.
+//
+// Retrying a font download that dropped is **+0 files** and moves `Page.svelte` by a
+// hundredth: the retry lives in `Fonts.ts`, which every page carries because every page
+// loads faces, and a face that failed once used to stay in a fallback for the session.
+// The projects page moves by a hundredth too, for Physics' outline wait (its live
+// re-check, limit and status), which that page reaches through its previews.
+//
+// Stopping the tutorial highlight's re-measure loop is **+0 files** and moves the projects
+// page by a hundredth (`Page.svelte` fits in the hundredth #1586 took): `repeatUntilStopped`
+// lives in `deferToIdle.ts`, which every page already carries, and the highlight now clears
+// its timer and listens for scrolls.
+//
+// Approving a machine translation where it is shown is **+0 files** and moves the
+// layout, Page, home and galleries by a hundredth: the approval records in
+// `LocalizationDexie.ts`, the button in the two text components every page renders,
+// and seven strings in en-US.json.
 test.each([
-    ['src/routes/+layout.svelte', 544, 4.32],
-    ['src/components/app/Page.svelte', 567, 4.57],
-    ['src/routes/[[locale]]/+page.svelte', 582, 4.67],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 587, 4.68],
+    ['src/routes/+layout.svelte', 545, 4.34],
+    // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
+    ['src/components/app/Page.svelte', 568, 4.6],
+    ['src/routes/[[locale]]/+page.svelte', 583, 4.69],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.7],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 596, 4.71],
+    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.73],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

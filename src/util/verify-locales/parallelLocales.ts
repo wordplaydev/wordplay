@@ -9,6 +9,7 @@
  * locales to the parent. The parent reassembles the output so it reads as one
  * sequential run.
  */
+import { parseEventLine, type L10nEvent } from '#util/verify-locales/events.ts';
 import { spawn } from 'child_process';
 import os from 'os';
 import { makeLineCollector } from '#util/verify-locales/batch.ts';
@@ -119,6 +120,9 @@ export function runShards(
     count: number,
     env: NodeJS.ProcessEnv,
     emitter: ReturnType<typeof makeOrderedEmitter>,
+    /** Receives the children's structured events, which are kept out of the
+     *  blocks; see events.ts. */
+    onEvent?: (event: L10nEvent) => void,
 ): Promise<ShardResult[]> {
     return Promise.all(
         Array.from(
@@ -132,6 +136,11 @@ export function runShards(
                     };
                     let current: string | undefined;
                     const collector = makeLineCollector((line) => {
+                        const event = parseEventLine(line);
+                        if (event !== undefined) {
+                            onEvent?.(event);
+                            return;
+                        }
                         if (line.startsWith(LocaleBeginMarker)) {
                             if (current !== undefined) emitter.finish(current);
                             current = line.slice(LocaleBeginMarker.length);

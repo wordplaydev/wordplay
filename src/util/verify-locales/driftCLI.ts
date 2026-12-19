@@ -30,7 +30,7 @@ import type LocaleText from '#locale/LocaleText.ts';
 import writeFormatted from '#util/verify-locales/writeFormatted.ts';
 import {
     censusLocale,
-    changedBetween,
+    changedEnglish,
     driftSince,
     findLostConceptLinks,
     describe,
@@ -236,25 +236,7 @@ async function run(): Promise<void> {
     // The staged check answers a different, cheaper question — "did this commit
     // change any English meanings?" — so it exits before the history walk.
     if (args.includes('--staged')) {
-        const changes = [
-            ...changedBetween(
-                'HEAD',
-                '',
-                getLocalePath('en-US'),
-                localeKinds,
-            ).map((change) => ({ ...change, file: 'en-US.json' })),
-            // Every mode, each labelled by its own file rather than a
-            // hardcoded name, so a staged quick tutorial says which it was.
-            ...tutorials.flatMap(({ mode, kinds }) => {
-                const file = getTutorialPath('en-US', mode);
-                return changedBetween('HEAD', '', file, kinds).map(
-                    (change) => ({
-                        ...change,
-                        file: file.slice(file.lastIndexOf('/') + 1),
-                    }),
-                );
-            }),
-        ];
+        const changes = changedEnglish('HEAD', '', localeKinds, tutorials);
         if (changes.length === 0) return;
         const scope = log.warning(
             `${changes.length} en-US string(s) changed meaning in this commit; their translations are now behind.`,

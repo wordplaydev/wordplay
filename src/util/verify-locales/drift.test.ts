@@ -14,7 +14,9 @@ import { TutorialModes } from '../../tutorial/TutorialMode';
 import { getTutorialPath } from '#util/verify-locales/TutorialSchema.ts';
 import {
     changedBetween,
+    changedEnglish,
     driftSince,
+    getDriftBase,
     clearHistoryCache,
     collectValues,
     getCheckablePathKinds,
@@ -113,6 +115,42 @@ afterAll(() => fixtures.forEach((fixture) => fixture.cleanup()));
 function kindsOf(text: object) {
     return getCheckablePathKinds(text);
 }
+
+describe('getDriftBase', () => {
+    /** main ← release; dev ← main + one merged change; a feature branch off dev. */
+    function branches(): { fixture: Fixture; head: (ref: string) => string } {
+        const fixture = makeFixture();
+        fixture.commit({ 'a.txt': 'released' });
+        fixture.git('branch', 'dev');
+        fixture.git('checkout', '-q', 'dev');
+        fixture.commit({ 'a.txt': 'on dev' });
+        fixture.git('checkout', '-q', '-b', 'feature');
+        fixture.commit({ 'a.txt': 'feature' });
+        const head = (ref: string) => fixture.git('rev-parse', ref).trim();
+        return { fixture, head };
+    }
+
+    test('a feature branch compares against dev, where it will land', () => {
+        const { fixture, head } = branches();
+        expect(getDriftBase(fixture.dir, {})).toBe(head('dev'));
+    });
+
+    test('WORDPLAY_DRIFT_BASE chooses the branch, as a release does', () => {
+        const { fixture, head } = branches();
+        expect(getDriftBase(fixture.dir, { WORDPLAY_DRIFT_BASE: 'main' })).toBe(
+            head('main'),
+        );
+    });
+
+    test('without dev, main is the base', () => {
+        const fixture = makeFixture();
+        fixture.commit({ 'a.txt': 'released' });
+        const main = fixture.git('rev-parse', 'HEAD').trim();
+        fixture.git('checkout', '-q', '-b', 'feature');
+        fixture.commit({ 'a.txt': 'feature' });
+        expect(getDriftBase(fixture.dir, {})).toBe(main);
+    });
+});
 
 describe('collectValues', () => {
     test('produces exactly the ids getKeyTemplatePairs produces', () => {
@@ -430,6 +468,27 @@ describe('changedBetween', () => {
                 fixture.dir,
             ),
         ).toEqual([]);
+    });
+});
+
+describe('changedEnglish', () => {
+    // en-US is authored as sections and its assembly is gitignored, so a check
+    // that read `src/locale/en-US.json` saw no change to any en-US string.
+    test('sees an edit to an en-US section file', () => {
+        const fixture = makeFixture();
+        const file = 'src/locale/en-US/sections/ui.json';
+        fixture.commit({ [file]: { ui: { a: 'one' } } });
+        fixture.commit({ [file]: { ui: { a: 'ONE' } } });
+        const changes = changedEnglish(
+            'HEAD~1',
+            'HEAD',
+            kindsOf({ ui: { a: 'ONE' } }),
+            [],
+            fixture.dir,
+        );
+        expect(changes.map(({ file, id }) => `${file} ${id}`)).toEqual([
+            'ui.json ui.a',
+        ]);
     });
 });
 

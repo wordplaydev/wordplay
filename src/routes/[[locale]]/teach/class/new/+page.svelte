@@ -696,7 +696,7 @@
     .affirm {
         display: flex;
         flex-direction: row;
-        align-items: start;
+        align-items: first baseline;
         gap: var(--wordplay-spacing);
     }
 </style>

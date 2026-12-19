@@ -21,6 +21,7 @@ import translateProjectContent, {
 import Source from '#nodes/Source.ts';
 import type Log from '#util/verify-locales/Log.ts';
 import { getLocaleJSON, LocaleValidator } from './LocaleSchema';
+import { namePageLinks } from './pageLinks';
 import {
     ConceptPattern,
     hasUnclosedText,
@@ -29,6 +30,7 @@ import {
     mismatchedPluralBranch,
     mismatchedDelimiter,
     hasResidualLinkMask,
+    mismatchedExamples,
     protectMarkupUnit,
     repairMentionsPositional,
     restoreMarkupUnit,
@@ -46,7 +48,7 @@ import { must } from '#util/nullable.ts';
  * checks) are what make a cheaper model safe here: anything it garbles is
  * caught and retried on the repair model rather than shipped.
  */
-const DEFAULT_MODEL =
+export const DEFAULT_MODEL =
     process.env.WORDPLAY_TRANSLATOR_MODEL ?? 'claude-sonnet-5-5';
 /**
  * The stronger model, reserved for the work where a mistake is expensive or
@@ -298,7 +300,8 @@ export async function translateProtectedMarkup(
         if (
             mismatchedDelimiter(source, restored) !== undefined ||
             mismatchedWebLinks(source, restored) !== undefined ||
-            hasResidualLinkMask(restored)
+            hasResidualLinkMask(restored) ||
+            mismatchedExamples(unit, restored, (code) => code) !== undefined
         )
             return source;
         return restored;
@@ -381,7 +384,7 @@ Rules:
   - Keep every ⟦0⟧, ⟦1⟧ … placeholder verbatim. Each stands for something that must not change, such as a web address or a code example; read it as a word or phrase in the sentence and place it where the target language's grammar needs it.
   - A web link is written <words@⟦0⟧>. The words before the @ are ordinary text: translate them like any other prose, and leave the placeholder alone. Only translate a link's words when they describe where it goes ("the About page", "our source code") — keep a person's name, an organization, or a product name as it is.
   - Do not add or remove formatting symbols (*, _, /, \`, backslashes).
-  - Text between slashes (/like this/) is italic. It usually names something on screen — a button, list, setting, or mode — or an input. Translate it to the name this language's interface uses for that thing (see "Interface names" below when it lists it) and keep the slashes. Leave key names and key combinations (/ctrl+9/, /Enter/) exactly as written.
+  - Text between slashes (/like this/) is italic. It usually names something on screen — a button, list, setting, or mode — or an input. Translate it to the name this language's interface uses for that thing (see "Interface names" below when it lists it) and keep the slashes. Leave key names and key combinations (/ctrl+9/, /Enter/) exactly as written. Never add slashes around a name when the original has none.
 ${getPluralRulesForPrompt(targetLocale)}
 - A blank line separates paragraphs. Keep the text organized into paragraphs — you may merge or re-break them where natural for the target language — but never insert a blank line anywhere except between paragraphs.
 - Translate fully into the target language, ${getScriptInstruction(targetLocale)}. Do NOT leave words in English or merely transliterate them unless the language genuinely has no equivalent — prefer the native word a young learner of that language would recognize. This applies to ordinary text, names, and key terms alike (it does NOT apply to the @Concept and $name references above, which always stay verbatim).
@@ -579,6 +582,15 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
         this.usageByModel.set(model, total);
     }
 
+    /** The run's spend so far, for a live board; prints nothing. */
+    private reportCost(log: Log): void {
+        const dollars = this.getUsage().reduce(
+            (sum, entry) => sum + (entry.cost ?? 0),
+            0,
+        );
+        log.event({ type: 'cost', dollars });
+    }
+
     getUsage(): TranslatorUsage[] {
         return [...this.usageByModel.entries()].map(([model, usage]) => ({
             model,
@@ -656,6 +668,8 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
                             log.say(
                                 `${done}/${pending.length} text segments, ${characters} chars in ${elapsed()}s`,
                             );
+                            log.progress(done, pending.length);
+                            this.reportCost(log);
                         } catch (error) {
                             failures++;
                             translated.push(...chunk.map(() => null));
@@ -1180,19 +1194,26 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
             // Put the links and examples back where the translation left their
             // placeholders — which may not be where they started, since
             // grammar reorders sentences.
+            const localize = (code: string) => codeMap.get(code) ?? code;
             const rebuilt = restoreMarkupUnit(
                 translated ?? unit.masked,
                 unit,
-                (code) => codeMap.get(code) ?? code,
+                localize,
             );
             // Safety belt (cross-backend repair): restore mangled @Concept
             // links and $name mentions. If the `\…\`/`` `…` `` delimiters no
             // longer match the source, the string would break tokenization —
             // signal null instead of shipping a corrupt (or English) string.
-            const repaired = repairMentionsPositional(
+            const mended = repairMentionsPositional(
                 source,
                 restoreReferences(source, rebuilt, ConceptPattern),
             );
+            // A link named for one of our pages takes the name that page has
+            // here; the model saw only a placeholder for where the link goes.
+            const repaired =
+                targetText === undefined
+                    ? mended
+                    : namePageLinks(source, mended, DefaultLocale, targetText);
             const complain = (message: string) => {
                 if (!quiet) log.warning(message);
                 return null;
@@ -1200,6 +1221,14 @@ ${PLAIN_LANGUAGE_GUIDANCE}${conventions.length > 0 ? `\n\n${conventions}` : ''}`
             if (mismatchedDelimiter(source, repaired) !== undefined)
                 return complain(
                     `A translation left an unbalanced delimiter; marking it unwritten (${targetLocale}).`,
+                );
+            // Checked on the rebuilt text: the repairs below work outside
+            // examples, and an example repeated in place of another is valid
+            // markup that only reads wrong.
+            const example = mismatchedExamples(unit, rebuilt, localize);
+            if (example !== undefined)
+                return complain(
+                    `A translation lost the example ${example} or repeated another in its place; marking it unwritten (${targetLocale}).`,
                 );
             // Masking should mean the links came back untouched. If one is
             // renamed or missing anyway — a dropped placeholder, or a link

@@ -1359,6 +1359,11 @@
                     "name": "$~chưađượctriểnkhai",
                     "explanation": "$~Tôi đã triển khai $interface nhưng chưa triển khai $function.",
                     "resolution": "$~Tạo khung sườn cho hàm * $function * bị thiếu trên cấu trúc này."
+                },
+                "ClosedInterface": {
+                    "name": "$~chỉ có sẵn",
+                    "explanation": "$~Chỉ những cấu trúc có sẵn của Wordplay mới có thể là một kiểu của $interface, vì @Stage phải biết cách vẽ từng cấu trúc.$arrangement[ Muốn sắp xếp theo cách riêng của bạn, hãy tạo một @FunctionDefinition trả về một @Formation.|]",
+                    "resolution": "$~Bỏ mục này khỏi danh sách giao diện"
                 }
             }
         },

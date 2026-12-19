@@ -120,6 +120,7 @@
     import { isPreviewing } from '#output/Music/previewPlayer.ts';
     import samples from '#output/Music/InstrumentSamples.ts';
     import { instrumentSamplesStatus } from '#output/Music/instrumentSamplesStatus.svelte.ts';
+    import type { OutlineStatus } from '#output/physics/Physics.ts';
     import { toInstrumentKey } from '#output/Music/instruments.ts';
     import referencedInstruments, {
         instrumentBinds,
@@ -690,6 +691,10 @@
     /** A map from key string IDs to whether they are up or down */
     const keysDown: Map<string, boolean> = new Map();
 
+    /** Whether this stage told Button it is down, so exactly one release follows
+     *  however the press ends: on the stage, off it, cancelled, or by losing focus. */
+    let buttonDown = false;
+
     /** Event cache for touch panning and zooming */
     let pointersByIndex = $state<PointerEvent[]>([]);
     /** Whether the in-progress gesture is panning the camera, so it must not also feed
@@ -1144,7 +1149,11 @@
             : keyAnalysis.kind !== 'unbounded'
               ? keyAnalysis
               : keyAnalysis.keys.size > 0
-                ? ({ kind: 'specific', keys: keyAnalysis.keys } as const)
+                ? ({
+                      kind: 'specific',
+                      keys: keyAnalysis.keys,
+                      actions: keyAnalysis.actions,
+                  } as const)
                 : undefined,
     );
 
@@ -1160,6 +1169,34 @@
     /** Stepping through a paused program: each step's output is news, so it's
      *  announced even though the program isn't running. */
     const stepping = $derived($evaluation?.mode === 'debug');
+
+    /** What this stage's physics says about letter shapes: it's waiting for
+     *  them, or some text that asked for them collides by its box. Reported by
+     *  the stage's own physics, so it never describes another stage. */
+    let outlineStatus = $state<OutlineStatus>(undefined);
+    const outlineLabel = $derived(
+        outlineStatus === undefined
+            ? undefined
+            : $locales.getPrimaryPlainText((l) =>
+                  outlineStatus === 'waiting'
+                      ? l.ui.output.outline.loading
+                      : l.ui.output.outline.boxes,
+              ),
+    );
+
+    /** Say so once on entering each state, since the chip only speaks to a
+     *  pointer, and a stage that silently doesn't move reads as broken. */
+    let announcedOutline: OutlineStatus = undefined;
+    $effect(() => {
+        if (outlineStatus === announcedOutline) return;
+        announcedOutline = outlineStatus;
+        if (outlineLabel !== undefined && announce && $announce)
+            $announce(
+                'model-loading',
+                $locales.getLanguages()[0],
+                outlineLabel,
+            );
+    });
 
     /** Keep track of active sensor streams */
     const hasMicrophoneStream = $derived(
@@ -1786,17 +1823,22 @@
     let lastPointerType = $state<string>('mouse');
 
     /** Whether a press landed on selectable text rather than on the stage or its
-     *  chrome. Text is selectable on a read-only stage (which never drags or
-     *  pans, so there is no gesture to compete with) and in non-stage value
-     *  output. Used to hold back the preventDefault calls that would otherwise
-     *  stop the browser from starting a selection. */
+     *  chrome. Text is selectable on a read-only stage that isn't playing (it
+     *  never drags or pans, so there is no gesture to compete with; while it
+     *  plays, a press is input to the program) and in non-stage value output.
+     *  Used to hold back the preventDefault calls that would otherwise stop the
+     *  browser from starting a selection. */
     function pressedOnSelectableText(event: Event): boolean {
         const target = event.target;
         if (!(target instanceof Element)) return false;
         // Non-stage output: everything the value view renders is selectable.
         if (stageValue === undefined)
             return target.closest('.message') !== null;
-        return !editable && target.closest('.output.phrase') !== null;
+        return (
+            !editable &&
+            !evaluator.isPlaying() &&
+            target.closest('.output.phrase') !== null
+        );
     }
 
     /**
@@ -1841,9 +1883,11 @@
             // tap (which may send no pointer move) still carries its position.
             reactPointerStream(event);
             evaluator.singletonReact(Button, (stream) => stream.react(true));
+            buttonDown = true;
 
             // Was the target clicked on output with a name? Add it to choice streams.
-            if (event.target instanceof HTMLElement) {
+            // Element, not HTMLElement: a custom character in a phrase is inline SVG.
+            if (event.target instanceof Element) {
                 const output = event.target.closest('.output');
                 if (output instanceof HTMLElement) recordSelection(event);
             }
@@ -2254,8 +2298,21 @@
         endPointerStroke();
         selection?.setInteracting(false);
 
+        releaseButton();
+    }
+
+    function releaseButton() {
+        if (!buttonDown) return;
+        buttonDown = false;
         if (evaluator.isPlaying())
             evaluator.singletonReact(Button, (stream) => stream.react(false));
+    }
+
+    /** A press that began on the stage can end anywhere, and the stage never
+     *  sees a release outside it, which left Button down. A release on the
+     *  stage has already cleared the flag by the time this bubbles here. */
+    function handleWindowPointerUp() {
+        releaseButton();
     }
 
     function cancelGesture() {
@@ -3023,7 +3080,15 @@
         if (document.hidden && interactive) releaseHeldKeys();
     }}
 />
-<svelte:window onblur={interactive ? releaseHeldKeys : null} />
+<svelte:window
+    onblur={interactive
+        ? () => {
+              releaseHeldKeys();
+              releaseButton();
+          }
+        : null}
+    onpointerup={interactive ? handleWindowPointerUp : null}
+/>
 
 <section
     class="output"
@@ -3088,6 +3153,7 @@
             if (lastPointerType === 'touch') event.preventDefault();
         }}
         onpointerup={interactive ? handlePointerUp : null}
+        onpointercancel={interactive ? handlePointerUp : null}
         onpointermove={interactive ? handlePointerMove : null}
         onpointerleave={interactive ? handlePointerLeave : null}
     >
@@ -3239,6 +3305,7 @@
                 bind:focusAdjusted
                 bind:zoom
                 bind:contentHidden
+                bind:outlineStatus
                 interactive={!mini}
                 {mini}
                 {editable}
@@ -3281,10 +3348,10 @@
             </div>
         {/if}
         <!-- Stage controls dock: stream status chips (Hand/Face loading, sensors) + keyboard input -->
-        {#if musicLoadingLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys)}
+        {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys)}
             <div class="stage-controls-dock">
                 <!-- Corner status chips: Hand/Face loading indicators, sensor monitors -->
-                {#if musicLoadingLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream}
+                {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream}
                     <div class="stage-controls-row">
                         <!-- Sensor monitors (camera before microphone in visual order) -->
                         {#if hasCameraStream}
@@ -3311,6 +3378,23 @@
                                 title={musicLoadingLabel}
                                 aria-label={musicLoadingLabel}
                                 ><Emoji text="🔈" /></span
+                            >
+                        {/if}
+                        <!-- Why output that collides by its letter shapes
+                             hasn't started moving: physics waits for them. -->
+                        {#if outlineLabel !== undefined}
+                            <span
+                                class="pill stage-control-chip"
+                                class:outline-loading={outlineStatus ===
+                                    'waiting'}
+                                role="img"
+                                title={outlineLabel}
+                                aria-label={outlineLabel}
+                                ><Emoji
+                                    text={outlineStatus === 'waiting'
+                                        ? '🔤'
+                                        : '📦'}
+                                /></span
                             >
                         {/if}
                         <!-- Model loading indicators -->
@@ -3758,6 +3842,14 @@
     .face-loading,
     .object-loading {
         animation: hand-loading-spin 1.5s linear infinite;
+        display: inline-block;
+        transform-origin: center;
+    }
+
+    /* Spins only while it's waiting, and with motion turned down, not at all. */
+    .outline-loading {
+        animation: hand-loading-spin calc(var(--animation-factor) * 1.5s) linear
+            infinite;
         display: inline-block;
         transform-origin: center;
     }

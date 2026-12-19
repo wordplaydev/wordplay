@@ -33,8 +33,12 @@ import {
     toOutputList,
 } from '#output/Output/toOutput.ts';
 import { getOutputInput } from '#output/Output/Valued.ts';
+import { derived, firstName } from '#output/Output/basisNames.ts';
 
 export function createGroupType(locales: Locales) {
+    const layout = firstName(locales, (l) => l.output.Group.layout);
+    const content = firstName(locales, (l) => l.output.Group.content);
+    const place = firstName(locales, (l) => l.output.Formation.place);
     return toStructure(`
     ${getBind(locales, (locale) => locale.output.Group, TYPE_SYMBOL)} ${getTypeName(locales, (l) => l.output.Output.names)}(
         ${getBind(locales, (locale) => locale.output.Group.layout)}•${getTypeName(locales, (l) => l.output.Arrangement.names)}
@@ -77,6 +81,11 @@ export function createGroupType(locales: Locales) {
         .flat()
         .join('|')}: "${DefaultStyle}"
     ${getBind(locales, (locale) => locale.output.Group.matter)}•${getTypeName(locales, (l) => l.output.Matter.names)}|ø: ø
+    ) (
+        ${getBind(
+            locales,
+            (locale) => locale.output.Group.places,
+        )}: ${layout}•${getTypeName(locales, (l) => l.output.Formation.names)} ? ${content}.translate(ƒ(_ index•#) ${layout}.${place}(index ${content}.length())) ø
     )`);
 }
 
@@ -300,7 +309,12 @@ export function toGroup(
     if (!(value instanceof StructureValue)) return undefined;
 
     const project = evaluator.project;
-    const layout = toArrangement(project, getOutputInput(value, 0));
+    // A formation's places are computed by the group's own body, during evaluation.
+    const layout = toArrangement(
+        project,
+        getOutputInput(value, 0),
+        derived(project.shares.output.Group, value, 0),
+    );
     const content = toOutputList(evaluator, getOutputInput(value, 1), namer);
     const AfterStyleIndex = 22;
     const matter = toMatter(getOutputInput(value, AfterStyleIndex));

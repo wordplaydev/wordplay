@@ -891,7 +891,8 @@
             },
             "keypad": {
                 "label": "$~Klawisze, których używa ten projekt",
-                "any": "$~Dotknij, aby zagrać"
+                "any": "$~Dotknij, aby zagrać",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~powiększenie sceny $percent procent",
@@ -927,6 +928,10 @@
                 "added": "$~dodano punkt $number",
                 "removed": "$~usunięto punkt $number",
                 "last": "$~ścieżka potrzebuje przynajmniej dwóch punktów"
+            },
+            "outline": {
+                "loading": "$~Czekam na kształty liter, zanim cokolwiek się ruszy…",
+                "boxes": "$~Kształty liter się nie pobrały, więc te słowa zderzają się z rzeczami jak pudełka."
             }
         },
         "timeline": {
@@ -1854,7 +1859,8 @@
                     "comment": {
                         "label": "$~składać",
                         "tip": "$~wyślij komentarz do tej opinii."
-                    }
+                    },
+                    "expand": "$~pokaż lub ukryj szczegóły i komentarze do tej opinii"
                 },
                 "mode": {
                     "label": "$~opinia",
@@ -2651,7 +2657,9 @@
                 "revert": "$~Powrót do oficjalnego tekstu",
                 "editTip": "$~Zaproponuj edycję podpowiedzi tego elementu sterującego",
                 "prev": "$~Edytuj poprzedni element",
-                "next": "$~Edytuj następny element"
+                "next": "$~Edytuj następny element",
+                "approve": "$~Wygląda dobrze",
+                "approveTip": "$~Oznacz to tłumaczenie maszynowe jako dobre, bez żadnych zmian"
             },
             "field": {
                 "plain": {
@@ -2739,7 +2747,8 @@
                 "reverted": "$~Przywrócono oficjalny tekst",
                 "failed": "$~Nie udało się zapisać tej zmiany. Spróbuj ponownie.",
                 "savedAnnouncement": "$~Zapisano na tym urządzeniu: $text",
-                "revertedAnnouncement": "$~Przywrócono oficjalny tekst: $text"
+                "revertedAnnouncement": "$~Przywrócono oficjalny tekst: $text",
+                "approvedAnnouncement": "$~Oznaczono jako dobre: $text"
             }
         },
         "tour": {

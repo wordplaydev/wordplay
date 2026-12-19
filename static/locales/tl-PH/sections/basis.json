@@ -330,11 +330,11 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Gumagawa ako ng bagong @Text kung saan ang bawat paglitaw ng isang @Text ay pinalitan ng iba:",
+                        "$~Gumagawa ako ng bagong @Text kung saan napalitan ng iba ang bawat paglitaw ng isang @Text:",
                         "\\'2026-08-21'.palitan('-' '/')\\",
                         "Nagbabago ang bawat paglitaw, hindi lang ang una:",
                         "\\'ha ha ha'.palitan('ha' 'ho')\\",
-                        "Kung hihilingin mong palitan ang isang walang laman na @Text, ibinabalik ko ang aking sarili na walang pagbabago."
+                        "Kung hihilingin mong palitan ang isang walang laman na @Text, ibabalik ko ang sarili ko nang walang pagbabago."
                     ],
                     "names": ["$~palitan"],
                     "inputs": [
@@ -580,7 +580,7 @@
                 },
                 "greaterThan": {
                     "doc": [
-                        "$~\\⊤\\ kung ako ay mas malaki kaysa sa ibinigay na @Number:",
+                        "$~\\⊤\\ kung mas malaki ako kaysa sa ibinigay na @Number:",
                         "\\1 > 2\\",
                         "\\2 > 1\\"
                     ],
@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Kwentahin ang sine ng ako.", "\\π.kosino()\\"],
-                    "names": ["$~kasalanan"],
+                    "doc": ["$~Kwentahin ang sine ng ako.", "\\π.seno()\\"],
+                    "names": ["$~seno", "$~kasalanan"],
                     "inputs": []
                 },
                 "min": {
@@ -1137,7 +1137,7 @@
                     ],
                     "inputs": [
                         {
-                            "doc": "$~Ang @value na aalisin ang lahat ng paglitaw mula sa listahan.",
+                            "doc": "$~Ang @value na aalisin ang lahat ng paglitaw nito sa listahan.",
                             "names": "$~halaga"
                         }
                     ]
@@ -1506,7 +1506,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Bigyan mo ako ng @Set at gagawa ako ng bagong @Set na may mga item na naglalaman lamang ng mga item na pareho nating taglay.",
+                        "$~Bigyan mo ako ng @Set at gagawa ako ng bagong @Set na naglalaman lamang ng mga aytem ko na wala roon.",
                         "\\{1 2 3}.pagkakaiba({3 4 5})\\"
                     ],
                     "names": "$~pagkakaiba",
@@ -1551,7 +1551,7 @@
                     "inputs": [
                         {
                             "doc": "$~Ang @FunctionDefinition na nagsasalin ng isa sa aking mga item sa bagong item na gusto mo.",
-                            "names": "$~itakda"
+                            "names": ["$~tagasalin", "itakda"]
                         }
                     ],
                     "translator": [

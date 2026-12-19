@@ -1359,6 +1359,11 @@
                     "name": "$~belumdilaksanakan",
                     "explanation": "$~Saya mengimplementasikan $interface tetapi belum mengimplementasikan $function",
                     "resolution": "$~Susun kerangka * $function * yang hilang pada struktur ini"
+                },
+                "ClosedInterface": {
+                    "name": "$~hanya bawaan",
+                    "explanation": "$~Hanya struktur bawaan Wordplay yang bisa menjadi jenis $interface, karena @Stage harus tahu cara menggambar setiap struktur.$arrangement[ Untuk menata dengan caramu sendiri, buat @FunctionDefinition yang memberikan @Formation.|]",
+                    "resolution": "$~Hapus ini dari daftar antarmuka"
                 }
             }
         },

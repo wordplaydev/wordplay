@@ -58,7 +58,8 @@ import getSuggestionScope from '#nodes/suggestionScope.ts';
 import { Sym } from '#nodes/Sym.ts';
 import Token from '#nodes/Token.ts';
 import Type from '#nodes/Type.ts';
-import type TypeSet from '#nodes/TypeSet.ts';
+import TypeSet from '#nodes/TypeSet.ts';
+import StructureType from '#nodes/StructureType.ts';
 import TypeVariable from '#nodes/TypeVariable.ts';
 import {
     checksTypes,
@@ -476,10 +477,13 @@ export default class Reference extends SimpleExpression {
         const type = definition.getType(context);
 
         // Otherwise, do some type guard analyis on the definition.
-        // Is the type a union? Find the subset of types that are feasible, given any type checks in conditionals.
+        // Is the type a union, or an interface a check might narrow to one of its implementers?
+        // Find the subset of types that are feasible, given any type checks in conditionals.
         if (
             definition instanceof Bind &&
-            type instanceof UnionType &&
+            (type instanceof UnionType ||
+                (type instanceof StructureType &&
+                    type.definition.isInterface())) &&
             context.getReferenceType(this, this.getTypeGuardKey()) === undefined
         ) {
             // Find any conditionals with type checks that refer to the value bound to this name.
@@ -498,7 +502,10 @@ export default class Reference extends SimpleExpression {
             // Grab the furthest ancestor and evaluate possible types from there.
             const root = guards[0];
             if (root !== undefined) {
-                const possibleTypes = type.getTypeSet(context);
+                const possibleTypes =
+                    type instanceof UnionType
+                        ? type.getTypeSet(context)
+                        : new TypeSet([type], context);
                 root.evaluateTypeGuards(possibleTypes, {
                     bind: definition,
                     key: this.getTypeGuardKey(),

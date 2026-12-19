@@ -1359,6 +1359,11 @@
                     "name": "$~অকাৰ্যকৰী",
                     "explanation": "$~মই $interface প্ৰণয়ন কৰিছো কিন্তু $function প্ৰণয়ন কৰা নাই",
                     "resolution": "$~এই গঠনত অনুপস্থিত * $function * Scaffold কৰক"
+                },
+                "ClosedInterface": {
+                    "name": "$~কেৱল অন্তৰ্নিৰ্মিত",
+                    "explanation": "$~কেৱল Wordplay ৰ নিজৰ গাঁথনিসমূহেই $interface ৰ এক প্ৰকাৰ হ'ব পাৰে, কাৰণ @Stage ই প্ৰতিটো কেনেকৈ আঁকিব লাগে সেয়া জানিব লাগিব।$arrangement[ বস্তুবোৰ নিজৰ ধৰণে সজাবলৈ, এটা @Formation উভতাই দিয়া @FunctionDefinition বনাওক।|]",
+                    "resolution": "$~ইণ্টাৰফেচৰ তালিকাৰ পৰা ইয়াক বাদ দিয়ক"
                 }
             }
         },

@@ -1353,6 +1353,11 @@
                     "name": "$~ਲਾਗੂਨਾਕੀਤਾਗਿਆ",
                     "explanation": "$~ਮੈਂ $interface ਲਾਗੂ ਕਰਦਾ ਹਾਂ ਪਰ $function ਲਾਗੂ ਨਹੀਂ ਕੀਤਾ।",
                     "resolution": "$~ਇਸ ਢਾਂਚੇ 'ਤੇ ਗੁੰਮ * $function * ਨੂੰ ਸਕੈਫੋਲਡ ਕਰੋ।"
+                },
+                "ClosedInterface": {
+                    "name": "$~ਸਿਰਫ਼ ਪਹਿਲਾਂ ਤੋਂ ਬਣੇ",
+                    "explanation": "$~ਸਿਰਫ਼ Wordplay ਦੀਆਂ ਆਪਣੀਆਂ ਬਣਤਰਾਂ ਹੀ $interface ਦੀ ਇੱਕ ਕਿਸਮ ਹੋ ਸਕਦੀਆਂ ਹਨ, ਕਿਉਂਕਿ @Stage ਨੂੰ ਹਰ ਇੱਕ ਨੂੰ ਬਣਾਉਣਾ ਆਉਣਾ ਚਾਹੀਦਾ ਹੈ।$arrangement[ ਚੀਜ਼ਾਂ ਨੂੰ ਆਪਣੇ ਤਰੀਕੇ ਨਾਲ ਸਜਾਉਣ ਲਈ, ਇੱਕ @FunctionDefinition ਬਣਾਓ ਜੋ ਇੱਕ @Formation ਵਾਪਸ ਦੇਵੇ।|]",
+                    "resolution": "$~ਇਸਨੂੰ interface ਸੂਚੀ ਵਿੱਚੋਂ ਹਟਾਓ"
                 }
             },
             "label": {

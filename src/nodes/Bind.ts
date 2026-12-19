@@ -667,8 +667,10 @@ export default class Bind extends Expression {
             if (evaluate instanceof Evaluate) {
                 const funcIndex = evaluate.inputs.indexOf(parent);
                 const evalFunc = evaluate.getFunction(context);
+                // A structure's inputs are binds too, so a function given to one infers the same way.
                 if (
-                    evalFunc instanceof FunctionDefinition &&
+                    (evalFunc instanceof FunctionDefinition ||
+                        evalFunc instanceof StructureDefinition) &&
                     funcIndex >= 0 &&
                     funcIndex < evalFunc.inputs.length
                 ) {

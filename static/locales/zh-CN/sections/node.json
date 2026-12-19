@@ -1353,6 +1353,11 @@
                     "name": "$~未实现",
                     "explanation": "$~我实现了 $interface 但还没有实现 $function",
                     "resolution": "$~在这个结构上搭建缺失的 *$function*"
+                },
+                "ClosedInterface": {
+                    "name": "$~仅限内置",
+                    "explanation": "$~只有 Wordplay 自带的结构才能作为一种 $interface，因为 @Stage 必须知道怎样画出每一种。$arrangement[ 如果想用自己的方式排列，就做一个返回 @Formation 的 @FunctionDefinition。|]",
+                    "resolution": "$~从界面列表中去掉这个"
                 }
             },
             "label": {

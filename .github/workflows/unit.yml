@@ -5,6 +5,14 @@ on:
 permissions:
     contents: read
 
+# Translation is bought once per release, so a pull request into dev may leave
+# strings unwritten ($?) and how-tos untranslated: the verifier reports what a
+# paid run fixes as a warning there (Log.ts). Everything a free fix repairs,
+# like the missing key that crashes a page, still fails. Into main (the release
+# pull request) and on a push to main, all of it fails.
+env:
+    WORDPLAY_TRANSLATION: ${{ github.base_ref == 'dev' && 'deferred' || 'strict' }}
+
 # Split into seven independent jobs that run concurrently. This work used to run
 # as sequential steps in one job; as parallel jobs the wall-clock collapses
 # to the longest single job instead of their sum. Each job repeats the
@@ -57,10 +65,10 @@ jobs:
                   node-version-file: '.nvmrc'
                   cache: 'npm'
             - uses: ./.github/actions/install
-            - name: Set up JDK 21 # Firebase emulator requires >=21
+            - name: Set up JDK 25 # Firebase emulator requires >=25
               uses: actions/setup-java@v5
               with:
-                  java-version: '21'
+                  java-version: '25'
                   distribution: 'temurin'
             - name: Cache Firebase emulators
               uses: actions/cache@v5
@@ -123,7 +131,11 @@ jobs:
     # re-translates to identical bytes and leaves no trace in value history, so
     # a slice of the census can never clear and would be a permanently red build.
     # Scoping to the change also means one commit is enough, so no deep clone.
+    #
+    # Not on a pull request into dev: the release marks everything reworded
+    # since the last one, and buys its translations, in one pass.
     drift:
+        if: github.base_ref != 'dev'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v5

@@ -1048,7 +1048,7 @@
             "tour": {
                 "launch": "$~editor ka daura karein",
                 "editor": "$~Aapka saara /code/ *editor* mein jata hai. Har @wordplay program ek *qeemat* nikalta hai, aur wahi qeemat *stage* par nazar aati hai.",
-                "textBlocks": "$~Yeh toggle code badalne ke do tareeqon mein se ek chunta hai: /text/ aur /blocks/. *Text* zyada lachakdaar hai lekin is mein ghaltiyaan zyada hoti hain. *Blocks* mein ghaltiyaan kam hoti hain lekin yeh dheere aur sakht hain.",
+                "textBlocks": "$~Yeh toggle code badalne ke do tareeqon mein se ek chunta hai: /Matn/ aur /blocks/. *Text* zyada lachakdaar hai lekin is mein ghaltiyaan zyada hoti hain. *Blocks* mein ghaltiyaan kam hoti hain lekin yeh dheere aur sakht hain.",
                 "toolbar": "$~Yeh /toolbar/ ke control aapko *sab chunne*, *bara karne* aur *chhota karne*, *undo*, *redo*, *kaatne*, *copy* karne aur *paste* karne dete hain.",
                 "expand": "$~/expand/ toggle zyada *unchay darje* ke auzaar dikhata hai.",
                 "shortcuts": "$~/Shortcut/ button *keyboard shortcuts* ki fehrist kholta hai jo aapko jaldi code badalne mein madad dete hain."
@@ -1374,7 +1374,12 @@
             },
             "keypad": {
                 "label": "$~Is mansooba ki istemaal hone wali kunjiyan",
-                "any": "$~Chalane ke liye tap karein"
+                "any": "$~Chalane ke liye tap karein",
+                "action": "$~$key: $action"
+            },
+            "outline": {
+                "loading": "$~Kuch bhi hilne se pehle huroof ki shaklon ka intezaar hai…",
+                "boxes": "$~Huroof ki shaklein download nahin huin, is liye yeh alfaaz cheezon se dibbon ki tarah takraate hain."
             }
         },
         "timeline": {
@@ -2354,7 +2359,8 @@
                     "comment": {
                         "label": "$~jama karein",
                         "tip": "$~is raay par tabsira jama karein."
-                    }
+                    },
+                    "expand": "$~is feedback ki tafseelaat aur tabsire dikhayein ya chhupayein"
                 },
                 "mode": {
                     "label": "$~raay",
@@ -2843,7 +2849,9 @@
                 "cancel": "$~mashware ki hui tabdeeli radd karein",
                 "revert": "$~sarkari matn par wapas jaayein",
                 "prev": "$~pichhli cheez mein tabdeeli karein",
-                "next": "$~agli cheez mein tabdeeli karein"
+                "next": "$~agli cheez mein tabdeeli karein",
+                "approve": "$~Theek lag raha hai",
+                "approveTip": "$~Is machine tarjume ko bina kisi tabdeeli ke theek ke taur par nishaan zad karein"
             },
             "field": {
                 "plain": {
@@ -2889,7 +2897,8 @@
                 "reverted": "$~Sarkari matn wapas bahaal ho gaya",
                 "failed": "$~Yeh tabdeeli mehfooz nahin ho saki. Dobara koshish karein.",
                 "savedAnnouncement": "$~Is device par mehfooz: $text",
-                "revertedAnnouncement": "$~Sarkari matn wapas bahaal ho gaya: $text"
+                "revertedAnnouncement": "$~Sarkari matn wapas bahaal ho gaya: $text",
+                "approvedAnnouncement": "$~Theek ke taur par nishaan zad kiya gaya: $text"
             }
         },
         "edit": {

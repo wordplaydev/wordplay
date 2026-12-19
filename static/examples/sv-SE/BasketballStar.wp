@@ -25,7 +25,7 @@ basket: Fras(
 	)
 
 ¶Korgen glider hela tiden fram och tillbaka, styrd av sinus av tiden¶
-korgXPlacering: (Tid() ÷ 600ms).synd() · 6m
+korgXPlacering: (Tid() ÷ 600ms).sinus() · 6m
 
 ¶Läser bollens nuvarande position en gång för poängkontrollen¶
 bollX: (basket.plats ?? Plats()).x

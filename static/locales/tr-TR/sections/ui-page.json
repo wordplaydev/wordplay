@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Paylaşılan"
                 },
-                "unnamed": "$~İsimsiz karakter"
+                "unnamed": "$~İsimsiz karakter",
+                "empty": "$~Henüz hiç karakter yapmadın. Kendi emojini veya sembolünü çizmek için bir karakter oluştur, sonra onu projelerinden herhangi birinde kullan."
             },
             "character": {
                 "header": "$~Karakter",
@@ -1285,7 +1286,7 @@
             "localize": {
                 "header": "$~Yerelleştir",
                 "description": [
-                    "$~Burada platformdaki yerelleştirilebilir tüm metinleri inceleyebilir ve yazılmamış veya makine çevirisi yapılmış metinler için çeviri veya düzeltme önerilerinde bulunabilirsiniz. Hazır olduğunuzda düzeltmelerinizi inceleme için gönderebilirsiniz.",
+                    "$~Burada Wordplay'deki sözcükleri yazabilir veya düzeltebilirsin. Bir metin bulup düzenlemek için /Metin/ seçeneğini seç. Kaydettiğin her düzenleme, sen göndermeden önce bu cihazda kalır. Hazır olduğunda, düzenlemelerini gözden geçirenlere göndermek için /Gönder/ seçeneğini aç.",
                     "Yazarken, henüz ileri düzey kelime bilgisine sahip olmayan genç bir okuyucu kitlesi için basit bir dil kullanmaya özen gösterin. Ayrıca, mümkün olduğunca farklı metinlerde aynı terminolojiyi kullanarak tutarlı olun."
                 ],
                 "workspaceLink": "$~tüm metni gör + gönder",
@@ -1308,7 +1309,7 @@
                     "description": "$~Bu düzenleme grubunu gönder",
                     "prompt": "$~Göndermek"
                 },
-                "submitSuccess": "$~Teşekkürler! Düzenlemeleriniz gönderildi ve yakında incelenecek.",
+                "submitSuccess": "$~Teşekkürler! Düzenlemelerin gönderildi. Bir gözden geçiren onlara bakacak. Onaylandıktan sonra herkes bunları Wordplay'de görecek.",
                 "submitError": "$~Gönderim sırasında bir sorun oluştu. Düzenlemeleriniz bu cihazda hala kayıtlı durumda; lütfen tekrar deneyin.",
                 "empty": "$~Bu filtreyle eşleşen hiçbir dize bulunamadı.",
                 "prevEntry": "$~Önceki metni düzenle",
@@ -1363,7 +1364,7 @@
                     "moderation": "$~Ölçülülük"
                 },
                 "singletonWordsWarning": "$~Taslağınızdaki bazı kelimeler metnin tamamında yalnızca bir kez geçiyor. Bu kelimelerin doğru yazıldığından ve metnin geri kalanıyla tutarlı olduğundan emin misiniz?",
-                "viewPR": "$~Çekme isteğini görüntüle",
+                "viewPR": "$~Gönderini GitHub'da gör",
                 "oneLocaleNote": "$~Her gönderim bir seferde yalnızca bir dili kapsar. Bu parti, $locale değişkenine yapılan düzenlemeler olarak gönderilecektir. Farklı bir dile katkıda bulunmak istiyorsanız, önce dilleri değiştirin; her dil altında kaydettiğiniz düzenlemeler ayrı ayrı saklanır.",
                 "literalTermsWarning": "$~Taslağın sözlük kelimelerini düz metin olarak kullanıyor. Birine dokunarak onu bir sözlük bağlantısına dönüştür.",
                 "checkReadingLevel": "$~Bu metnin okuma düzeyini kontrol et",
@@ -1387,11 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~düzenlemelerinizi gözden geçirin ve gönderin",
-                "submitEmpty": "$~Henüz hiç düzenlemeniz yok. Bazıları yazmak için Metin sekmesini seçin ya da düzenleme kipiyle metni yerinde düzenleyin.",
+                "submitEmpty": "$~Henüz göndereceğin bir şey yok. Düzenleme yazmak veya çevirileri iyi olarak işaretlemek için metin sekmesini seç ya da bunu düzenleme moduyla bağlam içinde yap.",
                 "clear": {
                     "description": "$~bu dil için gönderilmemiş tüm düzenlemelerinizi silin",
                     "prompt": "$~hepsi silinsin mi?"
-                }
+                },
+                "submitBlocked": "$~Göndermek için düzenlemelerini anlat ve yukarıdaki kutuyu işaretle.",
+                "submitting": "$~Düzenlemelerin gönderiliyor. Bu bir dakika sürebilir.",
+                "approvedSummary": "$~İyi olarak işaretlediğin çeviriler",
+                "unapprove": "$~Bunu iyi olarak işaretleme",
+                "skipped": "$~Bazı resmî metinler sen düzenledikten sonra değişti, bu yüzden o düzenlemeler gönderilmedi. Yine de burada kayıtlı duruyorlar. Her birini aç, hâlâ uyup uymadığına bak ve yeniden kaydet."
             },
             "breadcrumb": {
                 "label": "$~Ekmek kırıntıları",

@@ -25,6 +25,8 @@ type PageText = {
     };
     /** [plain] Accessible name for the preview link of a character that has no name yet */
     unnamed: string;
+    /** [plain] Shown in place of the character list when the creator has made no characters yet */
+    empty: string;
     error: {
         /** [plain] When there's no access to the database. */
         offline: string;

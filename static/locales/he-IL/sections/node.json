@@ -1359,6 +1359,11 @@
                     "name": "$~לאמיושם",
                     "explanation": "$~מיישמתי את $interface אבל עדיין לא מיישמתי את $function",
                     "resolution": "$~פיגום את הפונקציה החסרה * $function * במבנה הזה"
+                },
+                "ClosedInterface": {
+                    "name": "$~רק מובנים",
+                    "explanation": "$~רק המבנים של Wordplay עצמה יכולים להיות סוג של $interface, כי @Stage צריכה לדעת איך לצייר כל אחד מהם.$arrangement[ כדי לסדר דברים בדרך שלכם, צרו @FunctionDefinition שמחזירה @Formation.|]",
+                    "resolution": "$~להסיר את זה מרשימת הממשקים"
                 }
             }
         },

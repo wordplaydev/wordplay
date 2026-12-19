@@ -1,22 +1,75 @@
 name: Verify PR
+# Pull requests into `dev` are where every change is tested; translation is
+# deferred there (unit.yml), since it is bought once per release. The release
+# pull request into `main` runs the same suite strictly, once per release.
 on:
     pull_request:
-        branches: ['main']
+        branches: ['dev', 'main']
 jobs:
+    # What the change touches. Only prose documents nothing reads at runtime or
+    # in a test skip the end-to-end suite, the long pole; the unit jobs still
+    # run, because prettier checks Markdown and some tests read generated docs
+    # (LOCALIZATION.md, EMAILS.md, CHANGELOG.md).
+    #
+    # The standing "Next release" draft (dev into main, scripts/release/
+    # nextRelease.ts) is never merged, and every commit on it was tested by its
+    # own pull request into dev, so it runs nothing.
+    changes:
+        if: github.head_ref != 'dev'
+        runs-on: ubuntu-latest
+        outputs:
+            e2e: ${{ steps.diff.outputs.e2e }}
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+            - name: Look for anything but prose
+              id: diff
+              run: |
+                  files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD)
+                  echo "$files"
+                  if echo "$files" | grep -qvE '^((ACCESSIBILITY|ARCHITECTURE|LANGUAGE|CONTRIBUTING|RECOVERY|CLAUDE|README)\.md|\.github/ISSUE_TEMPLATE/.*|\.github/pull_request_template\.md|\.claude/.*)$'; then
+                      echo "e2e=true" >> "$GITHUB_OUTPUT"
+                  else
+                      echo "Only prose changed; skipping the end-to-end suite."
+                      echo "e2e=false" >> "$GITHUB_OUTPUT"
+                  fi
+
     unit:
+        needs: changes
         uses: ./.github/workflows/unit.yml
 
     playwright:
+        needs: changes
+        if: needs.changes.outputs.e2e == 'true'
         uses: ./.github/workflows/playwright.yml
         secrets: inherit
+
+    # The one check branch protection should require. A skipped job leaves its
+    # matrix's checks unreported, which a required check would wait on forever,
+    # so this reports for the suite: passing when everything that ran passed.
+    gate:
+        needs: [changes, unit, playwright]
+        if: always()
+        runs-on: ubuntu-latest
+        steps:
+            - name: Everything that ran passed
+              run: |
+                  echo "changes: ${{ needs.changes.result }}, unit: ${{ needs.unit.result }}, playwright: ${{ needs.playwright.result }}"
+                  [ "${{ needs.changes.result }}" = "skipped" ] && exit 0
+                  [ "${{ needs.unit.result }}" = "success" ] || exit 1
+                  case "${{ needs.playwright.result }}" in success|skipped) ;; *) exit 1 ;; esac
 
     # Record the tree this run just verified, so the push to main that merging
     # it causes can skip re-running the same suite on the same code (see the
     # `verified` job in deploy.yml). `github.sha` here is the merge of this PR
-    # into main as it stood, which is exactly the tree main will have if nothing
-    # else lands first. The artifact's name is the whole record.
+    # into its base as it stood, which is exactly the tree the base will have
+    # if nothing else lands first. The artifact's name is the whole record.
+    # Only into main: a pull request into dev was verified with translation
+    # deferred, which must never vouch for what production deploys.
     record:
         needs: [unit, playwright]
+        if: github.base_ref == 'main'
         runs-on: ubuntu-latest
         steps:
             - uses: actions/checkout@v5

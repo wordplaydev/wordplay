@@ -111,7 +111,11 @@
                 "doc": "Igual ao @Phrase.style!",
                 "names": "estilo"
             },
-            "defaultDescription": "$name[$name|] $layout $pose $color[$color|]"
+            "defaultDescription": "$name[$name|] $layout $pose $color[$color|]",
+            "places": {
+                "doc": "$~Onde um @Formation que me foi dado coloca cada @Output no meu conteúdo, ou nada se o meu @Arrangement for outra coisa.",
+                "names": "$~posições"
+            }
         },
         "Phrase": {
             "doc": [
@@ -264,7 +268,7 @@
             }
         },
         "Arrangement": {
-            "doc": "$~Sou uma inspiração para os muitos outros tipos de disposição no Verse, incluindo @Row, @Stack, @Grid e @Free. Trabalho de perto com @Group para decidir onde vai cada @Output: movo cada um para onde eu digo, mantendo o seu tamanho e a sua forma. @Free é aquele de nós que não decide nada, por isso aí cada @Output fica na sua própria @Place. Se quiser afastar um pouco alguma coisa do lugar onde a coloquei, dê-lhe um @Phrase/offset em vez de um @Place.",
+            "doc": "$~Sou uma inspiração para muitos outros tipos de disposição no Verso, incluindo @Row, @Stack, @Grid, @Free e @Formation. Trabalho em conjunto com @Group para decidir onde cada @Output fica: movo cada um para o sítio que eu disser, mantendo o seu tamanho e a sua forma. @Free é o único de nós que não decide nada, por isso aí cada @Output fica no seu próprio @Place. Se quiser mexer um pouco em algo a partir do sítio onde o coloquei, dê-lhe uma @Phrase/offset em vez de uma @Place. Para criar uma disposição sua, use @Formation.",
             "names": ["Acordo"]
         },
         "Row": {
@@ -1133,7 +1137,7 @@
                 "names": "$~puxar"
             },
             "outline": {
-                "doc": "$~Se a colisão deve seguir a forma das minhas letras em vez do retângulo em volta delas. ⊤ significa que um @Phrase pequeno pode encaixar no gancho de um grande. Isto também funciona com emojis.",
+                "doc": "$~Se deve chocar pela forma das minhas letras em vez de pelo retângulo à volta delas. ⊤ significa que um @Phrase pequeno pode encaixar-se no gancho de um grande. Isto também funciona com emojis. Num @Group, choco pelas formas de tudo o que está lá dentro, onde quer que a sua disposição o coloque.",
                 "names": "$~contorno"
             }
         },
@@ -2226,6 +2230,33 @@
                 "doc": "$~A @Color para onde as margens se desvanecem. Se for \\ø\\, desvanecem-se para preto.",
                 "names": "cor"
             }
+        },
+        "Formation": {
+            "doc": [
+                "$~Sou um @Arrangement para qualquer forma que possa descrever com matemática. Dê-me uma @FunctionDefinition que receba a posição de um @Output no conteúdo do @Group e quantos existem, e que devolva um @Place, e eu coloco cada um aí. Anéis, espirais, ondas, mostradores de relógio — tudo o que imaginar!",
+                "Aqui estão os doze números de um mostrador de relógio, começando no topo e seguindo no sentido dos ponteiros do relógio:",
+                "\\Grupo(\n\tFormação(\n\t\tƒ(i n) (\n\t\t\t\ta: (π ÷ 2) - ((2 × π × i) ÷ n ?? 0)\n\t\t\t\tLocal(4m × a.cosseno() 4m × a.seno()))\n\t\t'mostrador do relógio'\n\t)\n\t[:1 ‥ 12].traduzir(ƒ(i) Frase(i → ''))\n)\\",
+                "Também preciso de uma descrição da forma, como «mostrador de relógio» ou «espiral», para que quem não consegue ver o palco saiba o que criou. Leio os seus @Output pela ordem em que os listou, por isso coloque-os pela ordem em que devem ser lidos.",
+                "Quer usar a mesma forma outra vez? Crie uma @FunctionDefinition que me faça, e dê-lhe as entradas de que a sua forma precisa. Não sei qual é o tamanho de cada @Output, por isso sou melhor com formas que não dependem do tamanho."
+            ],
+            "names": ["$~Formação"],
+            "place": {
+                "doc": "$~Onde cada @Output fica. Dou-lhe a posição do @Output no conteúdo, a começar em 1, e quantos existem.",
+                "names": "$~posição"
+            },
+            "description": {
+                "doc": "$~Que forma os lugares fazem, como «mostrador de relógio» ou «espiral», para que quem não consegue ver o palco a possa ouvir.",
+                "names": "$~descrição"
+            },
+            "index": {
+                "doc": "$~A posição de um @Output no conteúdo, a começar em 1.",
+                "names": "$~índice"
+            },
+            "count": {
+                "doc": "$~Quantos @Output existem no conteúdo.",
+                "names": "$~contagem"
+            },
+            "summary": "$~$description de $#count[$count saída|$count saídas|$count saídas]"
         }
     }
 }

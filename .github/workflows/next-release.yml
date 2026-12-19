@@ -1,0 +1,38 @@
+name: Update release reminder
+# Keeps one draft pull request from dev into main open, titled with how much is
+# waiting and for how long, so unreleased work stays in the pull request list
+# rather than out of sight (scripts/release/nextRelease.ts). It is a reminder
+# and is never merged: pressing Release closes it. Daily as well as on every
+# merge, so its age stays true on a quiet week.
+on:
+    push:
+        branches: ['dev']
+    schedule:
+        - cron: '0 16 * * *' # 08:00 Pacific
+    workflow_dispatch:
+
+concurrency:
+    group: next-release
+    cancel-in-progress: true
+
+permissions:
+    contents: read
+
+jobs:
+    update:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: '.nvmrc'
+                  cache: 'npm'
+            - uses: ./.github/actions/install
+            # RELEASE_TOKEN, because GITHUB_TOKEN may not open pull requests
+            # unless the repository allows it. pr.yml runs nothing for a pull
+            # request from dev, so this starts no checks.
+            - run: npx tsx scripts/release/nextRelease.ts
+              env:
+                  GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}

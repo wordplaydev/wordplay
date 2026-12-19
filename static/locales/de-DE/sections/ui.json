@@ -876,7 +876,8 @@
             },
             "keypad": {
                 "label": "$~Schlüssel, die dieses Projekt verwendet",
-                "any": "$~Tippe zum Spielen"
+                "any": "$~Tippe zum Spielen",
+                "action": "$~$key: $action"
             },
             "announce": {
                 "zoom": "$~Bühnenzoom $percent Prozent",
@@ -912,6 +913,10 @@
                 "added": "$~Punkt $number hinzugefügt",
                 "removed": "$~Punkt $number entfernt",
                 "last": "$~ein Pfad braucht mindestens zwei Punkte"
+            },
+            "outline": {
+                "loading": "$~Ich warte auf die Buchstabenformen, bevor sich etwas bewegt…",
+                "boxes": "$~Die Buchstabenformen konnten nicht geladen werden. Darum stoßen diese Wörter wie Kästen an andere Dinge."
             }
         },
         "timeline": {
@@ -1835,7 +1840,8 @@
                     "comment": {
                         "label": "$~einreichen",
                         "tip": "$~schicke einen Kommentar zu dieser Rückmeldung ab."
-                    }
+                    },
+                    "expand": "$~Details und Kommentare zu diesem Feedback ein- oder ausblenden"
                 },
                 "mode": {
                     "label": "$~Rückmeldung",
@@ -2656,7 +2662,9 @@
                 "revert": "$~Zum offiziellen Text zurückkehren",
                 "editTip": "$~Schlagen Sie eine Änderung am Tooltip dieses Steuerelements vor.",
                 "prev": "$~Bearbeiten Sie den vorherigen Eintrag",
-                "next": "$~Bearbeiten Sie den nächsten Eintrag"
+                "next": "$~Bearbeiten Sie den nächsten Eintrag",
+                "approve": "$~Sieht gut aus",
+                "approveTip": "$~Diese maschinelle Übersetzung ohne Änderungen als gut markieren"
             },
             "field": {
                 "plain": {
@@ -2744,7 +2752,8 @@
                 "reverted": "$~Offizieller Text wiederhergestellt",
                 "failed": "$~Diese Änderung konnte nicht gespeichert werden. Versuche es noch einmal.",
                 "savedAnnouncement": "$~Auf diesem Gerät gespeichert: $text",
-                "revertedAnnouncement": "$~Offizieller Text wiederhergestellt: $text"
+                "revertedAnnouncement": "$~Offizieller Text wiederhergestellt: $text",
+                "approvedAnnouncement": "$~Als gut markiert: $text"
             }
         },
         "tour": {

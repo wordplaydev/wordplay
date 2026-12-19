@@ -1701,6 +1701,11 @@
                     "name": "$~iáu-bē tsò",
                     "explanation": "$~Guá si̍t-hiān $interface, ū-kàu $function bē si̍t-hiān",
                     "resolution": "$~Tī tsit-ê kiat-kò téng-bīn, kā khuì-ê *$function* pó-tsāi"
+                },
+                "ClosedInterface": {
+                    "name": "$~tsí-ū loh-tsiânn ê",
+                    "explanation": "$~Tsí-ū Wordplay ka-kī ê kiat-kò͘ tsiah ē-sái tsò $interface ê tsi̍t-tsióng, in-uī @Stage tio̍h tsai-iánn án-tsuánn ōe múi tsi̍t-ê.$arrangement[ Beh iōng lí ka-kī ê hong-sik pâi-lia̍t, tsò tsi̍t-ê @FunctionDefinition pak @Formation tńg-lâi.|]",
+                    "resolution": "$~Tuì interface ê lia̍t-pió kā tse tàn-tiāu"
                 }
             }
         },

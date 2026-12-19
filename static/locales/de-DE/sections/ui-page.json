@@ -878,7 +878,8 @@
                 "subheader": {
                     "shared": "$~Geteilt"
                 },
-                "unnamed": "$~Unbenannter Charakter"
+                "unnamed": "$~Unbenannter Charakter",
+                "empty": "$~Du hast noch keine Zeichen erstellt. Erstelle eines, um dein eigenes Emoji oder Symbol zu zeichnen. Dann kannst du es in jedem deiner Projekte benutzen."
             },
             "character": {
                 "header": "$~Charakter",
@@ -1285,7 +1286,7 @@
             "localize": {
                 "header": "$~Lokalisieren",
                 "description": [
-                    "$~Hier können Sie alle lokalisierbaren Texte der Plattform durchsuchen und Übersetzungen oder Überarbeitungen für ungeschriebene und maschinell übersetzte Texte vorschlagen. Sobald Sie fertig sind, können Sie Ihre Änderungen zur Überprüfung einreichen.",
+                    "$~Hier kannst du die Texte in Wordplay schreiben oder verbessern. Wähle /Text/, um einen Text zu finden und zu bearbeiten. Jede Änderung, die du speicherst, bleibt auf diesem Gerät, bis du sie sendest. Wenn du bereit bist, öffne /Absenden/, um deine Änderungen an die Prüfer zu senden.",
                     "Denken Sie beim Schreiben daran, einfach und verständlich zu schreiben, insbesondere für ein junges Publikum, das möglicherweise noch keinen fortgeschrittenen Wortschatz besitzt. Verwenden Sie außerdem, wenn möglich, in verschiedenen Texten dieselbe Terminologie."
                 ],
                 "workspaceLink": "$~gesamten Text ansehen + einreichen",
@@ -1308,7 +1309,7 @@
                     "description": "$~Reichen Sie diese Bearbeitungsschritte ein.",
                     "prompt": "$~Einreichen"
                 },
-                "submitSuccess": "$~Danke! Ihre Änderungen wurden eingereicht und werden in Kürze geprüft.",
+                "submitSuccess": "$~Danke! Deine Änderungen wurden gesendet. Ein Prüfer schaut sie sich an. Sobald sie genehmigt sind, sehen alle sie in Wordplay.",
                 "submitError": "$~Beim Absenden ist ein Fehler aufgetreten. Ihre Änderungen sind weiterhin auf diesem Gerät gespeichert – bitte versuchen Sie es erneut.",
                 "empty": "$~Keine Zeichenketten entsprechen diesem Filter.",
                 "prevEntry": "$~Bearbeiten Sie die vorherige Zeichenkette",
@@ -1363,7 +1364,7 @@
                     "moderation": "$~Mäßigung"
                 },
                 "singletonWordsWarning": "$~Manche Wörter in deinem Entwurf kommen in der ganzen Sprache nur einmal vor. Bist du sicher, dass sie richtig geschrieben sind und zum anderen Text passen?",
-                "viewPR": "$~Pull-Anfrage ansehen",
+                "viewPR": "$~Sieh dir deine Einreichung auf GitHub an",
                 "oneLocaleNote": "$~Jeder Beitrag bezieht sich jeweils auf eine Sprache. Diese Bearbeitungen werden in der Datei $locale gespeichert. Wenn Sie zu einer anderen Sprache beitragen möchten, wechseln Sie bitte zuerst die Sprache. Die unter jeder Sprache gespeicherten Änderungen werden separat verwaltet.",
                 "literalTermsWarning": "$~Dein Entwurf verwendet Glossarwörter als einfachen Text. Tippe auf eines, um es in einen Glossarlink zu verwandeln.",
                 "checkReadingLevel": "$~Lesbarkeit dieser Zeichenkette prüfen",
@@ -1387,11 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~überprüfe und sende deine Änderungen",
-                "submitEmpty": "$~Du hast noch keine Änderungen. Wähle den Reiter Text, um welche zu schreiben, oder bearbeite Text direkt im Bearbeitungsmodus.",
+                "submitEmpty": "$~Du hast noch nichts zum Absenden. Wähle den Tab Text, um Änderungen zu schreiben oder Übersetzungen als gut zu markieren. Oder mache es direkt im Zusammenhang mit dem Bearbeitungsmodus.",
                 "clear": {
                     "description": "$~lösche alle deine nicht gesendeten Änderungen für diese Sprache",
                     "prompt": "$~alle löschen?"
-                }
+                },
+                "submitBlocked": "$~Beschreibe zum Einreichen deine Änderungen und setze oben das Häkchen.",
+                "submitting": "$~Deine Änderungen werden gesendet. Das kann eine Minute dauern.",
+                "approvedSummary": "$~Übersetzungen, die du als gut markiert hast",
+                "unapprove": "$~Nicht als gut markieren",
+                "skipped": "$~Ein offizieller Text hat sich geändert, nachdem du ihn bearbeitet hast. Darum wurden diese Änderungen nicht gesendet. Sie sind hier noch gespeichert. Öffne jede Änderung, prüfe, ob sie noch passt, und speichere sie erneut."
             },
             "breadcrumb": {
                 "label": "$~Paniermehl",

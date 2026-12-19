@@ -512,7 +512,8 @@
                     "noauth": "$~Bạn phải <đăng nhập@://login> để xem các nhân vật của mình và tạo nhân vật mới.",
                     "create": "$~Không thể tạo nhân vật mới."
                 },
-                "unnamed": "$~Nhân vật chưa đặt tên"
+                "unnamed": "$~Nhân vật chưa đặt tên",
+                "empty": "$~Bạn chưa tạo ký tự nào. Hãy tạo một ký tự để vẽ biểu tượng cảm xúc hoặc ký hiệu của riêng bạn, rồi dùng nó trong bất kỳ dự án nào của bạn."
             },
             "character": {
                 "header": "$~Tính cách",
@@ -1285,7 +1286,7 @@
             "localize": {
                 "header": "$~Bản địa hóa",
                 "description": [
-                    "$~Tại đây, bạn có thể xem tất cả các chuỗi văn bản có thể bản địa hóa trên nền tảng và đề xuất bản dịch hoặc chỉnh sửa cho văn bản chưa được viết và văn bản được dịch máy. Bạn có thể gửi bản chỉnh sửa của mình để được xem xét khi bạn đã sẵn sàng.",
+                    "$~Ở đây bạn có thể viết hoặc sửa các từ trong Wordplay. Chọn /Văn bản/ để tìm một đoạn văn bản và chỉnh sửa nó. Mỗi chỉnh sửa bạn lưu sẽ nằm trên thiết bị này cho đến khi bạn gửi đi. Khi sẵn sàng, hãy mở /Gửi đi/ để gửi các chỉnh sửa của bạn cho người xem xét.",
                     "Khi viết, hãy nhớ sử dụng ngôn từ đơn giản, dễ hiểu cho đối tượng độc giả trẻ tuổi, những người có thể chưa biết đến vốn từ vựng nâng cao. Đồng thời, hãy nhất quán, sử dụng cùng một thuật ngữ trong các văn bản khác nhau, nếu có thể."
                 ],
                 "workspaceLink": "$~xem tất cả văn bản + gửi đi",
@@ -1308,7 +1309,7 @@
                     "description": "$~Gửi lô chỉnh sửa này",
                     "prompt": "$~Nộp"
                 },
-                "submitSuccess": "$~Cảm ơn bạn! Các chỉnh sửa của bạn đã được gửi và sẽ được xem xét sớm.",
+                "submitSuccess": "$~Cảm ơn bạn! Các chỉnh sửa của bạn đã được gửi. Một người xem xét sẽ đọc chúng, và khi chúng được chấp thuận, mọi người sẽ thấy chúng trong Wordplay.",
                 "submitError": "$~Đã xảy ra lỗi trong quá trình gửi. Các chỉnh sửa của bạn vẫn được lưu trên thiết bị này — vui lòng thử lại.",
                 "empty": "$~Không có chuỗi nào khớp với bộ lọc này.",
                 "prevEntry": "$~Chỉnh sửa chuỗi trước đó",
@@ -1363,7 +1364,7 @@
                     "moderation": "$~Sự điều độ"
                 },
                 "singletonWordsWarning": "$~Một số từ trong bản nháp của bạn chỉ xuất hiện một lần duy nhất trong toàn bộ văn bản. Bạn có chắc chắn rằng chúng được viết đúng chính tả và nhất quán với các đoạn văn khác không?",
-                "viewPR": "$~Xem yêu cầu kéo (pull request)",
+                "viewPR": "$~Xem bài gửi của bạn trên GitHub",
                 "oneLocaleNote": "$~Mỗi lần đóng góp chỉ dành cho một ngôn ngữ. Những đóng góp này sẽ được gửi dưới dạng chỉnh sửa cho biến $locale . Nếu bạn muốn đóng góp cho một ngôn ngữ khác, hãy chuyển đổi ngôn ngữ trước; các chỉnh sửa bạn lưu dưới mỗi ngôn ngữ sẽ được giữ riêng biệt.",
                 "literalTermsWarning": "$~Bản nháp của bạn dùng các từ trong bảng thuật ngữ dưới dạng văn bản thường. Chạm vào một từ để biến nó thành một liên kết bảng thuật ngữ.",
                 "checkReadingLevel": "$~Kiểm tra mức độ dễ đọc của chuỗi này",
@@ -1387,11 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~xem lại và gửi đi các chỉnh sửa của bạn",
-                "submitEmpty": "$~Bạn chưa có chỉnh sửa nào. Chọn thẻ Văn bản để viết, hoặc chỉnh sửa văn bản ngay tại chỗ bằng chế độ chỉnh sửa.",
+                "submitEmpty": "$~Bạn chưa có gì để gửi. Hãy chọn thẻ văn bản để viết chỉnh sửa hoặc đánh dấu bản dịch là tốt, hoặc làm ngay trong ngữ cảnh bằng chế độ chỉnh sửa.",
                 "clear": {
                     "description": "$~xóa tất cả các chỉnh sửa chưa gửi của bạn cho ngôn ngữ này",
                     "prompt": "$~xóa tất cả?"
-                }
+                },
+                "submitBlocked": "$~Để gửi, hãy mô tả các chỉnh sửa của bạn và đánh dấu vào ô ở trên.",
+                "submitting": "$~Đang gửi các chỉnh sửa của bạn. Việc này có thể mất một phút.",
+                "approvedSummary": "$~Các bản dịch bạn đã đánh dấu là tốt",
+                "unapprove": "$~Đừng đánh dấu bản này là tốt",
+                "skipped": "$~Một số văn bản chính thức đã thay đổi sau khi bạn chỉnh sửa, nên các chỉnh sửa đó chưa được gửi. Chúng vẫn được lưu ở đây. Hãy mở từng bản, kiểm tra xem còn phù hợp không, rồi lưu lại."
             },
             "breadcrumb": {
                 "label": "$~Vụn bánh mì",

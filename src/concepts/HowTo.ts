@@ -54,6 +54,7 @@ export const HowToMetadata = {
     'stack-up-and-down': { category: 'layout' },
     'make-a-grid': { category: 'layout' },
     'make-many-copies': { category: 'layout' },
+    'arrange-in-any-shape': { category: 'layout' },
     'follow-the-pointer': { category: 'characters' },
     'your-own-template': { category: 'characters' },
     'count-with-time': { category: 'animation' },

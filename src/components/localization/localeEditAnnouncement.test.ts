@@ -4,21 +4,24 @@ import { localeEditAnnouncement } from './localeEditAnnouncement';
 
 /** A queued announcement identical to the last one is dropped, so two saves in a row must
  *  read differently or the second is silent. */
-test('saving two different edits announces two different things', () => {
-    const first = localeEditAnnouncement(DefaultLocales, {
-        kind: 'saved',
-        text: 'hola',
-        at: 1,
-    });
-    const second = localeEditAnnouncement(DefaultLocales, {
-        kind: 'saved',
-        text: 'adiós',
-        at: 2,
-    });
-    expect(first.kind).toBe('locale-edit');
-    expect(first.message).not.toBe(second.message);
-    expect(second.message).toContain('adiós');
-});
+test.each(['saved', 'approved'] as const)(
+    'two %s texts in a row are announced differently',
+    (kind) => {
+        const first = localeEditAnnouncement(DefaultLocales, {
+            kind,
+            text: 'hola',
+            at: 1,
+        });
+        const second = localeEditAnnouncement(DefaultLocales, {
+            kind,
+            text: 'adiós',
+            at: 2,
+        });
+        expect(first.kind).toBe('locale-edit');
+        expect(first.message).not.toBe(second.message);
+        expect(second.message).toContain('adiós');
+    },
+);
 
 test('a failed save goes on the lane that repeats itself', () => {
     expect(

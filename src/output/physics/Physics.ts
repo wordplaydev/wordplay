@@ -26,14 +26,24 @@ import type Matter from '#output/physics/Matter.ts';
 import { PX_PER_METER } from '#output/Output/outputToCSS.ts';
 import Phrase from '#output/Output/Phrase.ts';
 import {
-    getGlyphOutline,
     glyphColliderDesc,
-    outlineKey,
-    type OutlineMesh,
+    isGlyphOutlineUnreachable,
 } from '#output/physics/glyphOutline.ts';
-import { layoutToCSS } from '#locale/Scripts.ts';
-import { splitCharacterRefs } from '#output/Output/splitCharacterRefs.ts';
-import TextValue from '#values/TextValue.ts';
+import {
+    glyphOutlineFor,
+    glyphOutlineRequest,
+    inkBoxFor,
+    inkKey,
+    isOutlineArriving,
+    type GlyphOutline,
+    type InkBox,
+    type OutlineRequest,
+} from '#output/physics/phraseOutline.ts';
+import {
+    groupColliderDesc,
+    groupOutline,
+    type GroupOutline,
+} from '#output/physics/groupOutline.ts';
 import Shape from '#output/Output/Shape/Shape.ts';
 import Stage from '#output/Output/Stage.ts';
 
@@ -156,6 +166,26 @@ export default class Physics {
      *  finishes, so we register at most one callback per outstanding load. */
     private awaitingRapier = false;
 
+    /** The outlines that bodies at the last sync are waiting for, because the
+     *  outline or the face it is traced from is still downloading. tick()
+     *  holds the simulation while any are, and drops each as it arrives. */
+    private held: OutlineRequest[] = [];
+
+    /** How long the simulation has been held for outlines, in ms. Past
+     *  OutlineHoldLimitMs it runs with boxes, since a stage frozen for minutes
+     *  is worse than letters that bump like boxes until their shapes land. */
+    private heldFor = 0;
+
+    /** What the stage should say about outlines; see OutlineStatus. */
+    private outlineStatus: OutlineStatus = undefined;
+
+    /** Told whenever outlineStatus changes, so the stage can show it. */
+    private onOutlineStatus: ((status: OutlineStatus) => void) | undefined;
+
+    /** Whether, at the last sync, some body that asked for an outline is
+     *  colliding as a box instead: it couldn't download, or the hold ran out. */
+    private outlinesAsBoxes = false;
+
     /** The bodies that pull on others, with their strength (mass × pull, kg),
      *  rebuilt each sync because both come from a Matter that is re-read every
      *  frame. Empty for every project that never writes pull, which is what
@@ -169,6 +199,24 @@ export default class Physics {
 
     constructor(evaluator: Evaluator) {
         this.evaluator = evaluator;
+    }
+
+    /** Be told what the stage should say about outlines, now and on change. */
+    observeOutlineStatus(listener: (status: OutlineStatus) => void) {
+        this.onOutlineStatus = listener;
+        listener(this.outlineStatus);
+    }
+
+    private updateOutlineStatus() {
+        const status: OutlineStatus =
+            this.held.length > 0
+                ? 'waiting'
+                : this.outlinesAsBoxes
+                  ? 'boxes'
+                  : undefined;
+        if (status === this.outlineStatus) return;
+        this.outlineStatus = status;
+        this.onOutlineStatus?.(status);
     }
 
     /** sync() bailed because Rapier isn't loaded yet. Rapier loads only on the
@@ -366,6 +414,11 @@ export default class Physics {
         // Rebuilt below from whatever currently has a non-zero Matter.pull.
         this.attractors.clear();
 
+        // Gathered below from the bodies whose outlines are still on their way.
+        this.held = [];
+        let outlinesAsBoxes = false;
+        let outlinesArriving = false;
+
         // CREATE and UPDATE bodies for all outputs currently in the scene.
 
         // Iterate through all of the output in the current scene.
@@ -432,13 +485,46 @@ export default class Physics {
                     // rebuilt when the outline lands. Comparing the key is what
                     // notices that; `undefined` on both sides is every body
                     // that never asked for one.
-                    const wantedOutline = glyphOutlineFor(info, matter)?.key;
+                    // A group that asked collides by the outlines of what it
+                    // holds, and its key names all of them.
+                    const outlined =
+                        info.output instanceof Group && matter?.outline === true
+                            ? groupOutline(info.output, info.context, matter)
+                            : undefined;
+                    const request = glyphOutlineRequest(
+                        info.output,
+                        info.context,
+                        matter,
+                    );
+                    const wantedOutline =
+                        outlined?.key ??
+                        glyphOutlineFor(info.context, request)?.key;
+                    // Asked for an outline that is still downloading, or whose
+                    // face (which sizes its box) is? Hold the simulation until
+                    // both arrive, or what lands on this body lands on its box
+                    // instead. Only bodies that asked wait; everything else
+                    // runs as it always did.
+                    const waiting =
+                        outlined?.pending ??
+                        (request !== undefined && wantedOutline === undefined
+                            ? [request]
+                            : []);
+                    for (const request of waiting) {
+                        if (isOutlineArriving(request)) {
+                            outlinesArriving = true;
+                            if (this.heldFor < OutlineHoldLimitMs)
+                                this.held.push(request);
+                            else outlinesAsBoxes = true;
+                        } else if (isGlyphOutlineUnreachable(request.key))
+                            outlinesAsBoxes = true;
+                    }
                     if (
                         shape === undefined ||
                         shape.width !== info.width ||
                         shape.height !== info.height ||
                         shape.outlineKey !== wantedOutline ||
-                        shape.inkKey !== inkKey(inkBoxFor(info))
+                        shape.inkKey !==
+                            inkKey(inkBoxFor(info.output, info.context))
                     ) {
                         // Get the world for this z depth
                         const world = this.getWorldAtZ(info.global.z);
@@ -466,6 +552,7 @@ export default class Physics {
                             matter,
                             detectable,
                             world,
+                            outlined,
                         );
                         if (previous !== undefined) this.removeOutputBody(name);
                         if (momentum !== undefined) {
@@ -613,6 +700,11 @@ export default class Physics {
             }
         }
 
+        // Nothing is on its way any more, so a later wait starts a fresh limit.
+        if (this.held.length === 0 && !outlinesArriving) this.heldFor = 0;
+        this.outlinesAsBoxes = outlinesAsBoxes;
+        this.updateOutlineStatus();
+
         // Sync barriers.
         if (this.stage) {
             const shapes = this.stage.getShapes();
@@ -693,9 +785,30 @@ export default class Physics {
 
         const factor = get(animationFactor);
 
-        // Frozen world (animationFactor 0 / calm mode): finalize any deferred
-        // moves so bodies stay where Placement put them, then skip simulation.
-        if (factor <= 0) {
+        // Waiting for outlines? Checked live rather than trusting the last
+        // sync, because a held world doesn't move, so nothing may sync again:
+        // a face that gave up, or an outline that landed while paused.
+        if (this.held.length > 0) {
+            this.heldFor += elapsed;
+            this.held =
+                this.heldFor < OutlineHoldLimitMs
+                    ? this.held.filter(isOutlineArriving)
+                    : [];
+            if (this.held.length === 0) {
+                // Whatever is still on its way after the limit collides as a
+                // box until it lands, and the next sync rebuilds it then.
+                if (this.heldFor >= OutlineHoldLimitMs)
+                    this.outlinesAsBoxes = true;
+                this.updateOutlineStatus();
+            }
+        }
+
+        // Frozen world (animationFactor 0 / calm mode), or waiting for an
+        // outline: finalize any deferred moves so bodies stay where Placement
+        // put them, then skip simulation. Dropping the owed time is what keeps
+        // a held world from fast-forwarding when it is released.
+        if (factor <= 0 || this.held.length > 0) {
+            if (this.held.length > 0) this.accumulator = 0;
             for (const [shape, move] of this.sweepingBodies)
                 shape.rigidBody.setTranslation(move.to, true);
             this.sweepingBodies.clear();
@@ -925,6 +1038,7 @@ export default class Physics {
         matter: Matter | undefined,
         detectable: boolean,
         world: RAPIER.World,
+        outlined: GroupOutline | undefined = undefined,
     ) {
         const { width, height } = info.output.getLayout(info.context);
         return new OutputBody(
@@ -947,8 +1061,12 @@ export default class Physics {
             // The glyph outline, when this phrase asked for one and it has
             // arrived. Its key travels with the body so sync can tell that this
             // one was built before the outline existed.
-            glyphOutlineFor(info, matter),
-            inkBoxFor(info),
+            glyphOutlineFor(
+                info.context,
+                glyphOutlineRequest(info.output, info.context, matter),
+            ),
+            inkBoxFor(info.output, info.context),
+            outlined,
         );
     }
 
@@ -1069,116 +1187,13 @@ function AllCollisionTypes(rapier: typeof RAPIER) {
 const ShapeInteractionGroups =
     (ShapeCategory << 16) | (TextCategory | ShapeCategory);
 
-/** What a body needs in order to collide by its glyph outline. */
-type GlyphOutline = {
-    key: string;
-    mesh: OutlineMesh;
-    /** The phrase's em size, in meters: what the outline's em units scale by. */
-    size: number;
-    /** Distance from the top of the bounding box down to the baseline as
-     *  PhraseView paints it, in meters, which is what places the outline
-     *  inside the box. Not the font's ascent: the box is only as tall as the
-     *  ink, so its negative half-leading raises the baseline above that. */
-    baseline: number;
-};
+/** How long the simulation waits for outlines before running with boxes. A
+ *  shape that lands later still replaces its box, mid-fall if need be. */
+export const OutlineHoldLimitMs = 30000;
 
-/** Plain text measures with no weight or slant of its own (see Phrase's
- *  getMetrics), so the outline that matches the measured box is the upright
- *  regular one. */
-const PlainWeight = 400;
-
-/**
- * The glyph outline this output should collide with, or undefined when it
- * shouldn't have one: it isn't a phrase, it didn't ask, it can't be traced, or
- * the trace hasn't arrived yet. Physics treats all four the same way — keep the
- * bounding box — so they share an answer.
- */
-function glyphOutlineFor(
-    info: OutputInfo,
-    matter: Matter | undefined,
-): GlyphOutline | undefined {
-    const phrase = info.output;
-    if (
-        matter?.outline !== true ||
-        !(phrase instanceof Phrase) ||
-        // A wrapped phrase is several lines, and one shaped run is only the
-        // first of them.
-        phrase.wrap !== undefined ||
-        // Vertical text advances down a column, which the shaper doesn't do.
-        (phrase.direction
-            ? layoutToCSS(phrase.direction)
-            : info.context.layout) !== 'horizontal-tb'
-    )
-        return undefined;
-
-    const text = phrase.getLocalizedTextOrDoc();
-    // Formatted text carries bold and italic runs that one upright regular
-    // trace would misrepresent, and a custom character reference is a drawing
-    // rather than a glyph. Both measure differently than they would trace.
-    if (!(text instanceof TextValue)) return undefined;
-    if (
-        splitCharacterRefs(text.text).some(
-            (chunk) => chunk.kind === 'character',
-        )
-    )
-        return undefined;
-
-    const face = phrase.face ?? info.context.face;
-    const mesh = getGlyphOutline(text.text, face, PlainWeight, false);
-    if (mesh === undefined) return undefined;
-
-    const { height } = phrase.getLayout(info.context);
-    const aboveBottom = phrase.getBaselineOffset(info.context);
-    if (aboveBottom === undefined) return undefined;
-
-    return {
-        key: outlineKey(text.text, face, PlainWeight, false),
-        mesh,
-        size: phrase.size ?? info.context.size,
-        baseline: height - aboveBottom,
-    };
-}
-
-/** Where a phrase's ink sits in its box, in meters: how tall it is, and how far
- *  its center lies below the box's center. */
-type InkBox = { height: number; offset: number };
-
-/**
- * The box a phrase's ink occupies, when that differs from its layout box.
- *
- * The layout box is as tall as the tallest single word, but PhraseView paints
- * the text by font metrics inside it, so the ink hangs below it by up to a
- * tenth of an em, and a phrase whose words split the ascender and descender
- * between them has ink taller than the box. Colliding with the ink is what
- * stops text sinking into what it rests on. Only one upright line is measured
- * this way; a wrapped or vertical phrase keeps its layout box.
- */
-function inkBoxFor(info: OutputInfo): InkBox | undefined {
-    const phrase = info.output;
-    if (!(phrase instanceof Phrase) || phrase.wrap !== undefined)
-        return undefined;
-    const aboveBottom = phrase.getBaselineOffset(info.context);
-    if (aboveBottom === undefined) return undefined;
-    const { height, inkAscent, inkDescent } = phrase.getMetrics(info.context);
-    const inkHeight = (inkAscent + inkDescent) / PX_PER_METER;
-    if (inkHeight <= 0) return undefined;
-    const boxHeight = height / PX_PER_METER;
-    const baselineFromTop = boxHeight - aboveBottom;
-    return {
-        height: inkHeight,
-        offset:
-            baselineFromTop +
-            (inkDescent - inkAscent) / 2 / PX_PER_METER -
-            boxHeight / 2,
-    };
-}
-
-/** Identifies an ink box, so sync can tell when a body was built around a
- *  different one — fonts arriving change the ink without always changing the
- *  box. */
-function inkKey(ink: InkBox | undefined) {
-    return ink === undefined ? undefined : `${ink.height}:${ink.offset}`;
-}
+/** What the stage says about outlines: the simulation is waiting for them, or
+ *  some text that asked for one is bumping like a box. */
+export type OutlineStatus = 'waiting' | 'boxes' | undefined;
 
 /** A rounded rectangle collider matching the old Matter chamfer: the border
  *  radius is inset so the shape's total half-extents stay the bounding box.
@@ -1294,6 +1309,7 @@ export class OutputBody {
         form: Form | undefined,
         outline: GlyphOutline | undefined,
         ink: InkBox | undefined = undefined,
+        group: GroupOutline | undefined = undefined,
     ) {
         // Constructed only from Physics.createOutputBody, past the load gate.
         const RAPIER = getRapier();
@@ -1324,10 +1340,14 @@ export class OutputBody {
                             form.radius * PX_PER_METER,
                         ),
                     ) ?? RAPIER.ColliderDesc.ball(form.radius * PX_PER_METER))
-                  : // A phrase that asked to collide by its letters, and whose
+                  : // A group that asked to collide by what it holds.
+                    ((group
+                        ? groupColliderDesc(RAPIER, group.parts, width, height)
+                        : undefined) ??
+                    // A phrase that asked to collide by its letters, and whose
                     // outline has arrived. A degenerate outline falls back to
                     // the box like everything else.
-                    ((outline
+                    (outline
                         ? glyphColliderDesc(
                               RAPIER,
                               outline.mesh,
@@ -1372,7 +1392,7 @@ export class OutputBody {
 
         this.width = width;
         this.height = height;
-        this.outlineKey = outline?.key;
+        this.outlineKey = group?.key ?? outline?.key;
         this.inkKey = inkKey(ink);
     }
 

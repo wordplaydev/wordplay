@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Creez un nou @Text cu fiecare apariție a unui @Text schimbată cu alta:",
+                        "$~Creez un nou @Text în care fiecare apariție a unui @Text este înlocuită cu altul:",
                         "\\'2026-08-21'.înlocuiește('-' '/')\\",
                         "Se schimbă fiecare apariție, nu doar prima:",
                         "\\'ha ha ha'.înlocuiește('ha' 'ho')\\",
@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Calculați sinusul meu.", "\\π.cosinus()\\"],
-                    "names": ["$~păcat", "$~sinus"],
+                    "doc": ["$~Calculați sinusul meu.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~păcat"],
                     "inputs": []
                 },
                 "min": {
@@ -1129,7 +1129,7 @@
                     "names": ["$~fără", "$~fărăToate"],
                     "inputs": [
                         {
-                            "doc": "$~@value căruia să îi elimin toate aparițiile din listă.",
+                            "doc": "$~@value ale cărui apariții trebuie eliminate din listă.",
                             "names": "$~valoare"
                         }
                     ]
@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Dă-mi @Set și voi crea un nou @Set care conține doar elementele pe care le avem în comun.",
+                        "$~Dă-mi @Set și voi crea un nou @Set care are doar elementele pe care le am eu și care nu se află în el.",
                         "\\{1 2 3}.diferenţă({3 4 5})\\"
                     ],
                     "names": "$~diferenţă",
@@ -1543,7 +1543,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition care traduce unul dintre elementele mele în noul @element dorit.",
-                            "names": "$~set"
+                            "names": ["$~traducător"]
                         }
                     ],
                     "translator": [

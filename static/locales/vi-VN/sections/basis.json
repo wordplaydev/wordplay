@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Tôi tạo một @Text mới với mọi lần xuất hiện của một @Text được đổi thành cái khác:",
+                        "$~Tôi tạo một @Text mới, trong đó mọi lần xuất hiện của một @Text được đổi thành một cái khác:",
                         "\\'2026-08-21'.thayThế('-' '/')\\",
                         "Mọi lần xuất hiện đều thay đổi, không chỉ lần đầu tiên:",
                         "\\'ha ha ha'.thayThế('ha' 'ho')\\",
@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Tính sin của tôi.", "\\π.côsin()\\"],
-                    "names": ["$~tộilỗi"],
+                    "doc": ["$~Tính sin của tôi.", "\\π.sin()\\"],
+                    "names": ["$~sin"],
                     "inputs": []
                 },
                 "min": {
@@ -1128,7 +1128,7 @@
                     "names": ["$~khôngcó", "$~không", "$~khôngcótấtcả"],
                     "inputs": [
                         {
-                            "doc": "$~@value cần xóa tất cả các lần xuất hiện khỏi danh sách.",
+                            "doc": "$~@value để xóa tất cả các lần xuất hiện của nó khỏi danh sách.",
                             "names": "$~giátrị"
                         }
                     ]
@@ -1497,7 +1497,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Hãy đưa cho tôi @Set và tôi sẽ tạo một @Set mới chỉ chứa các mục mà chúng ta có chung.",
+                        "$~Hãy đưa cho tôi @Set, và tôi sẽ tạo một @Set mới chỉ có những phần tử của tôi mà không có trong đó.",
                         "\\{1 2 3}.sựkhácbiệt({3 4 5})\\"
                     ],
                     "names": "$~sựkhácbiệt",
@@ -1542,7 +1542,7 @@
                     "inputs": [
                         {
                             "doc": "$~Đây là chú thích @FunctionDefinition dùng để chuyển đổi một trong các mục của tôi thành mục mới mà bạn muốn.",
-                            "names": "$~bộ"
+                            "names": ["$~ngườiDịch", "bộ"]
                         }
                     ],
                     "translator": [

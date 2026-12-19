@@ -104,7 +104,9 @@ export async function verifyHowTo(
             (filename) => !fs.existsSync(path.join(targetHowToDir, filename)),
         );
         if (missingFiles.length > 0) {
-            log.bad(`Missing ${missingFiles.length} files`);
+            log.check('howto-coverage').bad(
+                `Missing ${missingFiles.length} files`,
+            );
         }
         const behind = howTosBehindEnglish(
             englishHowToDir,
@@ -113,7 +115,9 @@ export async function verifyHowTo(
             locale,
         );
         if (behind.length > 0)
-            log[HowToCoverageIsFatal ? 'bad' : 'warning'](
+            log.check('howto-coverage')[
+                HowToCoverageIsFatal ? 'bad' : 'warning'
+            ](
                 `${behind.length} how-to(s) are missing content their en-US source has, so readers of this language can't see it: ${behind.join(', ')}. Re-translate with "+howto:<id>".`,
             );
         return;
@@ -204,12 +208,7 @@ export const HowToCoverageIsFatal = true;
  * file held to it, and `howToStructureSync.test.ts` fails on an entry that no
  * longer names a file that is really behind, so this shrinks on its own.
  */
-export const CoverageExemptions: string[] = [
-    // English opens "A @Phrase can give…", a run before the first link; Korean is
-    // verb-final and opens on @Phrase, so the paragraph's signature can't pair,
-    // though nothing is missing. Two translations in a row answered the same way.
-    'ko-KR/party-text',
-];
+export const CoverageExemptions: string[] = [];
 
 /**
  * The how-tos whose translation covers less than its en-US source does, by id.

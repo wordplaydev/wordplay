@@ -40,6 +40,5 @@
     .name {
         display: inline-block;
         font-family: 'Noto Color Emoji', 'Noto Emoji', 'Noto Sans';
-        animation: rotate infinite ease-in 5s;
     }
 </style>

@@ -29,6 +29,8 @@
     }: Props = $props();
 
     let confirming = $state(false);
+    /** Blocks re-arming while the confirmed action is pending (#1586). */
+    let acting = $state(false);
 </script>
 
 <div class="prompt" class:confirming class:background>
@@ -37,7 +39,8 @@
         icon={confirming ? undefined : icon}
         tip={confirming ? (l) => l.ui.widget.confirm.cancel : tip}
         action={() => (confirming = !confirming)}
-        active={enabled}
+        active={enabled && !acting}
+        loading={acting}
         {label}
         {testid}
         >{#if confirming}{CANCEL_SYMBOL}{:else}{#if children}{@render children()}{:else if label}<LocalizedText
@@ -49,7 +52,7 @@
             background="salient"
             stretch
             {tip}
-            testid={testid + '-confirm'}
+            testid={testid === undefined ? undefined : `${testid}-confirm`}
             action={() => {
                 // Collapse back to the unarmed button once the action is
                 // taken. Everywhere this is used on a list item the button
@@ -58,7 +61,12 @@
                 // projects page — would otherwise stay armed, so the next
                 // press cancels instead of confirming.
                 confirming = false;
-                return action();
+                const result = action();
+                if (result instanceof Promise) {
+                    acting = true;
+                    result.finally(() => (acting = false));
+                }
+                return result;
             }}
             label={prompt}
         />
@@ -80,13 +88,13 @@
        confirming prompt, so the cancel + confirm pair reads as a single
        segmented control (like the Mode widget). */
     .prompt.confirming :global(button:first-of-type) {
-        border-top-right-radius: 0;
-        border-bottom-right-radius: 0;
+        border-start-end-radius: 0;
+        border-end-end-radius: 0;
     }
 
     .prompt.confirming :global(button:last-of-type) {
-        border-top-left-radius: 0;
-        border-bottom-left-radius: 0;
+        border-start-start-radius: 0;
+        border-end-start-radius: 0;
     }
 
     .prompt.background {

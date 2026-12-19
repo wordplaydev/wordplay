@@ -22,6 +22,9 @@ import { isUnwritten } from '#locale/LocaleText.ts';
 import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import Project from '#db/projects/Project.ts';
+import { withoutAddedItalics } from '#db/projects/addedItalics.ts';
+import UnicodeString from '#unicode/UnicodeString.ts';
+import { withoutColorSelector } from '#unicode/emoji.ts';
 import {
     getComparedTextValues,
     shouldTranslateText,
@@ -44,6 +47,7 @@ import { LanguageTagged } from '#nodes/LanguageTagged.ts';
 import Language from '#nodes/Language.ts';
 import Names from '#nodes/Names.ts';
 import TextLiteral from '#nodes/TextLiteral.ts';
+import type Translation from '#nodes/Translation.ts';
 import NameType from '#nodes/NameType.ts';
 import type Node from '#nodes/Node.ts';
 import { getImplicitInputBind } from '#nodes/inputShorthand.ts';
@@ -131,10 +135,14 @@ function isDefinition(node: Node): node is Node & Definition {
  * language, since that option is the one whose text was translated, and any other tag is content —
  * `/es`, `/tr`, `/es_en` name what the text *is*, not who is reading — so it is restored verbatim.
  *
+ * It also takes out italics a translator added to plain text: a text literal shows `/Enter/`
+ * with its slashes, and the model, told that italics name things, wrote them into literals
+ * whose English had none (#1522).
+ *
  * Returns the repaired code, or undefined when there is nothing to restore or the two examples
  * differ by more than their tags.
  */
-function restoreLanguageTags(
+function restoreFromMaster(
     enSource: Source,
     loSource: Source,
     localizedCode: string,
@@ -180,16 +188,29 @@ function restoreLanguageTags(
 
     // Restored text is read from the source rather than re-serialized, so an emoji carrying a
     // presentation selector survives — the `toWordplay` trap `splice` documents. The offsets
-    // index the serialized source, so a program whose serialization isn't what we were handed
-    // can't be spliced at all.
-    if (loSource.code.getText() !== localizedCode) return undefined;
+    // index the serialized source. The tokenizer drops every U+FE0F, which never changes how
+    // many graphemes there are, so a file differing only by those still lines up grapheme for
+    // grapheme; edits that copy text from en-US still require an exact match, since what they
+    // copy has lost its selectors.
+    const exact = loSource.code.getText() === localizedCode;
     const enGraphemes = [...enSource.code.getGraphemes()];
     const loGraphemes = [...loSource.code.getGraphemes()];
+    const fileGraphemes = [...new UnicodeString(localizedCode).getGraphemes()];
+    if (
+        withoutColorSelector(localizedCode) !== loSource.code.getText() ||
+        fileGraphemes.length !== loGraphemes.length
+    )
+        return undefined;
 
     // `order` breaks ties at one position: a first option's tag goes before the options
-    // restored after it.
-    const edits: { at: number; length: number; order: number; text: string }[] =
-        [];
+    // restored after it. `copied` marks an edit whose text came from en-US.
+    const edits: {
+        at: number;
+        length: number;
+        order: number;
+        text: string;
+        copied: boolean;
+    }[] = [];
     for (const [index, enNode] of enNodes.entries()) {
         // The two node lists were just checked to be the same length.
         const loNode = must(loNodes[index], 'a paired node');
@@ -207,7 +228,13 @@ function restoreLanguageTags(
                 // so it becomes the reader's language.
                 const at = endOf(loSource, loNode);
                 if (at === undefined) return undefined;
-                edits.push({ at, length: 0, order: 0, text: `/${language}` });
+                edits.push({
+                    at,
+                    length: 0,
+                    order: 0,
+                    text: `/${language}`,
+                    copied: true,
+                });
             } else {
                 // Any other tag says what the text *is* — `'hola'/es` is Spanish for every
                 // reader — so the whole option comes back from en-US. Translating one is the
@@ -226,9 +253,44 @@ function restoreLanguageTags(
                     return undefined;
                 const text = enGraphemes.slice(from, to).join('');
                 if (text === loGraphemes.slice(at, end).join('')) continue;
-                edits.push({ at, length: end - at, order: 0, text });
+                edits.push({
+                    at,
+                    length: end - at,
+                    order: 0,
+                    text,
+                    copied: true,
+                });
             }
         }
+
+        // Slashes the translator added to plain text, which English never had.
+        if (enNode instanceof TextLiteral && loNode instanceof TextLiteral)
+            for (const [index, option] of loNode.texts.entries()) {
+                const english = plainText(enNode.texts[index]);
+                const shown = plainText(option);
+                const first = option.segments[0];
+                const last = option.segments.at(-1);
+                if (
+                    english === undefined ||
+                    shown === undefined ||
+                    first === undefined ||
+                    last === undefined
+                )
+                    continue;
+                if (withoutAddedItalics(english, shown) === shown) continue;
+                const at = startOf(loSource, first);
+                const end = endOf(loSource, last);
+                if (at === undefined || end === undefined) return undefined;
+                // Edited in the file's own text, so its emoji keep their selectors.
+                const written = fileGraphemes.slice(at, end).join('');
+                edits.push({
+                    at,
+                    length: end - at,
+                    order: 0,
+                    text: withoutAddedItalics(english, written),
+                    copied: false,
+                });
+            }
 
         // Options the localizer dropped, restored verbatim: they are text in another language,
         // not something a translation replaces. Taken as one span from the end of the last
@@ -260,18 +322,28 @@ function restoreLanguageTags(
                 length: 0,
                 order: 1,
                 text: enGraphemes.slice(from, to).join(''),
+                copied: true,
             });
         }
     }
     if (edits.length === 0) return undefined;
+    if (!exact && edits.some((edit) => edit.copied)) return undefined;
 
     // Grapheme space, and last first, for the reasons `splice` gives.
-    const graphemes = [...loGraphemes];
+    const graphemes = [...fileGraphemes];
     for (const edit of [...edits].sort(
         (a, b) => b.at - a.at || b.order - a.order,
     ))
         graphemes.splice(edit.at, edit.length, edit.text);
     return graphemes.join('');
+}
+
+/** An option's words, when they are only words; an interpolation or a link is code. */
+function plainText(option: Translation | undefined): string | undefined {
+    return option !== undefined &&
+        option.segments.every((segment) => segment instanceof Token)
+        ? option.segments.map((segment) => segment.getText()).join('')
+        : undefined;
 }
 
 /** Conflicts in a program, analyzed in one locale. Deliberately not `analyzeCode`, whose cache
@@ -562,7 +634,7 @@ function retarget(
     // A localized example that differs from en-US only in what its language tags carry is
     // repairable rather than divergent; putting those back makes the two the same shape again,
     // so the retargeting below can run on the result.
-    const restored = restoreLanguageTags(
+    const restored = restoreFromMaster(
         enSource,
         loSource,
         localizedCode,
@@ -975,7 +1047,7 @@ function retargetSerialized(
             const enSource = enProject.getSources()[index];
             const loSource = loProject.getSources()[index];
             if (enSource === undefined || loSource === undefined) return lo;
-            const restored = restoreLanguageTags(
+            const restored = restoreFromMaster(
                 enSource,
                 loSource,
                 lo.code,

@@ -276,6 +276,9 @@
         background: var(--wordplay-background);
         color: var(--wordplay-foreground);
         flex-grow: 1;
+        /* The bubble takes its width from its row, not its content: otherwise a no-wrap
+           child (a localization-mode label) sets its minimum and pushes it past its column (#1556). */
+        min-width: 0;
         --tail-width: 0.25em;
         --direction: 1;
         max-height: 100%;

@@ -330,7 +330,7 @@
                 },
                 "replace": {
                     "doc": [
-                        "$~Aku membuat @Text baru dengan setiap kemunculan satu @Text ditukar dengan yang lain:",
+                        "$~Aku membuat @Text baru dengan setiap kemunculan satu @Text diganti dengan yang lain:",
                         "\\'2026-08-21'.ganti('-' '/')\\",
                         "Setiap kemunculan berubah, tidak hanya yang pertama:",
                         "\\'ha ha ha'.ganti('ha' 'ho')\\",
@@ -641,8 +641,8 @@
                     "inputs": []
                 },
                 "sin": {
-                    "doc": ["$~Hitung sinus dari saya.", "\\π.kosinus()\\"],
-                    "names": ["$~dosa", "$~sinus"],
+                    "doc": ["$~Hitung sinus dari saya.", "\\π.sinus()\\"],
+                    "names": ["$~sinus", "$~dosa"],
                     "inputs": []
                 },
                 "min": {
@@ -1129,7 +1129,7 @@
                     "names": ["$~tanpa", "$~tanpaSemua", "$~tanpasemua"],
                     "inputs": [
                         {
-                            "doc": "$~@value yang semua kemunculannya akan dihapus dari daftar.",
+                            "doc": "$~@value yang akan dihapus semua kemunculannya dari daftar.",
                             "names": "$~nilai"
                         }
                     ]
@@ -1498,7 +1498,7 @@
                 },
                 "difference": {
                     "doc": [
-                        "$~Berikan saya @Set dan saya akan membuat @Set baru yang hanya berisi item-item yang kita miliki bersama.",
+                        "$~Berikan aku @Set dan aku akan membuat @Set baru yang hanya berisi item milikku yang tidak ada di dalamnya.",
                         "\\{1 2 3}.perbedaan({3 4 5})\\"
                     ],
                     "names": "$~perbedaan",
@@ -1543,7 +1543,7 @@
                     "inputs": [
                         {
                             "doc": "$~@FunctionDefinition yang menerjemahkan salah satu item saya menjadi item baru yang Anda inginkan.",
-                            "names": "$~mengatur"
+                            "names": ["$~penerjemah", "mengatur"]
                         }
                     ],
                     "translator": [

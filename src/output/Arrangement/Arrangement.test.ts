@@ -19,6 +19,7 @@ import RenderContext from '#output/RenderContext.ts';
 import { reflectX } from '#output/Place/Place.ts';
 import type { WritingDirection } from '#locale/Scripts.ts';
 import { must } from '#util/nullable.ts';
+import { conflictsIn } from '#conflicts/TestUtilities.ts';
 
 /** The nth item of a list a fixture below just built, whose length each test
  *  either asserts or fixes by the children it lays out. */
@@ -343,4 +344,80 @@ test('nearest reports the z an arrangement actually lays out at', () => {
             -4,
         );
     }
+});
+
+/** A stage of one Formation group, and its group, for asking what the formation decided. */
+function formation(content: string, description = 'diagonal') {
+    const stage = stageFrom(
+        `Stage([Group(Formation(ƒ(i n) Place(i × 1m n × 1m) '${description}') [${content}])])`,
+    );
+    const group = stage.content[0];
+    if (!(group instanceof Group)) throw new Error('expected a Group');
+    return group;
+}
+
+const square = 'Shape(Rectangle(0m 1m 1m 0m))';
+
+test('a Formation puts each child where its place function says, ø counting toward position', () => {
+    const group = formation(`${square} ø ${square}`);
+    const { places, left, right } = group.layout.getLayout(
+        group.content,
+        contextFor('ltr'),
+    );
+    // Placed at x 1 and 3, y 3, then moved so the shape starts at the group's origin.
+    expect(places.map(([, place]) => [place.x, place.y])).toEqual([
+        [0, 0],
+        [2, 0],
+    ]);
+    expect([left, right]).toEqual([0, 3]);
+});
+
+test('a Formation does not mirror under RTL, since its places are authored', () => {
+    const group = formation(`${square} ${square}`);
+    const { places } = group.layout.getLayout(group.content, contextFor('rtl'));
+    expect(places.map(([, place]) => place.x)).toEqual([0, 1]);
+});
+
+test('a Formation describes itself in its creator’s words, and the count varies it', () => {
+    const locales = new Locales(concretize, [DefaultLocale], DefaultLocale);
+    const describe = (content: string) => {
+        const group = formation(content, 'clock face');
+        return group.layout.getDescription(group.content, locales);
+    };
+    expect(describe(`${square} ${square} ø`)).toBe('clock face of 2 outputs');
+    expect(describe(`${square} ${square} ${square}`)).toBe(
+        'clock face of 3 outputs',
+    );
+});
+
+test('a Formation needs a description, so no layout goes undescribed', () => {
+    expect(
+        conflictsIn(`Group(Formation(ƒ(i n) Place()) [Phrase('a')])`),
+    ).toContain('MissingInput');
+});
+
+test('a Formation leaves depth to the child, as every arrangement does', () => {
+    const group = formation(
+        `Group(Free() [${heard()}] place: Place(5m 5m 2m)) ${square}`,
+    );
+    const { places } = group.layout.getLayout(group.content, contextFor('ltr'));
+    expect(places.map(([, place]) => [place.x, place.y, place.z])).toEqual([
+        [0, 0, 2],
+        [1, 0, 0],
+    ]);
+});
+
+test('a Formation around the origin is moved to start at it, so a stage can centre it', () => {
+    const stage = stageFrom(
+        `Stage([Group(Formation(ƒ(i _) Place((i - 2) × 1m (i - 2) × -1m) 'diagonal') [${square} ${square} ${square}])])`,
+    );
+    const group = stage.content[0];
+    if (!(group instanceof Group)) throw new Error('expected a Group');
+    const layout = group.layout.getLayout(group.content, contextFor('ltr'));
+    expect([layout.left, layout.bottom, layout.width]).toEqual([0, 0, 3]);
+    expect(layout.places.map(([, place]) => [place.x, place.y])).toEqual([
+        [0, 2],
+        [1, 1],
+        [2, 0],
+    ]);
 });

@@ -1367,9 +1367,14 @@
                 "loading": "Getting $instruments ready…",
                 "synthesized": "$instruments could not load, so they sound synthesized."
             },
+            "outline": {
+                "loading": "Waiting for letter shapes before anything moves…",
+                "boxes": "Letter shapes didn't download, so these words hit things like boxes."
+            },
             "keypad": {
                 "label": "Keys this project uses",
-                "any": "Tap to play"
+                "any": "Tap to play",
+                "action": "$key: $action"
             }
         },
         "timeline": {
@@ -2325,6 +2330,7 @@
                         "prompt": "delete"
                     },
                     "like": "Like this feedback",
+                    "expand": "show or hide this feedback's details and comments",
                     "close": {
                         "label": "close",
                         "tip": "close this feedback as a moderator"
@@ -2814,6 +2820,7 @@
                 "reverted": "Official text restored",
                 "failed": "This edit couldn't be saved. Try again.",
                 "savedAnnouncement": "Saved on this device: $text",
+                "approvedAnnouncement": "Marked as good: $text",
                 "revertedAnnouncement": "Official text restored: $text"
             },
             "toggle": {
@@ -2826,6 +2833,8 @@
                 "edit": "Suggest an edit to this text",
                 "editTip": "Suggest an edit to this control's tooltip",
                 "submit": "Save this edit on this device",
+                "approve": "Looks good",
+                "approveTip": "Mark this machine translation as good, with no changes",
                 "cancel": "Discard suggested edit",
                 "revert": "Revert to official text",
                 "prev": "Edit the previous item",
