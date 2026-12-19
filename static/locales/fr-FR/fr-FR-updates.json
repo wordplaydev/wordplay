@@ -1116,7 +1116,7 @@
         "e237cbd9c9b78": "$~Dans Firefox, un curseur change maintenant de couleur quand vous l'atteignez avec le clavier, pour que vous voyiez où vous êtes. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~Une case cochée s'affiche maintenant quand vous l'atteignez avec le clavier, et les cases à cocher, les interrupteurs et les curseurs ne restent plus en surbrillance après un clic. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Nous avons corrigé des erreurs dans les notes traduites de la page <Mises à jour@https://wordplay.dev/updates>.",
-        "e29bf2d6d1f0b": "$~Nous avons ajouté un bouton « Ça me semble bon » pour les personnes qui vérifient nos traductions. Ainsi, tu peux nous dire que la traduction d'un ordinateur est juste, sans la modifier.",
+        "e29bf2d6d1f0b": "$~Nous avons ajouté un bouton « Ça me va » pour les personnes qui vérifient nos traductions. Ainsi, tu peux nous dire que la traduction d'un ordinateur est juste, sans la modifier.",
         "ea35ef6a2da59": "$~Quand tu aides à traduire Wordplay, tes modifications du tutoriel et des notes de mise à jour nous sont maintenant envoyées avec le reste de tes modifications, au lieu de rester sur ton appareil."
     }
 }

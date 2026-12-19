@@ -1384,7 +1384,7 @@
                     ]
                 },
                 "toSubmit": "$~revisar y enviar tus ediciones",
-                "submitEmpty": "$~Todavía no tienes nada que enviar. Elige la pestaña /texto/ para escribir ediciones o marcar traducciones como buenas, o hazlo en contexto con el modo de edición.",
+                "submitEmpty": "$~Todavía no tienes nada que enviar. Elige la pestaña texto para escribir ediciones o marcar traducciones como buenas, o hazlo en contexto con el modo de edición.",
                 "clear": {
                     "description": "$~borrar todas tus ediciones sin enviar de este idioma",
                     "prompt": "$~¿borrar todo?"

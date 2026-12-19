@@ -1388,7 +1388,7 @@
                     ]
                 },
                 "toSubmit": "$~düzenlemelerinizi gözden geçirin ve gönderin",
-                "submitEmpty": "$~Henüz göndereceğin bir şey yok. Düzenleme yazmak veya çevirileri iyi olarak işaretlemek için /metin/ sekmesini seç ya da bunu düzenleme moduyla bağlam içinde yap.",
+                "submitEmpty": "$~Henüz göndereceğin bir şey yok. Düzenleme yazmak veya çevirileri iyi olarak işaretlemek için metin sekmesini seç ya da bunu düzenleme moduyla bağlam içinde yap.",
                 "clear": {
                     "description": "$~bu dil için gönderilmemiş tüm düzenlemelerinizi silin",
                     "prompt": "$~hepsi silinsin mi?"

@@ -1375,7 +1375,7 @@
                     ]
                 },
                 "toSubmit": "$~revê e envia as tuas edições",
-                "submitEmpty": "$~Ainda não tem nada para enviar. Escolha o separador /Texto/ para escrever edições ou marcar traduções como boas, ou faça-o em contexto com o modo de edição.",
+                "submitEmpty": "$~Ainda não tem nada para enviar. Escolha o separador Texto para escrever edições ou marcar traduções como boas, ou faça-o em contexto com o modo de edição.",
                 "clear": {
                     "description": "$~apaga todas as tuas edições não enviadas para este idioma",
                     "prompt": "$~apagar tudo?"

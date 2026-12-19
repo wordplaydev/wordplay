@@ -307,7 +307,7 @@
                     ]
                 },
                 "toSubmit": "$~tinjau dan kirim perubahanmu",
-                "submitEmpty": "$~Kamu belum punya apa pun untuk dikirim. Pilih tab /Teks/ untuk menulis perubahan atau menandai terjemahan sebagai bagus, atau lakukan langsung di tempatnya dengan mode edit.",
+                "submitEmpty": "$~Kamu belum punya apa pun untuk dikirim. Pilih tab Teks untuk menulis perubahan atau menandai terjemahan sebagai bagus, atau lakukan langsung di tempatnya dengan mode edit.",
                 "clear": {
                     "description": "$~hapus semua perubahanmu yang belum terkirim untuk bahasa ini",
                     "prompt": "$~hapus semua?"

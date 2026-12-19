@@ -1388,7 +1388,7 @@
                     ]
                 },
                 "toSubmit": "$~xem lại và gửi đi các chỉnh sửa của bạn",
-                "submitEmpty": "$~Bạn chưa có gì để gửi. Hãy chọn thẻ /văn bản/ để viết chỉnh sửa hoặc đánh dấu bản dịch là tốt, hoặc làm ngay trong ngữ cảnh bằng chế độ chỉnh sửa.",
+                "submitEmpty": "$~Bạn chưa có gì để gửi. Hãy chọn thẻ văn bản để viết chỉnh sửa hoặc đánh dấu bản dịch là tốt, hoặc làm ngay trong ngữ cảnh bằng chế độ chỉnh sửa.",
                 "clear": {
                     "description": "$~xóa tất cả các chỉnh sửa chưa gửi của bạn cho ngôn ngữ này",
                     "prompt": "$~xóa tất cả?"

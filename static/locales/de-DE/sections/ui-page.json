@@ -1388,7 +1388,7 @@
                     ]
                 },
                 "toSubmit": "$~überprüfe und sende deine Änderungen",
-                "submitEmpty": "$~Du hast noch nichts zum Absenden. Wähle den Tab /Text/, um Änderungen zu schreiben oder Übersetzungen als gut zu markieren. Oder mache es direkt im Zusammenhang mit dem Bearbeitungsmodus.",
+                "submitEmpty": "$~Du hast noch nichts zum Absenden. Wähle den Tab Text, um Änderungen zu schreiben oder Übersetzungen als gut zu markieren. Oder mache es direkt im Zusammenhang mit dem Bearbeitungsmodus.",
                 "clear": {
                     "description": "$~lösche alle deine nicht gesendeten Änderungen für diese Sprache",
                     "prompt": "$~alle löschen?"

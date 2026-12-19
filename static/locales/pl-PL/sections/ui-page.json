@@ -1384,7 +1384,7 @@
                     ]
                 },
                 "toSubmit": "$~sprawdź i wyślij swoje zmiany",
-                "submitEmpty": "$~Nie masz jeszcze nic do wysłania. Wybierz kartę /tekst/, aby napisać poprawki lub oznaczyć tłumaczenia jako dobre. Możesz też zrobić to w kontekście w trybie edycji.",
+                "submitEmpty": "$~Nie masz jeszcze nic do wysłania. Wybierz kartę tekst, aby napisać poprawki lub oznaczyć tłumaczenia jako dobre. Możesz też zrobić to w kontekście w trybie edycji.",
                 "clear": {
                     "description": "$~usuń wszystkie niewysłane zmiany dla tego języka",
                     "prompt": "$~usunąć wszystko?"

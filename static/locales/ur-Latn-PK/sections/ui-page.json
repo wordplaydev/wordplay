@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~apni tabdeeliyan dekhein aur jama karayein",
-                "submitEmpty": "$~Abhi aapke paas bhejne ke liye kuch nahin hai. Tabdeeliyan likhne ya tarjumon ko theek nishaan zad karne ke liye /Matn/ tab chunein, ya edit mode mein sandarbh ke saath yeh kaam karein.",
+                "submitEmpty": "$~Abhi aapke paas bhejne ke liye kuch nahin hai. Tabdeeliyan likhne ya tarjumon ko theek nishaan zad karne ke liye Matn tab chunein, ya edit mode mein sandarbh ke saath yeh kaam karein.",
                 "clear": {
                     "description": "$~is zubaan ki apni tamam na bheji gayi tabdeeliyan mita dein",
                     "prompt": "$~sab mita dein?"

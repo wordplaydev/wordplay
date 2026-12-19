@@ -304,7 +304,7 @@
                     ]
                 },
                 "toSubmit": "$~verifică și trimite modificările tale",
-                "submitEmpty": "$~Nu ai încă nimic de trimis. Alege fila /Text/ ca să scrii modificări sau să marchezi traduceri ca fiind bune, sau fă asta direct în context, cu modul de editare.",
+                "submitEmpty": "$~Nu ai încă nimic de trimis. Alege fila Text ca să scrii modificări sau să marchezi traduceri ca fiind bune, sau fă asta direct în context, cu modul de editare.",
                 "clear": {
                     "description": "$~șterge toate modificările netrimise pentru această limbă",
                     "prompt": "$~ștergi tot?"

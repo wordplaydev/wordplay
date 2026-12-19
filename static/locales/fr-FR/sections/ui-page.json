@@ -1384,7 +1384,7 @@
                     ]
                 },
                 "toSubmit": "$~revois et envoie tes modifications",
-                "submitEmpty": "$~Tu n'as encore rien à envoyer. Choisis l'onglet /Texte/ pour écrire des modifications ou marquer des traductions comme bonnes, ou fais-le directement dans le contexte avec le /mode d'édition/.",
+                "submitEmpty": "$~Tu n'as encore rien à envoyer. Choisis l'onglet Texte pour écrire des modifications ou marquer des traductions comme bonnes, ou fais-le directement dans le contexte avec le mode d'édition.",
                 "clear": {
                     "description": "$~supprime toutes tes modifications non envoyées pour cette langue",
                     "prompt": "$~tout supprimer ?"

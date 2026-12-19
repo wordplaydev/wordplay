@@ -230,7 +230,7 @@
                     ]
                 },
                 "toSubmit": "$~kiám-khuànn kap sàng-tsáu lí ê kái-tsìn",
-                "submitEmpty": "$~Lí tsit-má iáu-bô tāi-tsì ē-tàng sàng-tsáu. Kéng /Bûn-jī/ ê tsiah-á lâi siá kái-ê, á-sī pa̍h hoan-ik piau-sī hó; mā ē-tàng tī pian-tsi̍p mō͘-sik lāi-té tsò.",
+                "submitEmpty": "$~Lí tsit-má iáu-bô tāi-tsì ē-tàng sàng-tsáu. Kéng Bûn-jī ê tsiah-á lâi siá kái-ê, á-sī pa̍h hoan-ik piau-sī hó; mā ē-tàng tī pian-tsi̍p mō͘-sik lāi-té tsò.",
                 "clear": {
                     "description": "$~kā tsit-ê gí-giân lí iáu-bē sàng-khì ê kái-tsìn lóng thâi-tiāu",
                     "prompt": "$~lóng thâi-tiāu?"
