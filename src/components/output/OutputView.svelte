@@ -3838,15 +3838,10 @@
         font-size: 1em;
     }
 
+    /* Spin only while waiting, and with motion turned down, not at all. */
     .hand-loading,
     .face-loading,
-    .object-loading {
-        animation: hand-loading-spin 1.5s linear infinite;
-        display: inline-block;
-        transform-origin: center;
-    }
-
-    /* Spins only while it's waiting, and with motion turned down, not at all. */
+    .object-loading,
     .outline-loading {
         animation: hand-loading-spin calc(var(--animation-factor) * 1.5s) linear
             infinite;
