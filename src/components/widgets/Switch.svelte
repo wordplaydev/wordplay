@@ -55,6 +55,12 @@
     function hideTip() {
         hint.hide();
     }
+    function press(event: KeyboardEvent, value: boolean) {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        // Keep Space from also scrolling the page.
+        event.preventDefault();
+        toggle(value);
+    }
 </script>
 
 <span class="switch" data-uiid={uiid} class:on>
@@ -79,10 +85,8 @@
                 ? showTip(event.currentTarget, offTip)
                 : undefined}
         onblur={hideTip}
-        onkeydown={(event) =>
-            event.key === 'Enter' || event.key === ' '
-                ? toggle(false)
-                : undefined}>{withMonoEmoji(offLabel)}</span
+        onkeydown={(event) => press(event, false)}
+        >{withMonoEmoji(offLabel)}</span
     ><span
         class={`button on ${on ? 'active' : 'inactive'}`}
         role="button"
@@ -104,10 +108,7 @@
             event.stopPropagation();
             event.button === 0 ? toggle(true) : undefined;
         }}
-        onkeydown={(event) =>
-            event.key === 'Enter' || event.key === ' '
-                ? toggle(true)
-                : undefined}
+        onkeydown={(event) => press(event, true)}
     >
         {withMonoEmoji(onLabel)}
     </span>
