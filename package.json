@@ -138,7 +138,7 @@
         "axe-core": "^4",
         "chalk": "^6",
         "firebase-admin": "^14",
-        "firebase-tools": "^15.34.2",
+        "firebase-tools": "^16.0.1",
         "lint-staged": "^17.3.0",
         "npm-watch": "^0",
         "prettier": "^3",
