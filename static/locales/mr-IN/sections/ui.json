@@ -2649,8 +2649,8 @@
                 "editTip": "$~या नियंत्रणाच्या टूलटिपमध्ये संपादन सुचवा",
                 "prev": "$~मागील घटक संपादित करा",
                 "next": "$~पुढील घटक संपादित करा",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~छान दिसते",
+                "approveTip": "$~हे यंत्र-भाषांतर कोणताही बदल न करता चांगले म्हणून चिन्हांकित करा"
             },
             "field": {
                 "plain": {
@@ -2739,7 +2739,7 @@
                 "failed": "$~हे संपादन जतन करता आले नाही. पुन्हा प्रयत्न करा.",
                 "savedAnnouncement": "$~या उपकरणावर जतन केले: $text",
                 "revertedAnnouncement": "$~अधिकृत मजकूर पुन्हा आणला: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~चांगले म्हणून चिन्हांकित केले: $text"
             }
         },
         "tour": {

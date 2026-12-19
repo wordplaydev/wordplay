@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~입력을 몇 개든 받는 함수에 입력을 하나도 주지 않아도 이제 잘 작동합니다. 그래서 \\5.최소()\\ 는 오류가 아니라 \\5\\ 가 됩니다. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox에서 키보드로 슬라이더에 이동하면 이제 슬라이더의 색이 바뀝니다. 그래서 지금 어디에 있는지 볼 수 있습니다. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~선택된 체크박스도 키보드로 이동하면 이제 표시됩니다. 또 체크박스, 토글, 슬라이더는 클릭한 뒤에 더 이상 강조된 채로 남지 않습니다. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~<업데이트@https://wordplay.dev/updates> 페이지에 있는 번역된 안내문의 오류를 고쳤습니다."
+        "ede2265b2839a": "$~<업데이트@https://wordplay.dev/updates> 페이지에 있는 번역된 안내문의 오류를 고쳤습니다.",
+        "e29bf2d6d1f0b": "$~번역을 확인해 주시는 분들을 위해 \"좋아 보여요\" 버튼을 추가했습니다. 컴퓨터가 번역한 문장이 맞다면, 고치지 않고도 이 버튼으로 알려 주실 수 있습니다.",
+        "ea35ef6a2da59": "$~Wordplay 번역을 도와주실 때, 튜토리얼과 업데이트 소식에 대한 수정 내용이 이제 기기에만 남지 않고 다른 수정 내용과 함께 저희에게 전달됩니다."
     }
 }

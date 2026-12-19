@@ -2572,8 +2572,8 @@
                 "editTip": "$~Magmungkahi ng pag-edit sa tooltip ng kontrol na ito",
                 "prev": "$~I-edit ang nakaraang item",
                 "next": "$~I-edit ang susunod na item",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Mukhang maayos",
+                "approveTip": "$~Markahan na maayos ang makinang pagsasalin na ito, nang walang pagbabago"
             },
             "field": {
                 "plain": {
@@ -2661,7 +2661,7 @@
                 "failed": "$~Hindi na-save ang pagbabagong ito. Subukan ulit.",
                 "savedAnnouncement": "$~Naka-save sa device na ito: $text",
                 "revertedAnnouncement": "$~Naibalik ang opisyal na teksto: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Namarkahan na maayos: $text"
             }
         },
         "edit": {

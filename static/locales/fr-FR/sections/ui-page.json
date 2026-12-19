@@ -1384,16 +1384,16 @@
                     ]
                 },
                 "toSubmit": "$~revois et envoie tes modifications",
-                "submitEmpty": "$!Tu n'as pas encore de modifications. Choisis l'onglet Texte pour en écrire, ou modifie le texte en contexte avec le mode d'édition.",
+                "submitEmpty": "$~Tu n'as encore rien à envoyer. Choisis l'onglet Texte pour écrire des modifications ou marquer des traductions comme bonnes, ou fais-le directement dans le contexte avec le mode d'édition.",
                 "clear": {
                     "description": "$~supprime toutes tes modifications non envoyées pour cette langue",
                     "prompt": "$~tout supprimer ?"
                 },
                 "submitBlocked": "$~Pour envoyer, décris tes modifications et coche la case ci-dessus.",
                 "submitting": "$~Envoi de tes modifications en cours. Cela peut prendre une minute.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~Traductions que tu as marquées comme bonnes",
+                "unapprove": "$~Ne pas marquer cette traduction comme bonne",
+                "skipped": "$~Une partie du texte officiel a changé après tes modifications, donc ces modifications n'ont pas été envoyées. Elles sont toujours enregistrées ici. Ouvre chacune d'elles, vérifie qu'elle convient encore, puis enregistre-la de nouveau."
             },
             "breadcrumb": {
                 "label": "$~chapelure",

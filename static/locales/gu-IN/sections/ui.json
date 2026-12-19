@@ -2654,8 +2654,8 @@
                 "editTip": "$~આ નિયંત્રણની ટૂલટિપમાં ફેરફાર સૂચવો",
                 "prev": "$~પાછલી આઇટમ સંપાદિત કરો",
                 "next": "$~આગલી આઇટમ સંપાદિત કરો",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~સારું લાગે છે",
+                "approveTip": "$~આ મશીન અનુવાદને કોઈ ફેરફાર વગર સારો તરીકે ચિહ્નિત કરો"
             },
             "field": {
                 "plain": {
@@ -2744,7 +2744,7 @@
                 "failed": "$~આ ફેરફાર સાચવી શકાયો નથી. ફરી પ્રયાસ કરો.",
                 "savedAnnouncement": "$~આ ઉપકરણ પર સાચવ્યું: $text",
                 "revertedAnnouncement": "$~સત્તાવાર લખાણ પાછું લાવવામાં આવ્યું: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~સારો તરીકે ચિહ્નિત કર્યું: $text"
             }
         },
         "tour": {

@@ -2559,8 +2559,8 @@
                 "editTip": "Sugira uma alteração na dica de ferramenta deste controlo.",
                 "prev": "Editar o item anterior",
                 "next": "Edite o próximo item",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~parece bem",
+                "approveTip": "$~marcar esta tradução automática como boa, sem alterações"
             },
             "field": {
                 "plain": {
@@ -2649,7 +2649,7 @@
                 "failed": "$~Não foi possível guardar esta edição. Tente novamente.",
                 "savedAnnouncement": "$~Guardado neste dispositivo: $text",
                 "revertedAnnouncement": "$~Texto oficial restaurado: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Marcada como boa: $text"
             }
         },
         "edit": {

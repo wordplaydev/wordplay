@@ -2844,8 +2844,8 @@
                 "revert": "$~ഔദ്യോഗിക വാചകത്തിലേക്ക് മടങ്ങുക",
                 "prev": "$~മുമ്പത്തെ ഇനം തിരുത്തുക",
                 "next": "$~അടുത്ത ഇനം തിരുത്തുക",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~നല്ലതാണ്",
+                "approveTip": "$~ഈ മെഷീൻ വിവർത്തനം മാറ്റങ്ങളൊന്നുമില്ലാതെ നല്ലതായി അടയാളപ്പെടുത്തുക"
             },
             "field": {
                 "plain": {
@@ -2892,7 +2892,7 @@
                 "failed": "$~ഈ എഡിറ്റ് സേവ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
                 "savedAnnouncement": "$~ഈ ഉപകരണത്തിൽ സേവ് ചെയ്തു: $text",
                 "revertedAnnouncement": "$~ഔദ്യോഗിക ടെക്സ്റ്റ് തിരികെ കൊണ്ടുവന്നു: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~നല്ലതായി അടയാളപ്പെടുത്തി: $text"
             }
         },
         "edit": {

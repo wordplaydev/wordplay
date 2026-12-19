@@ -2653,8 +2653,8 @@
                 "editTip": "$~ఈ నియంత్రణ యొక్క టూల్‌టిప్‌కు సవరణను సూచించండి",
                 "prev": "$~మునుపటి అంశాన్ని సవరించండి",
                 "next": "$~తదుపరి అంశాన్ని సవరించండి",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~బాగుంది",
+                "approveTip": "$~ఈ యంత్ర అనువాదాన్ని ఎలాంటి మార్పులు లేకుండా బాగుందని గుర్తించండి"
             },
             "field": {
                 "plain": {
@@ -2743,7 +2743,7 @@
                 "failed": "$~ఈ మార్పును సేవ్ చేయడం కుదరలేదు. మళ్లీ ప్రయత్నించండి.",
                 "savedAnnouncement": "$~ఈ పరికరంలో సేవ్ అయింది: $text",
                 "revertedAnnouncement": "$~అధికారిక టెక్స్ట్ తిరిగి వచ్చింది: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~బాగుందని గుర్తించారు: $text"
             }
         },
         "tour": {

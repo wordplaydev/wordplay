@@ -2570,8 +2570,8 @@
                 "revert": "$~অফিসিয়াল লেখায় ফিরে যাও",
                 "prev": "$~আগের আইটেমটি সম্পাদনা করো",
                 "next": "$~পরের আইটেমটি সম্পাদনা করো",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~ঠিক আছে",
+                "approveTip": "$~এই যন্ত্র-অনুবাদটি কোনো পরিবর্তন ছাড়াই ভালো হিসেবে চিহ্নিত করো"
             },
             "field": {
                 "plain": {
@@ -2659,7 +2659,7 @@
                 "failed": "$~এই সম্পাদনা সংরক্ষণ করা যায়নি। আবার চেষ্টা করো।",
                 "savedAnnouncement": "$~এই ডিভাইসে সংরক্ষিত: $text",
                 "revertedAnnouncement": "$~অফিসিয়াল টেক্সট ফিরিয়ে আনা হয়েছে: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~ভালো হিসেবে চিহ্নিত: $text"
             }
         },
         "edit": {

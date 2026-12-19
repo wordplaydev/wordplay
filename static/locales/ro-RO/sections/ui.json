@@ -2575,8 +2575,8 @@
                 "revert": "$~Reveniți la textul oficial",
                 "prev": "$~Editați elementul anterior",
                 "next": "$~Editați următorul element",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Arată bine",
+                "approveTip": "$~Marchează această traducere automată ca fiind bună, fără modificări"
             },
             "field": {
                 "plain": {
@@ -2664,7 +2664,7 @@
                 "failed": "$~Această modificare nu a putut fi salvată. Încearcă din nou.",
                 "savedAnnouncement": "$~Salvat pe acest dispozitiv: $text",
                 "revertedAnnouncement": "$~Textul oficial a fost restaurat: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Marcat ca bun: $text"
             }
         },
         "edit": {

@@ -2656,8 +2656,8 @@
                 "editTip": "$~Bu denetimin ipucu metnine bir düzenleme önerin.",
                 "prev": "$~Önceki öğeyi düzenle",
                 "next": "$~Sonraki öğeyi düzenle",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~İyi görünüyor",
+                "approveTip": "$~Bu makine çevirisini hiçbir değişiklik yapmadan iyi olarak işaretle"
             },
             "field": {
                 "plain": {
@@ -2746,7 +2746,7 @@
                 "failed": "$~Bu düzenleme kaydedilemedi. Tekrar dene.",
                 "savedAnnouncement": "$~Bu cihaza kaydedildi: $text",
                 "revertedAnnouncement": "$~Resmi metin geri yüklendi: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~İyi olarak işaretlendi: $text"
             }
         },
         "tour": {

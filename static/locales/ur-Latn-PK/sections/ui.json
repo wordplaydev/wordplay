@@ -2850,8 +2850,8 @@
                 "revert": "$~sarkari matn par wapas jaayein",
                 "prev": "$~pichhli cheez mein tabdeeli karein",
                 "next": "$~agli cheez mein tabdeeli karein",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Theek lag raha hai",
+                "approveTip": "$~Is machine tarjume ko bina kisi tabdeeli ke theek ke taur par nishaan zad karein"
             },
             "field": {
                 "plain": {
@@ -2898,7 +2898,7 @@
                 "failed": "$~Yeh tabdeeli mehfooz nahin ho saki. Dobara koshish karein.",
                 "savedAnnouncement": "$~Is device par mehfooz: $text",
                 "revertedAnnouncement": "$~Sarkari matn wapas bahaal ho gaya: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Theek ke taur par nishaan zad kiya gaya: $text"
             }
         },
         "edit": {

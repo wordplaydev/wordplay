@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~可以接受任何數量輸入嘅函數，而家就算一個輸入都冇都用得，所以 \\5.最小()\\ 係 \\5\\，唔會再出錯。(<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~喺 Firefox 入面，用鍵盤揀到滑桿嘅時候，滑桿而家會轉顏色，等你睇到自己揀咗邊度。(<1525@https://github.com/wordplaydev/wordplay/issues/1525>，<1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~而家用鍵盤揀到已剔選嘅剔選框時，佢會突出顯示，等你睇到自己喺邊度。剔選框、切換掣同滑桿喺你㩒完之後，亦都唔會再一直保持突出顯示。(<1526@https://github.com/wordplaydev/wordplay/issues/1526>，<1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~我哋喺 <更新@https://wordplay.dev/updates> 頁面，改正咗翻譯咗嘅說明入面嘅錯誤。"
+        "ede2265b2839a": "$~我哋喺 <更新@https://wordplay.dev/updates> 頁面，改正咗翻譯咗嘅說明入面嘅錯誤。",
+        "e29bf2d6d1f0b": "$~我哋加咗一個「睇落冇問題」按鈕，畀幫手檢查翻譯嘅人用。如果你覺得電腦嘅翻譯啱，就可以㩒呢個掣話畀我哋知，唔使改嘢。",
+        "ea35ef6a2da59": "$~當你幫手翻譯 Wordplay 嗰陣，你對教學同更新說明所做嘅修改，而家會同其他修改一齊傳畀我哋，唔會再淨係留喺你部裝置度。"
     }
 }

@@ -1388,16 +1388,16 @@
                     ]
                 },
                 "toSubmit": "$~überprüfe und sende deine Änderungen",
-                "submitEmpty": "$!Du hast noch keine Änderungen. Wähle den Reiter Text, um welche zu schreiben, oder bearbeite Text direkt im Bearbeitungsmodus.",
+                "submitEmpty": "$~Du hast noch nichts zum Absenden. Wähle den Tab Text, um Änderungen zu schreiben oder Übersetzungen als gut zu markieren. Oder mache es direkt im Zusammenhang mit dem Bearbeitungsmodus.",
                 "clear": {
                     "description": "$~lösche alle deine nicht gesendeten Änderungen für diese Sprache",
                     "prompt": "$~alle löschen?"
                 },
                 "submitBlocked": "$~Beschreibe zum Einreichen deine Änderungen und setze oben das Häkchen.",
                 "submitting": "$~Deine Änderungen werden gesendet. Das kann eine Minute dauern.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~Übersetzungen, die du als gut markiert hast",
+                "unapprove": "$~Nicht als gut markieren",
+                "skipped": "$~Ein offizieller Text hat sich geändert, nachdem du ihn bearbeitet hast. Darum wurden diese Änderungen nicht gesendet. Sie sind hier noch gespeichert. Öffne jede Änderung, prüfe, ob sie noch passt, und speichere sie erneut."
             },
             "breadcrumb": {
                 "label": "$~Paniermehl",

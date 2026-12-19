@@ -2689,8 +2689,8 @@
                 "revert": "$~بازگشت به متن رسمی",
                 "prev": "$~ویرایش مورد پیشین",
                 "next": "$~ویرایش مورد بعدی",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~خوب به نظر می‌رسد",
+                "approveTip": "$~این ترجمهٔ ماشینی را بدون هیچ تغییری خوب علامت بزن"
             },
             "field": {
                 "plain": {
@@ -2737,7 +2737,7 @@
                 "failed": "$~این ویرایش ذخیره نشد. دوباره تلاش کنید.",
                 "savedAnnouncement": "$~روی این دستگاه ذخیره شد: $text",
                 "revertedAnnouncement": "$~متن رسمی دوباره برگردانده شد: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~خوب علامت‌گذاری شد: $text"
             }
         },
         "edit": {

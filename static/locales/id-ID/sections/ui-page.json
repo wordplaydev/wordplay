@@ -307,16 +307,16 @@
                     ]
                 },
                 "toSubmit": "$~tinjau dan kirim perubahanmu",
-                "submitEmpty": "$!Kamu belum punya perubahan. Pilih tab Teks untuk menulis, atau ubah teks langsung dengan mode ubah.",
+                "submitEmpty": "$~Kamu belum punya apa pun untuk dikirim. Pilih tab Teks untuk menulis perubahan atau menandai terjemahan sebagai bagus, atau lakukan langsung di tempatnya dengan mode edit.",
                 "clear": {
                     "description": "$~hapus semua perubahanmu yang belum terkirim untuk bahasa ini",
                     "prompt": "$~hapus semua?"
                 },
                 "submitBlocked": "$~Untuk mengirim, jelaskan hasil editmu dan centang kotak di atas.",
                 "submitting": "$~Sedang mengirim hasil editmu. Ini bisa memakan waktu satu menit.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~Terjemahan yang kamu tandai sebagai bagus",
+                "unapprove": "$~Jangan tandai ini sebagai bagus",
+                "skipped": "$~Beberapa teks resmi berubah setelah kamu mengeditnya, jadi perubahan itu tidak dikirim. Perubahan itu masih tersimpan di sini. Buka satu per satu, periksa apakah masih cocok, lalu simpan lagi."
             },
             "teach": {
                 "header": "$~Mengajar",

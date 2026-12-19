@@ -1384,16 +1384,16 @@
                     ]
                 },
                 "toSubmit": "$~revisar y enviar tus ediciones",
-                "submitEmpty": "$!Todavía no tienes ediciones. Elige la pestaña Texto para escribir algunas, o edita el texto en contexto con el modo de edición.",
+                "submitEmpty": "$~Todavía no tienes nada que enviar. Elige la pestaña texto para escribir ediciones o marcar traducciones como buenas, o hazlo en contexto con el modo de edición.",
                 "clear": {
                     "description": "$~borrar todas tus ediciones sin enviar de este idioma",
                     "prompt": "$~¿borrar todo?"
                 },
                 "submitBlocked": "$~Para enviar, describe tus ediciones y marca la casilla de arriba.",
                 "submitting": "$~Enviando tus ediciones. Esto puede tardar un minuto.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~Traducciones que marcaste como buenas",
+                "unapprove": "$~no marcar esto como bueno",
+                "skipped": "$~Algunos textos oficiales cambiaron después de que los editaste, así que esas ediciones no se enviaron. Siguen guardadas aquí. Abre cada una, revisa que todavía encaje y vuelve a guardarla."
             },
             "breadcrumb": {
                 "label": "$~Migas de pan",

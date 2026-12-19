@@ -2677,8 +2677,8 @@
                 "editTip": "$~Προτείνετε μια επεξεργασία στην επεξήγηση εργαλείου αυτού του στοιχείου ελέγχου",
                 "prev": "$~Επεξεργασία του προηγούμενου στοιχείου",
                 "next": "$~Επεξεργασία του επόμενου στοιχείου",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Φαίνεται καλό",
+                "approveTip": "$~Σημείωσε αυτή τη μηχανική μετάφραση ως καλή, χωρίς αλλαγές"
             },
             "field": {
                 "plain": {
@@ -2767,7 +2767,7 @@
                 "failed": "$~Δεν ήταν δυνατή η αποθήκευση αυτής της αλλαγής. Δοκίμασε ξανά.",
                 "savedAnnouncement": "$~Αποθηκεύτηκε σε αυτή τη συσκευή: $text",
                 "revertedAnnouncement": "$~Το επίσημο κείμενο επανήλθε: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Σημειώθηκε ως καλό: $text"
             }
         },
         "tour": {
