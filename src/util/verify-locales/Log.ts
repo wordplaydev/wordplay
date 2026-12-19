@@ -1,5 +1,5 @@
 import { Chalk } from 'chalk';
-import type { CheckId } from '#util/verify-locales/checks.ts';
+import { Checks, type CheckId } from '#util/verify-locales/checks.ts';
 import {
     eventLine,
     eventsRequested,
@@ -79,7 +79,18 @@ export type LogOptions = {
     /** Where structured events go. Defaults to `[l10n-event]` lines on the
      *  sink when a parent process asked for them, and nowhere otherwise. */
     events?: ((event: L10nEvent) => void) | false;
+    /** Whether a problem only a paid translation run fixes is a warning rather
+     *  than an error. Defaults to `WORDPLAY_TRANSLATION=deferred`, which CI sets
+     *  for pull requests into `dev`: translation is bought once per release. */
+    deferTranslation?: boolean;
 };
+
+/** Whether the environment asks for translation to be deferred to release. */
+export function translationDeferred(
+    env: NodeJS.ProcessEnv = process.env,
+): boolean {
+    return env.WORDPLAY_TRANSLATION === 'deferred';
+}
 
 /** The state one run shares across every logger in it, so an error reported at
  *  any depth still counts toward the root's `errorCount`. */
@@ -90,6 +101,7 @@ class Run {
     readonly paint: Record<LogKind, (text: string) => string>;
     readonly exit: (code: number) => never;
     readonly events: ((event: L10nEvent) => void) | undefined;
+    readonly deferTranslation: boolean;
     badCount = 0;
     /** Every tagged or untagged problem reported, for the end-of-run summary. */
     readonly findings: FindingEvent[] = [];
@@ -126,6 +138,8 @@ class Run {
             bad: (text) => chalk.red.bold(text),
         };
         this.exit = options.exit ?? ((code) => process.exit(code));
+        this.deferTranslation =
+            options.deferTranslation ?? translationDeferred();
         const sink = this.sink;
         this.events =
             options.events === false
@@ -339,6 +353,19 @@ export default class Log {
     }
 
     bad(message: string): Log {
+        // Only translation waits for a release. A free fix, like the missing key
+        // that crashes a page, is still an error, so dev always has placeholders.
+        if (
+            this.run.deferTranslation &&
+            this.checkId !== undefined &&
+            Checks[this.checkId].fix === 'translate'
+        )
+            return this.warning(
+                message.replace(
+                    /^.*/,
+                    (line) => `${line} (translated at release)`,
+                ),
+            );
         this.run.badCount++;
         this.record('bad', message);
         const child = this.emit('bad', message);

@@ -1,12 +1,16 @@
 import { expect, test } from 'vitest';
 import { readFileSync, copyFileSync, rmSync } from 'fs';
+import os from 'os';
+import path from 'path';
 import { toDocString } from '#locale/LocaleText.ts';
 import { getKeyTemplatePairs } from '#util/verify-locales/LocalePath.ts';
 import getDocExamples from '#util/verify-locales/docExamples.ts';
 import { localizeFile, type Localizer } from './translateReplacedExamples';
 
 const SRC = 'static/locales/de-DE/de-DE.json';
-const TMP = 'static/locales/de-DE/de-DE.localizetest.json';
+// Outside static/locales: a stray file there, however brief, is a new kind of
+// per-locale file to localeDirectoryFiles.test.ts, which runs alongside this.
+const TMP = path.join(os.tmpdir(), `de-DE.localizetest.${process.pid}.json`);
 
 /** Set of en-US example codes per doc path (an example is "still English" if its code is in here). */
 function enCodes(): Map<string, Set<string>> {

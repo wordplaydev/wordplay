@@ -1367,11 +1367,10 @@ export function buildBindings(
     // Build the bindings, backwards because they are in reverse on the stack.
     const bindings = new Map<Names, Value>();
     for (const [i, bind] of inputs.entries()) {
-        // Are we missing an input? Throw an excpected value exception.
         const value = values[i];
-        if (value === undefined) return new ValueException(evaluator, creator);
 
-        // If it's variable length, take the rest of the values and stop.
+        // A variable length input takes the rest of the values, which may be none:
+        // `5.min()` and `f()` for `ƒ f(n…•#)` are calls the type checker accepts.
         if (bind.isVariableLength()) {
             // If there's only one more value and it's already a list, just set it to the list.
             bindings.set(
@@ -1382,6 +1381,10 @@ export function buildBindings(
             );
             break;
         }
+
+        // Are we missing an input? Throw an expected value exception.
+        if (value === undefined) return new ValueException(evaluator, creator);
+
         // Otherwise, just set this value.
         bindings.set(bind.names, value);
     }

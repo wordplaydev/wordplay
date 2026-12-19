@@ -209,7 +209,7 @@
             "localize": {
                 "header": "Localize",
                 "description": [
-                    "Here you can browse every localizable string in the platform, and propose translationns or revisions to unwritten and machine translated text. You can submit your revisions for review when you're ready.",
+                    "Here you can write or fix the words in Wordplay. Choose /Text/ to find some text and edit it. Each edit you save stays on this device until you send it. When you're ready, open /Submit/ to send your edits to reviewers.",
                     "As you write, remember to write in ways that are simple, for a young audience that may not yet know advanced vocabulary. Also be consistent, using the same terminology across different text, when applicable."
                 ],
                 "tabs": {
@@ -224,7 +224,7 @@
                     ]
                 },
                 "toSubmit": "review and submit your edits",
-                "submitEmpty": "You have no edits yet. Choose the Text tab to write some, or edit text in context with the edit mode.",
+                "submitEmpty": "You have nothing to submit yet. Choose the Text tab to write edits or mark translations as good, or do it in context with the edit mode.",
                 "clear": {
                     "description": "delete all of your unsent edits for this language",
                     "prompt": "delete all?"
@@ -235,6 +235,9 @@
                 "submitPrompt": "When you are ready to propose this batch of edits, you can submit below.",
                 "oneLocaleNote": "Each submission covers one language at a time. This batch will be submitted as edits to $locale. If you want to contribute to a different language, switch languages first; edits you save under each language are kept separately.",
                 "bundleSummary": "Edits in this batch",
+                "approvedSummary": "Translations you marked as good",
+                "unapprove": "Don't mark this as good",
+                "skipped": "Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again.",
                 "editEntry": "Jump back to edit this string",
                 "revertEntry": "Discard this edit from the batch",
                 "prevBundleItem": "Review the previous edit",
@@ -255,8 +258,10 @@
                     "description": "Submit this batch of edits",
                     "prompt": "Submit"
                 },
-                "submitSuccess": "Thanks! Your edits were submitted and will be reviewed soon.",
-                "viewPR": "View the pull request",
+                "submitBlocked": "To submit, describe your edits and check the box above.",
+                "submitting": "Sending your edits. This can take a minute.",
+                "submitSuccess": "Thanks! Your edits were sent. A reviewer will look at them, and once they're approved, everyone will see them in Wordplay.",
+                "viewPR": "See your submission on GitHub",
                 "submitError": "Something went wrong while submitting. Your edits are still saved on this device — please try again.",
                 "empty": "No strings match this filter.",
                 "prevEntry": "Edit the previous string",

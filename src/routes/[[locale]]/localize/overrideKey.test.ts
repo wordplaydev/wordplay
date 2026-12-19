@@ -3,6 +3,18 @@ import { expect, test } from 'vitest';
 // own `rootDir`, so it can't import this side; this side can import it, which
 // is what lets one table hold both to the same contract.
 import { parseOverrideKey as parseOnServer } from '../../../../functions/src/localeEditPaths';
+import { targetOf } from '../../../../functions/src/localeText';
+import { splitParagraphs } from '../../../../functions/src/paragraphs';
+import DefaultLocale from '#locale/DefaultLocale.ts';
+import { getKeyTemplatePairs } from '#util/verify-locales/LocalePath.ts';
+import { splitDocParagraphs } from '#util/verify-locales/protect.ts';
+import { TutorialModes } from '../../../tutorial/TutorialMode';
+import {
+    actTitlePath,
+    dialogTextPath,
+    sceneSubtitlePath,
+    sceneTitlePath,
+} from '../../../tutorial/TutorialPath';
 import parseOverrideKey from './overrideKey';
 
 /** Every key shape the workspace can put in a bundle, and where it points. */
@@ -43,4 +55,35 @@ test('a changelog id is never parsed as an array index', () => {
         expect(parseOverrideKey(`updates.entries.${id}`).index).toBeUndefined();
     // What it would do without the prefix, for contrast.
     expect(parseOverrideKey('updates.entries.1234').index).toBe(1234);
+});
+
+test('every tutorial key the app makes is one the submit function can place', () => {
+    for (const mode of TutorialModes) {
+        const document = mode === 'quick' ? 'tutorial-quick' : 'tutorial';
+        const keys = {
+            [actTitlePath(mode, 1)]: { act: 1, field: 'title' },
+            [sceneTitlePath(mode, 1, 2)]: { act: 1, scene: 2, field: 'title' },
+            [sceneSubtitlePath(mode, 1, 2)]: {
+                act: 1,
+                scene: 2,
+                field: 'subtitle',
+            },
+            [dialogTextPath(mode, 1, 2, 13)]: {
+                act: 1,
+                scene: 2,
+                line: 13,
+                field: 'dialog',
+            },
+        };
+        for (const [key, tutorial] of Object.entries(keys))
+            expect(targetOf(key), key).toMatchObject({ document, tutorial });
+    }
+});
+
+test('both sides split a document into the same paragraphs', () => {
+    for (const { value } of getKeyTemplatePairs(DefaultLocale)) {
+        if (!Array.isArray(value)) continue;
+        const text = value.join('\n\n');
+        expect(splitParagraphs(text)).toEqual(splitDocParagraphs(text));
+    }
 });

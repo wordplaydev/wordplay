@@ -1282,7 +1282,7 @@
             "localize": {
                 "header": "$~Localizar",
                 "description": [
-                    "$~Aquí puedes explorar cada texto que se puede localizar en la plataforma, y proponer traducciones o cambios a los textos sin escribir y a los traducidos por máquina. Puedes enviar tus cambios para revisión cuando estés lista.",
+                    "$~Aquí puedes escribir o corregir las palabras de Wordplay. Elige /Texto/ para encontrar un texto y editarlo. Cada edición que guardes se queda en este dispositivo hasta que la envíes. Cuando estés listo, abre /Enviar/ para mandar tus ediciones a las revisoras.",
                     "Mientras escribes, recuerda hacerlo de forma sencilla, para un público joven que quizás aún no conoce vocabulario avanzado. Sé también consistente y usa los mismos términos en los distintos textos, cuando aplique."
                 ],
                 "workspaceLink": "$~ver todo el texto + enviar",
@@ -1305,7 +1305,7 @@
                     "description": "$~enviar este lote de ediciones",
                     "prompt": "$~enviar"
                 },
-                "submitSuccess": "$~¡Gracias! Tus ediciones se enviaron y se revisarán pronto.",
+                "submitSuccess": "$~¡Gracias! Se enviaron tus ediciones. Una revisora las verá y, cuando las apruebe, todas las personas las verán en Wordplay.",
                 "submitError": "$~Algo salió mal al enviar. Tus ediciones siguen guardadas en este dispositivo. Inténtalo de nuevo.",
                 "empty": "$~Ningún texto coincide con este filtro.",
                 "prevEntry": "$~editar el texto anterior",
@@ -1360,7 +1360,7 @@
                     "moderation": "$~Moderación"
                 },
                 "singletonWordsWarning": "$~Algunas palabras de tu borrador solo aparecen una vez en todo el idioma. ¿Estás segura de que están bien escritas y son coherentes con el resto del texto?",
-                "viewPR": "$~ver la solicitud de cambios",
+                "viewPR": "$~Ver tu envío en GitHub",
                 "oneLocaleNote": "$~Cada envío cubre un idioma a la vez. Este lote se enviará como ediciones a $locale. Si quieres contribuir a otro idioma, cambia de idioma primero; las ediciones que guardas en cada idioma se conservan por separado.",
                 "literalTermsWarning": "$~Tu borrador usa palabras del glosario como texto normal. Toca una para convertirla en un enlace del glosario.",
                 "checkReadingLevel": "$~revisar el nivel de lectura de este texto",
@@ -1384,11 +1384,16 @@
                     ]
                 },
                 "toSubmit": "$~revisar y enviar tus ediciones",
-                "submitEmpty": "$~Todavía no tienes ediciones. Elige la pestaña Texto para escribir algunas, o edita el texto en contexto con el modo de edición.",
+                "submitEmpty": "$~Todavía no tienes nada que enviar. Elige la pestaña texto para escribir ediciones o marcar traducciones como buenas, o hazlo en contexto con el modo de edición.",
                 "clear": {
                     "description": "$~borrar todas tus ediciones sin enviar de este idioma",
                     "prompt": "$~¿borrar todo?"
-                }
+                },
+                "submitBlocked": "$~Para enviar, describe tus ediciones y marca la casilla de arriba.",
+                "submitting": "$~Enviando tus ediciones. Esto puede tardar un minuto.",
+                "approvedSummary": "$~Traducciones que marcaste como buenas",
+                "unapprove": "$~no marcar esto como bueno",
+                "skipped": "$~Algunos textos oficiales cambiaron después de que los editaste, así que esas ediciones no se enviaron. Siguen guardadas aquí. Abre cada una, revisa que todavía encaje y vuelve a guardarla."
             },
             "breadcrumb": {
                 "label": "$~Migas de pan",

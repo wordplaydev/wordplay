@@ -1056,7 +1056,7 @@
             "tour": {
                 "launch": "$~lâi tshit-thô pian-tsi̍p-khì",
                 "editor": "$~Lí lóng-tsóng ê /thîng-sik-bé/ lóng siá tī *pian-tsi̍p-khì*. Múi ê @wordplay tsheng-sik lóng *sǹg-tshut tsi̍t ê ta̍t*, hit ê ta̍t tō sī tī *bú-tâi* khuànn-tio̍h ê.",
-                "textBlocks": "$~Tsit ê khai-kuan tī nn̄g-khuán pian-tsi̍p hong-sik tsi̍t-kan thinn-tńg: /text/ kap /blocks/. *Text* khah ū piàn-tsông, m̄-kú khah-êng tsò-m̄-tio̍h. *Blocks* khah bē tsò-m̄-tio̍h, m̄-kú khah-bān koh khah-khiū.",
+                "textBlocks": "$~Tsit ê khai-kuan tī nn̄g-khuán pian-tsi̍p hong-sik tsi̍t-kan thinn-tńg: /Bûn-jī/ kap /blocks/. *Text* khah ū piàn-tsông, m̄-kú khah-êng tsò-m̄-tio̍h. *Blocks* khah bē tsò-m̄-tio̍h, m̄-kú khah-bān koh khah-khiū.",
                 "toolbar": "$~Tsia ê /kang-kū-tiâu/ khòng-tsè ká-lí thang *kéng-tsuân-pō*, *hòng-tuā* kap *suku-sió*, *thè-tńg*, *tāi-tsò*, *tsián-tiāu*, *khók-pih*, kap *thiap-tuà*.",
                 "expand": "$~/expand/ khai-kuan ē khui-khui khah *ko-kip* ê pian-tsi̍p kang-ku.",
                 "shortcuts": "$~/Khuài-sok-kiān/ àn-kiān ē khui-khui *kpóo-tshú-kiān* ê tsîng-tuann, lí thang iōng lâi khah kín pian-tsi̍p."
@@ -1963,7 +1963,7 @@
                             "$~kā bú-tâi hōo tī tsó-téng, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
                             "$~kā bú-tâi hōo tī iū-téng, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
                             "$~kā bú-tâi hōo tī tsó-ē, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
-                            "$~kā /bú-tâi/ pàng tī tuā-pîng ê tsiàu-tshiū, kî-thaⁿ ê tsuí-tsiūⁿ tsiūⁿ-sio-tuì ê uī-tì pâi tī i ê tsiu-uî"
+                            "$~kā bú-tâi pàng tī tuā-pîng ê tsiàu-tshiū, kî-thaⁿ ê tsuí-tsiūⁿ tsiūⁿ-sio-tuì ê uī-tì pâi tī i ê tsiu-uî"
                         ]
                     },
                     "animate": {
@@ -2860,7 +2860,9 @@
                 "cancel": "$~Pàng-sak thê-ì ê siu-kái",
                 "revert": "$~Huê-kàu kuan-hong ê bûn-jī",
                 "prev": "$~Siu-kái téng tsi̍t-hāng",
-                "next": "$~Siu-kái ē tsi̍t-hāng"
+                "next": "$~Siu-kái ē tsi̍t-hāng",
+                "approve": "$~Khuànn khí-lâi bē-bái",
+                "approveTip": "$~Pa̍h án-nī ê ki-khì hoan-ik piau-sī hó, bô ài kái"
             },
             "field": {
                 "plain": {
@@ -2906,7 +2908,8 @@
                 "reverted": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k",
                 "failed": "$~Tsit-ê kái-tsi̍p khǹg bô-sêng. Koh tshì-khuànn-māi.",
                 "savedAnnouncement": "$~Í-king khǹg tī tsit-tsut tsí-tsāi-tsū: $text",
-                "revertedAnnouncement": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k: $text"
+                "revertedAnnouncement": "$~Kuan-hong ê bûn-jī í-king huê-ho̍k: $text",
+                "approvedAnnouncement": "$~Í-king piau-sī hó: $text"
             }
         },
         "edit": {

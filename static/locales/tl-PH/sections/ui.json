@@ -869,7 +869,7 @@
             "tour": {
                 "launch": "$~maglibot sa editor",
                 "editor": "$~Lahat ng /kodigo/ mo ay nasa *editor*. Bawat programa ng @wordplay *ay sumusuri sa isang halaga*, at ang halagang iyon ang lumalabas sa *stage*.",
-                "textBlocks": "$~Ang toggle na ito ay nagpapalipat-lipat sa pagitan ng dalawang paraan ng pag-eedit: /text/ at /blocks/. Ang *Text* ay mas flexible ngunit mas madaling magkamali. Ang *Blocks* ay hindi gaanong madaling magkamali ngunit mas mabagal at mas matibay.",
+                "textBlocks": "$~Ang toggle na ito ay nagpapalipat-lipat sa pagitan ng dalawang paraan ng pag-eedit: /Teksto/ at /blocks/. Ang *Text* ay mas flexible ngunit mas madaling magkamali. Ang *Blocks* ay hindi gaanong madaling magkamali ngunit mas mabagal at mas matibay.",
                 "toolbar": "$~Ang mga kontrol na ito sa /toolbar/ ay nagbibigay-daan sa iyong *piliin lahat*, *mag-zoom in* at *mag-zoom out*, *mag-undo*, *mag-redo*, *mag-cut*, *magkopya*, at *mag-paste*.",
                 "expand": "$~Ipinapakita ng toggle na /expand/ ang mas *advanced* na mga tool sa pag-eedit.",
                 "shortcuts": "$~Ang button na /Mga Shortcut/ ay magbubukas ng listahan ng mga *keyboard shortcut* na maaari mong gamitin para mas mabilis na mag-edit."
@@ -2571,7 +2571,9 @@
                 "revert": "$~Ibalik sa opisyal na teksto",
                 "editTip": "$~Magmungkahi ng pag-edit sa tooltip ng kontrol na ito",
                 "prev": "$~I-edit ang nakaraang item",
-                "next": "$~I-edit ang susunod na item"
+                "next": "$~I-edit ang susunod na item",
+                "approve": "$~Mukhang maayos",
+                "approveTip": "$~Markahan na maayos ang makinang pagsasalin na ito, nang walang pagbabago"
             },
             "field": {
                 "plain": {
@@ -2658,7 +2660,8 @@
                 "reverted": "$~Naibalik ang opisyal na teksto",
                 "failed": "$~Hindi na-save ang pagbabagong ito. Subukan ulit.",
                 "savedAnnouncement": "$~Naka-save sa device na ito: $text",
-                "revertedAnnouncement": "$~Naibalik ang opisyal na teksto: $text"
+                "revertedAnnouncement": "$~Naibalik ang opisyal na teksto: $text",
+                "approvedAnnouncement": "$~Namarkahan na maayos: $text"
             }
         },
         "edit": {

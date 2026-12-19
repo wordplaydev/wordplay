@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { animationDuration } from '#db/Database.ts';
+    import { repeatUntilStopped } from '#util/deferToIdle.ts';
     import { tick } from 'svelte';
 
     interface Props {
@@ -10,9 +10,13 @@
 
     let { id, source = false }: Props = $props();
 
+    /** How often the floating dot re-measures its target. Fixed, not tied to the animation speed,
+     * which is 0 with motion off and made the retry spin every few milliseconds. */
+    const RemeasureDelay = 250;
+
     let bounds: DOMRect | undefined = $state(undefined);
 
-    function size(again: boolean) {
+    function size() {
         if (id && !source) {
             // Prefer a visible target: skip off-screen copies like the OverflowToolbar's inert
             // measurement clones (which briefly carry the same data-uiid before it's stripped),
@@ -24,8 +28,6 @@
                         el.closest('[inert], [aria-hidden="true"]') === null,
                 ) ?? candidates[0];
             bounds = target?.getBoundingClientRect();
-            // Try again in a few seconds, in case there's some async rendering.
-            if (again) setTimeout(() => size(true), $animationDuration);
         } else bounds = undefined;
     }
 
@@ -60,8 +62,24 @@
     // Number the highlights only when there's more than one, so a lone highlight stays uncluttered.
     let numbered = $derived(index !== undefined && uiids.length > 1);
 
+    // Poll until unmounted or the id changes: the target may render late, and tile layout moves it
+    // without any event. Scrolls and resizes re-measure at once so the fixed dot doesn't lag them.
     $effect(() => {
-        if (id && !source) tick().then(() => size(true));
+        if (!id || source) return;
+        let stop: (() => void) | undefined = undefined;
+        let cancelled = false;
+        tick().then(() => {
+            if (!cancelled) stop = repeatUntilStopped(size, RemeasureDelay);
+        });
+        const options = { capture: true, passive: true };
+        window.addEventListener('scroll', size, options);
+        window.addEventListener('resize', size, options);
+        return () => {
+            cancelled = true;
+            stop?.();
+            window.removeEventListener('scroll', size, options);
+            window.removeEventListener('resize', size, options);
+        };
     });
 </script>
 
@@ -94,7 +112,7 @@
         margin-inline-start: 0.1em;
         margin-inline-end: 0.1em;
         animation-name: inline-glow;
-        animation-duration: 1s;
+        animation-duration: calc(var(--animation-factor) * 1s);
         animation-iteration-count: infinite;
 
         transform-origin: center;
@@ -117,6 +135,8 @@
         opacity: 0.75;
         z-index: 2;
         animation-name: glow;
+        /* Centered when motion is off and the glow doesn't run. */
+        transform: translate(-50%, -50%);
         transform-origin: top left;
         pointer-events: none;
     }

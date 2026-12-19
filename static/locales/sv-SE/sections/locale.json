@@ -90,7 +90,7 @@
         },
         "how": {
             "word": "$~instruktion",
-            "definition": "$~En kort @guide som visar hur man gör en sak."
+            "definition": "$~En kort @guide som visar hur man gör en viss sak."
         },
         "gallery": {
             "word": "$~galleri",

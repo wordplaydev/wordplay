@@ -7,9 +7,11 @@
  */
 
 /** A slash-delimited span: opened at the start or after a space or
- *  punctuation, closed before a space, punctuation, or the end. */
+ *  punctuation, closed before a space, punctuation, the end, or a letter of a
+ *  script that puts no space after a name (`/テキスト/タブ`). Only the closing
+ *  side allows those letters, or Chinese `他/她/它` would lose its slashes. */
 const ItalicSpan =
-    /(^|[\s\p{P}])\/([^\s/](?:[^/\n]*[^\s/])?)\/(?=$|[\s\p{P}])/gu;
+    /(^|[\s\p{P}])\/([^\s/](?:[^/\n]*[^\s/])?)\/(?=$|[\s\p{P}\p{sc=Han}\p{sc=Hiragana}\p{sc=Katakana}\p{sc=Hangul}\p{sc=Thai}])/gu;
 
 /** The translation without slash spans English never had. */
 export function withoutAddedItalics(

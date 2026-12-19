@@ -209,4 +209,51 @@ test('editing guidance queues an edit in the submission bundle', async ({
         .click();
     await page.getByRole('tab', { name: tabLabel(4) }).click();
     await expect(page.getByText('.guidance').first()).toBeVisible();
+
+    // A first-time contributor can find the required description and is told
+    // why Submit can't be pressed yet (#1583).
+    const localize = enUS.ui.page.localize;
+    await expect(
+        page.getByText(localize.descriptionField.description),
+    ).toBeVisible();
+    const blocked = page.getByText(localize.submitBlocked);
+    await expect(blocked).toBeVisible();
+    await page
+        .getByRole('textbox', { name: localize.descriptionField.description })
+        .fill('Shorter sentences.');
+    await page.getByRole('checkbox', { name: localize.notSpamLabel }).check();
+    await expect(blocked).toBeHidden();
+
+    // Hold the callable open so the presses below land while it is in flight;
+    // one batch must make one request however many times Submit is pressed (#1586).
+    let requests = 0;
+    let release = () => {};
+    const held = new Promise<void>((resolve) => (release = resolve));
+    await page.route('**/submitLocalizationBundle', async (route) => {
+        requests++;
+        await held;
+        await route.fulfill({
+            contentType: 'application/json',
+            body: JSON.stringify({
+                result: {
+                    prUrl: 'https://github.com/wordplaydev/wordplay/pull/1',
+                },
+            }),
+        });
+    });
+    // Found by place, not name: while it is busy its name becomes the loading
+    // status, which is the state these presses are about.
+    const submit = page.locator('.submit-actions button');
+    await submit.click();
+    await expect(page.getByText(localize.submitting).first()).toBeVisible();
+    // Forced: Playwright waits out an aria-disabled button, where a person just presses it.
+    await submit.click({ force: true });
+    await submit.click({ force: true });
+    release();
+
+    await expect(page.getByText(localize.submitSuccess).first()).toBeVisible();
+    await expect(
+        page.getByRole('link', { name: localize.viewPR }),
+    ).toBeVisible();
+    expect(requests).toBe(1);
 });

@@ -364,6 +364,13 @@ service cloud.firestore {
     match /gallerypaths/{folded} {
       allow read, write: if false;
     }
+    // Claims on localization submissions (#1586), keyed by a hash of who sent
+    // which edits, so one batch opens one pull request. Only the
+    // submitLocalizationBundle callable touches them; a client that could write
+    // one could block someone else's submission.
+    match /localizationsubmissions/{key} {
+      allow read, write: if false;
+    }
     // Rate limits on emailed sign-in links (#628), keyed by a salted hash of the
     // address or the caller's IP and never by the value itself. This collection
     // exists so our own mail sender cannot be aimed at someone as a spam cannon;

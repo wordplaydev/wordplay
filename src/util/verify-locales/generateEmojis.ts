@@ -28,7 +28,9 @@ import { SupportedLocales } from '#locale/SupportedLocales.ts';
 import writeFormatted from '#util/verify-locales/writeFormatted.ts';
 import {
     namesNeedTranslation,
+    readKeptNames,
     translateNames,
+    writeKeptNames,
     type NameTranslator,
 } from '#util/verify-locales/scriptVariantNames.ts';
 import Log from '#util/verify-locales/Log.ts';
@@ -293,13 +295,17 @@ export default async function generateEmojisForLocale(
     }
     const dir = path.join('static', 'locales', locale);
     if (!existsSync(dir)) mkdirSync(dir, { recursive: true });
-    if (fromEnglish)
+    if (fromEnglish) {
+        const kept = readKeptNames(locale);
         obj = await translateEmojiNames(
             obj,
             readExisting(path.join(dir, `${locale}-emojis.json`)),
             translate,
             limit,
+            kept,
         );
+        await writeKeptNames(locale, kept);
+    }
     // Prettier-format (and write-if-changed) so output matches the committed
     // emoji files (short arrays inlined) and re-runs produce clean diffs.
     await writeFormatted(
@@ -332,6 +338,7 @@ async function translateEmojiNames(
     existing: Record<string, string[]>,
     translate: NameTranslator | undefined,
     limit: number | undefined,
+    kept: Set<string>,
 ): Promise<Record<string, string[]>> {
     const keys = Object.keys(english);
     const finished = (key: string) => {
@@ -352,6 +359,7 @@ async function translateEmojiNames(
         previous,
         translate,
         limit ?? Infinity,
+        kept,
     );
     const byKey = new Map<string, string[]>();
     let offset = 0;
