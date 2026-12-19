@@ -28,7 +28,7 @@ jobs:
               run: |
                   files=$(git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD)
                   echo "$files"
-                  if echo "$files" | grep -qvE '^((ARCHITECTURE|LANGUAGE|CONTRIBUTING|RECOVERY|CLAUDE|README)\.md|\.github/ISSUE_TEMPLATE/.*|\.github/pull_request_template\.md|\.claude/.*)$'; then
+                  if echo "$files" | grep -qvE '^((ACCESSIBILITY|ARCHITECTURE|LANGUAGE|CONTRIBUTING|RECOVERY|CLAUDE|README)\.md|\.github/ISSUE_TEMPLATE/.*|\.github/pull_request_template\.md|\.claude/.*)$'; then
                       echo "e2e=true" >> "$GITHUB_OUTPUT"
                   else
                       echo "Only prose changed; skipping the end-to-end suite."
