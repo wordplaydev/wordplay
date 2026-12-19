@@ -4,7 +4,7 @@ Learn how to contribute on our [project wiki](https://github.com/wordplaydev/wor
 
 ## Accessibility
 
-[ACCESSIBILITY.md](ACCESSIBILITY.md) says what we aim for, what we test, and which barriers we know about. If your change fixes one of those barriers, remove it from the list.
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what we aim for, what we test, and where to find the barriers we know about. If your change makes something on that page untrue, update the page too.
 
 ## Localization
 
