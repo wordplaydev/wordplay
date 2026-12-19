@@ -1381,16 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~수정한 내용을 확인하고 제출하세요",
-                "submitEmpty": "$!아직 수정한 내용이 없습니다. 텍스트 탭을 선택해 작성하거나, 편집 모드에서 문맥에 맞게 텍스트를 수정하세요.",
+                "submitEmpty": "$~아직 제출할 내용이 없습니다. /텍스트/ 탭에서 수정 내용을 쓰거나 번역을 좋은 번역으로 표시하세요. 편집 모드에서 바로 할 수도 있습니다.",
                 "clear": {
                     "description": "$~이 언어에 대해 보내지 않은 모든 수정 내용을 삭제하세요",
                     "prompt": "$~모두 삭제할까요?"
                 },
                 "submitBlocked": "$~제출하려면 수정 내용을 설명하고 위의 상자를 체크하세요.",
                 "submitting": "$~수정 내용을 보내는 중입니다. 1분 정도 걸릴 수 있습니다.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~좋은 번역으로 표시한 번역",
+                "unapprove": "$~좋은 번역으로 표시하지 않기",
+                "skipped": "$~수정한 뒤에 공식 텍스트가 바뀐 곳이 있어서, 그 수정 내용은 보내지 않았습니다. 수정 내용은 여기에 그대로 저장되어 있습니다. 하나씩 열어서 지금도 잘 맞는지 확인한 다음 다시 저장하세요."
             },
             "breadcrumb": {
                 "label": "$~빵가루",

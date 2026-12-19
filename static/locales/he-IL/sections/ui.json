@@ -2648,8 +2648,8 @@
                 "editTip": "$~הצע עריכה להסבר הכלי של פקד זה",
                 "prev": "$~עריכת הפריט הקודם",
                 "next": "$~עריכת הפריט הבא",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~נראה טוב",
+                "approveTip": "$~סמנו את התרגום המכונה הזה כטוב, בלי שינויים"
             },
             "field": {
                 "plain": {
@@ -2738,7 +2738,7 @@
                 "failed": "$~לא הצלחנו לשמור את העריכה הזו. נסו שוב.",
                 "savedAnnouncement": "$~נשמר במכשיר הזה: $text",
                 "revertedAnnouncement": "$~הטקסט הרשמי שוחזר: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~סומן כטוב: $text"
             }
         },
         "tour": {

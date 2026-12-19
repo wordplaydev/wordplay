@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~Woh function jo kitne bhi inputs le sakta hai, ab kuch na dene par bhi theek chalta hai, is liye \\5.kamtareen()\\ ka jawab \\5\\ aata hai, masla nahin. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~Firefox mein ab slider ka rang badal jata hai jab aap kunji-takhta (keyboard) se us tak pahunchte hain, taake aap dekh sakein ke aap kahan hain. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~Nishan lagaya hua checkbox ab nazar aata hai jab aap kunji-takhta (keyboard) se us tak pahunchte hain, aur checkbox, toggle aur slider click karne ke baad ab numayaan nahin rehte. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~Humne <Naye update@https://wordplay.dev/updates> page par tarjuma kiye gaye nukaat mein ghaltiyan theek kar di hain."
+        "ede2265b2839a": "$~Humne <Naye update@https://wordplay.dev/updates> page par tarjuma kiye gaye nukaat mein ghaltiyan theek kar di hain.",
+        "e29bf2d6d1f0b": "$~Humne un logon ke liye ek /Looks good/ button shamil kiya hai jo hamare tarjumon ko jaanchte hain, taake aap bina badle hamein bata sakein ke computer ka tarjuma sahi hai.",
+        "ea35ef6a2da59": "$~Jab aap Wordplay ke tarjume mein madad karte hain, to sabaq aur update notes mein aap ki tabdeeliyan ab aap ki baaqi tabdeeliyon ke saath hamein bhej di jaati hain, aap ke device par nahin rehti."
     }
 }

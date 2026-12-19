@@ -2648,8 +2648,8 @@
                 "editTip": "$~اقترح تعديلاً على تلميح هذا العنصر",
                 "prev": "$~تعديل العنصر السابق",
                 "next": "$~تعديل العنصر التالي",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~يبدو جيدًا",
+                "approveTip": "$~ضع علامة \"جيد\" على هذه الترجمة الآلية دون أي تغيير"
             },
             "field": {
                 "plain": {
@@ -2738,7 +2738,7 @@
                 "failed": "$~تعذّر حفظ هذا التعديل. حاول مرة أخرى.",
                 "savedAnnouncement": "$~محفوظ على هذا الجهاز: $text",
                 "revertedAnnouncement": "$~تمت استعادة النص الرسمي: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~تم وضع علامة \"جيد\": $text"
             }
         },
         "tour": {

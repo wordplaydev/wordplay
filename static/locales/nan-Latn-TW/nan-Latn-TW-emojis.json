@@ -699,14 +699,14 @@
     "1F0CF": ["siáu-tshiú", "kah-á", "iû-hì", "ban-iōng-hû"],
     "1F18E": ["AB àn-liú (huih-hîng)", "AB", "huih", "àn-liú", "luī-hîng"],
     "1F191": ["CL àn-liú", "àn-liú", "CL"],
-    "1F192": ["COOL àn-liú", "àn-liú", "COOL"],
-    "1F193": ["FREE àn-liú", "àn-liú", "FREE"],
+    "1F192": ["COOL àn-liú", "àn-liú", "Khòo"],
+    "1F193": ["FREE àn-liú", "àn-liú", "Bián-tshì"],
     "1F194": ["ID àn-liú", "àn-liú", "ID", "sin-hūn"],
-    "1F195": ["NEW àn-liú", "àn-liú", "NEW"],
+    "1F195": ["NEW àn-liú", "àn-liú", "Sin"],
     "1F196": ["NG àn-liú", "àn-liú", "NG"],
     "1F197": ["OK àn-liú", "àn-liú", "OK", "hó"],
     "1F198": ["SOS àn-liú", "àn-liú", "kiù-tsān", "SOS"],
-    "1F199": ["UP! àn-liú", "àn-liú", "kì-hō", "UP", "Siōng!"],
+    "1F199": ["UP! àn-liú", "àn-liú", "kì-hō", "Téng", "Siōng!"],
     "1F19A": ["VS ànniú", "àn-liú", "tùi-tsiàn", "VS"],
     "1F1E6": ["khu-ik tsí-sī hu-hō ê tsû-bú a"],
     "1F1E6 1F1E8": ["kî: Ascension Tó", "kî"],
@@ -16450,7 +16450,7 @@
         "ooh",
         "aiyah",
         "tit-tit",
-        "uh",
+        "呃",
         "bô-khuài-lo̍k",
         "bô-kám-tāng",
         "kám-tshái"
@@ -18749,7 +18749,7 @@
         "tsı́-bīn sàu-hī-kuán",
         "wi-fi",
         "wifi",
-        "wlan"
+        "bû-sòaⁿ bāng-lo̍h"
     ],
     "1F6DD": [
         "hia̍t-tsuann ê tuā-ku",
@@ -19569,7 +19569,7 @@
         "kóng-hua-lâng",
         "hua",
         "kóng-hua",
-        "pinocchio"
+        "Pinocchio"
     ],
     "1F926": [
         "lâng ng-tshiú-tsiūnn bīn",
@@ -20868,7 +20868,7 @@
     "1F965": ["iâ-á", "khó-la-tah", "phīnn-tsiúnn", "piña"],
     "1F966": ["lio̍k-ue-tshài", "kai-lán-tshài", "iá-SING"],
     "1F967": [
-        "pie",
+        "phài",
         "phōng-kó",
         "hām",
         "tsuí-kó",
@@ -21175,7 +21175,7 @@
     "1F97E": [
         "phah-kuànn-ê-ûe",
         "tn̄g-pau-kha̍p-á lú-hîng",
-        "boot",
+        "ûe-á",
         "tshiū-sik",
         "lo̍h-iâⁿ",
         "phah-kuànn",

@@ -1381,16 +1381,16 @@
                     ]
                 },
                 "toSubmit": "$~راجع تعديلاتك وأرسلها",
-                "submitEmpty": "$!ليس لديك أي تعديلات بعد. اختر علامة تبويب النص لتكتب بعضها، أو عدّل النص في مكانه باستخدام وضع التعديل.",
+                "submitEmpty": "$~ليس لديك شيء لإرساله بعد. اختر تبويب /النص/ لكتابة التعديلات أو لوضع علامة \"جيد\" على الترجمات، أو افعل ذلك داخل السياق باستخدام وضع التحرير.",
                 "clear": {
                     "description": "$~احذف كل تعديلاتك غير المرسلة لهذه اللغة",
                     "prompt": "$~حذف الكل؟"
                 },
                 "submitBlocked": "$~للإرسال، صِف تعديلاتك وحدّد المربع أعلاه.",
                 "submitting": "$~جارٍ إرسال تعديلاتك. قد يستغرق هذا دقيقة.",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~الترجمات التي وضعت عليها علامة \"جيد\"",
+                "unapprove": "$~لا تضع علامة \"جيد\" على هذا",
+                "skipped": "$~تغيّر بعض النصوص الرسمية بعد أن عدّلتها، لذلك لم يتم إرسال تلك التعديلات. ما زالت محفوظة هنا. افتح كل واحد منها، وتأكد أنه ما زال مناسبًا، ثم احفظه مرة أخرى."
             },
             "breadcrumb": {
                 "label": "$~مسار التنقل",

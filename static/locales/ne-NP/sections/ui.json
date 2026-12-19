@@ -2607,8 +2607,8 @@
                 "revert": "$~आधिकारिक पाठमा फर्काउनुहोस्",
                 "prev": "$~अघिल्लो वस्तु सम्पादन गर्नुहोस्",
                 "next": "$~अर्को वस्तु सम्पादन गर्नुहोस्",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~राम्रो देखिन्छ",
+                "approveTip": "$~यो मेसिन अनुवादलाई कुनै परिवर्तन बिना राम्रो भनी चिन्ह लगाउनुहोस्"
             },
             "field": {
                 "plain": {
@@ -2696,7 +2696,7 @@
                 "failed": "$~यो सम्पादन सुरक्षित गर्न सकिएन। फेरि प्रयास गर्नुहोस्।",
                 "savedAnnouncement": "$~यही उपकरणमा सुरक्षित गरियो: $text",
                 "revertedAnnouncement": "$~आधिकारिक पाठ फिर्ता गरियो: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~राम्रो भनी चिन्ह लगाइयो: $text"
             }
         },
         "edit": {

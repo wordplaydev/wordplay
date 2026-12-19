@@ -2651,8 +2651,8 @@
                 "editTip": "$~このコントロールのツールチップの編集を提案する",
                 "prev": "$~前の項目を編集する",
                 "next": "$~次の項目を編集する",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~問題なし",
+                "approveTip": "$~この機械翻訳を、変更なしで良いものとしてマークする"
             },
             "field": {
                 "plain": {
@@ -2741,7 +2741,7 @@
                 "failed": "$~この編集を保存できませんでした。もう一度試してください。",
                 "savedAnnouncement": "$~このデバイスに保存済み: $text",
                 "revertedAnnouncement": "$~公式のテキストを元に戻しました: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~良いものとしてマークしました: $text"
             }
         },
         "tour": {

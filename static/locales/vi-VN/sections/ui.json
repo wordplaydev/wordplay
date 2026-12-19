@@ -2661,8 +2661,8 @@
                 "editTip": "$~Đề xuất chỉnh sửa chú thích công cụ của điều khiển này.",
                 "prev": "$~Chỉnh sửa mục trước đó",
                 "next": "$~Chỉnh sửa mục tiếp theo",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Trông ổn",
+                "approveTip": "$~Đánh dấu bản dịch máy này là tốt, không sửa gì"
             },
             "field": {
                 "plain": {
@@ -2751,7 +2751,7 @@
                 "failed": "$~Không thể lưu bản sửa này. Hãy thử lại.",
                 "savedAnnouncement": "$~Đã lưu trên thiết bị này: $text",
                 "revertedAnnouncement": "$~Đã khôi phục văn bản chính thức: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Đã đánh dấu là tốt: $text"
             }
         },
         "tour": {

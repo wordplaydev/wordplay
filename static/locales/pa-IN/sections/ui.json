@@ -2651,8 +2651,8 @@
                 "editTip": "$~ਇਸ ਕੰਟਰੋਲ ਦੇ ਟੂਲਟਿੱਪ ਵਿੱਚ ਇੱਕ ਸੰਪਾਦਨ ਸੁਝਾਓ",
                 "prev": "$~ਪਿਛਲੀ ਆਈਟਮ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰੋ",
                 "next": "$~ਅਗਲੀ ਆਈਟਮ ਨੂੰ ਸੰਪਾਦਿਤ ਕਰੋ",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~ਠੀਕ ਲੱਗਦਾ ਹੈ",
+                "approveTip": "$~ਇਸ ਮਸ਼ੀਨੀ ਅਨੁਵਾਦ ਨੂੰ ਬਿਨਾਂ ਕਿਸੇ ਬਦਲਾਅ ਦੇ ਠੀਕ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਕਰੋ"
             },
             "field": {
                 "plain": {
@@ -2741,7 +2741,7 @@
                 "failed": "$~ਇਹ ਸੋਧ ਸੰਭਾਲੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
                 "savedAnnouncement": "$~ਇਸ ਡਿਵਾਈਸ ਉੱਤੇ ਸੰਭਾਲਿਆ ਗਿਆ: $text",
                 "revertedAnnouncement": "$~ਅਧਿਕਾਰਤ ਟੈਕਸਟ ਵਾਪਸ ਬਹਾਲ ਕੀਤਾ ਗਿਆ: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~ਠੀਕ ਵਜੋਂ ਨਿਸ਼ਾਨਬੱਧ ਕੀਤਾ: $text"
             }
         },
         "tour": {

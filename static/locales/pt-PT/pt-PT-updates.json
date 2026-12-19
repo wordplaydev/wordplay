@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~Uma função que aceita qualquer número de entradas agora funciona quando não recebe nenhuma, por isso \\5.min()\\ é \\5\\ em vez de um erro. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~No Firefox, um controlo deslizante agora muda de cor quando chega a ele com o teclado, para que possa ver onde está. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~Uma caixa de seleção marcada agora é mostrada quando chega a ela com o teclado, e as caixas de seleção, os interruptores e os controlos deslizantes já não ficam destacados depois de clicar neles. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~Corrigimos erros nas notas traduzidas na página <Atualizações@https://wordplay.dev/updates>."
+        "ede2265b2839a": "$~Corrigimos erros nas notas traduzidas na página <Atualizações@https://wordplay.dev/updates>.",
+        "e29bf2d6d1f0b": "$~Adicionámos um botão \"Parece bem\" para quem verifica as nossas traduções. Assim, pode dizer-nos que a tradução feita por um computador está certa sem a alterar.",
+        "ea35ef6a2da59": "$~Quando ajuda a traduzir o Wordplay, as suas edições ao tutorial e às notas de atualização passam a ser enviadas para nós, juntamente com as restantes edições, em vez de ficarem no seu dispositivo."
     }
 }

@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~Eine Funktion, die beliebig viele Eingaben annimmt, funktioniert jetzt auch ohne Eingaben. So ist \\5.Minimum()\\ gleich \\5\\ statt eines Fehlers. (<1572@https://github.com/wordplaydev/wordplay/issues/1572>)",
         "e237cbd9c9b78": "$~In Firefox ändert ein Schieberegler jetzt seine Farbe, wenn du ihn mit der Tastatur erreichst. So siehst du, wo du bist. (<1525@https://github.com/wordplaydev/wordplay/issues/1525>, <1566@https://github.com/wordplaydev/wordplay/issues/1566>)",
         "ed28b87174c93": "$~Ein angekreuztes Kontrollkästchen ist jetzt sichtbar, wenn du es mit der Tastatur erreichst. Kontrollkästchen, Schalter und Schieberegler bleiben nach dem Anklicken nicht mehr hervorgehoben. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
-        "ede2265b2839a": "$~Wir haben Fehler in den übersetzten Hinweisen auf der Seite <Aktualisierungen@https://wordplay.dev/updates> korrigiert."
+        "ede2265b2839a": "$~Wir haben Fehler in den übersetzten Hinweisen auf der Seite <Aktualisierungen@https://wordplay.dev/updates> korrigiert.",
+        "e29bf2d6d1f0b": "$~Wir haben einen Knopf „Sieht gut aus“ für alle hinzugefügt, die unsere Übersetzungen prüfen. So kannst du uns sagen, dass die Übersetzung eines Computers richtig ist, ohne sie zu ändern.",
+        "ea35ef6a2da59": "$~Wenn du hilfst, Wordplay zu übersetzen, werden deine Änderungen am Tutorial und an den Update-Hinweisen jetzt zusammen mit deinen anderen Änderungen an uns gesendet. Vorher sind sie nur auf deinem Gerät geblieben."
     }
 }

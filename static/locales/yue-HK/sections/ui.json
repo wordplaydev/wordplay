@@ -2823,8 +2823,8 @@
                 "revert": "$~還原做官方文字",
                 "prev": "$~編輯上一個項目",
                 "next": "$~編輯下一個項目",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~睇落冇問題",
+                "approveTip": "$~將呢個機器翻譯標記為冇問題，唔使改動"
             },
             "field": {
                 "plain": {
@@ -2871,7 +2871,7 @@
                 "failed": "$~呢個修改儲存唔到。請再試一次。",
                 "savedAnnouncement": "$~已儲存喺呢部裝置：$text",
                 "revertedAnnouncement": "$~已還原官方文字：$text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~已標記為冇問題：$text"
             }
         },
         "edit": {

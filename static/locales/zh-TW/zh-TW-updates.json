@@ -1115,6 +1115,8 @@
         "ec793ddc6de0e": "$~可以接受任意數量輸入的函式，現在即使沒有給任何輸入也能正常運作，所以 \\5.最小()\\ 會是 \\5\\，而不是錯誤。（<1572@https://github.com/wordplaydev/wordplay/issues/1572>）",
         "e237cbd9c9b78": "$~在 Firefox 中，當你用鍵盤移到滑桿上時，滑桿現在會改變顏色，讓你看得出自己在哪裡。（<1525@https://github.com/wordplaydev/wordplay/issues/1525>、<1566@https://github.com/wordplaydev/wordplay/issues/1566>）",
         "ed28b87174c93": "$~現在用鍵盤移到已勾選的核取方塊上時，它會顯示醒目提示，讓你看到自己在哪裡；而核取方塊、切換鈕和滑桿在你點擊之後，也不會再一直保持醒目提示。（<1526@https://github.com/wordplaydev/wordplay/issues/1526>、<1567@https://github.com/wordplaydev/wordplay/issues/1567>）",
-        "ede2265b2839a": "$~我們修正了<更新@https://wordplay.dev/updates>頁面中翻譯註解的錯誤。"
+        "ede2265b2839a": "$~我們修正了<更新@https://wordplay.dev/updates>頁面中翻譯註解的錯誤。",
+        "e29bf2d6d1f0b": "$~我們為協助檢查翻譯的人新增了「看起來不錯」按鈕，這樣你就可以告訴我們電腦的翻譯是正確的，而不用修改它。",
+        "ea35ef6a2da59": "$~當你協助翻譯 Wordplay 時，你對教學和更新說明所做的修改，現在會和其他修改一起傳送給我們，而不是只留在你的裝置上。"
     }
 }

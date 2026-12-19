@@ -2663,8 +2663,8 @@
                 "editTip": "$~Schlagen Sie eine Änderung am Tooltip dieses Steuerelements vor.",
                 "prev": "$~Bearbeiten Sie den vorherigen Eintrag",
                 "next": "$~Bearbeiten Sie den nächsten Eintrag",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Sieht gut aus",
+                "approveTip": "$~Diese maschinelle Übersetzung ohne Änderungen als gut markieren"
             },
             "field": {
                 "plain": {
@@ -2753,7 +2753,7 @@
                 "failed": "$~Diese Änderung konnte nicht gespeichert werden. Versuche es noch einmal.",
                 "savedAnnouncement": "$~Auf diesem Gerät gespeichert: $text",
                 "revertedAnnouncement": "$~Offizieller Text wiederhergestellt: $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Als gut markiert: $text"
             }
         },
         "tour": {

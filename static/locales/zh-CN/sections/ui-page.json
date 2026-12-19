@@ -1378,16 +1378,16 @@
                     ]
                 },
                 "toSubmit": "$~检查并提交你的修改",
-                "submitEmpty": "$!你还没有任何修改。选择“文本”标签来编写一些，或使用编辑模式在上下文中编辑文本。",
+                "submitEmpty": "$~你还没有可以提交的内容。请选择 /文本/ 标签页来写修改或把翻译标记为良好，也可以在编辑模式中边看边做。",
                 "clear": {
                     "description": "$~删除你为此语言所做的所有未发送的修改",
                     "prompt": "$~全部删除？"
                 },
                 "submitBlocked": "$~要提交，请先描述你的修改，并勾选上面的复选框。",
                 "submitting": "$~正在发送你的修改，可能需要一分钟。",
-                "approvedSummary": "$?Translations you marked as good",
-                "unapprove": "$?Don't mark this as good",
-                "skipped": "$?Some official text changed after you edited it, so those edits were not sent. They're still saved here. Open each one, check that it still fits, and save it again."
+                "approvedSummary": "$~你标记为良好的翻译",
+                "unapprove": "$~不要把这条标记为良好",
+                "skipped": "$~有些官方文本在你编辑之后发生了变化，所以这些修改没有发送。它们仍然保存在这里。请逐条打开，检查是否仍然合适，然后再保存一次。"
             },
             "breadcrumb": {
                 "label": "$~导航路径",

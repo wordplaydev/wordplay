@@ -2667,8 +2667,8 @@
                 "editTip": "$~Suggérer une modification de l'infobulle de cette commande",
                 "prev": "$~Modifier l'élément précédent",
                 "next": "$~Modifier l'élément suivant",
-                "approve": "$?Looks good",
-                "approveTip": "$?Mark this machine translation as good, with no changes"
+                "approve": "$~Ça me va",
+                "approveTip": "$~Marquer cette traduction automatique comme bonne, sans aucun changement"
             },
             "field": {
                 "plain": {
@@ -2757,7 +2757,7 @@
                 "failed": "$~Cette modification n'a pas pu être enregistrée. Réessayez.",
                 "savedAnnouncement": "$~Enregistré sur cet appareil : $text",
                 "revertedAnnouncement": "$~Texte officiel rétabli : $text",
-                "approvedAnnouncement": "$?Marked as good: $text"
+                "approvedAnnouncement": "$~Marquée comme bonne : $text"
             }
         },
         "tour": {
