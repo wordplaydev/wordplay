@@ -1,35 +1,65 @@
 {
-    "created": "2026-12-11T10:05:18.570Z",
+    "created": "2026-12-18T10:05:29.438Z",
     "contributors": [
         {
-            "login": "tgeleto-lang",
+            "login": "yanchengw",
             "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/280135109?v=4",
-            "html_url": "https://github.com/tgeleto-lang",
+            "avatar_url": "https://avatars.githubusercontent.com/u/234851541?v=4",
+            "html_url": "https://github.com/yanchengw",
             "counts": {
                 "commit": 0,
                 "issue": 1,
                 "pull_request": 0,
-                "issue_comment": 0,
+                "issue_comment": 3,
                 "pr_review": 0,
                 "pr_review_comment": 0
             },
-            "latest": "2026-12-11T04:13:00Z"
+            "latest": "2026-12-18T06:40:50Z"
         },
         {
-            "login": "yazouv",
+            "login": "julianne6219-dev",
             "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/74146898?v=4",
-            "html_url": "https://github.com/yazouv",
+            "avatar_url": "https://avatars.githubusercontent.com/u/322276691?v=4",
+            "html_url": "https://github.com/julianne6219-dev",
             "counts": {
                 "commit": 0,
-                "issue": 0,
-                "pull_request": 10,
-                "issue_comment": 0,
+                "issue": 1,
+                "pull_request": 0,
+                "issue_comment": 5,
                 "pr_review": 0,
                 "pr_review_comment": 0
             },
-            "latest": "2026-12-10T15:45:52Z"
+            "latest": "2026-12-17T21:00:50Z"
+        },
+        {
+            "login": "maya-jesus",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/248587145?v=4",
+            "html_url": "https://github.com/maya-jesus",
+            "counts": {
+                "commit": 0,
+                "issue": 1,
+                "pull_request": 0,
+                "issue_comment": 1,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-16T20:16:41Z"
+        },
+        {
+            "login": "HarrKar",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/209019202?v=4",
+            "html_url": "https://github.com/HarrKar",
+            "counts": {
+                "commit": 0,
+                "issue": 9,
+                "pull_request": 0,
+                "issue_comment": 12,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-16T03:17:05Z"
         },
         {
             "login": "amyjko",
@@ -37,14 +67,29 @@
             "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
             "html_url": "https://github.com/amyjko",
             "counts": {
-                "commit": 7283,
-                "issue": 513,
-                "pull_request": 258,
-                "issue_comment": 2188,
-                "pr_review": 346,
+                "commit": 7332,
+                "issue": 515,
+                "pull_request": 285,
+                "issue_comment": 2205,
+                "pr_review": 357,
                 "pr_review_comment": 80
             },
-            "latest": "2026-12-07T17:00:18Z"
+            "latest": "2026-12-16T00:59:23Z"
+        },
+        {
+            "login": "Frecesca",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/166247320?v=4",
+            "html_url": "https://github.com/Frecesca",
+            "counts": {
+                "commit": 0,
+                "issue": 0,
+                "pull_request": 1,
+                "issue_comment": 5,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-14T02:49:34Z"
         },
         {
             "login": "ellipsis7449",
@@ -55,11 +100,56 @@
                 "commit": 20,
                 "issue": 34,
                 "pull_request": 7,
-                "issue_comment": 48,
+                "issue_comment": 49,
                 "pr_review": 0,
                 "pr_review_comment": 0
             },
-            "latest": "2026-12-06T19:28:51Z"
+            "latest": "2026-12-13T20:12:12Z"
+        },
+        {
+            "login": "yazouv",
+            "name": "Yazouv",
+            "avatar_url": "https://avatars.githubusercontent.com/u/74146898?v=4",
+            "html_url": "https://github.com/yazouv",
+            "counts": {
+                "commit": 8,
+                "issue": 0,
+                "pull_request": 10,
+                "issue_comment": 3,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-13T08:32:44Z"
+        },
+        {
+            "login": "claude",
+            "name": "Claude",
+            "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
+            "html_url": "https://github.com/claude",
+            "counts": {
+                "commit": 49,
+                "issue": 0,
+                "pull_request": 0,
+                "issue_comment": 0,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-13T01:41:37Z"
+        },
+        {
+            "login": "tgeleto-lang",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/280135109?v=4",
+            "html_url": "https://github.com/tgeleto-lang",
+            "counts": {
+                "commit": 0,
+                "issue": 1,
+                "pull_request": 0,
+                "issue_comment": 1,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-13T00:05:27Z"
         },
         {
             "login": "aamush2",
@@ -68,13 +158,13 @@
             "html_url": "https://github.com/aamush2",
             "counts": {
                 "commit": 0,
-                "issue": 3,
+                "issue": 4,
                 "pull_request": 0,
                 "issue_comment": 2,
                 "pr_review": 0,
                 "pr_review_comment": 0
             },
-            "latest": "2026-12-05T01:41:30Z"
+            "latest": "2026-12-11T23:18:09Z"
         },
         {
             "login": "anle-1",
@@ -92,21 +182,6 @@
             "latest": "2026-12-04T23:59:21Z"
         },
         {
-            "login": "julianne6219-dev",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/322276691?v=4",
-            "html_url": "https://github.com/julianne6219-dev",
-            "counts": {
-                "commit": 0,
-                "issue": 1,
-                "pull_request": 0,
-                "issue_comment": 4,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-29T22:54:55Z"
-        },
-        {
             "login": "mamoun123121314",
             "name": "Alima",
             "avatar_url": "https://avatars.githubusercontent.com/u/208660173?v=4",
@@ -120,36 +195,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-11-29T06:12:03Z"
-        },
-        {
-            "login": "claude",
-            "name": "Claude",
-            "avatar_url": "https://avatars.githubusercontent.com/u/81847?v=4",
-            "html_url": "https://github.com/claude",
-            "counts": {
-                "commit": 46,
-                "issue": 0,
-                "pull_request": 0,
-                "issue_comment": 0,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-29T02:16:22Z"
-        },
-        {
-            "login": "Frecesca",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/166247320?v=4",
-            "html_url": "https://github.com/Frecesca",
-            "counts": {
-                "commit": 0,
-                "issue": 0,
-                "pull_request": 1,
-                "issue_comment": 4,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-26T16:46:13Z"
         },
         {
             "login": "SusanZSY",
@@ -210,21 +255,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-11-14T01:27:36Z"
-        },
-        {
-            "login": "yanchengw",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/234851541?v=4",
-            "html_url": "https://github.com/yanchengw",
-            "counts": {
-                "commit": 0,
-                "issue": 1,
-                "pull_request": 0,
-                "issue_comment": 1,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-11-11T00:26:34Z"
         },
         {
             "login": "susan4syw",
@@ -840,21 +870,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-04-11T18:29:45Z"
-        },
-        {
-            "login": "HarrKar",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/209019202?v=4",
-            "html_url": "https://github.com/HarrKar",
-            "counts": {
-                "commit": 0,
-                "issue": 9,
-                "pull_request": 0,
-                "issue_comment": 11,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-04-09T00:38:35Z"
         },
         {
             "login": "Yabtse",
