@@ -72,6 +72,7 @@
         type CharacterShape,
         type Point,
     } from '#db/characters/Character.ts';
+    import hasSameContent from '#db/characters/hasSameContent.ts';
     import { MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH } from '#db/limits.ts';
     import { getUsername } from '#db/creators/handle.svelte.ts';
     import toValidName from '#util/toValidName.ts';
@@ -866,14 +867,19 @@
         // Not a valid name or description? Don't save.
         if (!savable) return;
 
-        saving = Date.now();
-
         // Nothing to save until the edits resolve to a character (signed in,
         // with a username and a loaded drawing).
         if (editedCharacter === null) return;
 
         // Get the raw, non-proxied value.
         const raw = snapshotOf(editedCharacter);
+
+        // Opening a character isn't an edit. Saving it anyway gave the copy
+        // this device loaded a new time, so an old one replaced newer work.
+        const held = CharactersDB.byID.get(raw.id);
+        if (held && hasSameContent(held, raw)) return;
+
+        saving = Date.now();
 
         // Save the character.
         const result = await CharactersDB.updateCharacter(

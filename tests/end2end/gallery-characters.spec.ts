@@ -5,6 +5,7 @@ import { continueInFreshTab } from '../helpers/freshTab';
 import { drawTriangle } from '../helpers/drawCharacterPath';
 import { uniqueCharacterName } from '../helpers/uniqueCharacterName';
 import { waitForDocumentUpdate } from '../helpers/firestore';
+import { optionsOf } from '../helpers/optionsOf';
 
 /**
  * End-to-end coverage for sharing a character in a gallery (#822).
@@ -46,9 +47,10 @@ async function shareCharacterToGallery(
     // The galleries listener re-establishes on every full page load, and
     // selectOption's own retry reports only "did not find some options",
     // which says nothing about what it was actually waiting for.
-    await page
-        .locator(`#character-gallery-chooser option[value="${galleryId}"]`)
-        .waitFor({ state: 'attached' });
+    await optionsOf(
+        page.locator('#character-gallery-chooser'),
+        galleryId,
+    ).waitFor({ state: 'attached' });
     await page.locator('#character-gallery-chooser').selectOption(galleryId);
     return page;
 }

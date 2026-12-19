@@ -2,6 +2,10 @@ Welcome! You must be here to make programming accessible to everyone in the worl
 
 Learn how to contribute on our [project wiki](https://github.com/wordplaydev/wordplay/wiki).
 
+## Accessibility
+
+[ACCESSIBILITY.md](ACCESSIBILITY.md) says what we aim for, what we test, and where to find the barriers we know about. If your change makes something on that page untrue, update the page too.
+
 ## Localization
 
 Run `npm run l10n` in a terminal to see what each locale needs and choose what to do about it. [LOCALIZATION.md](LOCALIZATION.md) documents every command, flag and check, and what the pre-commit hook does when you commit locale files.

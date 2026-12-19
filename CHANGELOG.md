@@ -6,6 +6,14 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Fixed
+
+- 🎭 Angry characters now shake smoothly instead of flickering. (#1456)
+- 🧭 Screen readers can now open and close the arrows that show more, and pressing Space on an arrow or a switch no longer scrolls the page. (#1527)
+- 🎞️ Loading animations now stay still when you turn animations off. (#1528)
+- 🌐 We fixed some translations that had extra slashes around words. (#1608)
+- 💾 A [character](https://wordplay.dev/characters) no longer loses its name or your latest changes when you reload or reopen it soon after editing.
+
 ## 0.45.0 - 2026-12-18
 
 ### Added
