@@ -576,3 +576,28 @@ test('a kept paragraph that lost its link sends the doc whole to repair it', asy
     );
     expect(sent).toEqual(['See @Phrase\n\nB2']);
 });
+
+// The model italicizes a name it is told is on screen, and plain text shows the
+// slashes; formatted text renders them, so it keeps them.
+test('translateLocale keeps added italics out of plain text only', async () => {
+    const plain = new LocalePath(['ui', 'page', 'localize'], 'submitEmpty', '');
+    const formatted = new LocalePath(['node', 'Program'], 'doc', []);
+    const stub: Translator = {
+        id: 'stub',
+        translate: async (_log, text) => text.map(() => 'Wähle /Text/ hier.'),
+        getTargetLocale: (language) => Promise.resolve(language),
+        getSupportedLocales: () => Promise.resolve<Locale[]>([]),
+    };
+    const source = structuredClone(DefaultLocale);
+    source.node.Program.doc = ['Choose Text here.'];
+    const revised = await translateLocale(
+        collectingLog().log,
+        source,
+        structuredClone(source),
+        [plain, formatted],
+        new Set<string>(),
+        stub,
+    );
+    expect(revised.ui.page.localize.submitEmpty).toBe('$~Wähle Text hier.');
+    expect(revised.node.Program.doc).toEqual(['$~Wähle /Text/ hier.']);
+});
