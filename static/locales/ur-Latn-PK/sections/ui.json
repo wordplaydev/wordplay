@@ -925,8 +925,8 @@
                 "empty": "$~Koi mashwara nahin.",
                 "item": "$~$code, $description",
                 "append": "$~ek item shamil karein",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what shamil karein",
+                "choose": "$~$what chunein"
             },
             "cursor": {
                 "priorLine": "$~cursor ko pichli line par le jaayein",

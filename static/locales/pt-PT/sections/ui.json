@@ -744,8 +744,8 @@
                 "empty": "Sem sugestões.",
                 "item": "$~$code, $description",
                 "append": "$~adicionar um item",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~adicionar $what",
+                "choose": "$~escolher $what"
             },
             "cursor": {
                 "priorLine": "mover o cursor para a linha anterior",

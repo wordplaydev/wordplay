@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~O casetă bifată se vede acum când ajungi la ea cu tastatura, iar casetele de bifat, comutatoarele și glisoarele nu mai rămân evidențiate după ce dai clic pe ele. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Am corectat greșelile din notele traduse de pe pagina <Actualizări@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Am adăugat un buton „Arată bine” pentru persoanele care verifică traducerile noastre. Așa ne poți spune că traducerea făcută de calculator este corectă, fără să o modifici.",
-        "ea35ef6a2da59": "$~Când ajuți la traducerea Wordplay, modificările tale la tutorial și la notele de actualizare ne sunt trimise acum împreună cu celelalte modificări ale tale, în loc să rămână pe dispozitivul tău."
+        "ea35ef6a2da59": "$~Când ajuți la traducerea Wordplay, modificările tale la tutorial și la notele de actualizare ne sunt trimise acum împreună cu celelalte modificări ale tale, în loc să rămână pe dispozitivul tău.",
+        "ed08a891303df": "$~Am adăugat Band în <Galerii@https://wordplay.dev/galleries>, o melodie pe care o poți schimba: când apeși pe o imagine, partea ei se pornește sau se oprește, iar când apeși pe scenă, melodia devine mai rapidă, mai lentă, mai acută sau mai gravă.",
+        "e25d60a21d187": "$~În blocuri, când schimbi o notă sau un instrument, acesta se aude acum o dată, ca să auzi ce ai ales.",
+        "e8383e21aaf09": "$~În blocuri, un număr selectat are acum butoane ▲ și ▼ care îl măresc sau îl micșorează.",
+        "e8ed45aeeb068": "$~În blocuri, când apeși pe un număr, acesta este selectat. Dacă scrii, îl înlocuiești și păstrezi unitatea lui. Backspace șterge acum un element din listă, în loc să unească două.",
+        "ebc3809b69ea8": "$~În blocuri, dacă pui ceva lângă marginea unui element din listă, se adaugă lângă el. Dacă pui în mijlocul lui, îl înlocuiește. Dacă nu se poate, ți se spune acest lucru.",
+        "ecd402ad3ea00": "$~În blocuri, meniurile încep acum cu alegerile potrivite, cum ar fi o pauză pentru o notă, unitățile pe care le poate folosi un număr și instrumentele după nume.",
+        "e0e3197f95fd3": "$~În blocuri, fiecare „+” și „▾” spune acum ce adaugă sau ce alegi, când treci cu mouse-ul peste el.",
+        "e78d5cbab8a49": "$~Blocurile ocupă acum mai puțin loc: comentariile se rup pe mai multe rânduri și stau mai aproape unele de altele, rândurile goale sunt mai subțiri, iar lista de blocuri de tras începe închisă, dacă programul tău nu este gol.",
+        "e9caff6101a93": "$~Personajele furioase se scutură acum lin, fără să mai pâlpâie. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Cititoarele de ecran pot acum să deschidă și să închidă săgețile care arată mai mult. În plus, apăsarea tastei Space pe o săgeată sau pe un comutator nu mai derulează pagina. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Animațiile de încărcare rămân acum nemișcate când oprești animațiile. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Am reparat câteva traduceri care aveau bare oblice în plus în jurul cuvintelor. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Un <personaj@https://wordplay.dev/characters> nu își mai pierde numele sau ultimele tale modificări când îl reîncarci sau îl redeschizi la scurt timp după editare."
     }
 }

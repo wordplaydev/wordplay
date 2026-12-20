@@ -457,8 +457,8 @@
                 "empty": "$~沒有建議。",
                 "item": "$~$code, $description",
                 "append": "$~新增項目",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~加入 $what",
+                "choose": "$~選擇 $what"
             },
             "cursor": {
                 "priorLine": "將遊標移至前一行",

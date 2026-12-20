@@ -746,8 +746,8 @@
                 "empty": "$~Tidak ada saran.",
                 "item": "$~$code, $description",
                 "append": "$~tambahkan satu item",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~tambah $what",
+                "choose": "$~pilih $what"
             },
             "cursor": {
                 "priorLine": "$~pindahkan kursor ke baris sebelumnya",

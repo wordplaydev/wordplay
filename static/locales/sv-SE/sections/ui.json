@@ -486,8 +486,8 @@
                 "empty": "$~Inga förslag.",
                 "item": "$~$code, $description",
                 "append": "$~lägg till ett objekt",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~lägg till $what",
+                "choose": "$~välj $what"
             },
             "cursor": {
                 "priorLine": "$~flytta markören till raden innan",

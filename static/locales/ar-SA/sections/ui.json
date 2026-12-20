@@ -713,8 +713,8 @@
                 "empty": "$~لا توجد اقتراحات.",
                 "item": "$~$code، $description",
                 "append": "$~إضافة عنصر",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~إضافة $what",
+                "choose": "$~اختيار $what"
             },
             "cursor": {
                 "priorLine": "$~حرك المؤشر إلى السطر السابق",

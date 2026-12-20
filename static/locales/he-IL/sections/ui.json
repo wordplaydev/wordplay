@@ -739,8 +739,8 @@
                 "empty": "$~אין הצעות.",
                 "item": "$~$code, $description",
                 "append": "$~הוספת פריט",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~הוספת $what",
+                "choose": "$~בחירת $what"
             },
             "cursor": {
                 "priorLine": "$~הזזת הסמן לשורה שלפני",

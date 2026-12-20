@@ -925,8 +925,8 @@
                 "empty": "$~നിർദ്ദേശങ്ങളൊന്നുമില്ല.",
                 "item": "$~$code, $description",
                 "append": "$~ഒരു ഇനം ചേർക്കുക",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what ചേർക്കുക",
+                "choose": "$~$what തിരഞ്ഞെടുക്കുക"
             },
             "cursor": {
                 "priorLine": "$~കഴ്സർ മുമ്പത്തെ വരിയിലേക്ക് നീക്കുക",

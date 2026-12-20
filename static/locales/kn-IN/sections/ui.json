@@ -713,8 +713,8 @@
                 "empty": "$~ಯಾವುದೇ ಸಲಹೆಗಳಿಲ್ಲ.",
                 "item": "$~$code, $description",
                 "append": "$~ಒಂದು ಅಂಶ ಸೇರಿಸಿ",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what ಸೇರಿಸಿ",
+                "choose": "$~$what ಆಯ್ಕೆಮಾಡಿ"
             },
             "cursor": {
                 "priorLine": "$~ಕರ್ಸರ್ ಅನ್ನು ಹಿಂದಿನ ಸಾಲಿಗೆ ಸರಿಸಿ",

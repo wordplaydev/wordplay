@@ -481,8 +481,8 @@
                 "empty": "$~सूचना नाहीत.",
                 "item": "$~$code, $description",
                 "append": "$~एक घटक जोडा",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what जोडा",
+                "choose": "$~$what निवडा"
             },
             "cursor": {
                 "priorLine": "$~कर्सर आधीच्या ओळीकडे हलवा",

@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Kotak centang yang dicentang sekarang terlihat saat kamu mencapainya dengan papan ketik, dan kotak centang, sakelar, serta penggeser tidak lagi tetap tersorot setelah kamu mengkliknya. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Kami memperbaiki kesalahan pada catatan terjemahan di halaman <Pembaruan@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Kami menambahkan tombol \"Terlihat bagus\" untuk orang yang memeriksa terjemahan kami. Dengan tombol ini, kamu bisa memberi tahu kami bahwa terjemahan dari komputer sudah benar tanpa mengubahnya.",
-        "ea35ef6a2da59": "$~Saat kamu membantu menerjemahkan Wordplay, perubahan yang kamu buat pada tutorial dan catatan pembaruan kini dikirim kepada kami bersama perubahan lainnya, tidak lagi hanya tersimpan di perangkatmu."
+        "ea35ef6a2da59": "$~Saat kamu membantu menerjemahkan Wordplay, perubahan yang kamu buat pada tutorial dan catatan pembaruan kini dikirim kepada kami bersama perubahan lainnya, tidak lagi hanya tersimpan di perangkatmu.",
+        "ed08a891303df": "$~Kami menambahkan Band ke <Galeri@https://wordplay.dev/galleries>, sebuah lagu yang bisa kamu ubah. Mengeklik gambar menyalakan atau mematikan bagiannya, dan menekan panggung membuat lagu lebih cepat, lebih lambat, lebih tinggi, atau lebih rendah.",
+        "e25d60a21d187": "$~Di blok, mengubah sebuah not atau alat musik sekarang memainkannya satu kali, jadi kamu bisa mendengar pilihanmu.",
+        "e8383e21aaf09": "$~Di blok, angka yang dipilih sekarang punya tombol ▲ dan ▼ untuk menaikkan atau menurunkannya.",
+        "e8ed45aeeb068": "$~Di blok, mengeklik angka sekarang memilihnya, jadi saat kamu mengetik, angka itu diganti dan satuannya tetap ada. Backspace juga menghapus satu item daftar, bukan menggabungkan dua item.",
+        "ebc3809b69ea8": "$~Di blok, menjatuhkan di dekat tepi item daftar sekarang menambahkan di sampingnya, menjatuhkan di tengahnya menggantikannya, dan jika penjatuhan tidak bisa dilakukan, kamu diberi tahu.",
+        "ecd402ad3ea00": "$~Di blok, menu sekarang dimulai dengan pilihan yang cocok, seperti jeda untuk sebuah not, satuan yang bisa dipakai angka, dan alat musik menurut namanya.",
+        "e0e3197f95fd3": "$~Di blok, setiap \"+\" dan \"▾\" sekarang menjelaskan apa yang ditambahkan atau dipilih saat kamu mengarahkan penunjuk ke sana.",
+        "e78d5cbab8a49": "$~Blok sekarang memakai lebih sedikit ruang: komentar terbungkus dan lebih rapat, baris kosong lebih tipis, dan daftar blok untuk diseret dimulai dalam keadaan tertutup kecuali programmu kosong.",
+        "e9caff6101a93": "$~Karakter yang marah sekarang bergetar dengan mulus, tidak berkedip-kedip lagi. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Pembaca layar sekarang bisa membuka dan menutup panah yang menampilkan lebih banyak, dan menekan Spasi pada panah atau sakelar tidak lagi menggulir halaman. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Animasi pemuatan sekarang diam saat kamu mematikan animasi. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Kami memperbaiki beberapa terjemahan yang punya garis miring tambahan di sekitar kata. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Sebuah <karakter@https://wordplay.dev/characters> tidak lagi kehilangan namanya atau perubahan terbarumu saat kamu memuat ulang atau membukanya lagi tidak lama setelah mengedit."
     }
 }

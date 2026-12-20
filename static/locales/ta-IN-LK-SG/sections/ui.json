@@ -486,8 +486,8 @@
                 "empty": "$~பரிந்துரைகள் இல்லை.",
                 "item": "$~$code, $description",
                 "append": "$~ஒரு உருப்படியைச் சேர்",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what ஐச் சேர்",
+                "choose": "$~$what ஐத் தேர்ந்தெடு"
             },
             "cursor": {
                 "priorLine": "$~கர்சரை முன் வரிக்கு நகர்த்தவும்",
