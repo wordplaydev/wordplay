@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Fixed
+
+- 🐛 We fixed the name of a remixed project, which could show quotes and a language code, like "Band"/en, instead of just Band.
+
 ## 0.46.0 - 2026-12-19
 
 ### Added

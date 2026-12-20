@@ -19,7 +19,10 @@ import { chunkWrites, serializedByteSize } from '#db/projects/chunkWrites.ts';
 import nextSaveRetryDelay from '#db/projects/saveRetry.ts';
 import { shouldReplayRemotePlainCode } from '#db/projects/crdtFold.ts';
 import { EditFailure } from '#db/projects/EditFailure.ts';
-import { withNameSuffix } from '#db/projects/getLocalizedProjectName.ts';
+import {
+    withNameSuffix,
+    withoutLoneLanguage,
+} from '#db/projects/getLocalizedProjectName.ts';
 import isSweepable from '#db/projects/isSweepable.ts';
 import { reconcileSources } from '#db/projects/reconcileSources.ts';
 import { planWipe } from '#db/projects/setAside.ts';
@@ -889,15 +892,16 @@ export default class ProjectsDatabase {
      * the source project so the remix can credit and link back to it.
      */
     remix(project: Project): Project {
+        const name = withoutLoneLanguage(project.getName());
         const nameExists = this.allEditableProjects.some(
-            (p) => p.getName() === project.getName(),
+            (p) => withoutLoneLanguage(p.getName()) === name,
         );
         const remixed = project.remix(this.database.getUserID()).withName(
             nameExists
                 ? // Inside each translation when multilingual, so the name
                   // stays parseable rather than rendering as raw source.
-                  withNameSuffix(project.getName(), REMIX_SYMBOL)
-                : project.getName(),
+                  withNameSuffix(name, REMIX_SYMBOL)
+                : name,
         );
         this.track(remixed, true, PersistenceType.Online, false);
         return remixed;

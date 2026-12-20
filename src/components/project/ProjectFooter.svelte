@@ -54,7 +54,7 @@
     import { MAX_NAME_LENGTH } from '#db/limits.ts';
     import {
         getLocalizedProjectName,
-        getProjectNameCount,
+        parseAsMultilingualName,
         validateProjectName,
     } from '#db/projects/getLocalizedProjectName.ts';
     import { isFlagged } from '#db/projects/Moderation.ts';
@@ -127,11 +127,13 @@
 
     const user = getUser();
 
-    // When a project's name is a multilingual literal (more than one
-    // language name), show the clean localized name by default and only
-    // reveal the raw-literal TextField when the creator toggles edit mode.
+    // When a project's name is a literal tagged with languages, even just one,
+    // show the clean localized name by default and only reveal the raw-literal
+    // TextField when the creator toggles edit mode.
     let editingName = $state(false);
-    const multipleNames = $derived(getProjectNameCount(project.getName()) > 1);
+    const taggedName = $derived(
+        parseAsMultilingualName(project.getName()) !== undefined,
+    );
 
     // The link back to a remix's source. Deliberately not resolved before
     // rendering — checking that the source still exists would cost a read on
@@ -397,7 +399,7 @@
                      is instead. -->
                 <span data-uiid="projectName">
                     {#if project.isScratch()}{:else if editable}
-                        {#if multipleNames && !editingName}
+                        {#if taggedName && !editingName}
                             <!-- Multilingual name, not editing: show the
                                  localized name like the read-only view. -->
                             {getLocalizedProjectName(project, $locales)}
@@ -418,17 +420,25 @@
                                 placeholder={(l) =>
                                     l.ui.project.field.name.placeholder}
                                 validator={validateProjectName}
-                                changed={(name) =>
+                                changed={(name) => {
+                                    // Typing a name's first tag would otherwise
+                                    // replace this field while it's in use.
+                                    if (
+                                        parseAsMultilingualName(name) !==
+                                        undefined
+                                    )
+                                        editingName = true;
                                     Projects.reviseProject(
                                         project.withName(name),
-                                    )}
+                                    );
+                                }}
                                 max={narrow ? '6ch' : '10ch'}
                                 maxlength={MAX_NAME_LENGTH}
                             />
                         {/if}
                     {:else}{getLocalizedProjectName(project, $locales)}{/if}
                 </span>
-                {#if editable && multipleNames}
+                {#if editable && taggedName}
                     <Toggle
                         uiid="editProjectName"
                         tips={(l) => l.ui.project.toggle.editName}

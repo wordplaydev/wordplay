@@ -93,6 +93,17 @@ export function withNameSuffix(raw: string, suffix: string): string {
 }
 
 /**
+ * A name with its language tag removed when it has only one, since a tag
+ * chooses between names and the creator would otherwise edit `"Band"/en`
+ * rather than `Band`. Names in several languages are unchanged.
+ */
+export function withoutLoneLanguage(raw: string): string {
+    const texts = parseAsMultilingualName(raw)?.texts;
+    const [only, ...others] = texts ?? [];
+    return only === undefined || others.length > 0 ? raw : only.getText();
+}
+
+/**
  * The user-facing name for a project: the best-matching translation for
  * the current locale if the name is multilingual, otherwise the raw
  * string. Plain names round-trip unchanged.
@@ -106,16 +117,6 @@ export function getLocalizedProjectName(
     const parsed = parseAsMultilingualName(raw);
     if (!parsed) return raw;
     return parsed.getLocaleText(locales.getLocales()).getText();
-}
-
-/**
- * How many language-tagged names a project name holds: the translation
- * count for a well-formed multilingual literal, else 1 for a non-empty
- * plain name, 0 for empty. Drives whether the footer shows an edit toggle.
- */
-export function getProjectNameCount(raw: string): number {
-    if (raw.length === 0) return 0;
-    return parseAsMultilingualName(raw)?.texts.length ?? 1;
 }
 
 /**
