@@ -112,6 +112,11 @@ export default class PropertyReference extends Expression {
                                               Reference.make(name),
                                           ),
                                       def,
+                                      false,
+                                      false,
+                                      undefined,
+                                      // A value after a dot is read as a word.
+                                      true,
                                   )
                                 : // Function with a matching type? Generate an (Binary/Unary)Evaluate to it.
                                   def instanceof FunctionDefinition &&

@@ -745,7 +745,9 @@
                 "show": "$~Tampilkan menu pelengkapan otomatis",
                 "empty": "$~Tidak ada saran.",
                 "item": "$~$code, $description",
-                "append": "$~tambahkan satu item"
+                "append": "$~tambahkan satu item",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~pindahkan kursor ke baris sebelumnya",

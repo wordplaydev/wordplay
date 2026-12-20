@@ -1549,10 +1549,7 @@ export const annotationsWidth = derived(
     Settings.settings.annotations.value,
     ($a) => $a.width,
 );
-export const showWellspring = derived(
-    Settings.settings.wellspring.value,
-    ($w) => $w.shown,
-);
+export const wellspring = Settings.settings.wellspring.value;
 export const wellspringWidth = derived(
     Settings.settings.wellspring.value,
     ($w) => $w.width,

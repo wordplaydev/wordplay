@@ -10,6 +10,9 @@ import { isRecord } from '#util/guards.ts';
 export type SidebarState = {
     shown: boolean;
     width: number;
+    /** Whether someone opened or closed it themselves. Until they do, a sidebar
+     *  may decide for itself (the Wellspring opens for an empty program). */
+    chosen: boolean;
 };
 
 /**
@@ -29,20 +32,22 @@ export function makeSidebarSetting(
     return new Setting<SidebarState>(
         key,
         true,
-        { shown: defaults.shown, width: defaults.width },
+        { shown: defaults.shown, width: defaults.width, chosen: false },
         (value) => validate(value, defaults),
-        (a, b) => a.shown === b.shown && a.width === b.width,
+        (a, b) =>
+            a.shown === b.shown && a.width === b.width && a.chosen === b.chosen,
     );
 }
 
-function validate(
+/** Exported for its test: what a stored value is read as. */
+export function validate(
     value: unknown,
     defaults: { width: number; minWidth: number; maxWidth: number },
 ): SidebarState | undefined {
     // Legacy boolean (when "shown" was its own setting): keep the choice, use
     // the default width. The companion width setting is migrated separately.
     if (typeof value === 'boolean')
-        return { shown: value, width: defaults.width };
+        return { shown: value, width: defaults.width, chosen: true };
     if (!isRecord(value)) return undefined;
     const state = value;
     if (typeof state.shown !== 'boolean') return undefined;
@@ -50,6 +55,8 @@ function validate(
         return undefined;
     return {
         shown: state.shown,
+        // A state stored before this field was someone's own: keep it.
+        chosen: state.chosen !== false,
         width: Math.min(
             defaults.maxWidth,
             Math.max(defaults.minWidth, state.width),

@@ -485,7 +485,9 @@
                 "show": "$~visa autoslutförandemenyn",
                 "empty": "$~Inga förslag.",
                 "item": "$~$code, $description",
-                "append": "$~lägg till ett objekt"
+                "append": "$~lägg till ett objekt",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~flytta markören till raden innan",

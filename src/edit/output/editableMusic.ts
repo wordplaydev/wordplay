@@ -26,6 +26,7 @@ import type Expression from '#nodes/Expression.ts';
 import ListLiteral from '#nodes/ListLiteral.ts';
 import NoneLiteral from '#nodes/NoneLiteral.ts';
 import NumberLiteral from '#nodes/NumberLiteral.ts';
+import PropertyBind from '#nodes/PropertyBind.ts';
 import PropertyReference from '#nodes/PropertyReference.ts';
 import Reference from '#nodes/Reference.ts';
 import SetLiteral from '#nodes/SetLiteral.ts';
@@ -192,6 +193,10 @@ function readTracks(
      * `Source`, which is why all 41 of Lyrics' tracks read as none at all.
      */
     const follow = (node: Expression): Expression | undefined => {
+        // A track with one input changed (`tune.volume: 50%`) is still that
+        // track; its notes are the ones the name stands for.
+        if (node instanceof PropertyBind)
+            return follow(node.reference.structure);
         if (!(node instanceof Reference)) return node;
         const context = project.getNodeContext(node);
         const leaf = node.resolveToLeaf(context);
@@ -230,7 +235,8 @@ function readTracks(
     return [];
 }
 
-function readTrack(
+/** Read one `Track(…)`, given what its music says where it doesn't. */
+export function readTrack(
     project: Project,
     evaluate: Evaluate,
     musicScale: readonly number[],

@@ -74,7 +74,17 @@
             // in `)` — belonging to no row at all, so a move from there could
             // find no row to leave.
             const landable = Caret.isTokenBlockEditable(node);
-            for (const rect of elementRowRects(el))
+            // A comment's words are one block however many lines they wrap to, so
+            // its lines are measured from the text rather than the box.
+            // Asked only of one the browser says is on more than one line:
+            // measuring text is the costly part, and most words don't wrap.
+            const wrapped =
+                node.isSymbol(Sym.Words) && el.getClientRects().length > 1
+                    ? segmentLineRects(el, 0, node.getTextLength())
+                    : [];
+            for (const rect of wrapped.length > 1
+                ? wrapped
+                : elementRowRects(el))
                 if (isRendered(rect))
                     members.push({
                         data: {
@@ -127,6 +137,7 @@
     function findCurrentBlockRow(
         rows: Row<BlockMember>[],
         position: number,
+        axes: Axes,
     ): { index: number; inline: number } {
         for (const [index, row] of rows.entries()) {
             for (const member of row.members) {
@@ -136,6 +147,36 @@
                     if (data.position === position)
                         return { index, inline: inlineStart };
                 } else if (position >= data.start && position <= data.end) {
+                    // On more than one row, the caret is on the one it's drawn on.
+                    if (
+                        rows.some(
+                            (other) =>
+                                other !== row &&
+                                other.members.some(
+                                    (shared) =>
+                                        shared.data.kind === 'token' &&
+                                        shared.data.el === data.el,
+                                ),
+                        )
+                    ) {
+                        const at = locateCaretRect(
+                            data.el,
+                            position - data.start,
+                            axes,
+                        );
+                        if (at !== undefined) {
+                            const caretRect = axes.rect(at);
+                            return {
+                                index: findRowAt(
+                                    rows,
+                                    (caretRect.blockStart +
+                                        caretRect.blockEnd) /
+                                        2,
+                                ),
+                                inline: caretRect.inlineStart,
+                            };
+                        }
+                    }
                     const length = data.end - data.start;
                     const inline =
                         length <= 0
@@ -256,7 +297,7 @@
             const position = Array.isArray(caret.position)
                 ? caret.position[1]
                 : caret.position;
-            const current = findCurrentBlockRow(rows, position);
+            const current = findCurrentBlockRow(rows, position, axes);
             if (current.index < 0) return undefined;
             goalInline = caret.visualColumn ?? current.inline;
             const next = rows[current.index + direction];
@@ -325,6 +366,7 @@
 <script lang="ts">
     import {
         buildRows,
+        findRowAt,
         nearestInRow,
         targetRowPositionFromSpan,
         type Row,
@@ -358,6 +400,7 @@
     import Caret from '#edit/caret/Caret.ts';
     import ExpressionPlaceholder from '#nodes/ExpressionPlaceholder.ts';
     import Node from '#nodes/Node.ts';
+    import { Sym } from '#nodes/Sym.ts';
     import Token from '#nodes/Token.ts';
     import { TAB_TEXT } from '#parser/Spaces.ts';
     import UnicodeString from '#unicode/UnicodeString.ts';

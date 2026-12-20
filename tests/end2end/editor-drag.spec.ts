@@ -125,6 +125,12 @@ test('in blocks mode, unparsable code takes a drop, the space below the program 
     const paced = page.locator('.announcements.paced');
     const unparsable = editor.locator('.node-view.UnparsableExpression');
     await expect(unparsable).toHaveCount(1);
+    // The palette stays closed over a program that has code in it, until
+    // someone opens it.
+    await page
+        .getByRole('button', { name: 'show and hide the code palette' })
+        .first()
+        .click();
     const concept = page.locator('.code .node').first();
     await expect(concept).toBeVisible();
 

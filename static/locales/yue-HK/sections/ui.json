@@ -917,7 +917,9 @@
                 "show": "$~顯示自動完成選單",
                 "empty": "$~冇建議。",
                 "item": "$~$code，$description",
-                "append": "$~加一個項目"
+                "append": "$~加一個項目",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~將游標移去上一行",

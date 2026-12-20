@@ -918,6 +918,8 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'ui.source.fold.collapsed': ['name'],
     'ui.source.fold.expand': ['name'],
     'ui.source.fold.expanded': ['name'],
+    'ui.source.menu.add': ['what'],
+    'ui.source.menu.choose': ['what'],
     'ui.source.menu.item': ['code', 'description'],
     'ui.source.options.locale.all': ['#count'],
     'ui.source.options.locale.viewing': ['language'],

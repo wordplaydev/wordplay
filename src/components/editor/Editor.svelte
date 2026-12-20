@@ -54,6 +54,7 @@
     import isComposingKeyDown from '#components/editor/isComposingKeyDown.ts';
     import MarkupHTMLView from '#components/concepts/MarkupHTMLView.svelte';
     import getMenuNoteMarkup from '#components/editor/menu/menuNote.ts';
+    import { wasHeld } from '#components/editor/menu/menuPointer.ts';
     import MenuTrigger from '#components/editor/menu/MenuTrigger.svelte';
     import OutputPreview from '#components/editor/OutputPreview.svelte';
     import { pasteText } from '#components/editor/Paste.ts';
@@ -127,10 +128,12 @@
         blocks,
         insertTab,
         locales,
+        musicVolume,
         showLines,
         sourceWriting,
         wrap,
     } from '#db/Database.ts';
+    import NumberStepper from '#components/editor/tokens/NumberStepper.svelte';
     import { editorAxes } from '#components/editor/util/axes.ts';
     import eligibleWritingLayouts from '#edit/eligibleWritingLayouts.ts';
     import type { WritingLayout } from '#locale/Scripts.ts';
@@ -155,6 +158,7 @@
         InsertionPoint,
         dropNodeOnSource,
         getDropConflicts,
+        getWhole,
         isValidDropTarget,
         kindAcceptsDrop,
         resolvePermittedDropTarget,
@@ -183,6 +187,7 @@
     import Expression from '#nodes/Expression.ts';
     import ExpressionPlaceholder from '#nodes/ExpressionPlaceholder.ts';
     import Node, { type FieldPosition, isFieldPosition } from '#nodes/Node.ts';
+    import NumberLiteral from '#nodes/NumberLiteral.ts';
     import Program from '#nodes/Program.ts';
     import describeDiffAtCaret from '#edit/diff/describeDiff.ts';
     import describeEdit, {
@@ -990,6 +995,12 @@
     // True if the caret was recently set with a pointer.
     let caretSetByPointer = $state(false);
 
+    /** About how big the ▲▼ are, for putting them above a number and keeping
+     *  them inside the editor: two buttons of 1.25 targets by one target, and
+     *  a border. */
+    const StepperHeight = 28;
+    const StepperWidth = 64;
+
     // Caret location comes from the caret
     let caretLocation: CaretBounds | undefined = $state(undefined);
 
@@ -1021,6 +1032,69 @@
             blockElement: blockEl,
         });
     });
+
+    /** The selected number's ▲▼, in blocks mode, where editing is allowed. */
+    let steppable = $derived(
+        $blocks && editable ? $caret.getSteppableNumber() : undefined,
+    );
+    let stepperPosition: { left: number; top: number } | undefined =
+        $state(undefined);
+    $effect(() => {
+        const number = steppable;
+        // Reading these keeps the effect reactive to layout-affecting changes.
+        void caretLocation;
+        void editorWidth;
+        void zoom;
+        const description = descriptionPos;
+        if (number === undefined) {
+            stepperPosition = undefined;
+            return;
+        }
+        // After render, since stepping mints a new number with a new view. Its
+        // last place is kept until then, so a held button isn't pulled away.
+        tick().then(() => {
+            const view = getNodeView(number.number);
+            // Folded or scrolled out of the window: nothing to sit beside.
+            if (view === undefined || editor === null) {
+                stepperPosition = undefined;
+                return;
+            }
+            const rect = view.getBoundingClientRect();
+            const bounds = editor.getBoundingClientRect();
+            // The description takes one side of the number; this takes the other.
+            const below =
+                description === undefined ||
+                description.top < rect.top - bounds.top;
+            // Kept whole inside the editor, which clips what leaves it.
+            const within = (value: number, size: number, room: number) =>
+                Math.max(0, Math.min(value, room - size));
+            stepperPosition = {
+                left:
+                    within(
+                        rect.left +
+                            rect.width / 2 -
+                            bounds.left -
+                            StepperWidth / 2,
+                        StepperWidth,
+                        bounds.width,
+                    ) +
+                    StepperWidth / 2,
+                top: within(
+                    (below ? rect.bottom : rect.top - StepperHeight) -
+                        bounds.top,
+                    StepperHeight,
+                    bounds.height,
+                ),
+            };
+        });
+    });
+
+    function stepNumber(direction: -1 | 1, focusAfter: boolean) {
+        const edit = $caret.adjustLiteral(undefined, direction);
+        if (edit !== undefined) handleEdit(edit, IdleKind.Typing, focusAfter);
+        // A number with no next one (not a number at all) says so.
+        else setIgnored((l) => l.ui.source.cursor.ignored.noMove);
+    }
 
     // The store the contains the current node being dragged.
     let dragged = getDragged();
@@ -1202,21 +1276,27 @@
         handleEdit(edit, IdleKind.Typed, true, { kind: 'menu', revision });
     }
 
-    function setMenuAnchor(anchor: CaretPosition | FieldPosition) {
+    function setMenuAnchor(
+        anchor: CaretPosition | FieldPosition,
+        also: FieldPosition[] = [],
+    ) {
         if (
             anchor !== undefined &&
             (menu === undefined || $caret.position !== anchor)
         ) {
             if (isCaretPosition(anchor)) caret.set($caret.withPosition(anchor));
-            showMenu(anchor);
+            showMenu(anchor, false, also);
         } else hideMenu();
     }
 
     // A store of the currently requested node for which to show a menu.
     const menuAnchor =
-        writable<(position: CaretPosition | FieldPosition) => void>(
-            setMenuAnchor,
-        );
+        writable<
+            (
+                position: CaretPosition | FieldPosition,
+                also?: FieldPosition[],
+            ) => void
+        >(setMenuAnchor);
     setSetMenuAnchor(menuAnchor);
 
     // Focus the editor on mount, if autofocus is on.
@@ -1561,6 +1641,16 @@
                 releaseTarget,
             );
             applyDropConflicts(refusal);
+            // Refused for a reason no conflict names. Still say so: a block
+            // that goes back where it was, silently, reads as a broken editor.
+            if (refusal.conflicts.length === 0)
+                notify?.set({
+                    id: DragFeedbackNotification,
+                    content: {
+                        path: (l) => l.ui.source.feedback.noDropTarget,
+                    },
+                    variant: 'error',
+                });
             announceDropRefusal(refusal);
         } else if (editable && $dragged !== undefined) {
             // Released here with nothing to receive it. Say so and show it: a
@@ -1804,6 +1894,40 @@
                 draggedNow,
                 target,
             );
+            // A release lands on the nearest enclosing node the drop fits
+            // cleanly, which may not be the one outlined. Outline that one now,
+            // so what is shown is what a release will replace.
+            const landing =
+                target instanceof Node && result.conflicts.length > 0
+                    ? resolvePermittedDropTarget(
+                          project,
+                          source,
+                          draggedNow,
+                          target,
+                      )
+                    : target;
+            if (
+                landing instanceof Node &&
+                landing !== target &&
+                lastResolvedTarget !== undefined &&
+                lastResolvedTarget.resolved === target
+            ) {
+                lastResolvedTarget = {
+                    ...lastResolvedTarget,
+                    resolved: landing,
+                };
+                lastDragTargetKey = dropTargetKey(landing);
+                hovered.set(landing);
+                const landed = getDropConflicts(
+                    project,
+                    source,
+                    draggedNow,
+                    landing,
+                );
+                dragConflictCache.set(lastDragTargetKey, landed);
+                applyDropConflicts(landed);
+                return;
+            }
             dragConflictCache.set(key, result);
             applyDropConflicts(result);
         }, DRAG_FEEDBACK_REST_MS);
@@ -1920,10 +2044,16 @@
         // (and clickIndex) instead of re-running the hit-test and the (possibly
         // O(all-token)) getCaretPositionAt a second time.
         const clickEl = document.elementFromPoint(event.clientX, event.clientY);
+        // A press on the far half of a token's last character resolves to the
+        // index after it, which belongs to the next token, so a double-click
+        // selected the neighbor. Trust the token that was actually pressed.
+        const pressed = getNodeAt(source, event, true, clickEl);
         let clickToken =
-            clickIndex === undefined
-                ? undefined
-                : source.getTokenAt(clickIndex, true);
+            pressed instanceof Token
+                ? pressed
+                : clickIndex === undefined
+                  ? undefined
+                  : source.getTokenAt(clickIndex, true);
         // If the click landed in the empty space after a line (the resolved
         // position is the line's terminating newline, or the very end of the
         // source), getTokenAt maps it to the *next* line's first token via that
@@ -1931,6 +2061,7 @@
         // clicked line, so step back one token in the source's token stream.
         if (
             clickToken !== undefined &&
+            clickToken !== pressed &&
             clickIndex !== undefined &&
             (clickIndex >= source.getCode().getLength() ||
                 source.getCode().at(clickIndex) === '\n')
@@ -1979,7 +2110,12 @@
         if (clickDepth === 0 || lastClickToken === undefined) {
             placeCaretAt(event, { el: clickEl, index: clickIndex });
         } else {
-            let node: Node = lastClickToken;
+            // In blocks the first click already selected the whole number, so a
+            // double-click keeps it, and climbing starts from there.
+            const number = $blocks
+                ? getPressedNumber(lastClickToken)
+                : undefined;
+            let node: Node = number ?? lastClickToken;
             for (let i = 0; i < clickDepth - 1; i++) {
                 const parent = source.root.getParent(node);
                 if (parent === undefined) break;
@@ -1996,6 +2132,16 @@
 
         // After we handle the click, focus on keyboard input, in case it's not focused.
         grabFocus('Focusing editor on pointer down.');
+    }
+
+    /** The number literal a pressed token is the digits of, if it is one. */
+    function getPressedNumber(
+        token: Node | undefined,
+    ): NumberLiteral | undefined {
+        if (!(token instanceof Token) || !token.isSymbol(Sym.Number))
+            return undefined;
+        const literal = source.root.getParent(token);
+        return literal instanceof NumberLiteral ? literal : undefined;
     }
 
     // `hit` carries the pointer hit-test handlePointerDown already computed: the
@@ -2022,6 +2168,9 @@
             false,
             hit.el,
         );
+        const number = $blocks
+            ? getPressedNumber(tokenUnderPointer)
+            : undefined;
         // When shift-dragging from within the current node selection, keep and
         // drag that whole selection rather than re-selecting the smaller node
         // under the pointer. Without shift the drag falls through to normal
@@ -2052,26 +2201,30 @@
               : // If over a blank line's break in blocks mode, use its beginning.
                 breakPosition !== undefined
                 ? breakPosition
-                : // If in blocks mode and over an editable text token, get the caret position
-                  $blocks &&
-                    tokenUnderPointer instanceof Token &&
-                    Caret.isTokenTextBlockEditable(
-                        tokenUnderPointer,
-                        source.root.getParent(tokenUnderPointer),
-                    )
-                  ? hit.index
-                  : // If shift is down or in blocks mode and not over an editable text token, select the non-token node at the position.
-                    (event.shiftKey || $blocks) &&
-                      nonTokenNodeUnderPointer !== undefined
-                    ? nonTokenNodeUnderPointer
-                    : // If the node is a placeholder token, select it's placeholder ancestor
+                : // In blocks, a number is selected whole, so that typing replaces it rather
+                  // than making 34 out of 3. Pressing a selected one places the caret inside.
+                  number !== undefined && $caret.position !== number
+                  ? number
+                  : // If in blocks mode and over an editable text token, get the caret position
+                    $blocks &&
                       tokenUnderPointer instanceof Token &&
-                        tokenUnderPointer.isSymbol(Sym.Placeholder)
-                      ? source.root
-                            .getAncestors(tokenUnderPointer)
-                            .find((a) => a.isPlaceholder())
-                      : // Otherwise choose an index position under the mouse
-                        hit.index;
+                      Caret.isTokenTextBlockEditable(
+                          tokenUnderPointer,
+                          source.root.getParent(tokenUnderPointer),
+                      )
+                    ? hit.index
+                    : // If shift is down or in blocks mode and not over an editable text token, select the non-token node at the position.
+                      (event.shiftKey || $blocks) &&
+                        nonTokenNodeUnderPointer !== undefined
+                      ? nonTokenNodeUnderPointer
+                      : // If the node is a placeholder token, select it's placeholder ancestor
+                        tokenUnderPointer instanceof Token &&
+                          tokenUnderPointer.isSymbol(Sym.Placeholder)
+                        ? source.root
+                              .getAncestors(tokenUnderPointer)
+                              .find((a) => a.isPlaceholder())
+                        : // Otherwise choose an index position under the mouse
+                          hit.index;
         // The run to pick up, read before the caret moves: repositioning collapses
         // a selection, so asking afterward would always find just one node.
         const runUnderPointer = draggingRun
@@ -2125,7 +2278,12 @@
                 ? runUnderPointer
                 : draggingSelection && selectedNode !== undefined
                   ? [selectedNode]
-                  : [nonTokenNodeUnderPointer];
+                  : // In blocks, a block's label picks up the block.
+                    [
+                        $blocks && !event.shiftKey
+                            ? getWhole(project, nonTokenNodeUnderPointer)
+                            : nonTokenNodeUnderPointer,
+                    ];
 
             // The source, its program, and the root block have no field anywhere to be dropped
             // into, so a drag would start and silently go nowhere. Don't pick them up.
@@ -2175,22 +2333,26 @@
             ) {
                 const candidate = dragCandidate;
                 clearDragLongPress();
-                dragLongPressTimer = setTimeout(() => {
-                    dragLongPressTimer = undefined;
-                    // Only commit if still the same candidate (the user
-                    // didn't release or move enough to cancel) and we
-                    // haven't already started a drag.
-                    if (
-                        dragCandidate === candidate &&
-                        $dragged === undefined &&
-                        dragged !== undefined
-                    ) {
-                        dragged.set(candidate);
-                        dragCandidate = undefined;
-                        dragPoint = undefined;
-                        if (editor) editor.style.touchAction = 'none';
-                    }
-                }, DRAG_LONG_PRESS_MS);
+                dragLongPressTimer = setTimeout(
+                    () => {
+                        dragLongPressTimer = undefined;
+                        // Only commit if still the same candidate (the user
+                        // didn't release or move enough to cancel) and we
+                        // haven't already started a drag.
+                        if (
+                            dragCandidate === candidate &&
+                            $dragged === undefined &&
+                            dragged !== undefined
+                        ) {
+                            dragged.set(candidate);
+                            dragCandidate = undefined;
+                            dragPoint = undefined;
+                            if (editor) editor.style.touchAction = 'none';
+                        }
+                        // A press held on a "▾" has already waited this long.
+                    },
+                    wasHeld(event) ? 0 : DRAG_LONG_PRESS_MS,
+                );
             }
         }
     }
@@ -2357,7 +2519,10 @@
         const under = getNodeAt(source, event, false, el);
         const newHovered =
             editable && $dragged !== undefined && under !== undefined
-                ? resolveReplacementTargetMemoized(under, $dragged)
+                ? resolveReplacementTargetMemoized(
+                      $blocks ? getWhole(project, under) : under,
+                      $dragged,
+                  )
                 : under;
         if (newHovered !== get(hovered)) hovered.set(newHovered);
         const newHoveredAny = getNodeAt(source, event, true, el);
@@ -2508,6 +2673,8 @@
     async function showMenu(
         anchor: CaretPosition | FieldPosition,
         live = false,
+        /** More fields whose additions join this menu: one "+" for neighbors. */
+        also: FieldPosition[] = [],
     ) {
         if (!editable) return;
 
@@ -2517,21 +2684,25 @@
         await tick();
 
         // Get the unique valid edits at the caret.
-        let revisions = getEditsAt(
-            project,
-            $caret,
-            isFieldPosition(anchor) ? anchor : undefined,
-            $locales,
-            concepts,
-            CharactersDB.getAvailableCharacterNamesForAutocomplete(),
-            // Only what is already loaded: opening the menu must not fetch anyone's code,
-            // and a creator who has never published has nothing to offer anyway.
-            DB.MaybeKits?.getOwnedKits().map((kit) => ({
-                name: kit.name,
-                version: kit.latest,
-            })),
-        );
-
+        const editsAt = (position: FieldPosition | undefined) =>
+            getEditsAt(
+                project,
+                $caret,
+                position,
+                $locales,
+                concepts,
+                CharactersDB.getAvailableCharacterNamesForAutocomplete(),
+                // Only what is already loaded: opening the menu must not fetch anyone's code,
+                // and a creator who has never published has nothing to offer anyway.
+                DB.MaybeKits?.getOwnedKits().map((kit) => ({
+                    name: kit.name,
+                    version: kit.latest,
+                })),
+            );
+        let revisions = [
+            ...editsAt(isFieldPosition(anchor) ? anchor : undefined),
+            ...also.flatMap((position) => editsAt(position)),
+        ];
         // If in blocks mode, filter edits that would create blocking (structural) conflicts.
         if ($blocks) {
             // Make a mapping of sources to revisions. A revision whose edit isn't a
@@ -2557,7 +2728,6 @@
                 return conflicts.length === 0;
             });
         }
-
         // What the menu can *do* to the selection, as opposed to change it
         // into. Computed here, on open, rather than anywhere that renders: it
         // asks the evaluator for the selection's value and `canExport` whether
@@ -3040,6 +3210,9 @@
             if (revised.getSourceByteSize() > MAX_PROJECT_BYTE_SIZE)
                 setIgnored((l) => l.ui.banner.saveTooLarge);
             else if (editable || (requestEditable?.() ?? false)) {
+                // What the code was, for hearing what the edit changed: taken
+                // now, not after the project this is shown from has moved on.
+                const before = { project, source };
                 Projects.reviseProject(revised);
                 caret.set(
                     newSource instanceof Project
@@ -3047,6 +3220,8 @@
                         : newCaret.withSource(newSource),
                 );
                 resetIgnored(true);
+                if ($blocks && newSource instanceof Source)
+                    soundChange(before, revised, newSource, newCaret);
                 // Say what the edit did, beyond where the caret landed.
                 if (
                     typeof cause === 'object' &&
@@ -3092,6 +3267,48 @@
         // After everything is updated, if we were asked to focus the editor, focus it.
         await tick();
         if (focusAfter) grabFocus('Focusing editor after edit');
+    }
+
+    /** In blocks, let a creator hear a note they just chose. The player is
+     *  loaded only for an edit inside a track. Undo, and anyone else's edits,
+     *  don't come through here, so they are silent. */
+    function soundChange(
+        before: { project: Project; source: Source },
+        revised: Project,
+        edited: Source,
+        at: Caret,
+    ) {
+        if (evaluator.isPlaying() || $musicVolume === 0) return;
+        const place =
+            at.position instanceof Node
+                ? at.position
+                : typeof at.position === 'number'
+                  ? (edited.getTokenAt(at.position - 1, false) ??
+                    edited.getTokenAt(at.position, false))
+                  : undefined;
+        if (place === undefined) return;
+        const context = revised.getContext(edited);
+        const inTrack = edited.root
+            .getAncestors(place)
+            .some(
+                (node) =>
+                    node instanceof Evaluate &&
+                    node.getFunction(context) === revised.shares.output.Track,
+            );
+        if (!inTrack) return;
+        const volume = $musicVolume;
+        import('#output/Music/changePlayer.ts')
+            .then(({ default: play }) =>
+                play(
+                    before,
+                    { project: revised, source: edited },
+                    place,
+                    volume,
+                    evaluator,
+                ),
+            )
+            // Offline, with the player never fetched: the edit stands, unheard.
+            .catch(() => undefined);
     }
 
     function grabFocus(message: string) {
@@ -4892,6 +5109,9 @@
         placedByPointer={caretSetByPointer}
         bind:location={caretLocation}
     />
+    {#if steppable !== undefined && stepperPosition !== undefined}
+        <NumberStepper position={stepperPosition} step={stepNumber} />
+    {/if}
     <!-- Floating per-peer caret overlays, anchored to token positions in
          this source. Always mounted because CRDT is always-on, but the
          component renders nothing when no remote peers are publishing
@@ -5015,6 +5235,9 @@
 
 <style>
     .editor {
+        /* How wide a comment gets in blocks before it wraps: what's in view, less
+           room for what it's nested in, but never too narrow or wide to read. */
+        --comment-measure: clamp(12em, 100cqi - 6em, 40em);
         /* Code is text, so it follows the creator's writing mode. Everything
            below is already written in flow-relative terms (flex column is the
            block axis; min-width/height are the box's own), so this is the only

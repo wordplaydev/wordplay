@@ -71,19 +71,23 @@ function setTimer(callback: () => void, ms: number): () => void {
     return () => clearInterval(id);
 }
 
+/** A player that sounds music without the program's knowledge. */
+export function createPreviewPlayer(): MusicPlayer {
+    return new MusicPlayer({
+        audio,
+        setTimer,
+        isHidden: () =>
+            typeof document !== 'undefined' &&
+            document.visibilityState === 'hidden',
+        // No `onBeat`: a preview must not drive the program's `@Beat`
+        // streams, or auditioning a passage would advance the project.
+        ready: (instrument) => samples.ready(instrument),
+        observeReady: (listener) => samples.observe(listener),
+    });
+}
+
 function ensure(): MusicPlayer {
-    if (player === undefined)
-        player = new MusicPlayer({
-            audio,
-            setTimer,
-            isHidden: () =>
-                typeof document !== 'undefined' &&
-                document.visibilityState === 'hidden',
-            // No `onBeat`: a preview must not drive the program's `@Beat`
-            // streams, or auditioning a passage would advance the project.
-            ready: (instrument) => samples.ready(instrument),
-            observeReady: (listener) => samples.observe(listener),
-        });
+    player ??= createPreviewPlayer();
     return player;
 }
 

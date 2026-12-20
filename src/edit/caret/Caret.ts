@@ -283,6 +283,20 @@ export default class Caret {
         );
     }
 
+    /** The number that is selected, by itself or by its numeral: the one the
+     *  blocks editor puts ▲▼ beside. Anything else adjustable has no ▲▼ of its
+     *  own there, and keeps the pair in the side notes. */
+    getSteppableNumber(): NumberLiteral | undefined {
+        const at = this.position;
+        if (!(at instanceof Node)) return undefined;
+        const number =
+            at instanceof Token ? this.source.root.getParent(at) : at;
+        return number instanceof NumberLiteral &&
+            (at === number || at === number.number)
+            ? number
+            : undefined;
+    }
+
     getAdjustableLiteral(): Literal | undefined {
         const node =
             this.position instanceof Node
@@ -1578,6 +1592,32 @@ export default class Caret {
                 ];
             }
 
+            // Typing a number over a selected number in blocks changes only the
+            // number: losing the unit or percent would silently change its meaning.
+            if (
+                blocks &&
+                this.position instanceof NumberLiteral &&
+                isLoneNumber(text)
+            ) {
+                const start = this.source.getNodeFirstPosition(this.position);
+                if (start !== undefined) {
+                    const percent =
+                        this.position.isPercent() && !text.endsWith('%');
+                    const literal = this.position.withNumber(
+                        new Token(percent ? `${text}%` : text, Sym.Number),
+                    );
+                    const revised = this.source.replace(this.position, literal);
+                    return [
+                        revised,
+                        this.withSource(revised)
+                            .withPosition(
+                                start + new UnicodeString(text).getLength(),
+                            )
+                            .withAddition(literal),
+                    ];
+                }
+            }
+
             // Is this a placeholder and we're typing space? Do nothing
             if (
                 this.position instanceof ExpressionPlaceholder &&
@@ -2173,6 +2213,13 @@ export default class Caret {
             ];
         }
 
+        // In blocks, the space between two list items isn't something to delete:
+        // removing it joins `3 5` into 35, which is legal and so never refused.
+        if (validOnly) {
+            const item = this.deleteListItemBeside(project, forward);
+            if (item !== undefined) return item;
+        }
+
         // If the position is a number, see if this is a rename
         if (isPosition(this.position)) {
             // Otherwise, figure out what to delete.
@@ -2292,14 +2339,32 @@ export default class Caret {
                     this.position + offset,
                 );
 
+                // Deleting the space between two tokens must not make one of them.
+                const removedCharacter = this.source
+                    .getCode()
+                    .at(this.position + offset);
+
                 // Only allow valid edits? See if the deletion introduces a new blocking conflict —
                 // the same bar every other blocks-mode gate uses. If it does, select the node that
                 // would be deleted, as a form of confirmation; if there's nothing to select, refuse,
                 // since performing the deletion would break the program's structure.
+                // Two runs of words on either side are a comment's lines, and
+                // joining those is what a creator means.
+                const prose =
+                    this.tokenPrior?.isSymbol(Sym.Words) === true &&
+                    this.tokenExcludingSpace?.isSymbol(Sym.Words) === true;
+                const joins =
+                    !prose &&
+                    removedCharacter !== undefined &&
+                    /^\s$/u.test(removedCharacter) &&
+                    newSource !== undefined &&
+                    newSource.tokens.length < this.source.tokens.length;
                 if (
                     validOnly &&
                     newSource !== undefined &&
-                    project.getNewConflicts(this.source, newSource).length > 0
+                    (joins ||
+                        project.getNewConflicts(this.source, newSource).length >
+                            0)
                 ) {
                     // Find the first non-token in the before/after.
                     const { before, after } = this.getNodesBetween();
@@ -2455,6 +2520,94 @@ export default class Caret {
                 this.withPosition(begin).withAddition(undefined),
             ];
         }
+    }
+
+    /**
+     * Backspace or Delete from the space beside a list item, or on a selected
+     * item: remove the whole item, leaving the caret in the gap with space on
+     * both sides, so typing next fills the gap rather than extending a neighbor
+     * and pressing again removes the next item along. An item with several parts
+     * is selected first, since it's too much to lose to one key.
+     */
+    private deleteListItemBeside(
+        project: Project,
+        forward: boolean,
+    ): Edit | LocaleTextAccessor | undefined {
+        let item: Node | undefined;
+        if (isPosition(this.position)) {
+            const beside = this.source
+                .getCode()
+                .at(forward ? this.position : this.position - 1);
+            if (beside === undefined || !/^\s$/u.test(beside)) return undefined;
+            const next = this.source.getTokenAt(this.position);
+            const token = forward
+                ? next
+                : next && this.source.getTokenBefore(next);
+            if (token === undefined) return undefined;
+            item = this.source.root
+                .getSelfAndAncestors(token)
+                .find((node) => this.isListItem(node));
+            // Only the item right beside the space, not a list around it.
+            const leaves = item?.leaves();
+            if (
+                item === undefined ||
+                (forward ? leaves?.[0] : leaves?.at(-1)) !== token
+            )
+                return undefined;
+            if (!item.hasOneLeaf()) return this.withPosition(item);
+        } else if (
+            isNode(this.position) &&
+            this.position instanceof Expression &&
+            this.isListItem(this.position)
+        )
+            item = this.position;
+        else return undefined;
+
+        const range = this.source.getRange(item);
+        if (range === undefined) return undefined;
+        const code = this.source.getCode();
+        let [start, end] = range;
+        while (start > 0 && code.at(start - 1) === ' ') start--;
+        while (code.at(end) === ' ') end++;
+        const before = start > 0 ? code.at(start - 1) : undefined;
+        const after = code.at(end);
+        // No padding where a bracket or a line break already separates.
+        const opens =
+            before === '\n' ||
+            before === '\t' ||
+            before === '[' ||
+            before === '{';
+        const closes = after === '\n' || after === ']' || after === '}';
+        const gap = (opens ? '' : ' ') + (closes ? '' : ' ');
+        // A line's indentation isn't part of the gap.
+        if (before === '\n') start = range[0];
+
+        const removed = this.source.withoutGraphemesBetween(start, end);
+        const revised =
+            gap === '' ? removed : removed?.withGraphemesAt(gap, start);
+        if (revised === undefined) return undefined;
+        if (project.getNewConflicts(this.source, revised).length > 0)
+            return (l) => l.ui.source.cursor.ignored.noError;
+        return [
+            revised,
+            new Caret(
+                revised,
+                start + (opens ? 0 : 1),
+                undefined,
+                undefined,
+                undefined,
+            ),
+        ];
+    }
+
+    /** Whether a node is one of a list or set literal's values. */
+    private isListItem(node: Node): boolean {
+        const parent = this.source.root.getParent(node);
+        return (
+            node instanceof Expression &&
+            (parent instanceof ListLiteral || parent instanceof SetLiteral) &&
+            parent.values.includes(node)
+        );
     }
 
     deleteNode(
@@ -3140,4 +3293,16 @@ export default class Caret {
                 this.withPosition(this.position + 1),
             ];
     }
+}
+
+/** Whether text is one number and nothing else, so `5m` or `5 )` pasted over a
+ *  number isn't taken for its digits. */
+function isLoneNumber(text: string): boolean {
+    const [first, ...rest] = tokens(text);
+    return (
+        first !== undefined &&
+        first.isSymbol(Sym.Number) &&
+        first.getText() === text &&
+        rest.every((token) => token.isSymbol(Sym.End))
+    );
 }

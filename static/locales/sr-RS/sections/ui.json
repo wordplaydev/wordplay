@@ -480,7 +480,9 @@
                 "show": "$~прикажи мени за аутоматско довршавање",
                 "empty": "$~Нема предлога.",
                 "item": "$~$code, $description",
-                "append": "$~додај ставку"
+                "append": "$~додај ставку",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~померите курсор на линију пре",

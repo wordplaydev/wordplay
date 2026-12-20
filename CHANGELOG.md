@@ -6,6 +6,20 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Added
+
+- 🎸 We added Band to the [Galleries](https://wordplay.dev/galleries), a song you can change, where clicking a picture turns its part on or off and pressing the stage makes the song faster, slower, higher or lower.
+- 🔊 In blocks, changing a note or an instrument now plays it once, so you can hear what you chose.
+- 🧩 In blocks, a selected number now has ▲ and ▼ buttons that raise or lower it.
+
+### Changed
+
+- 🧩 In blocks, clicking a number now selects it, so typing replaces it and keeps its unit, and Backspace removes one list item instead of joining two.
+- 🖱️ In blocks, dropping near the edge of a list item now adds beside it, dropping on its middle replaces it, and a drop that can't work says so.
+- 💡 In blocks, menus now start with the choices that fit, such as a rest for a note, the units a number can use, and instruments by name.
+- 🧩 In blocks, each "+" and "▾" now says what it adds or chooses when you point at it.
+- 🧩 Blocks now take less room: comments wrap and sit closer together, blank lines are thinner, and the list of blocks to drag starts closed unless your program is empty.
+
 ### Fixed
 
 - 🎭 Angry characters now shake smoothly instead of flickering. (#1456)

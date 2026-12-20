@@ -131,8 +131,30 @@ export default class Reference extends SimpleExpression {
         //  - Otherwise: walk the surrounding scope.
         const refParent = parent;
         const contextual: Definition[] | undefined = (() => {
-            if (refParent instanceof PropertyReference)
-                return refParent.getDefinitions(refParent, context);
+            if (refParent instanceof PropertyReference) {
+                // The name after the dot: only what its subject has.
+                if (reference !== refParent.structure)
+                    return refParent.getDefinitions(refParent, context);
+                // The subject of a name that is already chosen: only what has that
+                // name, or `Instrument.piano` could become `robot.piano`.
+                const member = refParent.name?.getName();
+                if (member === undefined) return undefined;
+                const having = reference
+                    .getDefinitionsInScope(context)
+                    .filter((def) =>
+                        def instanceof StructureDefinition
+                            ? def.getStaticDefinition(member, context) !==
+                              undefined
+                            : def instanceof Bind
+                              ? def
+                                    .getType(context)
+                                    .getDefinitions(reference, context)
+                                    .some((d) => d.hasName(member))
+                              : false,
+                    );
+                // A name nothing has (a placeholder, a typo) rules nothing out.
+                return having.length === 0 ? undefined : having;
+            }
             if (refParent instanceof Row) {
                 const op = refParent.getParent(context);
                 const tableExpr =
@@ -206,6 +228,11 @@ export default class Reference extends SimpleExpression {
                     if (
                         // A source?
                         definition instanceof Source ||
+                        // A structure kept for the member it has: `Instrument.piano`.
+                        (contextual !== undefined &&
+                            definition instanceof StructureDefinition &&
+                            refParent instanceof PropertyReference &&
+                            reference === refParent.structure) ||
                         // Bind of acceptible type? Make a reference. A shorthand candidate
                         // skips the type test: the expected type here comes from Evaluate's
                         // positional `inputs.getType` hook, which describes whatever input the
@@ -248,6 +275,11 @@ export default class Reference extends SimpleExpression {
                                 ),
                             definition,
                             isOperator,
+                            false,
+                            undefined,
+                            // A value after a dot is read as a word.
+                            refParent instanceof PropertyReference &&
+                                reference === refParent.name,
                         );
                     }
                     // If the anchor is in list field, and the anchor is not being replaced, offer (Binary/Unary)Evaluate in scope.
@@ -310,10 +342,42 @@ export default class Reference extends SimpleExpression {
     }
 
     static getPossibleReplacements({ type, node, context }: ReplaceContext) {
+        // An import's name is replaced by another its source shares, not by
+        // whatever is in scope where the import is written.
+        const parent = context.getRoot(node)?.getParent(node);
+        if (
+            node instanceof Reference &&
+            parent instanceof Borrow &&
+            parent.name === node
+        )
+            return Reference.getBorrowable(parent, context).filter(
+                (refer) => !refer.definition.hasName(node.getName()),
+            );
         return this.getPossibleReferences(type, node, false, context);
     }
 
-    static getPossibleInsertions({ type, parent, context }: InsertContext) {
+    /** The names an import could take from the source or kit it names. */
+    static getBorrowable(borrow: Borrow, context: Context): Refer[] {
+        return (borrow.getBorrowedSource(context)?.getShares() ?? []).map(
+            (share) => new Refer((name: string) => Reference.make(name), share),
+        );
+    }
+
+    static getPossibleInsertions({
+        type,
+        parent,
+        field,
+        context,
+        locales,
+    }: InsertContext): (Refer | Reference)[] {
+        // The name after an import's source is one of the names that source shares,
+        // or one yet to be typed. The sources themselves were offered here, which
+        // made `↓ band.band`.
+        if (parent instanceof Borrow && field === 'name')
+            return [
+                ...Reference.getBorrowable(parent, context),
+                Borrow.nameToTypeOver(locales),
+            ];
         // The scope comes from the anchor we're inserting *beside*, which for a binary or unary
         // evaluate's operator is the left operand's members — valid in the operator position but
         // nowhere else. Replacements are unaffected: swapping the `>` in `a > 1` for another

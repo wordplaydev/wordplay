@@ -3,6 +3,7 @@ import MenuAction from '#edit/menu/MenuAction.ts';
 import type Revision from '#edit/revision/Revision.ts';
 import type Locales from '#locale/Locales.ts';
 import getPreferredSpaces from '#parser/getPreferredSpaces.ts';
+import { getDurationDescription } from './durationName.ts';
 import { getUnitKey, getUnitName } from './unitName.ts';
 
 /** How long an insertion is read before it is cut short; the creator hears the
@@ -30,6 +31,8 @@ export default function menuItemLabel(
     const unit = getUnitKey(edited);
     const description =
         (unit === undefined ? undefined : getUnitName(unit, locales)) ??
+        // A note's length is written in glyphs most voices skip, so say it.
+        getDurationDescription(edited, locales) ??
         edited.getDescription(locales, entry.context).toText();
     const code = edited.toWordplay(getPreferredSpaces(edited)).trim();
     if (code.length === 0) return description;

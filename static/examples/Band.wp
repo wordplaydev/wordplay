@@ -1,0 +1,84 @@
+🥁
+"Band"/en
+=== start/en
+¶A band for you to change. Click a picture on stage to turn its part on or off. Press or drag anywhere above the band to move the 🎵 and change the song: left is slower, right is faster, up is higher and down is lower. It stays where you leave it. Then make the song your own: change the tempo, the notes, the instruments, and the pictures.¶
+
+↓ band
+
+¶A bigger number is a faster song.¶
+tempo: 120beats/min
+
+¶The tune. 1 is the lowest note and 8 is the highest. ø is a rest.¶
+melody: Track([1 3 5 3 6 5 3 ø] instrument: Instrument.piano)
+
+¶The beat. On drums, 1 is a bass drum, 2 is a snare, and 3 is a hi-hat.¶
+drums: Track([1 3 2 3 1 3 2 3] instrument: Instrument.drums)
+
+¶The low notes.¶
+bass: Track([1 1 5 5 4 4 5 5] instrument: Instrument.synthBass)
+
+¶The surprise.¶
+cat: Track([8 5 8 5] instrument: Instrument.pitchedCat)
+
+¶The pictures on stage, one for each part.¶
+pictures: ['🎹' '🥁' '🎸' '😺']
+
+¶This puts the band on stage.¶
+band(tempo melody drums bass cat pictures)
+=== band/en
+¶This is how the band works. You don't need to change it to make your own song.¶
+
+ƒ(tempo•#beats/min melody•Track drums•Track bass•Track cat•Track pictures•['']) (
+	¶Which parts are playing? Clicking a picture turns its part on or off.¶
+	clicked: Choice()
+	tuneOn•?: ⊤ … ∆ clicked … (clicked = 'tune') ? ~tuneOn tuneOn
+	drumsOn•?: ⊤ … ∆ clicked … (clicked = 'drums') ? ~drumsOn drumsOn
+	bassOn•?: ⊥ … ∆ clicked … (clicked = 'bass') ? ~bassOn bassOn
+	catOn•?: ⊥ … ∆ clicked … (clicked = 'cat') ? ~catOn catOn
+
+	¶The 🎵 is the conductor's control. Press or drag anywhere above the band and it goes there, or move it with the arrow keys: left slows the song down and right speeds it up, up plays it higher and down plays it lower. It stays where you leave it, so it always shows how the song is set.¶
+	held: Button(ø)
+	pointer: Pointer()
+	arrow: Key(down: ⊤)
+	spot•Place: Place(0m 3.5m) … ∆ pointer | ∆ held | ∆ arrow … ∆ arrow ? Place(
+			(spot.x + ((arrow = 'ArrowRight') ? 2m (arrow = 'ArrowLeft') ? -2m 0m)).limit(-10m 10m)
+			(spot.y + ((arrow = 'ArrowUp') ? 0.5m (arrow = 'ArrowDown') ? -0.5m 0m)).limit(0.5m 6.5m)
+		) ((held & (pointer.y > -1m)) ? Place(pointer.x.limit(-10m 10m) pointer.y.limit(0.5m 6.5m)) spot)
+	speed: spot.x.rescale(-10m 10m 5 15).round() ÷ 10
+	pitch: spot.y.rescale(0.5m 6.5m -6 6).round() · 1semitones
+
+	¶If every picture is deleted, the band still has something to show.¶
+	shown: (pictures.length() = 0) ? ['🎵'] pictures
+
+	¶A part that's off is still there, but silent. Each part plays at less than half its own volume, so that all four together aren't too loud.¶
+	Stage([
+		Music(
+			[
+				melody.volume: melody.volume · (tuneOn ? 45% 0%)
+				drums.volume: drums.volume · (drumsOn ? 45% 0%)
+				bass.volume: bass.volume · (bassOn ? 45% 0%)
+				cat.volume: cat.volume · (catOn ? 45% 0%)
+			]
+			tempo: tempo · speed
+			key: pitch
+		)
+		¶The band sways faster when the song is faster.¶
+		Group(
+			Row()
+			[
+				Phrase(shown[1] 3m name: 'tune' selectable description: tuneOn ? 'tune, playing' 'tune, silent' resting: Pose(opacity: tuneOn ? 100% 30%))
+				Phrase(shown[2] 3m name: 'drums' selectable description: drumsOn ? 'drums, playing' 'drums, silent' resting: Pose(opacity: drumsOn ? 100% 30%))
+				Phrase(shown[3] 3m name: 'bass' selectable description: bassOn ? 'bass, playing' 'bass, silent' resting: Pose(opacity: bassOn ? 100% 30%))
+				Phrase(shown[4] 3m name: 'cat' selectable description: catOn ? 'cat, playing' 'cat, silent' resting: Pose(opacity: catOn ? 100% 30%))
+			]
+			place: Place(-8.7m -5.3m)
+			resting: Sequence.sway(3° 1s · (2 - speed))
+		)
+		¶These say what each way does, and the 🎵 shows where the song is set.¶
+		Phrase('🐢' 1.5m place: Place(-13m 2.75m) description: 'slower')
+		Phrase('🐇' 1.5m place: Place(11m 2.75m) description: 'faster')
+		Phrase('⬆' 1m place: Place(-0.5m 7.3m))
+		Phrase('⬇' 1m place: Place(-0.5m -0.8m))
+		Phrase('🎵' 1.5m name: 'note' place: Place(spot.x - 0.75m spot.y - 0.75m) description: 'the song is set here')
+	] place: Place(0m 1.3m -19m))
+)

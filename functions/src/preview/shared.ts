@@ -105,6 +105,7 @@ export const ExampleGalleries: Record<string, ExampleGalleryInfo> = {
             'Fireworks',
             'Lyrics',
             'VirtualPiano',
+            'Band',
         ],
     },
     AV: {
