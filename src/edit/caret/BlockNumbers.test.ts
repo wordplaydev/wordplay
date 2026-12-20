@@ -11,7 +11,11 @@ import { describe, expect, test } from 'vitest';
  *  Returns the code with the caret shown as `|`, or a selection in `«»`. */
 function press(code: string, keys: string, selected?: number): string {
     const index = code.indexOf('|');
-    let source = new Source('test', code.replace('|', ''));
+    // The marker is cut out by its place: there is one, or none.
+    let source = new Source(
+        'test',
+        index < 0 ? code : code.slice(0, index) + code.slice(index + 1),
+    );
     const project = Project.make(null, 'test', source, [], DefaultLocale);
     const number = source.expression
         .nodes()
