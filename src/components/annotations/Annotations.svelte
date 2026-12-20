@@ -511,7 +511,10 @@
                                         />
                                     </div>
                                 {/if}
-                                {#if adjustable && editable}
+                                <!-- In blocks a selected number has ▲▼ beside it, so a
+                                     second pair here would be the same control twice.
+                                     Everything else adjustable has only this pair. -->
+                                {#if adjustable && editable && !(editor?.blocks && caret?.getSteppableNumber() !== undefined)}
                                     <div class="tools">
                                         <CommandButton
                                             command={IncrementLiteral}

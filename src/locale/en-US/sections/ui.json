@@ -918,6 +918,8 @@
                 "label": "autocomplete menu",
                 "show": "show autocomplete menu",
                 "append": "add an item",
+                "add": "add $what",
+                "choose": "choose $what",
                 "empty": "No suggestions.",
                 "item": "$code, $description"
             },

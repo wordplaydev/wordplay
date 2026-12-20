@@ -743,7 +743,9 @@
                 "show": "Mostrar menu de preenchimento automático",
                 "empty": "Sem sugestões.",
                 "item": "$~$code, $description",
-                "append": "$~adicionar um item"
+                "append": "$~adicionar um item",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "mover o cursor para a linha anterior",

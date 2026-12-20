@@ -5,11 +5,13 @@ import Bind from '#nodes/Bind.ts';
 import Evaluate from '#nodes/Evaluate.ts';
 import ExpressionPlaceholder from '#nodes/ExpressionPlaceholder.ts';
 import ListLiteral from '#nodes/ListLiteral.ts';
-import type Node from '#nodes/Node.ts';
+import Node from '#nodes/Node.ts';
 import NumberLiteral from '#nodes/NumberLiteral.ts';
 import Source from '#nodes/Source.ts';
 import TextLiteral from '#nodes/TextLiteral.ts';
 import Token from '#nodes/Token.ts';
+import PropertyReference from '#nodes/PropertyReference.ts';
+import Reference from '#nodes/Reference.ts';
 import parseExpression from '#parser/parseExpression.ts';
 import { toTokens } from '#parser/toTokens.ts';
 import { expect, test } from 'vitest';
@@ -21,6 +23,7 @@ import {
     InsertionPoint,
     isDropPermitted,
     isValidDropTarget,
+    getWhole,
     resolvePermittedDropTarget,
     resolveStructuralReplacementTarget,
 } from '#edit/drag/Drag.ts';
@@ -709,4 +712,93 @@ test('a node from outside the project can always be dragged, as a copy', () => {
         'names',
     );
     expect(canVacate(project, [palette])).toBe(true);
+});
+
+test('a built-in structure value moves from one input to another', () => {
+    // The slot it leaves is a typed placeholder, and the type the checker computes for
+    // `Instrument.piano` prints as a name. Kept as computed, the program no longer printed to
+    // what it was, and the drop was refused with nothing said.
+    const source = new Source(
+        'test',
+        'melody: Track([1 3] instrument: Instrument.piano)\ndrums: Track([1 3] instrument: Instrument.drums)\nStage([Music([melody drums])])',
+    );
+    const project = Project.make(null, 'test', source, [], DefaultLocale);
+    const [piano, drums] = source
+        .nodes()
+        .filter((node) => node instanceof PropertyReference);
+    const target = resolvePermittedDropTarget(
+        project,
+        source,
+        [must(piano, 'piano')],
+        must(drums, 'drums'),
+    );
+    expect(target).toBe(drums);
+    const [dropped] = dropNodeOnSource(
+        project,
+        source,
+        [must(piano, 'piano')],
+        must(drums, 'drums'),
+    );
+    expect(dropped.getMain().getCode().toString()).toContain(
+        'drums: Track([1 3] instrument: Instrument.piano)',
+    );
+});
+
+test('a release never climbs to something that holds what is dragged', () => {
+    // A note released on its own track's instrument used to replace the track.
+    const source = new Source(
+        'test',
+        'a: Track([1 3] instrument: Instrument.piano)\nb: Track([5] instrument: Instrument.drums)',
+    );
+    const project = Project.make(null, 'test', source, [], DefaultLocale);
+    const note = must(source.find(NumberLiteral, 0), 'note');
+    const own = must(source.find(PropertyReference, 0), 'own instrument');
+    const other = must(source.find(PropertyReference, 1), 'other instrument');
+
+    const onOwn = resolvePermittedDropTarget(project, source, [note], own);
+    // Nor does it become the instrument, which no number can be.
+    expect(onOwn).toBeUndefined();
+
+    // Something large that doesn't hold it can still take it.
+    const onOther = resolvePermittedDropTarget(project, source, [note], other);
+    expect(onOther).toBe(source.find(Evaluate, 1));
+});
+
+test.each([
+    // A value before a dot is its own block.
+    ['scores: [1 2]\nscores.sorted().first()', 'scores', 0, 'scores'],
+    // The name after it is the whole chain it finishes.
+    [
+        'scores: [1 2]\nscores.sorted().first()',
+        'first',
+        0,
+        'scores.sorted().first()',
+    ],
+    // A kind of thing before a dot is part of what it names.
+    [
+        'Track([1] instrument: Instrument.piano)',
+        'Instrument',
+        0,
+        'Instrument.piano',
+    ],
+    ['Track([1] instrument: Instrument.piano)', 'piano', 0, 'Instrument.piano'],
+    [
+        'Track([1] instrument: Instrument.piano)',
+        'Track',
+        0,
+        'Track([1]instrument:Instrument.piano)',
+    ],
+])('in %s, pressing %s picks up %s', (code, name, nth, whole) => {
+    const source = new Source('test', code);
+    const project = Project.make(null, 'test', source, [], DefaultLocale);
+    const pressed = must(
+        source
+            .nodes()
+            .filter(
+                (node) =>
+                    node instanceof Reference && node.toWordplay() === name,
+            )[nth],
+        name,
+    );
+    expect(getWhole(project, pressed).toWordplay()).toBe(whole);
 });

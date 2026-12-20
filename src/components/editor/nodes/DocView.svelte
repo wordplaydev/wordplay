@@ -1,5 +1,9 @@
 <script lang="ts">
+    import MenuTrigger from '#components/editor/menu/MenuTrigger.svelte';
+    import { getRoot } from '#components/project/Contexts.ts';
     import type Doc from '#nodes/Doc.ts';
+    import Docs from '#nodes/Docs.ts';
+    import type { FieldPosition } from '#nodes/Node.ts';
     import NodeView, {
         type Format,
     } from '#components/editor/nodes/NodeView.svelte';
@@ -20,6 +24,35 @@
         format.editable && isFoldableNode(node, format.spaces),
     );
     let headerFormat = $derived({ ...format, editable: false });
+
+    // Everything that can be added to a comment, behind one "+": more markup
+    // at the end of its text, and the same comment in another language.
+    const root = getRoot();
+    let additions = $derived.by((): FieldPosition[] => {
+        const paragraph = node.markup.paragraphs.at(-1);
+        const docs = root?.root?.getParent(node);
+        return [
+            ...(paragraph
+                ? [
+                      {
+                          parent: paragraph,
+                          field: 'segments',
+                          index: paragraph.getNodeSegments().length,
+                      },
+                  ]
+                : []),
+            ...(docs instanceof Docs
+                ? [
+                      {
+                          parent: docs,
+                          field: 'docs',
+                          index: docs.docs.indexOf(node) + 1,
+                      },
+                  ]
+                : []),
+        ];
+    });
+    let first = $derived(additions[0]);
 </script>
 
 <!-- Collapsed: just the delimiters with a "…" for the markup. noSpace on the
@@ -54,4 +87,8 @@
         node={[node, 'separator']}
         {format}
         empty="hide"
-    />{/if}
+    />{#if format.block && format.editable && first !== undefined}<MenuTrigger
+            anchor={first}
+            also={additions.slice(1)}
+            insert
+        />{/if}{/if}

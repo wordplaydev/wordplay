@@ -28,11 +28,18 @@ export function anchorMenu(
         const candidates = editor.querySelectorAll(
             `.node-view[data-id="${anchor.parent.id}"] .trigger[data-field="${anchor.field}"]`,
         );
-        const trigger = Array.from(candidates).find(
-            (t) =>
-                t.closest('.node-view')?.getAttribute('data-id') ===
-                String(anchor.parent.id),
-        );
+        const trigger =
+            Array.from(candidates).find(
+                (t) =>
+                    t.closest('.node-view')?.getAttribute('data-id') ===
+                    String(anchor.parent.id),
+            ) ??
+            // A trigger drawn outside its parent's view, like a comment's one
+            // "+" for the end of its text, names its parent itself.
+            editor.querySelector(
+                `.trigger[data-parent="${anchor.parent.id}"][data-field="${anchor.field}"]`,
+            ) ??
+            undefined;
         if (trigger === undefined) return undefined;
         const triggerBounds = trigger.getBoundingClientRect();
         return {

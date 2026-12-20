@@ -10,6 +10,7 @@ import type Node from '#nodes/Node.ts';
 import PropertyReference from '#nodes/PropertyReference.ts';
 import Reference from '#nodes/Reference.ts';
 import UnaryEvaluate from '#nodes/UnaryEvaluate.ts';
+import { getDurationDescription } from './durationName';
 import { getLanguageTagName } from './languageTagName';
 import { getUnitKey, getUnitName } from './unitName';
 
@@ -40,6 +41,9 @@ export default function getMenuNoteMarkup(
     const unitName =
         unit === undefined ? undefined : getUnitName(unit, locales);
     if (unitName !== undefined) return Markup.words(unitName);
+
+    const duration = getDurationDescription(node, locales);
+    if (duration !== undefined) return Markup.words(duration);
 
     // Likewise every locale-tag suggestion shares one doc, so name the language
     // and region the tag stands for instead.

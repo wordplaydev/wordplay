@@ -13,4 +13,13 @@
 
 <!-- A Docs is a list of per-language translations; each Doc folds on its own
      (DocView), since only a Doc has delimiters to collapse to. -->
-<NodeSequenceView {node} field="docs" empty="menu" {format} direction="block" />
+<!-- No "+" row under the list: each doc offers another language beside its own
+     (DocView), which keeps a comment to the height of its text. -->
+<NodeSequenceView
+    {node}
+    field="docs"
+    empty="menu"
+    add={false}
+    {format}
+    direction="block"
+/>

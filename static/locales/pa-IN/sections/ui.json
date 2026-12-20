@@ -480,7 +480,9 @@
                 "show": "$~ਆਟੋਕੰਪਲੀਟ ਮੀਨੂ ਦਿਖਾਓ",
                 "empty": "$~ਕੋਈ ਸੁਝਾਅ ਨਹੀਂ।",
                 "item": "$~$code, $description",
-                "append": "$~ਇੱਕ ਚੀਜ਼ ਜੋੜੋ"
+                "append": "$~ਇੱਕ ਚੀਜ਼ ਜੋੜੋ",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~ਕਰਸਰ ਨੂੰ ਲਾਈਨ ਤੋਂ ਪਹਿਲਾਂ ਲੈ ਜਾਓ",

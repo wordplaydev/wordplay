@@ -8,10 +8,12 @@ const Densities: BlockDensity[] = ['compact', 'normal', 'spacious'];
 export const BlockDensitySetting = new Setting<BlockDensity>(
     'blockDensity',
     true,
-    'normal',
+    // Compact by default: a program in blocks is far taller than its text, and
+    // a creator who wants more room can ask for it.
+    'compact',
     (value) =>
         typeof value === 'string' && includesString(Densities, value)
             ? value
-            : 'normal',
+            : 'compact',
     (current, value) => current === value,
 );

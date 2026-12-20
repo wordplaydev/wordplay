@@ -480,7 +480,9 @@
                 "show": "$~स्वयंपूर्ती यादी दाखवा",
                 "empty": "$~सूचना नाहीत.",
                 "item": "$~$code, $description",
-                "append": "$~एक घटक जोडा"
+                "append": "$~एक घटक जोडा",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~कर्सर आधीच्या ओळीकडे हलवा",

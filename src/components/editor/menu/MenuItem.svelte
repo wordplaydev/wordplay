@@ -1,4 +1,5 @@
 <script lang="ts">
+    import Emoji from '#components/app/Emoji.svelte';
     import MarkupHTMLView from '#components/concepts/MarkupHTMLView.svelte';
     import RootView from '#components/project/RootView.svelte';
     import Note from '#components/widgets/Note.svelte';
@@ -11,6 +12,9 @@
     import Replace from '#edit/revision/Replace.ts';
     import Revision from '#edit/revision/Revision.ts';
     import type Node from '#nodes/Node.ts';
+    import NumberLiteral from '#nodes/NumberLiteral.ts';
+    import PropertyReference from '#nodes/PropertyReference.ts';
+    import Reference from '#nodes/Reference.ts';
     import getPreferredSpaces from '#parser/getPreferredSpaces.ts';
     import {
         hoverSelects,
@@ -54,6 +58,12 @@
      *  Everything else is one Markup in the primary locale. */
     let noteMarkup = $derived.by(() => {
         if (newNode === undefined) return undefined;
+        // A plain number says everything there is to say about itself.
+        if (
+            newNode instanceof NumberLiteral &&
+            (newNode.unit === undefined || newNode.unit.isUnitless())
+        )
+            return undefined;
         const unit = getUnitKey(newNode);
         const names =
             unit === undefined ? undefined : getUnitNameMarkup(unit, $locales);
@@ -66,6 +76,26 @@
                 entry.getReferredDefinition(),
             )
         );
+    });
+
+    /** The picture of a value whose name is written as a word (`trumpet` for
+     *  🎺), shown beside the name: the picture is quicker to find, and the name
+     *  is what will be in the code. */
+    let picture = $derived.by(() => {
+        if (!(
+            newNode instanceof Reference || newNode instanceof PropertyReference
+        ))
+            return undefined;
+        const symbol = entry
+            .getReferredDefinition()
+            ?.names.getPreferredName($locales.getLocales(), true);
+        const written =
+            newNode instanceof Reference
+                ? newNode.getName()
+                : newNode.name?.getName();
+        return symbol?.isSymbolic() && symbol.getName() !== written
+            ? symbol.getName()
+            : undefined;
     });
 
     /** If a removal, get a duplicated parent node, and list of nodes to be removed */
@@ -165,9 +195,12 @@
 >
     {#if visible || isSelected}
         {#if newNode !== undefined}
+            {#if picture !== undefined}<span class="picture" aria-hidden="true"
+                    ><Emoji text={picture} /></span
+                >{/if}
             <RootView
                 node={isRemoval ? parent : newNode}
-                locale="symbolic"
+                locale={picture === undefined ? 'symbolic' : null}
                 blocks={$blocks}
                 inline={true}
                 removed={isRemoval ? removed : []}
@@ -242,6 +275,11 @@
         color: var(--wordplay-hover-text);
         --wordplay-link-color: currentColor;
         --wordplay-link-underline-color: var(--color-orange);
+    }
+
+    .picture {
+        display: inline-block;
+        min-inline-size: 1.5em;
     }
 
     /* Bound the hint so a long sentence can't widen the menu or run past two lines. */

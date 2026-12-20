@@ -485,7 +485,9 @@
                 "show": "$~સ્વતઃપૂર્ણ મેનુ બતાવો",
                 "empty": "$~કોઈ સૂચનો નથી.",
                 "item": "$~$code, $description",
-                "append": "$~એક વસ્તુ ઉમેરો"
+                "append": "$~એક વસ્તુ ઉમેરો",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~કર્સરને પહેલા લીટી પર ખસેડો",

@@ -745,7 +745,9 @@
                 "show": "$~afișați meniul de completare automată",
                 "empty": "$~Nicio sugestie.",
                 "item": "$~$code, $description",
-                "append": "$~adaugă un element"
+                "append": "$~adaugă un element",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~mutați cursorul la linia dinainte",

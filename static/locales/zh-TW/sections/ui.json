@@ -456,7 +456,9 @@
                 "show": "顯示自動完成選單",
                 "empty": "$~沒有建議。",
                 "item": "$~$code, $description",
-                "append": "$~新增項目"
+                "append": "$~新增項目",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "將遊標移至前一行",

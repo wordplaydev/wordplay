@@ -113,6 +113,7 @@ import type {
     ReplaceContext,
 } from '#edit/revision/EditContext.ts';
 import Remove from '#edit/revision/Remove.ts';
+import { getExpectedUnitEdits } from '#edit/menu/expectedUnits.ts';
 
 /** A logging flag, helpful for analyzing the control flow of autocomplete when debugging. */
 const LOG = false;
@@ -472,7 +473,8 @@ function getFieldAssignments(fieldPosition: FieldPosition, edit: EditContext) {
         ? fieldInfo.getType(context, undefined)
         : undefined;
 
-    let edits: Revision[] = [];
+    let edits: Revision[] =
+        parent instanceof Unit ? getExpectedUnitEdits(parent, context) : [];
 
     // Is the field currently set? Add a removal.
     if (fieldValue instanceof Node) {
@@ -583,6 +585,9 @@ function getNodeRevisions(anchor: Node, edit: EditContext) {
         ];
     });
 
+    // On a number's unit, lead with the units that fit where the number is.
+    edits = [...getExpectedUnitEdits(anchor, context), ...edits];
+
     const selection = anchor;
     const parent = anchor.getParent(context);
     const field = parent?.getFieldOfChild(selection);
@@ -645,10 +650,22 @@ function getNodeRevisions(anchor: Node, edit: EditContext) {
                     undefined,
                     parent,
                     context,
-                ).map(
-                    (replacement) =>
-                        new Replace(context, grandparent, parent, replacement),
-                ),
+                )
+                    // Not the one it already is, unless that's all there is.
+                    .filter(
+                        (refer, _, all) =>
+                            all.length === 1 ||
+                            refer.definition !== anchor.resolve(context),
+                    )
+                    .map(
+                        (replacement) =>
+                            new Replace(
+                                context,
+                                grandparent,
+                                parent,
+                                replacement,
+                            ),
+                    ),
             ];
     }
 

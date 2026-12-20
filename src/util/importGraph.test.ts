@@ -1102,14 +1102,22 @@ test('resolving a color needs no basis', () => {
 // layout, Page, home and galleries by a hundredth: the approval records in
 // `LocalizationDexie.ts`, the button in the two text components every page renders,
 // and seven strings in en-US.json.
+//
+// Menus that lead with what fits (the notes of a melody, the units a
+// tempo takes) stay within the file budgets, and move home and projects by
+// a hundredth: `expectedUnits.ts` and `numeralGroup.ts`, beside the menu code in the
+// same graph, and the rules in `Menu.ts` that order by them. Playing a changed note is
+// imported when one changes, so it isn't here.
 test.each([
-    ['src/routes/+layout.svelte', 545, 4.34],
+    // Raised from 4.34 for the two strings that name what a "+" or "▾" in blocks adds, in en-US.json.
+    ['src/routes/+layout.svelte', 545, 4.35],
     // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
     ['src/components/app/Page.svelte', 568, 4.6],
-    ['src/routes/[[locale]]/+page.svelte', 583, 4.69],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.7],
+    ['src/routes/[[locale]]/+page.svelte', 583, 4.7],
+    // Raised from 4.7 for the rules in Reference.ts for what a dot's left side and an import's name may be.
+    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.71],
     // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.73],
+    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.74],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

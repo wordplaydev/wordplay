@@ -614,6 +614,11 @@
         /* scroll-behavior: smooth; */
     }
 
+    /* So a comment in blocks can be no wider than the code that's in view. */
+    .editor-viewport .content {
+        container-type: inline-size;
+    }
+
     .content-footer {
         width: 100%;
         flex-shrink: 0;

@@ -17,6 +17,7 @@ import type { TemplateInput } from '#locale/Locales.ts';
 import Characters from '../lore/BasisCharacters';
 import type Context from '#nodes/Context.ts';
 import Dimension from '#nodes/Dimension.ts';
+import ListLiteral from '#nodes/ListLiteral.ts';
 import Literal from '#nodes/Literal.ts';
 import type Node from '#nodes/Node.ts';
 import { node, optional, type Grammar, type Replacement } from '#nodes/Node.ts';
@@ -139,6 +140,9 @@ export default class NumberLiteral extends Literal {
         // Base literals carry their base in the same token (`16;FF`), so splicing a digit in
         // can corrupt the prefix rather than build a number. Left alone.
         if (this.number.isSymbol(Sym.Base) || text.includes(';')) return [];
+        // Decimal digits are on every keyboard, so with no caret to add one at,
+        // `120` offered as `0120` and `1120` is only noise.
+        if (at === undefined && sym === undefined) return [];
         const digits =
             sym === undefined
                 ? Array.from({ length: 10 }, (_, digit) => String(digit))
@@ -163,6 +167,25 @@ export default class NumberLiteral extends Literal {
         return insertions;
     }
 
+    /** When this is a single digit in a list, the other digits it could be, so
+     *  a note in a melody can be changed to any other note in one choice. */
+    getOtherDigits(context: Context): NumberLiteral[] {
+        const sym = this.getNumeralSym();
+        const digits =
+            sym === undefined
+                ? Array.from({ length: 10 }, (_, digit) => String(digit))
+                : numeralDigits(sym);
+        const text = this.number.getText();
+        return this.getParent(context) instanceof ListLiteral &&
+            digits.includes(text)
+            ? digits
+                  .filter((digit) => digit !== text)
+                  .map((digit) =>
+                      NumberLiteral.make(digit, this.unit?.clone(), sym),
+                  )
+            : [];
+    }
+
     /** Given a type and source context,  */
     static getPossibleNumbers(
         node: Node | undefined,
@@ -179,8 +202,23 @@ export default class NumberLiteral extends Literal {
 
         // If a type is provided, and it has a unit, suggest numbers with corresponding units.
         if (possibleNumberTypes && possibleNumberTypes.length > 0) {
+            // The same value in other numerals, and other digits, are offered in
+            // one unit: the one the number has, or the first expected. A note
+            // can have a dozen units, and repeating them all for each made
+            // a menu of a thousand numbers.
+            const unitText = (unit: Unit | undefined) =>
+                unit?.toWordplay() ?? '';
+            const ownUnit =
+                node instanceof NumberLiteral ? unitText(node.unit) : undefined;
+            const primary = Math.max(
+                0,
+                possibleNumberTypes.findIndex(
+                    ({ unit }) =>
+                        unit instanceof Unit && unitText(unit) === ownUnit,
+                ),
+            );
             return possibleNumberTypes
-                .map((numberType) => {
+                .map((numberType, index) => {
                     const unit =
                         numberType.unit instanceof Unit
                             ? numberType.unit.clone()
@@ -190,6 +228,7 @@ export default class NumberLiteral extends Literal {
                         : node instanceof NumberLiteral
                           ? node.withUnit(unit)
                           : NumberLiteral.make(1, unit);
+                    if (index !== primary) return [literal];
                     return [
                         literal,
                         // The same value written in every other numeral system.
@@ -200,7 +239,10 @@ export default class NumberLiteral extends Literal {
                         // With a literal already here, assembling it is the useful offer; the
                         // whole glyph palette is for starting a number, not extending one.
                         ...(node instanceof NumberLiteral
-                            ? node.getPossibleDigitInsertions()
+                            ? [
+                                  ...node.getPossibleDigitInsertions(),
+                                  ...node.getOtherDigits(context),
+                              ]
                             : NumberLiteral.getPossibleDigits(unit)),
                     ];
                 })
@@ -312,6 +354,11 @@ export default class NumberLiteral extends Literal {
 
     withUnit(unit: Unit | undefined) {
         return new NumberLiteral(this.number.clone(), unit);
+    }
+
+    /** The same literal with another number and its own unit. */
+    withNumber(number: Token) {
+        return new NumberLiteral(number, this.unit);
     }
 
     isProvablyNonZero(): boolean {

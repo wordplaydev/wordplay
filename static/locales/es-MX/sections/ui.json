@@ -461,7 +461,9 @@
                 "show": "mostrar menú de autocompletar",
                 "empty": "$~No hay sugerencias.",
                 "item": "$~$code, $description",
-                "append": "$~agregar un elemento"
+                "append": "$~agregar un elemento",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "mover el cursor a la línea anterior",

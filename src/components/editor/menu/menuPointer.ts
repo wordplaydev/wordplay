@@ -56,3 +56,19 @@ export function pointerMoved(event: {
     lastPointer = { x: event.clientX, y: event.clientY };
     return moved;
 }
+
+/** How long a finger rests on a "▾" or "+" before the press is a drag of the
+ *  block it sits in, as long as the editor's own hold for a block. */
+export const HoldToDrag = 250;
+
+/** Presses handed to the editor after such a hold. The editor makes a finger
+ *  wait before a drag begins, so that a swipe still scrolls; these waited. */
+const held = new WeakSet<Event>();
+
+export function markHeld(event: Event) {
+    held.add(event);
+}
+
+export function wasHeld(event: Event): boolean {
+    return held.has(event);
+}

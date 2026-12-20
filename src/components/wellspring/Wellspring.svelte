@@ -24,11 +24,14 @@
     import {
         locales,
         Settings,
-        showWellspring,
+        wellspring,
         wellspringWidth,
     } from '#db/Database.ts';
     import type Project from '#db/projects/Project.ts';
     import {
+        blankWhenOpened,
+        isWellspringShown,
+        type OpenedBlank,
         WELLSPRING_MAX_WIDTH,
         WELLSPRING_MIN_WIDTH,
     } from '#db/settings/WellspringSetting.ts';
@@ -47,9 +50,21 @@
     let index = $derived(indexContext?.index);
     const dragged = getDragged();
 
-    let isExpanded = $derived($showWellspring);
+    // Not state: only which project it was decided for, read back by the derivation.
+    let opened: OpenedBlank | undefined = undefined;
+    let isExpanded = $derived.by(() => {
+        opened = blankWhenOpened(opened, project.getID(), () =>
+            project
+                .getSources()
+                .every(
+                    (source) =>
+                        source.expression.expression.statements.length === 0,
+                ),
+        );
+        return isWellspringShown($wellspring, opened.blank);
+    });
     function toggle() {
-        Settings.setShowWellspring(!$showWellspring);
+        Settings.setShowWellspring(!isExpanded);
     }
 
     // --- Search -------------------------------------------------------------

@@ -745,7 +745,9 @@
                 "show": "$~স্বয়ংক্রিয় সম্পূর্ণ মেনু দেখাও",
                 "empty": "$~কোনো পরামর্শ নেই।",
                 "item": "$~$code, $description",
-                "append": "$~একটি আইটেম যোগ করো"
+                "append": "$~একটি আইটেম যোগ করো",
+                "add": "$?add $what",
+                "choose": "$?choose $what"
             },
             "cursor": {
                 "priorLine": "$~কার্সর আগের লাইনে সরাও",
