@@ -1123,7 +1123,7 @@
         "e8383e21aaf09": "$~Dans les blocs, un nombre sélectionné a maintenant des boutons ▲ et ▼ pour l'augmenter ou le diminuer.",
         "e8ed45aeeb068": "$~Dans les blocs, cliquer sur un nombre le sélectionne maintenant : écrire le remplace en gardant son unité, et Retour arrière retire un seul élément de la liste au lieu de joindre deux éléments.",
         "ebc3809b69ea8": "$~Dans les blocs, déposer près du bord d'un élément de liste ajoute à côté de lui, déposer au milieu le remplace, et un dépôt impossible te le dit.",
-        "ecd402ad3ea00": "$~Dans les blocs, les menus commencent maintenant par les choix qui conviennent, comme un silence pour une note, les unités qu'un nombre peut utiliser, et les instruments classés par nom.",
+        "ecd402ad3ea00": "$~Dans les blocs, les menus commencent maintenant par les choix qui conviennent, comme un silence pour une note, les unités qu'un nombre peut utiliser, et les instruments par leur nom.",
         "e0e3197f95fd3": "$~Dans les blocs, chaque « + » et chaque « ▾ » indique maintenant ce qu'il ajoute ou choisit quand tu le pointes.",
         "e78d5cbab8a49": "$~Les blocs prennent maintenant moins de place : les commentaires passent à la ligne et sont plus proches, les lignes vides sont plus fines, et la liste des blocs à glisser est fermée au début, sauf si ton programme est vide.",
         "e9caff6101a93": "$~Les personnages en colère tremblent maintenant de façon fluide au lieu de clignoter. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
