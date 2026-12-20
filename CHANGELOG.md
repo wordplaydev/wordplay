@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.46.0 - 2026-12-19
+
 ### Added
 
 - 🎸 We added Band to the [Galleries](https://wordplay.dev/galleries), a song you can change, where clicking a picture turns its part on or off and pressing the stage makes the song faster, slower, higher or lower.
