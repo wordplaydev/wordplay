@@ -766,8 +766,8 @@
                 "empty": "$~कुनै सुझाव छैन।",
                 "item": "$~$code, $description",
                 "append": "$~एउटा वस्तु थप्नुहोस्",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what थप्नुहोस्",
+                "choose": "$~$what छान्नुहोस्"
             },
             "cursor": {
                 "priorLine": "$~कर्सरलाई अघिल्लो लाइनमा सार्नुहोस्",

@@ -481,8 +481,8 @@
                 "empty": "$~候補はありません。",
                 "item": "$~$code, $description",
                 "append": "$~項目を追加する",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$whatを追加",
+                "choose": "$~$whatを選ぶ"
             },
             "cursor": {
                 "priorLine": "$~カーソルを前の行へ移動",

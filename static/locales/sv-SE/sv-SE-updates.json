@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~En ikryssad kryssruta syns nu när du kommer till den med tangentbordet, och kryssrutor, växlare och reglage förblir inte längre markerade efter att du har klickat på dem. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Vi har rättat fel i de översatta anteckningarna på sidan <Uppdateringar@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Vi har lagt till en knapp, \"Ser bra ut\", för dig som granskar våra översättningar. Då kan du berätta för oss att en dators översättning är rätt, utan att ändra den.",
-        "ea35ef6a2da59": "$~När du hjälper till att översätta Wordplay skickas nu dina ändringar i handledningen och i uppdateringsnotiserna till oss, tillsammans med dina andra ändringar. Förut stannade de kvar på din enhet."
+        "ea35ef6a2da59": "$~När du hjälper till att översätta Wordplay skickas nu dina ändringar i handledningen och i uppdateringsnotiserna till oss, tillsammans med dina andra ändringar. Förut stannade de kvar på din enhet.",
+        "ed08a891303df": "$~Vi har lagt till Band i <Gallerier@https://wordplay.dev/galleries>, en låt du kan ändra. När du klickar på en bild slås dess del på eller av, och när du trycker på scenen blir låten snabbare, långsammare, högre eller lägre.",
+        "e25d60a21d187": "$~I block spelas nu en not eller ett instrument upp en gång när du ändrar det, så att du kan höra vad du valde.",
+        "e8383e21aaf09": "$~I block har ett markerat tal nu knapparna ▲ och ▼ som höjer eller sänker det.",
+        "e8ed45aeeb068": "$~I block markeras nu ett tal när du klickar på det. När du skriver ersätts det och behåller sin enhet, och Backspace tar bort ett listobjekt i stället för att slå ihop två.",
+        "ebc3809b69ea8": "$~I block läggs nu något till bredvid ett listobjekt när du släpper nära dess kant, och det ersätts när du släpper på mitten. Om det inte går att släppa där får du veta det.",
+        "ecd402ad3ea00": "$~I block börjar menyerna nu med de val som passar, till exempel en paus för en not, de enheter ett tal kan använda och instrument efter namn.",
+        "e0e3197f95fd3": "$~I block berättar varje \"+\" och \"▾\" nu vad det lägger till eller väljer när du pekar på det.",
+        "e78d5cbab8a49": "$~Block tar nu mindre plats: kommentarer radbryts och ligger närmare varandra, tomma rader är tunnare, och listan med block att dra är stängd från början om inte ditt program är tomt.",
+        "e9caff6101a93": "$~Arga tecken skakar nu mjukt i stället för att flimra. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Skärmläsare kan nu öppna och stänga pilarna som visar mer, och när du trycker på mellanslag på en pil eller en växlare rullar sidan inte längre. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Laddningsanimationer står nu stilla när du stänger av animationer. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Vi har rättat några översättningar som hade extra snedstreck runt orden. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Ett <tecken@https://wordplay.dev/characters> tappar inte längre sitt namn eller dina senaste ändringar när du laddar om eller öppnar det igen strax efter att du har redigerat det."
     }
 }

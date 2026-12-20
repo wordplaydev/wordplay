@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Ang isang may-check na checkbox ay makikita na ngayon kapag narating mo ito gamit ang keyboard, at ang mga checkbox, toggle, at slider ay hindi na nananatiling naka-highlight pagkatapos mo silang i-click. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Inayos namin ang mga pagkakamali sa mga isinaling tala sa pahina ng <Mga Update@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Nagdagdag kami ng button na \"Mukhang maayos\" para sa mga taong sumusuri ng aming mga salin, para masabi mo sa amin na tama ang salin ng computer nang hindi ito binabago.",
-        "ea35ef6a2da59": "$~Kapag tumulong kang isalin ang Wordplay, ang mga pagbabago mo sa tutorial at sa mga tala ng update ay ipinapadala na ngayon sa amin kasama ng iba mo pang pagbabago, sa halip na manatili lang sa iyong device."
+        "ea35ef6a2da59": "$~Kapag tumulong kang isalin ang Wordplay, ang mga pagbabago mo sa tutorial at sa mga tala ng update ay ipinapadala na ngayon sa amin kasama ng iba mo pang pagbabago, sa halip na manatili lang sa iyong device.",
+        "ed08a891303df": "$~Nagdagdag kami ng Band sa <Mga Galeriya@https://wordplay.dev/galleries>, isang awit na puwede mong baguhin. Kapag nag-click ka sa isang larawan, bubuksan o papatayin ang bahagi nito, at kapag pinindot mo ang entablado, bibilis, babagal, tataas, o bababa ang awit.",
+        "e25d60a21d187": "$~Sa mga blocks, kapag binago mo ang isang nota o instrumento, tutugtog ito nang isang beses para marinig mo ang pinili mo.",
+        "e8383e21aaf09": "$~Sa mga blocks, ang napiling numero ay may mga button na ▲ at ▼ na nagtataas o nagbababa nito.",
+        "e8ed45aeeb068": "$~Sa mga blocks, kapag nag-click ka sa isang numero, mapipili ito. Kaya papalitan ito ng i-type mo at mananatili ang yunit nito, at ang Backspace ay magtatanggal ng isang aytem sa listahan sa halip na pagsamahin ang dalawa.",
+        "ebc3809b69ea8": "$~Sa mga blocks, kapag ibinaba mo ang isang bagay malapit sa gilid ng aytem sa listahan, idadagdag ito sa tabi nito. Kapag ibinaba mo sa gitna, papalitan nito ang aytem. At kapag hindi puwede ang pagbaba, sasabihin ito.",
+        "ecd402ad3ea00": "$~Sa mga blocks, ang mga menu ay nagsisimula na ngayon sa mga pagpipiliang bagay, gaya ng pahinga para sa isang nota, ang mga yunit na puwedeng gamitin ng isang numero, at mga instrumento ayon sa pangalan.",
+        "e0e3197f95fd3": "$~Sa mga blocks, sasabihin na ng bawat \"+\" at \"▾\" kung ano ang idinadagdag o pinipili nito kapag itinapat mo ang pointer.",
+        "e78d5cbab8a49": "$~Mas maliit na ang espasyong kinukuha ng mga blocks: bumabalot ang mga komento at mas magkakalapit, mas manipis ang mga blangkong linya, at ang listahan ng mga blocks na puwedeng i-drag ay nakasara sa simula maliban kung walang laman ang iyong program.",
+        "e9caff6101a93": "$~Ang mga galit na karakter ay yumayanig na nang maayos sa halip na kumukurap-kurap. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Ang mga screen reader ay puwede nang magbukas at magsara ng mga arrow na nagpapakita ng higit pa, at ang pagpindot ng Space sa isang arrow o switch ay hindi na nag-i-scroll ng pahina. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Ang mga loading animation ay mananatiling nakahinto kapag pinatay mo ang mga animation. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Inayos namin ang ilang pagsasalin na may sobrang slash sa paligid ng mga salita. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Ang isang <karakter@https://wordplay.dev/characters> ay hindi na mawawalan ng pangalan o ng iyong mga pinakabagong pagbabago kapag nag-reload o muling binuksan mo ito pagkatapos ng pag-edit."
     }
 }

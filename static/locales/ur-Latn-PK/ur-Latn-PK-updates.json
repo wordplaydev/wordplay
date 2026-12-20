@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Nishan lagaya hua checkbox ab nazar aata hai jab aap kunji-takhta (keyboard) se us tak pahunchte hain, aur checkbox, toggle aur slider click karne ke baad ab numayaan nahin rehte. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Humne <Naye update@https://wordplay.dev/updates> page par tarjuma kiye gaye nukaat mein ghaltiyan theek kar di hain.",
         "e29bf2d6d1f0b": "$~Humne un logon ke liye ek \"Theek lag raha hai\" button shamil kiya hai jo hamare tarjumon ko jaanchte hain, taake aap bina badle hamein bata sakein ke computer ka tarjuma sahi hai.",
-        "ea35ef6a2da59": "$~Jab aap Wordplay ke tarjume mein madad karte hain, to sabaq aur update notes mein aap ki tabdeeliyan ab aap ki baaqi tabdeeliyon ke saath hamein bhej di jaati hain, aap ke device par nahin rehti."
+        "ea35ef6a2da59": "$~Jab aap Wordplay ke tarjume mein madad karte hain, to sabaq aur update notes mein aap ki tabdeeliyan ab aap ki baaqi tabdeeliyon ke saath hamein bhej di jaati hain, aap ke device par nahin rehti.",
+        "ed08a891303df": "$~Humne <Numaish gahein@https://wordplay.dev/galleries> mein Band shamil kiya hai. Yeh ek gaana hai jise aap badal sakte hain: tasveer par click karne se uska hissa on ya off hota hai, aur stage dabane se gaana tez, dheema, unchaa ya neecha ho jata hai.",
+        "e25d60a21d187": "$~Blocks mein ab kisi sur ya saaz ko badalne par woh ek baar bajta hai, taake aap sun sakein ke aapne kya chuna.",
+        "e8383e21aaf09": "$~Blocks mein ab chuni hui number par ▲ aur ▼ button hote hain jo usay barhate ya ghatate hain.",
+        "e8ed45aeeb068": "$~Blocks mein ab number par click karne se woh chun liya jata hai, is liye likhne se woh badal jata hai aur uski ikai barqarar rehti hai, aur Backspace do cheezon ko jorne ke bajaye list ka ek rukn hata deta hai.",
+        "ebc3809b69ea8": "$~Blocks mein ab list ke rukn ke kinare ke qareeb chhorne se uske baghal mein shamil hota hai, uske beech mein chhorne se woh badal jata hai, aur jo chhorna kaam nahin kar sakta woh bata deta hai.",
+        "ecd402ad3ea00": "$~Blocks mein ab menu un intikhaabaat se shuru hote hain jo munasib hon, jaise sur ke liye khaamoshi, number ke liye mumkina ikaiyaan, aur saaz naam ke saath.",
+        "e0e3197f95fd3": "$~Blocks mein ab har \"+\" aur \"▾\" par ishaara karne se bata deta hai ke woh kya shamil karta hai ya kya chunta hai.",
+        "e78d5cbab8a49": "$~Blocks ab kam jagah gherte hain: tabsire lapet diye jate hain aur qareeb qareeb aate hain, khaali satren patli hain, aur ghaseetne wale blocks ki fehrist band shuru hoti hai, siwaye is ke ke aapka program khaali ho.",
+        "e9caff6101a93": "$~Ghusse wale kirdaar ab jhilmilane ke bajaye narmi se kaampte hain. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Screen reader ab mazeed dikhane wale teer kholein aur band kar sakte hain, aur teer ya switch par Space dabane se ab safha nahin sarakta. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Animation band karne par ab load hone wali animation ruki rehti hain. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Humne kuch tarjume theek kiye jin mein alfaaz ke gird zyada slash the. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Ab ek <kirdaar@https://wordplay.dev/characters> editing ke thori der baad dobara load ya dobara kholne par apna naam ya aapki taaza tabdeeliyan nahin khota."
     }
 }

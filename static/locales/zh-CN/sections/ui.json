@@ -457,8 +457,8 @@
                 "empty": "$~没有建议。",
                 "item": "$~$code, $description",
                 "append": "$~添加一项",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~添加 $what",
+                "choose": "$~选择 $what"
             },
             "cursor": {
                 "priorLine": "将光标移至前一行",

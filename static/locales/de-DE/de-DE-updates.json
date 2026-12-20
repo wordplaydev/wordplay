@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Ein angekreuztes Kontrollkästchen ist jetzt sichtbar, wenn du es mit der Tastatur erreichst. Kontrollkästchen, Schalter und Schieberegler bleiben nach dem Anklicken nicht mehr hervorgehoben. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Wir haben Fehler in den übersetzten Hinweisen auf der Seite <Aktualisierungen@https://wordplay.dev/updates> korrigiert.",
         "e29bf2d6d1f0b": "$~Wir haben einen Knopf „Sieht gut aus“ für alle hinzugefügt, die unsere Übersetzungen prüfen. So kannst du uns sagen, dass die Übersetzung eines Computers richtig ist, ohne sie zu ändern.",
-        "ea35ef6a2da59": "$~Wenn du hilfst, Wordplay zu übersetzen, werden deine Änderungen am Tutorial und an den Update-Hinweisen jetzt zusammen mit deinen anderen Änderungen an uns gesendet. Vorher sind sie nur auf deinem Gerät geblieben."
+        "ea35ef6a2da59": "$~Wenn du hilfst, Wordplay zu übersetzen, werden deine Änderungen am Tutorial und an den Update-Hinweisen jetzt zusammen mit deinen anderen Änderungen an uns gesendet. Vorher sind sie nur auf deinem Gerät geblieben.",
+        "ed08a891303df": "$~Wir haben Band zu den <Galerien@https://wordplay.dev/galleries> hinzugefügt. Das ist ein Lied, das du verändern kannst: Wenn du auf ein Bild klickst, wird sein Teil ein- oder ausgeschaltet. Wenn du auf die Bühne drückst, wird das Lied schneller, langsamer, höher oder tiefer.",
+        "e25d60a21d187": "$~In Blöcken wird eine Note oder ein Instrument jetzt einmal abgespielt, wenn du es änderst. So hörst du, was du gewählt hast.",
+        "e8383e21aaf09": "$~In Blöcken hat eine ausgewählte Zahl jetzt die Schaltflächen ▲ und ▼, mit denen du sie erhöhst oder senkst.",
+        "e8ed45aeeb068": "$~In Blöcken wählt ein Klick auf eine Zahl sie jetzt aus. Wenn du tippst, wird sie ersetzt und behält ihre Einheit. Die Rücktaste entfernt ein Listenelement, statt zwei zu verbinden.",
+        "ebc3809b69ea8": "$~In Blöcken fügt das Ablegen nahe am Rand eines Listenelements jetzt daneben etwas hinzu. Das Ablegen in der Mitte ersetzt es. Wenn ein Ablegen nicht funktionieren kann, sagt dir das eine Meldung.",
+        "ecd402ad3ea00": "$~In Blöcken beginnen Menüs jetzt mit den passenden Auswahlmöglichkeiten, zum Beispiel einer Pause für eine Note, den Einheiten, die eine Zahl haben kann, und den Instrumenten mit ihrem Namen.",
+        "e0e3197f95fd3": "$~In Blöcken zeigt jedes „+“ und „▾“ jetzt an, was es hinzufügt oder auswählt, wenn du mit der Maus darauf zeigst.",
+        "e78d5cbab8a49": "$~Blöcke brauchen jetzt weniger Platz: Kommentare werden umgebrochen und sitzen näher beieinander, leere Zeilen sind dünner, und die Liste der Blöcke zum Ziehen ist am Anfang zugeklappt, außer dein Programm ist leer.",
+        "e9caff6101a93": "$~Wütende Figuren zittern jetzt gleichmäßig, statt zu flackern. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Screenreader können jetzt die Pfeile öffnen und schließen, die mehr anzeigen. Das Drücken der Leertaste auf einem Pfeil oder einem Schalter scrollt die Seite nicht mehr. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Ladeanimationen bleiben jetzt still, wenn du Animationen ausschaltest. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Wir haben einige Übersetzungen korrigiert, die zusätzliche Schrägstriche um Wörter hatten. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Eine <Figur@https://wordplay.dev/characters> verliert nicht mehr ihren Namen oder deine neuesten Änderungen, wenn du sie kurz nach dem Bearbeiten neu lädst oder wieder öffnest."
     }
 }

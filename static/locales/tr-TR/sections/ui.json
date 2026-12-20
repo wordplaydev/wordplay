@@ -486,8 +486,8 @@
                 "empty": "$~Önerim yok.",
                 "item": "$~$code, $description",
                 "append": "$~bir öğe ekle",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what ekle",
+                "choose": "$~$what seç"
             },
             "cursor": {
                 "priorLine": "$~imleci önceki satıra taşı",

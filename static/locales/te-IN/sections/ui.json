@@ -718,8 +718,8 @@
                 "empty": "$~సూచనలు లేవు.",
                 "item": "$~$code, $description",
                 "append": "$~ఒక అంశాన్ని చేర్చండి",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what చేర్చు",
+                "choose": "$~$what ఎంచుకో"
             },
             "cursor": {
                 "priorLine": "$~కర్సర్‌ను ముందు లైన్‌కి తరలించు",

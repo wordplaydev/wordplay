@@ -457,8 +457,8 @@
                 "empty": "$~कोई सुझाव नहीं।",
                 "item": "$~$code, $description",
                 "append": "$~एक तत्व जोड़ें",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what जोड़ें",
+                "choose": "$~$what चुनें"
             },
             "cursor": {
                 "priorLine": "$~कर्सर को पिछली पंक्ति पर ले जाएँ",

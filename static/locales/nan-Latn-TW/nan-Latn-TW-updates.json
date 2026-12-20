@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Lí ēng kiān-poàn kàu tsi̍t-ê í-keng kau-tsiàu ê checkbox ê sî-tsūn, tan ē khuànn-tit-tio̍h, koh-lái checkbox、khai-kuan kap ku̍t-tiâu-á tī lí tuh-liáu-āu, m̄-tsài khǹg-tshái kng-tiám ê khoán. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Lán í-king kái-tsìng <Keng-sin@https://wordplay.dev/updates> ia̍h-bīn tī hoan-ik-kuè ê suat-bîng lāi-té ê tshò-gō͘.",
         "e29bf2d6d1f0b": "$~Guán thiam tsi̍t ê \"Khuànn khí-lâi bē-bái\" button hōo lí kiám-tsa guán ê huan-ik. Án-ne, nā-sī ki-khì huan-ik ê tsiànn-khak, lí thang kā guán kóng, m̄-bián kái.",
-        "ea35ef6a2da59": "$~Lí pang-bāng huan-ik Wordplay ê sî, lí tùi kàu-ha̍k kap keng-sin kì-sū ê kái-tsóng, tan ē kap lí kî-thaⁿ ê kái-tsóng tsi̍t-tsú sàng hōo guán, bē-koh tsí-ū pàng tī lí ê ki-khì."
+        "ea35ef6a2da59": "$~Lí pang-bāng huan-ik Wordplay ê sî, lí tùi kàu-ha̍k kap keng-sin kì-sū ê kái-tsóng, tan ē kap lí kî-thaⁿ ê kái-tsóng tsi̍t-tsú sàng hōo guán, bē-koh tsí-ū pàng tī lí ê ki-khì.",
+        "ed08a891303df": "$~Guán tī <Tián-lám-kuán@https://wordplay.dev/galleries> thiam-ji̍p Band, tsit-ê ē-sái kái-piàn ê kua: ánn tsi̍t-tiunn tsuí-tsiūnn, tō ē khui á-sī koan i ê pō-hūn; ànn bú-tâi, kua tō ē khah kuài, khah bān, khah ko, á-sī khah kē.",
+        "e25d60a21d187": "$~Tī tsik-bo̍k, kái-piàn tsi̍t-ê im-hu á-sī lo̍k-khì, tsit-má ē tshuā-tsi̍t-pái pàng--tshut-lâi, hōo lí thiann-tio̍h lí kéng ê.",
+        "e8383e21aaf09": "$~Tī tsik-bo̍k, kéng-tiòh ê sò-jī tsit-má ū ▲ kap ▼ ê button, ē-sái kā i ke á-sī kiam.",
+        "e8ed45aeeb068": "$~Tī tsik-bo̍k, ànn tsi̍t-ê sò-jī tsit-má ē kā i kéng-tiòh, an-ni phah-jī tō ē thè-huànn i, koh pó-tsûn i ê tan-uī; àn Backspace ē sak-tiāu tsi̍t-ê list guân-sòo, bōe kā nn̄g-ê ha̍p tī tsi̍t-tsiah.",
+        "ebc3809b69ea8": "$~Tī tsik-bo̍k, pàng tī list guân-sòo ê piⁿ-á, ē thiam tī i ê piⁿ-á; pàng tī tiong-kan, ē thè-huànn i; pàng bē-iōng-tit ê sî, ē kā lí kóng.",
+        "ecd402ad3ea00": "$~Tī tsik-bo̍k, tsit-má ê tshiau-tuann tē-it-ê tō sī tsiok-ha̍p ê tsú-giáh, pí-lūn im-hu ē-sái kéng hioh-kha, sò-jī ē-sái iōng ê tan-uī, kap lo̍k-khì ê miâ.",
+        "e0e3197f95fd3": "$~Tī tsik-bo̍k, múi-ê \"+\" kap \"▾\" tsit-má, lí ēng sûi-pin tì-tio̍h ê sî, ē kóng i beh thiam siánn-mih á-sī kéng siánn-mih.",
+        "e78d5cbab8a49": "$~Tsik-bo̍k tsit-má khah bô-phah-tsiàm: pī-tsù ē tsuán-hâng, kiò-tīn khah kīn, khang-pe̍h-hâng khah sè, koh tshun-lâi ē-sái thuh ê tsik-bo̍k tsi̍t-lia̍p, tio̍h-sī lí ê Program khang-khang tō ē khui, bô-tō ē koan-tiâu.",
+        "e9caff6101a93": "$~Siū-khì ê jī tsit-má ē piān-tsiông sūn-sūn-á tsūn-tōng, bōe koh sih-sih-á. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Hōo bák-tsiu bô-hó ê lâng ê tsú-ìn-khì tsit-má ē-sái khui kap koan ke-hián ê tsuí-tsiūnn; ànn Space tī tsuí-tsiūnn á-sī khai-kuan, bōe koh kún-tāng ia̍h-bīn. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Lí koan-tiāu tōng-uē ê sî, tsāi-ji̍p ê tōng-uē tsit-má tō tsāi-tsāi bô-tāng. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Guán kái-tsìng tsi̍t-kuá hoan-e̍k, in ê jī-piⁿ-á ū ke-tsiok ê siàng-sian. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~<Jī@https://wordplay.dev/characters> tsit-má, lí pian-tsi̍p liáu bô-kú, koh tsông-tsāi-ji̍p á-sī koh khui, bōe koh tit-tāng i ê miâ á-sī lí siōng-kīn ê kái-piàn."
     }
 }

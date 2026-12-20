@@ -718,8 +718,8 @@
                 "empty": "$~Δεν υπάρχουν προτάσεις.",
                 "item": "$~$code, $description",
                 "append": "$~πρόσθεσε ένα στοιχείο",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~πρόσθεσε $what",
+                "choose": "$~διάλεξε $what"
             },
             "cursor": {
                 "priorLine": "$~μετακίνηση του κέρσορα στην προηγούμενη γραμμή",

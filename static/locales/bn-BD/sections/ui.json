@@ -746,8 +746,8 @@
                 "empty": "$~কোনো পরামর্শ নেই।",
                 "item": "$~$code, $description",
                 "append": "$~একটি আইটেম যোগ করো",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what যোগ করো",
+                "choose": "$~$what বেছে নাও"
             },
             "cursor": {
                 "priorLine": "$~কার্সর আগের লাইনে সরাও",

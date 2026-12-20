@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Hộp kiểm đã chọn giờ hiện rõ khi bạn chuyển đến nó bằng bàn phím, và các hộp kiểm, nút bật tắt và thanh trượt không còn bị làm nổi bật sau khi bạn nhấp vào chúng. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Chúng tôi đã sửa các lỗi trong những ghi chú đã dịch trên trang <Cập nhật@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Chúng tôi đã thêm nút \"Trông ổn\" cho những người kiểm tra bản dịch của chúng tôi. Nhờ vậy, bạn có thể cho chúng tôi biết bản dịch của máy tính là đúng mà không cần sửa nó.",
-        "ea35ef6a2da59": "$~Khi bạn giúp dịch Wordplay, các chỉnh sửa của bạn cho bài học và ghi chú cập nhật giờ đây được gửi đến chúng tôi cùng với các chỉnh sửa khác của bạn, thay vì chỉ nằm trên thiết bị của bạn."
+        "ea35ef6a2da59": "$~Khi bạn giúp dịch Wordplay, các chỉnh sửa của bạn cho bài học và ghi chú cập nhật giờ đây được gửi đến chúng tôi cùng với các chỉnh sửa khác của bạn, thay vì chỉ nằm trên thiết bị của bạn.",
+        "ed08a891303df": "$~Chúng tôi đã thêm Band vào <Phòng trưng bày@https://wordplay.dev/galleries>, một bài hát bạn có thể thay đổi: nhấp vào một bức tranh để bật hoặc tắt phần của nó, và nhấn vào sân khấu để bài hát nhanh hơn, chậm hơn, cao hơn hoặc thấp hơn.",
+        "e25d60a21d187": "$~Trong khối, khi bạn đổi một nốt nhạc hoặc một nhạc cụ, giờ đây nó sẽ phát một lần để bạn nghe được điều mình đã chọn.",
+        "e8383e21aaf09": "$~Trong khối, một số đang được chọn giờ có các nút ▲ và ▼ để tăng hoặc giảm số đó.",
+        "e8ed45aeeb068": "$~Trong khối, nhấp vào một số giờ sẽ chọn số đó, nên khi gõ sẽ thay thế nó và vẫn giữ đơn vị của nó, và phím Backspace xóa một mục trong danh sách thay vì nối hai mục lại.",
+        "ebc3809b69ea8": "$~Trong khối, thả gần mép của một mục trong danh sách giờ sẽ thêm vào bên cạnh nó, thả vào giữa mục sẽ thay thế nó, và nếu việc thả không thực hiện được thì sẽ có thông báo cho bạn biết.",
+        "ecd402ad3ea00": "$~Trong khối, các trình đơn giờ bắt đầu bằng những lựa chọn phù hợp, như dấu nghỉ cho một nốt nhạc, các đơn vị mà một số có thể dùng, và các nhạc cụ theo tên.",
+        "e0e3197f95fd3": "$~Trong khối, mỗi dấu \"+\" và \"▾\" giờ sẽ cho biết nó thêm gì hoặc chọn gì khi bạn trỏ vào.",
+        "e78d5cbab8a49": "$~Các khối giờ chiếm ít chỗ hơn: chú thích tự xuống dòng và nằm gần nhau hơn, dòng trống mỏng hơn, và danh sách các khối để kéo sẽ đóng lúc bắt đầu, trừ khi chương trình của bạn còn trống.",
+        "e9caff6101a93": "$~Các nhân vật đang giận giờ rung mượt mà thay vì nhấp nháy. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Trình đọc màn hình giờ có thể mở và đóng các mũi tên hiện thêm nội dung, và nhấn phím Space trên một mũi tên hoặc một công tắc không còn làm trang cuộn nữa. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Các hoạt ảnh đang tải giờ đứng yên khi bạn tắt hoạt ảnh. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Chúng tôi đã sửa một số bản dịch có thêm dấu gạch chéo thừa quanh các từ. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Một <nhân vật@https://wordplay.dev/characters> không còn mất tên hoặc các thay đổi mới nhất của bạn khi bạn tải lại hoặc mở lại ngay sau khi chỉnh sửa."
     }
 }

@@ -718,8 +718,8 @@
                 "empty": "$~কোনো পৰামৰ্শ নাই।",
                 "item": "$~$code, $description",
                 "append": "$~এটা বস্তু যোগ কৰক",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what যোগ কৰক",
+                "choose": "$~$what বাছনি কৰক"
             },
             "cursor": {
                 "priorLine": "$~কাৰ্চাৰক আগৰ শাৰীলৈ লৈ যাওক",

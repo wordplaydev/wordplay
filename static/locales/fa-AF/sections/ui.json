@@ -780,8 +780,8 @@
                 "empty": "$~هیچ پیشنهادی نیست.",
                 "item": "$~$code، $description",
                 "append": "$~یک مورد اضافه کن",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~افزودن $what",
+                "choose": "$~انتخاب $what"
             },
             "cursor": {
                 "priorLine": "$~بردن مکان‌نما به خط پیش از این",

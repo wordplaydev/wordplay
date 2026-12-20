@@ -746,8 +746,8 @@
                 "empty": "$~Nicio sugestie.",
                 "item": "$~$code, $description",
                 "append": "$~adaugă un element",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~adaugă $what",
+                "choose": "$~alege $what"
             },
             "cursor": {
                 "priorLine": "$~mutați cursorul la linia dinainte",

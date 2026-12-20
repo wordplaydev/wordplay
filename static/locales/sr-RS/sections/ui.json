@@ -481,8 +481,8 @@
                 "empty": "$~Нема предлога.",
                 "item": "$~$code, $description",
                 "append": "$~додај ставку",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~додај $what",
+                "choose": "$~изабери $what"
             },
             "cursor": {
                 "priorLine": "$~померите курсор на линију пре",

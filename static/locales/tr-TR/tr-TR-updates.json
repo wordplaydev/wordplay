@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~İşaretli bir onay kutusu, klavyeyle ona ulaştığında artık görünüyor. Ayrıca onay kutuları, anahtarlar ve kaydırıcılar, tıkladıktan sonra artık vurgulu kalmıyor. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~<Güncellemeler@https://wordplay.dev/updates> sayfasındaki çevrilmiş notlarda yer alan hataları düzelttik.",
         "e29bf2d6d1f0b": "$~Çevirilerimizi kontrol eden kişiler için \"İyi görünüyor\" düğmesi ekledik. Böylece bir bilgisayar çevirisinin doğru olduğunu, onu değiştirmeden bize söyleyebilirsin.",
-        "ea35ef6a2da59": "$~Wordplay'i çevirmeye yardım ettiğinde, öğretici ve güncelleme notları üzerindeki düzenlemelerin artık cihazında kalmıyor. Diğer düzenlemelerinle birlikte bize gönderiliyor."
+        "ea35ef6a2da59": "$~Wordplay'i çevirmeye yardım ettiğinde, öğretici ve güncelleme notları üzerindeki düzenlemelerin artık cihazında kalmıyor. Diğer düzenlemelerinle birlikte bize gönderiliyor.",
+        "ed08a891303df": "$~<Galeriler@https://wordplay.dev/galleries>'e Band'i ekledik. Bu, değiştirebileceğin bir şarkı: bir resme tıklamak onun bölümünü açar ya da kapatır, sahneye basmak ise şarkıyı daha hızlı, daha yavaş, daha tiz ya da daha pes yapar.",
+        "e25d60a21d187": "$~Bloklarda, bir notayı ya da bir enstrümanı değiştirmek artık onu bir kez çalıyor. Böylece seçtiğini duyabilirsin.",
+        "e8383e21aaf09": "$~Bloklarda, seçili bir sayının artık onu artıran ya da azaltan ▲ ve ▼ düğmeleri var.",
+        "e8ed45aeeb068": "$~Bloklarda, bir sayıya tıklamak artık onu seçiyor. Böylece yazdığın sayı eskisinin yerine geçiyor ve birimi kalıyor. Geri silme tuşu da iki öğeyi birleştirmek yerine listeden bir öğeyi siliyor.",
+        "ebc3809b69ea8": "$~Bloklarda, bir liste öğesinin kenarına bırakmak artık yanına ekliyor, ortasına bırakmak onun yerine geçiyor. Olmayacak bir bırakma ise bunu söylüyor.",
+        "ecd402ad3ea00": "$~Bloklarda, menüler artık uygun seçeneklerle başlıyor. Örneğin bir nota için es, bir sayının kullanabileceği birimler ve isimleriyle enstrümanlar.",
+        "e0e3197f95fd3": "$~Bloklarda, her \"+\" ve \"▾\" üzerine geldiğinde neyi eklediğini ya da seçtiğini söylüyor.",
+        "e78d5cbab8a49": "$~Bloklar artık daha az yer kaplıyor. Yorumlar satıra sığıyor ve birbirine daha yakın duruyor, boş satırlar daha ince, sürükleyeceğin blokların listesi ise programın boş olmadıkça kapalı başlıyor.",
+        "e9caff6101a93": "$~Kızgın karakterler artık titreyip yanıp sönmek yerine düzgünce sallanıyor. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Ekran okuyucular artık daha fazlasını gösteren okları açıp kapatabiliyor. Bir oka ya da anahtara Boşluk tuşuyla basmak da artık sayfayı kaydırmıyor. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~Animasyonları kapattığında yükleme animasyonları artık hareketsiz kalıyor. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Kelimelerin etrafında fazladan eğik çizgi bulunan bazı çevirileri düzelttik. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Bir <karakter@https://wordplay.dev/characters>, düzenledikten kısa süre sonra yeniden yüklediğinde ya da açtığında artık ismini ve son değişikliklerini kaybetmiyor."
     }
 }

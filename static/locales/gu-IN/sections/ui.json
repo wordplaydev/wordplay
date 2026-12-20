@@ -486,8 +486,8 @@
                 "empty": "$~કોઈ સૂચનો નથી.",
                 "item": "$~$code, $description",
                 "append": "$~એક વસ્તુ ઉમેરો",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what ઉમેરો",
+                "choose": "$~$what પસંદ કરો"
             },
             "cursor": {
                 "priorLine": "$~કર્સરને પહેલા લીટી પર ખસેડો",

@@ -457,8 +457,8 @@
                 "empty": "$~제안 사항이 없습니다.",
                 "item": "$~$code, $description",
                 "append": "$~항목 추가",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~$what 추가",
+                "choose": "$~$what 선택"
             },
             "cursor": {
                 "priorLine": "$~커서를 이전 줄로 이동",

@@ -930,8 +930,8 @@
                 "empty": "$~Підказок немає.",
                 "item": "$~$code, $description",
                 "append": "$~додати елемент",
-                "add": "$?add $what",
-                "choose": "$?choose $what"
+                "add": "$~додати $what",
+                "choose": "$~вибрати $what"
             },
             "cursor": {
                 "priorLine": "$~перемістити курсор на попередній рядок",
