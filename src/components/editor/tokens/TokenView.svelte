@@ -332,10 +332,13 @@
      * A wrapping view keeps ordinary spaces, because a non-breaking one offers
      * the line nowhere to break — which is what left a paragraph of
      * documentation running off the side of a narrow read-only view instead of
-     * wrapping. See `Format.wrapping`; it is off unless a view asks.
+     * wrapping. See `Format.wrapping`; it is off unless a view asks. Words in
+     * blocks keep them too, since a comment there wraps within its block.
      */
     const spaced = $derived(
-        format.wrapping === true ? text : text.replaceAll(' ', '\xa0'),
+        format.wrapping === true || (format.block && node.isSymbol(Sym.Words))
+            ? text
+            : text.replaceAll(' ', '\xa0'),
     );
     // withDefaultColorEmoji, not withColorEmoji: the latter strips first, which
     // would erase a creator's explicit U+FE0E and force their monochrome emoji
@@ -404,6 +407,7 @@
             Caret.isTokenTextBlockEditable(node, parent)}
         class:added
         class:bracket={isBracket}
+        class:words={node.isSymbol(Sym.Words)}
         data-id={node.id}
         data-synthetic={synthetic ? '' : null}
     >
@@ -647,6 +651,16 @@
         display: flex;
         flex-direction: row;
         gap: var(--wordplay-spacing-half);
+    }
+
+    /* Words keep the spaces at their edges, and wrap only in a comment. */
+    .token-view.blocks.words {
+        white-space: pre;
+    }
+
+    :global(.Doc) .token-view.blocks.words {
+        white-space: pre-wrap;
+        max-inline-size: var(--comment-measure, none);
     }
 
     :global(.dragging) .token-view.editable {

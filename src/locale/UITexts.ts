@@ -793,6 +793,10 @@ type UITexts = {
             show: string;
             /** [plain] The button after a list that adds an empty item to fill in */
             append: string;
+            /** [plain] A plus button in the code, naming what it adds. $what is a noun such as "name" or "unit" */
+            add: Template<['what']>;
+            /** [plain] A menu button in the code, naming what it chooses. $what is a noun such as "type" or "unit" */
+            choose: Template<['what']>;
             /** [plain] What to say when the menu is empty */
             empty: string;
             /** [plain] An autocomplete suggestion: the code it would insert, then what it is */

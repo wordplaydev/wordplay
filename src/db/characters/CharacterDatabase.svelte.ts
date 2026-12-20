@@ -394,18 +394,21 @@ export class CharactersDatabase {
                 // character to every later snapshot.
                 if (this.isLocallyAuthoritative(parsed.id)) return;
 
+                // Nor one older than ours, or the next page load reads it from
+                // the cache. Unsaved here means ours was refused, so take it.
+                const held = this.byID.get(parsed.id);
+                if (
+                    held &&
+                    parsed.updated < held.updated &&
+                    !this.unsavedIDs.has(parsed.id)
+                )
+                    return;
+
                 synced.push(parsed);
 
-                // If the character's update time is greater than the cached one, or there is no cached one, update.
-                // Update the character in the local cache, but do not persist; we just got it from the DB.
-                const cached = this.byID.get(parsed.id);
-                if (
-                    cached === undefined ||
-                    cached === null ||
-                    parsed.updated > cached.updated
-                ) {
+                // Update ours if this is newer, but do not persist; we just got it from the DB.
+                if (!held || parsed.updated > held.updated)
                     this.updateCharacter(parsed, false);
-                }
             } catch (error) {
                 // If it doesn't parse, then we don't save it.
                 console.error(error);
@@ -683,6 +686,9 @@ export class CharactersDatabase {
                 // over its having since been shared to a gallery.
                 if (ok && this.unsaved.get(character.id) === character)
                     this.unsaved.delete(character.id);
+                // Edited again while that was on its way.
+                else if (ok && this.unsaved.has(character.id))
+                    this.unsavedIDs.add(character.id);
                 return ok;
             }),
         );

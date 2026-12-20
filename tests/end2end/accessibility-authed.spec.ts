@@ -10,6 +10,7 @@ import { createTestGallery } from '../helpers/createGallery';
 import { waitForDocumentUpdate } from '../helpers/firestore';
 import { loginNewContext } from '../helpers/loginNewContext';
 import { uniqueCharacterName } from '../helpers/uniqueCharacterName';
+import { optionsOf } from '../helpers/optionsOf';
 
 /**
  * The axe gate for authenticated and content-heavy views: the projects list,
@@ -503,14 +504,20 @@ test.describe('authed views', () => {
                 `/en-US/character/${characterId}?dialog=character-share`,
             );
             await page.getByRole('tab', { name: 'Gallery' }).click();
-            await page
-                .locator(
-                    `#character-gallery-chooser option[value="${galleryId}"]`,
-                )
-                .waitFor({ state: 'attached', timeout: LOAD_TIMEOUT });
+            await optionsOf(
+                page.locator('#character-gallery-chooser'),
+                galleryId,
+            ).waitFor({ state: 'attached', timeout: LOAD_TIMEOUT });
             await page
                 .locator('#character-gallery-chooser')
                 .selectOption(galleryId);
+            // Leaving before the share is saved can lose it.
+            await waitForDocumentUpdate(
+                page,
+                'characters',
+                characterId,
+                (data) => data?.gallery === galleryId,
+            );
 
             await page.goto(`/en-US/gallery/${galleryId}`);
             await expect(

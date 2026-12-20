@@ -18,6 +18,9 @@ export default class Refer {
      * with no error to say it happened.
      */
     readonly variant: string | undefined;
+    /** True to write a word where the definition has one, rather than its symbol:
+     *  `Instrument.trumpet`, not `Instrument.🎺`. */
+    readonly worded: boolean;
 
     constructor(
         creator: (name: string) => Node,
@@ -25,12 +28,14 @@ export default class Refer {
         operator: boolean = false,
         unary: boolean = false,
         variant?: string,
+        worded: boolean = false,
     ) {
         this.creator = creator;
         this.definition = definition;
         this.operator = operator;
         this.unary = unary;
         this.variant = variant;
+        this.worded = worded;
     }
 
     getNode(locales: Locales) {
@@ -38,7 +43,12 @@ export default class Refer {
             this.operator
                 ? (this.definition.names.getOperatorName()?.getName() ??
                       this.definition.getPreferredName(locales.getLocales()))
-                : this.definition.getPreferredName(locales.getLocales()),
+                : this.worded
+                  ? this.definition.names.getPreferredNameString(
+                        locales.getLocales(),
+                        false,
+                    )
+                  : this.definition.getPreferredName(locales.getLocales()),
         );
     }
 

@@ -92,11 +92,19 @@ export default class ListLiteral extends CompositeLiteral {
                                 const position = Array.isArray(fieldValue)
                                     ? fieldValue.indexOf(this)
                                     : -1;
-                                const listType = field.getType(
-                                    context,
-                                    position < 0 ? undefined : position,
-                                );
-                                if (listType instanceof ListType) {
+                                // An input may take one thing or a list of
+                                // them (`[Track]|Track`), and this is a list.
+                                const listType = field
+                                    .getType(
+                                        context,
+                                        position < 0 ? undefined : position,
+                                    )
+                                    .getPossibleTypes(context)
+                                    .find(
+                                        (type): type is ListType =>
+                                            type instanceof ListType,
+                                    );
+                                if (listType !== undefined) {
                                     // Prefer the type declared for the position being edited.
                                     const itemType =
                                         (index === undefined

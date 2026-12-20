@@ -2,6 +2,7 @@ import { expect, test } from '../../playwright/fixtures';
 import { expectNoAxeViolations } from '../helpers/checkAccessibility';
 import { grantClipboard } from '../helpers/clipboard';
 import { createTestProject } from '../helpers/createProject';
+import { optionsOf } from '../helpers/optionsOf';
 
 /**
  * A source can be shown in two views at once, so a program written in two
@@ -64,7 +65,7 @@ test('a source can be shown in two languages at once', async ({ page }) => {
 
     // Both languages have to be in the program before either can be chosen.
     const primaryChooser = page.locator('#code-locale-source0');
-    await expect(primaryChooser.locator('option')).toHaveCount(3);
+    await expect(optionsOf(primaryChooser)).toHaveCount(3);
 
     const stageBefore = await page.getByTestId('tile-output').boundingBox();
     const sourceBefore = await page.getByTestId('tile-source0').boundingBox();

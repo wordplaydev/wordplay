@@ -9,6 +9,8 @@ import Input from '#nodes/Input.ts';
 import Is from '#nodes/Is.ts';
 import ListLiteral from '#nodes/ListLiteral.ts';
 import ListType from '#nodes/ListType.ts';
+import SetLiteral from '#nodes/SetLiteral.ts';
+import SetType from '#nodes/SetType.ts';
 import Type from '#nodes/Type.ts';
 
 /**
@@ -57,11 +59,18 @@ export default function getExpectedType(
 
     // An item of another list, e.g. `pairs•[[# ''] [# '']]: [[1 'a'] [2 'b']]`.
     if (parent instanceof ListLiteral) {
-        const type = getExpectedType(parent, context);
-        return type instanceof ListType
-            ? type.getTypeAt(parent.values.indexOf(expression))
-            : undefined;
+        // The list may be one of several things expected (an optional input).
+        return getExpectedType(parent, context)
+            ?.getPossibleTypes(context)
+            .find((type): type is ListType => type instanceof ListType)
+            ?.getTypeAt(parent.values.indexOf(expression));
     }
+
+    // An item of a set, e.g. the notes of a chord.
+    if (parent instanceof SetLiteral)
+        return getExpectedType(parent, context)
+            ?.getPossibleTypes(context)
+            .find((type): type is SetType => type instanceof SetType)?.key;
 
     return undefined;
 }

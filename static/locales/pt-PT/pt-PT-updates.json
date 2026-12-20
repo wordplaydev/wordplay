@@ -1117,6 +1117,19 @@
         "ed28b87174c93": "$~Uma caixa de seleção marcada agora é mostrada quando chega a ela com o teclado, e as caixas de seleção, os interruptores e os controlos deslizantes já não ficam destacados depois de clicar neles. (<1526@https://github.com/wordplaydev/wordplay/issues/1526>, <1567@https://github.com/wordplaydev/wordplay/issues/1567>)",
         "ede2265b2839a": "$~Corrigimos erros nas notas traduzidas na página <Atualizações@https://wordplay.dev/updates>.",
         "e29bf2d6d1f0b": "$~Adicionámos um botão \"Parece bem\" para quem verifica as nossas traduções. Assim, pode dizer-nos que a tradução feita por um computador está certa sem a alterar.",
-        "ea35ef6a2da59": "$~Quando ajuda a traduzir o Wordplay, as suas edições ao tutorial e às notas de atualização passam a ser enviadas para nós, juntamente com as restantes edições, em vez de ficarem no seu dispositivo."
+        "ea35ef6a2da59": "$~Quando ajuda a traduzir o Wordplay, as suas edições ao tutorial e às notas de atualização passam a ser enviadas para nós, juntamente com as restantes edições, em vez de ficarem no seu dispositivo.",
+        "ed08a891303df": "$~Adicionámos o Band às <Galerias@https://wordplay.dev/galleries>, uma canção que pode alterar: ao clicar numa imagem, liga ou desliga a respetiva parte, e ao premir o palco, a canção fica mais rápida, mais lenta, mais aguda ou mais grave.",
+        "e25d60a21d187": "$~Nos blocos, alterar uma nota ou um instrumento passa agora a tocá-lo uma vez, para poder ouvir o que escolheu.",
+        "e8383e21aaf09": "$~Nos blocos, um número selecionado tem agora os botões ▲ e ▼ para o aumentar ou diminuir.",
+        "e8ed45aeeb068": "$~Nos blocos, clicar num número passa a selecioná-lo, por isso, ao escrever, substitui-o e mantém a sua unidade, e a tecla Backspace remove um elemento da lista em vez de juntar dois.",
+        "ebc3809b69ea8": "$~Nos blocos, largar perto da margem de um elemento da lista adiciona ao lado dele, largar no meio substitui-o, e uma largada que não funciona avisa disso.",
+        "ecd402ad3ea00": "$~Nos blocos, os menus começam agora pelas escolhas que servem, como uma pausa para uma nota, as unidades que um número pode usar e os instrumentos por nome.",
+        "e0e3197f95fd3": "$~Nos blocos, cada \"+\" e \"▾\" diz agora o que adiciona ou escolhe quando passa o cursor por cima.",
+        "e78d5cbab8a49": "$~Os blocos ocupam agora menos espaço: os comentários quebram a linha e ficam mais juntos, as linhas em branco são mais finas e a lista de blocos para arrastar começa fechada, a menos que o seu programa esteja vazio.",
+        "e9caff6101a93": "$~As personagens zangadas tremem agora com suavidade em vez de piscarem. (<1456@https://github.com/wordplaydev/wordplay/issues/1456>)",
+        "e01e9e18cb653": "$~Os leitores de ecrã podem agora abrir e fechar as setas que mostram mais, e premir a tecla Espaço numa seta ou num interruptor já não desloca a página. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
+        "eb5bff0f2ec34": "$~As animações de carregamento ficam agora paradas quando desliga as animações. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
+        "e0accdfbd65c2": "$~Corrigimos algumas traduções que tinham barras a mais à volta das palavras. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
+        "e114201f7ea61": "$~Uma <personagem@https://wordplay.dev/characters> já não perde o nome nem as suas últimas alterações quando a recarrega ou volta a abri-la pouco depois de a editar."
     }
 }

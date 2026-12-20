@@ -461,7 +461,9 @@
                 "show": "$~Autovervollständigungsmenü anzeigen",
                 "empty": "$~Keine Vorschläge.",
                 "item": "$~$code, $description",
-                "append": "$~ein Element hinzufügen"
+                "append": "$~ein Element hinzufügen",
+                "add": "$~$what hinzufügen",
+                "choose": "$~$what auswählen"
             },
             "cursor": {
                 "priorLine": "$~Bewegen Sie den Cursor zur Zeile davor.",

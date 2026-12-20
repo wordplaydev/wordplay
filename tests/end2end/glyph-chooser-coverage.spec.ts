@@ -1,5 +1,6 @@
 import { expect, test } from '../../playwright/fixtures';
 import { createTestProject } from '../helpers/createProject';
+import { optionsOf } from '../helpers/optionsOf';
 
 /**
  * The glyph chooser must not offer codepoints no bundled font can draw
@@ -69,7 +70,7 @@ test('un-released scripts are absent from the script dropdown', async ({
 
     // Garay (Gara) has no released Noto font, so every glyph would tofu — it
     // must not be offered as a script filter at all.
-    await expect(page.locator('select option[value="Gara"]')).toHaveCount(0);
+    await expect(optionsOf(page.locator('select'), 'Gara')).toHaveCount(0);
     // A covered script is still offered.
-    await expect(page.locator('select option[value="Hani"]')).toHaveCount(1);
+    await expect(optionsOf(page.locator('select'), 'Hani')).toHaveCount(1);
 });

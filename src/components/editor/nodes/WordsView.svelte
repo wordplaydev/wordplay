@@ -13,6 +13,8 @@
     let { node, format }: WordProps = $props();
 </script>
 
+<!-- Plain words have no "+" of their own: the paragraph's adds after them,
+     and two in a row said nothing about which was which. -->
 <NodeView node={[node, 'open']} {format} replaceable /><span
     class="words {format.block ? 'blocks' : ''} {node.getFormat()}"
     ><NodeSequenceView
@@ -20,6 +22,7 @@
         field="segments"
         filtered={node.getNodeSegments()}
         empty="menu"
+        add={node.open !== undefined}
         {format}
         wrap
         breaks

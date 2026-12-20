@@ -83,8 +83,7 @@ export async function readCharacterSet(fontPath: string): Promise<number[]> {
 }
 
 /** Imported lazily so commands that never read a font don't load fontkit; the
- * types come from @types/fontkit plus the Uint8Array overload in
- * src/input/fontkit.d.ts. */
+ * types come from fontkit itself. */
 export async function loadFontkit(): Promise<
     Pick<typeof import('fontkit'), 'create'>
 > {

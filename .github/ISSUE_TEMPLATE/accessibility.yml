@@ -1,0 +1,37 @@
+name: Accessibility barrier
+description: Tell us about something that is hard or impossible for you to use.
+labels: ['needs triage', 'accessibility']
+type: 'defect'
+projects: ['wordplaydev/7']
+body:
+    - type: markdown
+      attributes:
+          value: |
+              Thank you for telling us. Only the first question is required, and you don't need to tell us about a disability.
+
+              Anyone can read this report. If you'd rather write privately, email hi@wordplay.dev.
+    - type: textarea
+      id: barrier
+      attributes:
+          label: What were you trying to do, and what got in the way?
+      validations:
+          required: true
+    - type: input
+      id: where
+      attributes:
+          label: Where were you in Wordplay?
+          description: A link, or the name of the page or project.
+    - type: input
+      id: device
+      attributes:
+          label: What browser and device were you using?
+    - type: input
+      id: assistive-technology
+      attributes:
+          label: Were you using any assistive technology?
+          description: For example, a screen reader, magnifier, voice control, or switch.
+    - type: textarea
+      id: more
+      attributes:
+          label: Anything else?
+          description: A way around the problem, or what would have worked better for you. Screenshots and recordings are welcome, but not needed.

@@ -84,6 +84,12 @@ export const Checks = {
         fix: 'free',
         how: '"fix" swaps in this locale\'s word where one is on record; the rest need a person to choose the word.',
     },
+    'added-slashes': {
+        title: 'Slashes in plain text',
+        why: 'Plain text has no italics, so slashes a translation put around a name are shown as written.',
+        fix: 'free',
+        how: '"fix" takes out slashes the English never had.',
+    },
     'reduced-templates': {
         title: 'Strings reduced to their input',
         why: 'A translation that dropped the words around $input says nothing to a screen reader user.',

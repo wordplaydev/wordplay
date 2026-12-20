@@ -38,7 +38,7 @@
         />{/if}{#if node.source}<NodeView
             node={[node, 'name']}
             {format}
-            empty="label"
+            empty="menu"
         /><NodeView node={[node, 'version']} {format} empty="hide" />{/if}
 {:else}
     <NodeView node={[node, 'borrow']} {format} /><NodeView

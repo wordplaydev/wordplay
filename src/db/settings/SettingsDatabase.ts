@@ -1033,7 +1033,11 @@ export default class SettingsDatabase {
 
     setShowAnnotations(on: boolean) {
         const current = this.settings.annotations.get();
-        this.settings.annotations.set(this.database, { ...current, shown: on });
+        this.settings.annotations.set(this.database, {
+            ...current,
+            shown: on,
+            chosen: true,
+        });
     }
 
     setAnnotationsWidth(width: number) {
@@ -1043,7 +1047,11 @@ export default class SettingsDatabase {
 
     setShowWellspring(on: boolean) {
         const current = this.settings.wellspring.get();
-        this.settings.wellspring.set(this.database, { ...current, shown: on });
+        this.settings.wellspring.set(this.database, {
+            ...current,
+            shown: on,
+            chosen: true,
+        });
     }
 
     setWellspringWidth(width: number) {

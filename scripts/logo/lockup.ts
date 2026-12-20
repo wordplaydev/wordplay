@@ -1,3 +1,4 @@
+import { readFileSync } from 'fs';
 import * as fontkit from 'fontkit';
 import {
     LOGO_CENTER_Y,
@@ -22,8 +23,8 @@ import { must } from '#util/nullable.ts';
 
 /** Open a vendored single-font file. */
 function openFont(path: string): fontkit.Font {
-    const opened = fontkit.openSync(path);
-    // openSync can return a collection; our vendored files are single fonts.
+    const opened = fontkit.create(readFileSync(path));
+    // create can return a collection; our vendored files are single fonts.
     return 'fonts' in opened
         ? must(opened.fonts[0], 'the first font of the collection')
         : opened;

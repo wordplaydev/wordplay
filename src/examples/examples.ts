@@ -391,6 +391,7 @@ export function getExampleGalleries(locales: Locales): Gallery[] {
                 'Fireworks',
                 'Lyrics',
                 'VirtualPiano',
+                'Band',
             ],
             locales,
         ),

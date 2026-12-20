@@ -693,6 +693,24 @@ describe('the sweep only deletes what the cloud has actually shown us', () => {
         expect(db.byID.has(ID)).toBe(true);
     });
 
+    it('does not store an older cloud copy over a newer one held here', () => {
+        // The cloud answering an earlier save used to replace the name typed
+        // since in the device's copy, which the next page load then read.
+        const stored = vi.fn(async (_: Character[]) => undefined);
+        db['cacheCharactersLocally'] = stored;
+        const older = character(ID, '');
+        const newer = { ...older, name: 'me/Named', updated: 2 };
+        db.byID.set(ID, newer);
+
+        deliverSnapshot(db, 'base', user, snapshot([older]));
+        expect(stored.mock.calls.flat(2)).toEqual([]);
+        expect(db.byID.get(ID)?.name).toBe('me/Named');
+
+        // Once the cloud has caught up, its copy is stored.
+        deliverSnapshot(db, 'base', user, snapshot([newer]));
+        expect(stored.mock.calls.flat(2)).toEqual([newer]);
+    });
+
     it('waits for every listener before concluding anything', () => {
         const c = character(ID, 'me/Two');
         deliverSnapshot(db, 'base', user, snapshot([c]));

@@ -501,10 +501,15 @@ export const [getDragged, setDragged] =
 export const [getHighlights, setHighlights] =
     createOptionalContext<Writable<Highlights>>();
 
-export const [getSetMenuAnchor, setSetMenuAnchor] =
-    createOptionalContext<
-        Writable<(position: CaretPosition | FieldPosition) => void>
-    >();
+export const [getSetMenuAnchor, setSetMenuAnchor] = createOptionalContext<
+    Writable<
+        (
+            position: CaretPosition | FieldPosition,
+            /** More fields whose additions join the same menu. */
+            also?: FieldPosition[],
+        ) => void
+    >
+>();
 
 // CODE-WIDE CONTEXTS (e.g., in a RootView).
 

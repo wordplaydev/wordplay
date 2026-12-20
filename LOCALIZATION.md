@@ -221,6 +221,7 @@ Every problem a run reports is grouped under one of these in the summary at its 
 | `collapsed-spaces`   | A translation came back with its spaces stripped, which every other check accepts.                                                        | `fix` queues, `translate` redoes |
 | `link-targets`       | A link whose target was translated or mangled is a 404, or renders as text.                                                               | `fix`, free                      |
 | `italics`            | Italics name a control or input, and a reader looks for it by that name; English left in italics names nothing in their interface.        | `fix`, free                      |
+| `added-slashes`      | Plain text has no italics, so slashes a translation put around a name are shown as written.                                               | `fix`, free                      |
 | `reduced-templates`  | A translation that dropped the words around $input says nothing to a screen reader user.                                                  | `fix` queues, `translate` redoes |
 | `opposite-strings`   | When "on" and "off" translate to identical text, the second announcement is silent.                                                       | `fix` queues, `translate` redoes |
 | `plural-arms`        | Each plural arm must say its own number, not another input's.                                                                             | `fix` queues, `translate` redoes |

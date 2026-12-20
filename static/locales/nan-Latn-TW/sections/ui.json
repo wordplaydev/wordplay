@@ -932,7 +932,9 @@
                 "show": "$~hián-sī ū-tsū-tōng-pó-uân ê tsiah-tuann",
                 "empty": "$~Bô kiàn-gī.",
                 "item": "$~$code, $description",
-                "append": "$~Thiam tsi̍t-ê hāng-bo̍k"
+                "append": "$~Thiam tsi̍t-ê hāng-bo̍k",
+                "add": "$~thiam $what",
+                "choose": "$~kéng $what"
             },
             "cursor": {
                 "priorLine": "$~kā kuang-piau suá kàu téng tsit-hâng",
@@ -1963,7 +1965,7 @@
                             "$~kā bú-tâi hōo tī tsó-téng, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
                             "$~kā bú-tâi hōo tī iū-téng, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
                             "$~kā bú-tâi hōo tī tsó-ē, kî-thann ê tsik-á tī i ê pâng-pinn tsāi tuì-ìng ê uī-tì",
-                            "$~kā /bú-tâi/ pàng tī tuā-pîng ê tsiàu-tshiū, kî-thaⁿ ê tsuí-tsiūⁿ tsiūⁿ-sio-tuì ê uī-tì pâi tī i ê tsiu-uî"
+                            "$~kā bú-tâi pàng tī tuā-pîng ê tsiàu-tshiū, kî-thaⁿ ê tsuí-tsiūⁿ tsiūⁿ-sio-tuì ê uī-tì pâi tī i ê tsiu-uî"
                         ]
                     },
                     "animate": {

@@ -461,7 +461,9 @@
                 "show": "$~afficher le menu de saisie semi-automatique",
                 "empty": "$~Aucune suggestion.",
                 "item": "$~$code, $description",
-                "append": "$~ajouter un élément"
+                "append": "$~ajouter un élément",
+                "add": "$~ajouter $what",
+                "choose": "$~choisir $what"
             },
             "cursor": {
                 "priorLine": "$~déplacer le curseur sur la ligne avant",

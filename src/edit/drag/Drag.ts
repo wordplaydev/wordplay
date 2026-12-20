@@ -3,15 +3,22 @@ import { must, type NonEmpty } from '#util/nullable.ts';
 import type Project from '#db/projects/Project.ts';
 import Block from '#nodes/Block.ts';
 import Expression from '#nodes/Expression.ts';
+import Evaluate from '#nodes/Evaluate.ts';
 import ExpressionPlaceholder from '#nodes/ExpressionPlaceholder.ts';
 import Node, { type FieldKind, ListOf } from '#nodes/Node.ts';
+import Names from '#nodes/Names.ts';
 import Program from '#nodes/Program.ts';
+import Reference from '#nodes/Reference.ts';
+import StructureDefinition from '#nodes/StructureDefinition.ts';
+import PropertyReference from '#nodes/PropertyReference.ts';
 import Source from '#nodes/Source.ts';
 import { Sym } from '#nodes/Sym.ts';
 import Token from '#nodes/Token.ts';
 import Type from '#nodes/Type.ts';
 import TypePlaceholder from '#nodes/TypePlaceholder.ts';
 import getPreferredSpaces from '#parser/getPreferredSpaces.ts';
+import parseExpression from '#parser/parseExpression.ts';
+import { toTokens } from '#parser/toTokens.ts';
 import type Spaces from '#parser/Spaces.ts';
 
 /**
@@ -98,10 +105,20 @@ export function vacancyFor(
         return null;
     if (field.kind.isOptional() || field.kind instanceof ListOf)
         return undefined;
-    if (first instanceof Expression && field.kind.allowsKind(Expression))
-        return ExpressionPlaceholder.make(
+    if (first instanceof Expression && field.kind.allowsKind(Expression)) {
+        // The placeholder as its own text reads back. A computed type isn't
+        // always one that can be written (a built-in structure's prints as its
+        // name, which reads back as a name), and a drop whose program doesn't
+        // print to what it is gets refused, with nothing to say why.
+        const typed = ExpressionPlaceholder.make(
             first.getType(project.getContext(source)),
         );
+        const written = parseExpression(toTokens(typed.toWordplay()));
+        return written instanceof ExpressionPlaceholder &&
+            written.toWordplay() === typed.toWordplay()
+            ? written
+            : ExpressionPlaceholder.make();
+    }
     if (field.kind.allowsKind(Type)) return new TypePlaceholder();
     return null;
 }
@@ -648,6 +665,43 @@ export function isDropPermitted(
     );
 }
 
+/** Whether a node is what its parent is known by: the function a call names, a
+ *  property and what it is a property of, the names of a definition. */
+function isLabelOf(project: Project, parent: Node, node: Node): boolean {
+    return (
+        (parent instanceof Evaluate && parent.fun === node) ||
+        // `piano` is `Instrument.piano`, and so is `Instrument`, which names a
+        // kind of thing rather than a value. But `scores` in `scores.sorted()`
+        // is a value with a block of its own, to drag out or drop on.
+        (parent instanceof PropertyReference &&
+            (parent.name === node ||
+                (parent.structure === node &&
+                    node instanceof Reference &&
+                    node.resolve(project.getNodeContext(node)) instanceof
+                        StructureDefinition))) ||
+        parent instanceof Names ||
+        ('names' in parent && parent.names === node)
+    );
+}
+
+/**
+ * The whole thing a node is the label of. In blocks, a press or a drop on a
+ * block's label means the block: `Track` is the call, `piano` is
+ * `Instrument.piano`, a name is its definition. Picked up by itself, a label
+ * left its block behind, or could not be picked up at all.
+ */
+export function getWhole(project: Project, node: Node): Node {
+    const root = project.getRoot(node);
+    let whole = node;
+    for (
+        let parent = root?.getParent(whole);
+        parent !== undefined && isLabelOf(project, parent, whole);
+        parent = root?.getParent(whole)
+    )
+        whole = parent;
+    return whole;
+}
+
 /**
  * The node a drop should replace when the pointer is over `hovered`, checked
  * STRUCTURALLY only — no drop simulation, no conflict analysis. In blocks mode
@@ -704,6 +758,20 @@ export function resolvePermittedDropTarget(
     }
     let warned: Node | InsertionPoint | AssignmentPoint | undefined = undefined;
     for (const candidate of candidates) {
+        // Never climb to something that holds what is being dragged: releasing a
+        // note just below its row replaced the whole track it was in. Everything
+        // further out holds it too.
+        if (
+            candidate !== target &&
+            candidate instanceof Node &&
+            dragged.some((node) => candidate.contains(node))
+        ) {
+            // And with nowhere further out to land cleanly, a drop that only
+            // fits with a warning isn't taken: a note let go on its own track's
+            // instrument became the instrument, which no number can be.
+            warned = undefined;
+            break;
+        }
         // Structurally invalid candidates are out entirely.
         if (
             candidate instanceof Node &&

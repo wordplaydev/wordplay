@@ -480,7 +480,9 @@
                 "show": "$~pokaż menu autouzupełniania",
                 "empty": "$~Brak sugestii.",
                 "item": "$~$code, $description",
-                "append": "$~dodaj element"
+                "append": "$~dodaj element",
+                "add": "$~dodaj $what",
+                "choose": "$~wybierz $what"
             },
             "cursor": {
                 "priorLine": "$~przesuń kursor do wiersza przed",

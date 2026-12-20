@@ -23,6 +23,7 @@ import {
     transformPathPoints,
 } from '#db/characters/paths.ts';
 import type { CharacterShape } from '#db/characters/Character.ts';
+import hasSameContent from '#db/characters/hasSameContent.ts';
 import { must } from '#util/nullable.ts';
 import { describe, expect, test } from 'vitest';
 
@@ -597,5 +598,41 @@ describe('getShapeAnchor', () => {
                 x: anchor.x + 4,
                 y: anchor.y + 7,
             });
+    });
+});
+
+describe('hasSameContent', () => {
+    const character: Character = {
+        id: 'a',
+        owner: 'user',
+        public: true,
+        collaborators: [],
+        updated: 1,
+        name: 'user/A',
+        description: '',
+        shapes: [],
+    };
+
+    test('ignores when it was saved, key order, and an absent gallery', () => {
+        const { name, ...rest } = character;
+        expect(
+            hasSameContent(character, {
+                name,
+                ...rest,
+                updated: 2,
+                gallery: null,
+            }),
+        ).toBe(true);
+    });
+
+    test.each([
+        { name: '' },
+        { gallery: 'g' },
+        { collaborators: ['other'] },
+        { shapes: [curvedSquare()] },
+    ])('notices %o', (change) => {
+        expect(hasSameContent(character, { ...character, ...change })).toBe(
+            false,
+        );
     });
 });

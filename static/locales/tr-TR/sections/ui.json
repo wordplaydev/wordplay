@@ -485,7 +485,9 @@
                 "show": "$~otomatik tamamlama menüsünü göster",
                 "empty": "$~Önerim yok.",
                 "item": "$~$code, $description",
-                "append": "$~bir öğe ekle"
+                "append": "$~bir öğe ekle",
+                "add": "$~$what ekle",
+                "choose": "$~$what seç"
             },
             "cursor": {
                 "priorLine": "$~imleci önceki satıra taşı",

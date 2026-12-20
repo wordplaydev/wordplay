@@ -133,10 +133,12 @@
              the gap is explained. -->
         {#if format.block && breaks && format.spaces}
             {@const space = format.spaces.getSpace(node)}
+            {@const leading = index === 0 && direction === 'block'}
             {#each space.split('\n').slice(0, -1), index}
                 <div
                     class="break"
                     class:first={index === 0}
+                    class:leading
                     data-node-id={node.id}
                     data-newline={index}
                     >{#if $spaceIndicator}<span class="newline-marker"
@@ -241,6 +243,12 @@
         row-gap: var(--wordplay-spacing-half);
     }
 
+    /* A comment's words, links and examples wrap together, as its words do; see
+       `.words` in TokenView. The extra keeps the "+" beside a full line. */
+    :global(.Doc .Paragraph > .node-list.wrap) {
+        max-inline-size: calc(var(--comment-measure, 100%) + 3em);
+    }
+
     .node-list.indent {
         margin-inline-start: var(--wordplay-spacing);
     }
@@ -253,6 +261,9 @@
 
     [data-direction='inline'] > .insertion-feedback {
         width: var(--wordplay-focus-width);
+        /* Takes no room: an item that moved out from under the pointer as the
+           bar appeared could no longer be dropped on. */
+        margin-inline: calc(-0.5 * var(--wordplay-focus-width));
     }
     [data-direction='block'] > .insertion-feedback {
         width: 100%;
@@ -291,6 +302,20 @@
        break div is empty. */
     [data-direction='block'] > .break {
         min-height: var(--wordplay-min-line-height);
+    }
+
+    /* Compact draws a blank line as a thin row: a program in blocks is already
+       far taller than its text, and its blocks are already apart. */
+    :global(.density-compact) [data-direction='block'] > .break {
+        min-height: var(--wordplay-spacing);
+    }
+
+    /* Blank lines above a list's first item separate it from nothing, so they
+       take no room. They stay in the DOM for the caret, like `.first`. */
+    [data-direction='block'] > .break.leading,
+    :global(.density-compact) [data-direction='block'] > .break.leading {
+        min-height: 0;
+        max-height: 0;
     }
 
     /* The first break in a leading whitespace's break sequence is the

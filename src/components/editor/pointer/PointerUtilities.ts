@@ -1,3 +1,4 @@
+import Expression from '#nodes/Expression.ts';
 import Caret from '#edit/caret/Caret.ts';
 import {
     AssignmentPoint,
@@ -7,10 +8,15 @@ import {
 } from '#edit/drag/Drag.ts';
 import Block from '#nodes/Block.ts';
 import type Context from '#nodes/Context.ts';
+import ListLiteral from '#nodes/ListLiteral.ts';
+import Literal from '#nodes/Literal.ts';
 import Node, { ListOf } from '#nodes/Node.ts';
 import type Program from '#nodes/Program.ts';
+import Reference from '#nodes/Reference.ts';
+import SetLiteral from '#nodes/SetLiteral.ts';
 import type Source from '#nodes/Source.ts';
 import Token from '#nodes/Token.ts';
+import Unit from '#nodes/Unit.ts';
 import { TAB_WIDTH } from '#parser/Spaces.ts';
 import {
     buildRows,
@@ -80,7 +86,14 @@ export function getNodeAt(
             `.node-view${includeTokens ? '' : `:not(.Token)`}`,
         );
         if (nodeView instanceof HTMLElement && nodeView.dataset.id) {
-            return source.expression.getNodeByID(parseInt(nodeView.dataset.id));
+            const node = source.expression.getNodeByID(
+                parseInt(nodeView.dataset.id),
+            );
+            // An empty unit is only where a unit would go. Picked for itself, a
+            // press beside a number selected or dragged nothing anyone could see.
+            if (node instanceof Unit && node.isEmpty())
+                return source.root.getParent(node) ?? node;
+            return node;
         }
     }
     return undefined;
@@ -112,8 +125,15 @@ export function getBlockInsertionPoint(
     // Find the empty view closest to the element under the pointer.
     const emptyView = el.closest(`.empty`);
     if (emptyView instanceof HTMLElement && emptyView.dataset.field) {
+        // The empty view names its own node: the node under the pointer is the
+        // number when the empty field is its unit's.
+        const owner = emptyView.dataset.nodeid
+            ? context.source.expression.getNodeByID(
+                  parseInt(emptyView.dataset.nodeid),
+              )
+            : undefined;
         const point = getEmptyInsertionPoint(
-            nodeUnderPointer,
+            owner ?? nodeUnderPointer,
             emptyView.dataset.field,
             candidate,
             context,
@@ -121,16 +141,54 @@ export function getBlockInsertionPoint(
         if (point) return point;
     }
 
-    const list = el.closest('.node-list');
-    if (list instanceof HTMLElement) {
-        const point = getListInsertionPoint(
-            list,
-            nodeUnderPointer,
-            event,
-            candidate,
-        );
-        if (point) return point;
+    const pressed = getNodeAt(context.source, event, true, el);
+    const bracket = getBracketInsertionPoint(
+        context.source,
+        pressed,
+        candidate,
+    );
+    if (bracket) return bracket;
+
+    // The list's own padding, outside its brackets, is the same: the nearer end.
+    // A gap between two items is inside the list's own row, and is between them.
+    const view = el.closest('.node-view');
+    const row = el.closest('.node-list');
+    if (
+        (pressed instanceof ListLiteral || pressed instanceof SetLiteral) &&
+        !(row !== null && view !== null && view.contains(row))
+    ) {
+        // Only for a list on one line. Written down the page, or wrapped, its
+        // ends aren't its left and right, and the nearest row decides instead.
+        const span =
+            view instanceof HTMLElement && onOneLine(view)
+                ? spanAlong(true, view.getBoundingClientRect(), event, axes)
+                : undefined;
+        const padding =
+            span === undefined
+                ? undefined
+                : getBracketInsertionPoint(
+                      context.source,
+                      span.pointer < (span.start + span.end) / 2
+                          ? pressed.open
+                          : pressed.close,
+                      candidate,
+                  );
+        if (padding) return padding;
     }
+
+    const list = el.closest('.node-list');
+    const point =
+        (list instanceof HTMLElement
+            ? getListInsertionPoint(
+                  list,
+                  nodeUnderPointer,
+                  event,
+                  candidate,
+                  axes,
+              )
+            : undefined) ??
+        getItemEdgeInsertionPoint(context.source, el, event, candidate, axes);
+    if (point) return point;
 
     // The program and its root block are the views that fill the editor
     // around and below the statements, so a pointer over either, off any
@@ -140,6 +198,38 @@ export function getBlockInsertionPoint(
         nodeUnderPointer === program.expression
         ? getProgramEdgeInsertionPoint(context, event, candidate, axes)
         : undefined;
+}
+
+/** A drop on a list's own bracket goes in at that end of it. Read as a drop on
+ *  the list, aiming a pixel short of its first item replaced the whole thing.
+ *  Another list still replaces it, since that's a swap of like for like. */
+export function getBracketInsertionPoint(
+    source: Source,
+    token: Node | undefined,
+    candidate: Node[],
+): InsertionPoint | undefined {
+    if (!(token instanceof Token)) return undefined;
+    const list = source.root.getParent(token);
+    if (!(list instanceof ListLiteral || list instanceof SetLiteral))
+        return undefined;
+    if (token !== list.open && token !== list.close) return undefined;
+    const kind = list.getFieldNamed('values')?.kind;
+    if (
+        kind === undefined ||
+        !kindAcceptsDrop(kind, candidate) ||
+        candidate.some(
+            (node) => node instanceof ListLiteral || node instanceof SetLiteral,
+        )
+    )
+        return undefined;
+    return new InsertionPoint(
+        list,
+        'values',
+        list.values,
+        undefined,
+        undefined,
+        token === list.open ? 0 : list.values.length,
+    );
 }
 
 /** Which end of the program a pointer over no node is at: before the first
@@ -246,12 +336,164 @@ export function getEmptyInsertionPoint(
         return new AssignmentPoint(nodeUnderPointer, fieldName);
     }
 }
+/** Where an item and the pointer fall along the axis its list runs on: reading
+ *  order when `inline`, line order otherwise. Without axes, left to right. */
+function spanAlong(
+    inline: boolean,
+    rect: DOMRect,
+    event: PointerEvent,
+    axes: Axes | undefined,
+): { start: number; end: number; pointer: number } {
+    if (axes === undefined)
+        return inline
+            ? { start: rect.left, end: rect.right, pointer: event.clientX }
+            : { start: rect.top, end: rect.bottom, pointer: event.clientY };
+    const logical = axes.rect(rect);
+    const point = axes.point(event.clientX, event.clientY);
+    return inline
+        ? {
+              start: logical.inlineStart,
+              end: logical.inlineEnd,
+              pointer: point.inline,
+          }
+        : {
+              start: logical.blockStart,
+              end: logical.blockEnd,
+              pointer: point.block,
+          };
+}
+
+/** The least of an item, in pixels, that a drop replaces. A one-digit note is
+ *  about this wide, so all of it replaces and the space around it inserts. */
+const MinimumMiddle = 12;
+
+/** Which side of an item a pointer is on: before or after its middle half,
+ *  or undefined over that half, where a drop replaces the item. */
+export function itemEdge(
+    start: number,
+    end: number,
+    pointer: number,
+): 'before' | 'after' | undefined {
+    const length = end - start;
+    const edge = Math.max(
+        0,
+        Math.min(length / 4, (length - MinimumMiddle) / 2),
+    );
+    return pointer < start + edge
+        ? 'before'
+        : pointer > end - edge
+          ? 'after'
+          : undefined;
+}
+
+/** Whether a block's first and last tokens share a line. */
+function onOneLine(view: HTMLElement): boolean {
+    const tokens = view.querySelectorAll('.token-view');
+    const first = tokens.item(0)?.getBoundingClientRect();
+    const last = tokens.item(tokens.length - 1)?.getBoundingClientRect();
+    return (
+        first !== undefined &&
+        last !== undefined &&
+        last.top < first.bottom &&
+        first.top < last.bottom
+    );
+}
+
+/**
+ * The value or name a node is, or is part of: the first expression at or above
+ * it, when that is one with nothing inside to drop on. A text's words are
+ * several levels below the text, so stopping at the nearest view left every
+ * text item without edges.
+ */
+export function getEdgeItem(
+    source: Source,
+    node: Node,
+): Literal | Reference | undefined {
+    const expression = source.root
+        .getSelfAndAncestors(node)
+        .find((ancestor) => ancestor instanceof Expression);
+    return expression instanceof Literal || expression instanceof Reference
+        ? expression
+        : undefined;
+}
+
+/**
+ * Dropping near either end of a list item inserts beside it. The gap between
+ * two items is a few pixels wide, so aiming for it and missing used to replace
+ * an item instead. Only for items with nothing inside to drop on (values and
+ * names): a call's edges are its own inputs.
+ */
+function getItemEdgeInsertionPoint(
+    source: Source,
+    el: HTMLElement,
+    event: PointerEvent,
+    candidate: Node[],
+    axes: Axes | undefined,
+): InsertionPoint | undefined {
+    // The value or name under the pointer, and its view, which sits in a list.
+    const under = el.closest('.node-view');
+    const pressed =
+        under instanceof HTMLElement
+            ? source.expression.getNodeByID(parseInt(under.dataset.id ?? ''))
+            : undefined;
+    const item = pressed ? getEdgeItem(source, pressed) : undefined;
+    if (item === undefined) return undefined;
+    let view: Element | null = under;
+    while (view instanceof HTMLElement && view.dataset.id !== `${item.id}`)
+        view = view.parentElement?.closest('.node-view') ?? null;
+    const list = view?.parentElement;
+    if (
+        !(view instanceof HTMLElement) ||
+        !(list instanceof HTMLElement) ||
+        !list.classList.contains('node-list')
+    )
+        return undefined;
+
+    const field = list.dataset.field;
+    if (field === undefined) return undefined;
+    const parent = source.root.getParent(item);
+    const values = parent?.getField(field);
+    const kind = parent?.getFieldNamed(field)?.kind;
+    if (
+        parent === undefined ||
+        !Array.isArray(values) ||
+        !(kind instanceof ListOf) ||
+        !kindAcceptsDrop(kind, candidate)
+    )
+        return undefined;
+    const index = values.indexOf(item);
+    if (index < 0) return undefined;
+
+    // Measured from the item's own text, not its view, which also holds the ▾
+    // beside it: that would put the middle of a one-digit number on its ▾.
+    const inline = list.dataset.direction === 'inline';
+    const spans = Array.from(view.querySelectorAll('.token-view')).map(
+        (token) =>
+            spanAlong(inline, token.getBoundingClientRect(), event, axes),
+    );
+    const pointer = spans[0]?.pointer;
+    if (pointer === undefined) return undefined;
+    const start = Math.min(...spans.map((span) => span.start));
+    const end = Math.max(...spans.map((span) => span.end));
+    const edge = itemEdge(start, end, pointer);
+    return edge === undefined
+        ? undefined
+        : new InsertionPoint(
+              parent,
+              field,
+              values,
+              undefined,
+              undefined,
+              edge === 'before' ? index : index + 1,
+          );
+}
 
 function getListInsertionPoint(
     list: HTMLElement,
     nodeUnderPointer: Node,
     event: PointerEvent,
     candidate: Node[],
+    axes: Axes | undefined,
 ): InsertionPoint | undefined {
     // Get the relevant metadata.
     const fieldName = list.dataset.field;
@@ -352,13 +594,13 @@ function getListInsertionPoint(
     if (index === -1) return;
 
     // If the pointer is past the center of the closest child, insert after it.
-    const rect = closestChild.getBoundingClientRect();
-    if (
-        inline
-            ? event.clientX > rect.left + rect.width / 2
-            : event.clientY > rect.top + rect.height / 2
-    )
-        index += 1;
+    const { start, end, pointer } = spanAlong(
+        inline,
+        closestChild.getBoundingClientRect(),
+        event,
+        axes,
+    );
+    if (pointer > (start + end) / 2) index += 1;
 
     // We don't gate on types here: type-erroring drops are permitted and explained, not blocked,
     // so insertion-point detection uses the same structural rule as node-replacement.

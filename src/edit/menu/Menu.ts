@@ -3,7 +3,19 @@ import type ConceptIndex from '#concepts/ConceptIndex.ts';
 import { keysOf } from '#util/nullable.ts';
 import { Purpose, type PurposeType } from '#concepts/Purpose.ts';
 import { UnitCategories } from '#basis/UnitConversions.ts';
-import getUnitGroup, { type UnitGroup } from '#edit/menu/unitCategory.ts';
+import getUnitGroup, {
+    OtherUnits,
+    type UnitGroup,
+} from '#edit/menu/unitCategory.ts';
+import { getExpectedUnits, getNumberOfUnit } from '#edit/menu/expectedUnits.ts';
+import isUnfamiliarNumeral from '#edit/menu/numeralGroup.ts';
+import AnyType from '#nodes/AnyType.ts';
+import Evaluate from '#nodes/Evaluate.ts';
+import ExpressionPlaceholder from '#nodes/ExpressionPlaceholder.ts';
+import NoneLiteral from '#nodes/NoneLiteral.ts';
+import NumberLiteral from '#nodes/NumberLiteral.ts';
+import StructureDefinition from '#nodes/StructureDefinition.ts';
+import StructureType from '#nodes/StructureType.ts';
 import type LocaleText from '#locale/LocaleText.ts';
 import type Project from '#db/projects/Project.ts';
 import { type CaretPosition } from '#edit/caret/Caret.ts';
@@ -48,6 +60,22 @@ function writtenLike(candidate: Node | undefined, item: Node) {
     return (candidate.leaves()[0]?.getTypes() ?? []).every((kind) =>
         kinds.includes(kind),
     );
+}
+
+/** Whether a node is a number written as one digit, in any numerals. */
+function isDigit(node: Node) {
+    return (
+        node instanceof NumberLiteral &&
+        !node.number.isSymbol(Sym.RomanNumeral) &&
+        /^\p{N}$/u.test(node.number.getText()) &&
+        !node.getValue().num.isNaN()
+    );
+}
+
+/** The value a revision's number has, for ordering digits. */
+function numberOf(revision: Revision, concepts: ConceptIndex) {
+    const node = revision.getNewNode(concepts.locales);
+    return node instanceof NumberLiteral ? node.getValue().num.toNumber() : 0;
 }
 
 /** The first number is the selected revision or revision set, the second number is the optional revision in a selected revision set. */
@@ -263,10 +291,118 @@ export default class Menu {
                 .map((preferred) => visibleRevisions.find(preferred))
                 .find((revision) => revision !== undefined);
 
+            const context = project.getContext(source);
+            // Among single digits, like the notes of a melody, lead with all of
+            // them: 1 to 9, as they're counted, rather than one 0.
+            const anchorNode = anchor instanceof Node ? anchor : undefined;
+            const digits = siblings.some(isDigit)
+                ? visibleRevisions
+                      .filter((revision) => {
+                          const node = revision.getNewNode(concepts.locales);
+                          return (
+                              node instanceof NumberLiteral &&
+                              isDigit(node) &&
+                              !node.getValue().num.isZero() &&
+                              siblings.some((item) =>
+                                  writtenLike(node, item),
+                              ) &&
+                              (node.unit?.toWordplay() ?? '') ===
+                                  (anchorNode instanceof NumberLiteral
+                                      ? (anchorNode.unit?.toWordplay() ?? '')
+                                      : '')
+                          );
+                      })
+                      .toSorted(
+                          (a, b) =>
+                              numberOf(a, concepts) - numberOf(b, concepts),
+                      )
+                : [];
+            // On a number's unit, lead with the units that fit where it is.
+            const unitParent = isFieldPosition(anchor)
+                ? anchor.parent
+                : anchorNode;
+            const unitNumber =
+                unitParent === undefined
+                    ? undefined
+                    : getNumberOfUnit(unitParent, context);
+            const expectsUnits =
+                unitNumber !== undefined &&
+                // Only where some unit is singled out. A plain number expects
+                // none, and its units keep their usual groups.
+                (getExpectedUnits(unitNumber, context)?.length ?? 0) > 0;
+            const fitting = expectsUnits
+                ? visibleRevisions.filter(
+                      (revision) =>
+                          !revision.isRemoval() &&
+                          revision.getNewNode(concepts.locales) instanceof
+                              NumberLiteral,
+                  )
+                : [];
+            // An empty slot leads with something new of the kind it expects (a
+            // new track for a song), then what already exists that fits.
+            const expected =
+                anchorNode instanceof ExpressionPlaceholder
+                    ? anchorNode.computeType(context)
+                    : undefined;
+            const singled =
+                expected
+                    ?.getPossibleTypes(context)
+                    .filter((type) => type instanceof StructureType)
+                    .map((type) => type.definition) ?? [];
+            const created =
+                expected === undefined || expected instanceof AnyType
+                    ? []
+                    : visibleRevisions.filter((revision) => {
+                          const node = revision.getNewNode(concepts.locales);
+                          if (
+                              !(node instanceof Evaluate) ||
+                              revision.isRemoval() ||
+                              node.contains(anchorNode ?? node.fun)
+                          )
+                              return false;
+                          const made = node.getFunction(context);
+                          return (
+                              made instanceof StructureDefinition &&
+                              // Only the kind the slot names (a track among
+                              // tracks), not everything that can be made.
+                              singled.includes(made) &&
+                              siblings.length > 0 &&
+                              !siblings.some(isDigit)
+                          );
+                      });
+            // Two suggestion sources can offer the same new thing.
+            const written = (revision: Revision) =>
+                revision.getNewNode(concepts.locales)?.toWordplay();
+            const repeated = new Set(
+                created.filter(
+                    (revision, index) =>
+                        created.findIndex(
+                            (other) => written(other) === written(revision),
+                        ) !== index,
+                ),
+            );
+            // Nothing is a choice among digits too: a rest among notes.
+            const none =
+                digits.length > 0 || expectsUnits
+                    ? visibleRevisions.filter(
+                          (revision) =>
+                              revision.getNewNode(concepts.locales) instanceof
+                              NoneLiteral,
+                      )
+                    : [];
+
+            const leading = new Set([
+                // On a number's ▾, nothing leads: it's the only menu a note has.
+                ...(expectsUnits ? none : []),
+                ...fitting,
+                ...created.filter((revision) => !repeated.has(revision)),
+                ...(digits.length > 0 ? digits : another ? [another] : []),
+                ...none,
+            ]);
             const priority = [
-                ...(another ? [another] : []),
+                ...leading,
                 ...visibleRevisions.filter((revision) => {
-                    if (revision === another) return false;
+                    if (leading.has(revision)) return false;
                     if (revision.isCompletion(this.concepts.locales))
                         return true;
                     const newNode = revision.getNewNode(this.concepts.locales);
@@ -278,7 +414,9 @@ export default class Menu {
             );
             const others = visibleRevisions.filter(
                 (revision) =>
-                    !priority.includes(revision) && !revision.isRemoval(),
+                    !priority.includes(revision) &&
+                    !repeated.has(revision) &&
+                    !revision.isRemoval(),
             );
 
             // Organize by purpose, and within a purpose by group where one applies. Every unit
@@ -297,7 +435,20 @@ export default class Menu {
                 const purpose = other.getPurpose(this.concepts);
                 if (purpose === undefined) continue;
                 const newNode = other.getNewNode(this.concepts.locales);
-                const group = newNode ? getUnitGroup(newNode) : undefined;
+                // Where some units are expected, the rest are one group. So are
+                // numerals that neither the reader nor the project counts in.
+                const unitGroup = newNode ? getUnitGroup(newNode) : undefined;
+                const group =
+                    (unitGroup !== undefined && expectsUnits) ||
+                    (newNode !== undefined &&
+                        isUnfamiliarNumeral(
+                            newNode,
+                            anchorNode,
+                            concepts.locales,
+                            project.getLocales(),
+                        ))
+                        ? OtherUnits
+                        : unitGroup;
                 const key = `${purpose}/${group ?? ''}`;
                 const existing = kinds.get(key);
                 if (existing) existing.revisions.push(other);
@@ -334,7 +485,7 @@ export default class Menu {
             organization = [
                 ...priority,
                 ...// We only do this grouping if there are more than 7 other revisions and more than 1 group
-                (others.length > 7 && kinds.size > 1
+                (others.length > 7 && (kinds.size > 1 || expectsUnits)
                     ? grouped
                     : grouped.flatMap((set) => set.revisions)),
                 ...removals,

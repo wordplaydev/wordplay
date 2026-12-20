@@ -7,6 +7,7 @@ import {
     restoreFirestore,
     waitForDirty,
 } from '../helpers/firestoreOffline';
+import { optionsOf } from '../helpers/optionsOf';
 
 /**
  * End-to-end coverage for the how-to editor form — create, save-as-draft, edit,
@@ -171,13 +172,9 @@ test.describe('how-to editor form', () => {
             .click();
         const selector = page.locator('#repostSelector');
         await expect
-            .poll(
-                () =>
-                    selector.locator(`option[value="${destination}"]`).count(),
-                {
-                    timeout: 20000,
-                },
-            )
+            .poll(() => optionsOf(selector, destination).count(), {
+                timeout: 20000,
+            })
             .toBe(1);
         await selector.selectOption(destination);
         await page

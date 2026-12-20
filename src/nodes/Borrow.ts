@@ -183,6 +183,29 @@ export default class Borrow extends SimpleExpression {
         return [];
     }
 
+    /** A word to type over where a name goes (`_` there never survives a
+     *  reparse), without what a name can't hold: Ukrainian's has an apostrophe. */
+    static nameToTypeOver(locales: Locales): Reference {
+        return Reference.make(
+            locales
+                .getUnannotatedPrimaryText((l) => l.glossary.name.word)
+                .replaceAll(/[\s'’ʼ_-]/gu, ''),
+        );
+    }
+
+    /** The source this borrows from: one of the project's, or a kit's. */
+    getBorrowedSource(context: Context): Source | undefined {
+        if (this.external !== undefined) {
+            const dependency = this.getDependency(context);
+            return dependency?.status === 'loaded'
+                ? dependency.source
+                : undefined;
+        }
+        return this.source === undefined
+            ? undefined
+            : context.project.getSourceWithName(this.source.getName());
+    }
+
     /** Offer a borrow wherever a grammar field holds borrows (a program's borrow list). */
     static getPossibleInsertions({ parent, field, locales }: InsertContext) {
         const kind = parent.getGrammar().find((f) => f.name === field)?.kind;
@@ -190,16 +213,7 @@ export default class Borrow extends SimpleExpression {
         // `_` lexes as a placeholder rather than the source's name — either way the soundness
         // gate dropped it, so no borrow was ever offered.
         return kind !== undefined && kind.allowsKind(Borrow)
-            ? [
-                  new Borrow(
-                      undefined,
-                      Reference.make(
-                          locales.getUnannotatedPrimaryText(
-                              (l) => l.glossary.name.word,
-                          ),
-                      ),
-                  ),
-              ]
+            ? [new Borrow(undefined, Borrow.nameToTypeOver(locales))]
             : [];
     }
 

@@ -924,7 +924,9 @@
                 "show": "$~khud mukammal karne wala menu dikhayein",
                 "empty": "$~Koi mashwara nahin.",
                 "item": "$~$code, $description",
-                "append": "$~ek item shamil karein"
+                "append": "$~ek item shamil karein",
+                "add": "$~$what shamil karein",
+                "choose": "$~$what chunein"
             },
             "cursor": {
                 "priorLine": "$~cursor ko pichli line par le jaayein",

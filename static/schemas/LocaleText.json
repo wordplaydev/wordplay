@@ -30475,9 +30475,17 @@
                                 "menu": {
                                     "additionalProperties": false,
                                     "properties": {
+                                        "add": {
+                                            "$ref": "#/definitions/Template%3C%5B%22what%22%5D%3E",
+                                            "description": "[plain] A plus button in the code, naming what it adds. $what is a noun such as \"name\" or \"unit\""
+                                        },
                                         "append": {
                                             "description": "[plain] The button after a list that adds an empty item to fill in",
                                             "type": "string"
+                                        },
+                                        "choose": {
+                                            "$ref": "#/definitions/Template%3C%5B%22what%22%5D%3E",
+                                            "description": "[plain] A menu button in the code, naming what it chooses. $what is a noun such as \"type\" or \"unit\""
                                         },
                                         "empty": {
                                             "description": "[plain] What to say when the menu is empty",
@@ -30500,6 +30508,8 @@
                                         "label",
                                         "show",
                                         "append",
+                                        "add",
+                                        "choose",
                                         "empty",
                                         "item"
                                     ],
@@ -33331,6 +33341,9 @@
             "type": "string"
         },
         "Template<[\"version\"]>": {
+            "type": "string"
+        },
+        "Template<[\"what\"]>": {
             "type": "string"
         },
         "Template<[\"x\",\"y\",\"width\",\"height\"]>": {
