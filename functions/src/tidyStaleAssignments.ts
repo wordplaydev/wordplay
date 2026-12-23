@@ -3,6 +3,7 @@ import type express from 'express';
 
 import { tidyStaleAssignments } from './staleAssignments.js';
 import { isNonProdDeployment } from './prodOnly.js';
+import { isAdminRequest } from './adminRequest.js';
 
 /** True when DRY_RUN is set in the environment, so writes are suppressed. */
 function envDryRun(): boolean {
@@ -26,11 +27,13 @@ export default async function tidyStaleAssignmentsScheduled(): Promise<void> {
 
 /** Manual HTTP entry point for testing. Pass `?dry=1` to force a dry run
  * (logs and returns intended actions without writing). Deliberately not
- * project-guarded: exercising this by hand is what a test deployment is for. */
+ * project-guarded: exercising this by hand is what a test deployment is for.
+ * A superuser's token is required, since the URL is public. */
 export async function tidyStaleAssignmentsRequest(
     request: Request,
     response: express.Response,
 ): Promise<void> {
+    if (!(await isAdminRequest(request, response))) return;
     const token = process.env.GITHUB_TOKEN ?? '';
     const dryRun = envDryRun() || request.query['dry'] === '1';
     const report = await tidyStaleAssignments(token, { dryRun }, (msg) =>

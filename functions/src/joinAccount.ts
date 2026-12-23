@@ -14,7 +14,7 @@ import {
     unassignUsername,
 } from './handles.js';
 import { sendSigninEmail } from './signinEmail.js';
-import { allowSigninLink } from './signinThrottle.js';
+import { allowPasswordSignup, allowSigninLink } from './signinThrottle.js';
 import { isMailableAddress, usernameEmail } from './username.js';
 import { signinLinkSettings } from './signinEmail.js';
 
@@ -70,6 +70,14 @@ export default async function joinAccount(
     if (typeof password === 'string') {
         if (password.length < MinimumPasswordLength)
             return fail('password-invalid');
+
+        if (
+            !(await allowPasswordSignup(
+                request.rawRequest.ip,
+                process.env.THROTTLE_PEPPER ?? '',
+            ))
+        )
+            return fail('throttled');
 
         // Hold the name first: it is the contended resource, and createUser
         // cannot run inside a Firestore transaction, so the reservation has to

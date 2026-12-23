@@ -1,3 +1,4 @@
+import { withinDailyLimit } from './dailyLimit.js';
 import { getFirestore } from 'firebase-admin/firestore';
 import { fieldOf } from './shared/guards.js';
 import type { CallableRequest } from 'firebase-functions/v2/https';
@@ -111,6 +112,10 @@ export default async function changeUsername(
     // Renaming to what they already have is a no-op rather than an error: a
     // double submit should not report a collision with themselves.
     if (previous?.folded === folded) return { changed: true };
+
+    // Every change leaves a reservation behind for good, so a script renaming
+    // in a loop would take names out of circulation without limit.
+    if (!(await withinDailyLimit(uid, 'username'))) return { error: 'failed' };
 
     try {
         const taken = await db.collection(UsernameCollection).doc(folded).get();

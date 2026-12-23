@@ -1,3 +1,4 @@
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import { getFirestore } from 'firebase-admin/firestore';
 import { fieldOf, isRecord, isStringArray } from './shared/guards.js';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
@@ -79,6 +80,10 @@ export default async function report(
             'failed-precondition',
             'You cannot report your own content.',
         );
+
+    // Counted once everything that could refuse has: a report mails every
+    // reviewer of its subject, so an account gets a day's worth and no more.
+    await countAgainstDailyLimit(uid, 'report');
 
     // Curators of the responsible gallery, read now rather than joined in a
     // rule: see SerializedReport.moderators.

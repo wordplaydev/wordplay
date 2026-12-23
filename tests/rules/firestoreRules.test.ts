@@ -790,3 +790,151 @@ describe('an administrator', () => {
         );
     });
 });
+
+describe('a project arrives as its creator’s own', () => {
+    const fresh = (owner: string) => ({
+        owner,
+        collaborators: [],
+        commenters: [],
+        viewers: [],
+        public: false,
+        gallery: null,
+        researchConsent: false,
+        flags: {
+            dehumanization: null,
+            violence: null,
+            disclosure: null,
+            misinformation: null,
+        },
+    });
+    const create = (uid: string, id: string, data: object) =>
+        projectDoc(uid, `rulestest-created-${id}`).set(data);
+
+    it('its creator can make one, in no gallery or in one they belong to', async () => {
+        await assertSucceeds(
+            create(Users.Stranger, 'own', fresh(Users.Stranger)),
+        );
+        await assertSucceeds(
+            create(Users.Classmate, 'own-gallery', {
+                ...fresh(Users.Classmate),
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('nobody can make one in someone else’s name', async () => {
+        await assertFails(create(Users.Stranger, 'forged', fresh(Users.Owner)));
+    });
+
+    it('nor put one in a gallery they do not belong to', async () => {
+        await assertFails(
+            create(Users.Stranger, 'injected', {
+                ...fresh(Users.Stranger),
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('nor move one of their own into such a gallery later', async () => {
+        await assertSucceeds(
+            create(Users.Stranger, 'moved', fresh(Users.Stranger)),
+        );
+        await assertFails(
+            projectDoc(Users.Stranger, 'rulestest-created-moved').update({
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('someone since removed from a gallery can still save what they left in it', async () => {
+        // The Other gallery lists no creators, and Stranger owns a project in it.
+        await assertSucceeds(
+            projectDoc(Users.Stranger, Projects.OtherGallery).update({
+                updated: 2,
+            }),
+        );
+        await assertSucceeds(
+            projectDoc(Users.Stranger, Projects.OtherGallery).update({
+                gallery: null,
+            }),
+        );
+    });
+
+    it('nor can one arrive already cleared by a moderator', async () => {
+        await assertFails(
+            create(Users.Stranger, 'cleared', {
+                ...fresh(Users.Stranger),
+                flags: { ...fresh(Users.Stranger).flags, violence: false },
+            }),
+        );
+    });
+});
+
+describe('a character arrives as its creator’s own', () => {
+    const fresh = (owner: string, isPublic = false) => ({
+        owner,
+        collaborators: [],
+        public: isPublic,
+        gallery: null,
+    });
+
+    it('its creator can make one', async () => {
+        await assertSucceeds(
+            characterDoc(Users.Stranger, 'rulestest-created-character').set(
+                fresh(Users.Stranger),
+            ),
+        );
+    });
+
+    it('nobody can make one in someone else’s name', async () => {
+        await assertFails(
+            characterDoc(Users.Stranger, 'rulestest-forged-character').set(
+                fresh(Users.Owner),
+            ),
+        );
+    });
+
+    it('a creator who has lost public sharing cannot make a public one', async () => {
+        await assertFails(
+            as(Users.BannedAdmin)
+                .doc('characters/rulestest-banned-character')
+                .set(fresh(Users.BannedAdmin, true)),
+        );
+        await assertSucceeds(
+            as(Users.BannedAdmin)
+                .doc('characters/rulestest-banned-character')
+                .set(fresh(Users.BannedAdmin, false)),
+        );
+    });
+});
+
+describe('feedback is its author’s, and a vote is one vote', () => {
+    const Feedback = 'rulestest-feedback';
+    const feedback = (creator: string) => ({ creator, votes: 1, title: 't' });
+
+    it('is created as oneself, with one vote', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`feedback/${Feedback}-forged`)
+                .set(feedback(Users.Owner)),
+        );
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`feedback/${Feedback}-stuffed`)
+                .set({ ...feedback(Users.Stranger), votes: 1000 }),
+        );
+        await assertSucceeds(
+            as(Users.Owner)
+                .doc(`feedback/${Feedback}`)
+                .set(feedback(Users.Owner)),
+        );
+    });
+
+    it('anyone signed in can add a vote, and only one', async () => {
+        const theirs = as(Users.Stranger).doc(`feedback/${Feedback}`);
+        await assertSucceeds(theirs.update({ votes: 2 }));
+        await assertFails(theirs.update({ votes: 1000 }));
+        await assertFails(theirs.update({ votes: 0 }));
+        await assertFails(theirs.delete());
+    });
+});

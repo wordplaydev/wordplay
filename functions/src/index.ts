@@ -90,6 +90,7 @@ import postFeedbackHandler from './postFeedback.js';
 import purgeArchivedProjectsHandler from './purgeArchivedProjects.js';
 import refreshContributorsHandler from './refreshContributors.js';
 import { isNonProdDeployment } from './prodOnly.js';
+import { isAdminRequest } from './adminRequest.js';
 import sweepReservationsHandler from './sweepReservations.js';
 import reviewAgesOfConsentHandler from './reviewAgesOfConsent.js';
 import tidyStaleAssignmentsHandler, {
@@ -127,7 +128,12 @@ const appcheck = { enforceAppCheck: process.env.FUNCTIONS_EMULATOR !== 'true' };
 const resendKey = defineSecret('RESEND_API_KEY');
 const throttlePepper = defineSecret('THROTTLE_PEPPER');
 
-export const getCreators = onCall<UserIdentifier[]>(cors, getCreatorsHandler);
+/** App Check because it reads Auth for whoever asks, signed in or not; the
+ *  client already attests before its first callable. */
+export const getCreators = onCall<UserIdentifier[]>(
+    { ...cors, ...appcheck },
+    getCreatorsHandler,
+);
 
 /**
  * Create an account (#628). Enforced because minting accounts is what makes the
@@ -297,12 +303,19 @@ export const getLLMTranslations = onCall<GetLLMTranslationsInputs>(
  * same core also runs inside submitLocalization for PR review.
  */
 export const analyzeLocalization = onCall<AnalyzeLocalizationInputs>(
-    { ...cors, ...appcheck, secrets: [anthropicKey] },
+    // Every call is an Opus request: the handler bounds what one account may
+    // ask in a day, and this bounds what everyone may ask at once.
+    { ...cors, ...appcheck, secrets: [anthropicKey], maxInstances: 5 },
     noProxy(analyzeLocalizationHandler),
 );
 
 /** Given a URL that should refer to an HTML document, sends a GET request to the URL to try to get the document's text. */
-export const getWebpage = onRequest(cors, getWebpageHandler);
+export const getWebpage = onRequest(
+    // Open to signed-out visitors, who run projects that read a page, so what
+    // bounds it is the handler's own limits and how many may run at once.
+    { ...cors, maxInstances: 10, timeoutSeconds: 15 },
+    getWebpageHandler,
+);
 
 /** Serves project/gallery URLs (hosting rewrite) as the SPA shell with injected title/og metadata for public docs (#1133). */
 export const getPagePreview = onRequest(cors, getPagePreviewHandler);
@@ -334,26 +347,26 @@ export const compactProjectUpdates = onSchedule(
  */
 /** #938: asking whoever is responsible to review something. */
 export const report = onCall<ReportInputs>(
-    { ...cors, secrets: [resendKey] },
+    { ...cors, ...appcheck, secrets: [resendKey] },
     noProxy(reportHandler),
 );
 
 /** #938: a decision by whoever is responsible, and its consequences. Supersedes
  *  moderateProject and moderateGallery, which stay one release as shims. */
 export const moderate = onCall<ModerateInputs>(
-    { ...cors, secrets: [resendKey] },
+    { ...cors, ...appcheck, secrets: [resendKey] },
     noProxy(moderateHandler),
 );
 
 /** #193: a moderator's decision about a project, and its consequences. */
 export const moderateProject = onCall<ModerateProjectInputs>(
-    { ...cors, secrets: [resendKey] },
+    { ...cors, ...appcheck, secrets: [resendKey] },
     noProxy(moderateProjectHandler),
 );
 
 /** #1311: a moderator's decision about whether a gallery may be listed. */
 export const moderateGallery = onCall<ModerateGalleryInputs>(
-    { ...cors, secrets: [resendKey] },
+    { ...cors, ...appcheck, secrets: [resendKey] },
     noProxy(moderateGalleryHandler),
 );
 
@@ -478,11 +491,13 @@ export const emailChatDigests = onSchedule(
  * Manual trigger for both digests, for testing. Pass `?dry=1` to count who
  * would be written to without writing to them or spending their cooldown — the
  * same affordance `tidyStaleAssignmentsManual` has, and the only way to
- * exercise a sweep whose whole effect is outbound mail.
+ * exercise a sweep whose whole effect is outbound mail. Asks for a superuser's
+ * ID token, since a function's URL is public and this one sends mail.
  */
 export const emailDigestsManual = onRequest(
     { ...cors, secrets: [resendKey] },
     async (request, response) => {
+        if (!(await isAdminRequest(request, response))) return;
         const dry = request.query.dry === '1';
         const reviews = await sendReviewDigests(dry);
         const chats = await sendChatDigests(dry);

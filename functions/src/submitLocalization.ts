@@ -36,6 +36,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { getPullRequestBase, githubHeaders, hasHtmlUrl } from './github.js';
 import { isRecord } from './shared/guards.js';
 import { noProxy } from './proxyGuard.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import prettier from 'prettier';
 import type { StringAnalysis } from 'shared-types';
 import { analyze } from './analyzeLocalization.js';
@@ -419,6 +420,10 @@ export const submitLocalizationBundle = onCall<
                 'failed-precondition',
                 'GITHUB_TOKEN is not configured on the server.',
             );
+
+        // A submission is a pull request and a model review, both outside
+        // this project, so an account gets a day's worth.
+        await countAgainstDailyLimit(request.auth.uid, 'localization');
 
         // Claim this exact batch before any GitHub or model work, so sending it
         // twice opens one pull request (#1586). A finished claim answers with its

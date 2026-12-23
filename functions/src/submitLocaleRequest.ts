@@ -18,6 +18,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { isRecord } from './shared/guards.js';
 import { githubHeaders, hasHtmlUrl } from './github.js';
 import { noProxy } from './proxyGuard.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 
 const REPO_OWNER = 'wordplaydev';
 const REPO_NAME = 'wordplay';
@@ -180,6 +181,9 @@ export const submitLocaleRequest = onCall<
                 'failed-precondition',
                 'GITHUB_TOKEN is not configured on the server.',
             );
+
+        // Each request opens a GitHub issue a person has to read.
+        await countAgainstDailyLimit(request.auth.uid, 'localeRequest');
 
         const userRecord = await (
             await import('firebase-admin/auth')

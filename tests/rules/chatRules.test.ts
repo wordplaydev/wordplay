@@ -553,3 +553,119 @@ describe('chat translations: the cache is as private as the conversation', () =>
         );
     });
 });
+
+describe('chats: started by someone who may take part, about something that exists', () => {
+    /** A project with no conversation yet, and what a client sends to start one. */
+    const Fresh = 'rulestest-chat-fresh';
+    const FreshHowTo = 'rulestest-chat-fresh-howto';
+    const starting = (id: string, uid: string, type: 'project' | 'howto') => ({
+        v: 3,
+        project: id,
+        type,
+        participants: [uid],
+        messages: [],
+        moderation: {},
+        unread: [],
+    });
+
+    beforeEach(async () => {
+        await env.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            await db.doc(`chats/${Fresh}`).delete();
+            await db.doc(`chats/${FreshHowTo}`).delete();
+            await db.doc(`projects/${Fresh}`).set({
+                owner: Users.Owner,
+                collaborators: [Users.Collaborator],
+                commenters: [],
+                viewers: [],
+                public: true,
+                gallery: HowToGallery,
+            });
+            await db.doc(`howtos/${FreshHowTo}`).set({
+                galleryId: HowToGallery,
+                creator: Users.Owner,
+                collaborators: [],
+                published: true,
+                scopeOverwrite: false,
+                isPublic: false,
+            });
+        });
+    });
+
+    it("a project's owner, collaborator and gallery curator can each start it", async () => {
+        for (const uid of [Users.Owner, Users.Collaborator, Users.Curator]) {
+            await assertSucceeds(
+                as(uid)
+                    .doc(`chats/${Fresh}`)
+                    .set(starting(Fresh, uid, 'project')),
+            );
+            await env.withSecurityRulesDisabled((context) =>
+                context.firestore().doc(`chats/${Fresh}`).delete(),
+            );
+        }
+    });
+
+    it('a stranger cannot take a public project’s conversation before its people do', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${Fresh}`)
+                .set(starting(Fresh, Users.Stranger, 'project')),
+        );
+    });
+
+    // A new project reaches the cloud a moment after it is made, and its owner
+    // may speak first. Nobody else can know its id, so the chat is theirs alone.
+    it('a subject not saved yet can be talked about, but only alone', async () => {
+        const unsaved = 'rulestest-chat-no-subject';
+        await assertFails(
+            as(Users.Owner)
+                .doc(`chats/${unsaved}`)
+                .set({
+                    ...starting(unsaved, Users.Owner, 'project'),
+                    participants: [Users.Owner, Users.Stranger],
+                }),
+        );
+        await assertSucceeds(
+            as(Users.Owner)
+                .doc(`chats/${unsaved}`)
+                .set(starting(unsaved, Users.Owner, 'project')),
+        );
+        await env.withSecurityRulesDisabled((context) =>
+            context.firestore().doc(`chats/${unsaved}`).delete(),
+        );
+    });
+
+    it('it starts undecided, under its own id, with its starter in it', async () => {
+        const chat = as(Users.Owner).doc(`chats/${Fresh}`);
+        const good = starting(Fresh, Users.Owner, 'project');
+        await assertFails(
+            chat.set({ ...good, moderation: { m1: 'approved' } }),
+        );
+        await assertFails(chat.set({ ...good, project: Chat }));
+        await assertFails(
+            chat.set({ ...good, participants: [Users.Collaborator] }),
+        );
+    });
+
+    it("a how-to's creator and its gallery's members can start its conversation", async () => {
+        // Collaborator is a creator of the how-to's gallery in these fixtures.
+        for (const uid of [Users.Owner, Users.Collaborator, Users.Curator]) {
+            await assertSucceeds(
+                as(uid)
+                    .doc(`chats/${FreshHowTo}`)
+                    .set(starting(FreshHowTo, uid, 'howto')),
+            );
+            await env.withSecurityRulesDisabled((context) =>
+                context.firestore().doc(`chats/${FreshHowTo}`).delete(),
+            );
+        }
+    });
+
+    it('a stranger cannot start a how-to’s conversation', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${FreshHowTo}`)
+                .set(starting(FreshHowTo, Users.Stranger, 'howto')),
+        );
+    });
+});

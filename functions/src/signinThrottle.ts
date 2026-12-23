@@ -27,6 +27,13 @@ const PerAddressDay = 10;
  *  see. */
 const PerIpHour = 30;
 
+/** Password accounts made from one address. A school is one IP and a class
+ *  joins in the same ten minutes, so this allows several classes an hour; it
+ *  exists to stop one machine minting accounts without end, which is what
+ *  every per-account limit elsewhere would otherwise be multiplied by. */
+const PerIpSignupHour = 150;
+const PerIpSignupDay = 600;
+
 const Hour = 60 * 60 * 1000;
 const Day = 24 * Hour;
 
@@ -42,7 +49,7 @@ export function isThrottleRecord(value: unknown): value is ThrottleRecord {
     );
 }
 
-function key(kind: 'e' | 'i', value: string, pepper: string): string {
+function key(kind: 'e' | 'i' | 'p', value: string, pepper: string): string {
     return `${kind}:${createHash('sha256')
         .update(`${pepper}:${value}`)
         .digest('hex')}`;
@@ -74,6 +81,20 @@ export async function allowSigninLink(
     return bump(key('e', email.trim().toLowerCase(), pepper), now, [
         [Hour, PerAddressHour],
         [Day, PerAddressDay],
+    ]);
+}
+
+/** Record a password sign-up from this caller, or report it over the cap. A
+ *  request with no address is allowed, as for a sign-in link. */
+export async function allowPasswordSignup(
+    ip: string | undefined,
+    pepper: string,
+    now: number = Date.now(),
+): Promise<boolean> {
+    if (ip === undefined) return true;
+    return bump(key('p', ip, pepper), now, [
+        [Hour, PerIpSignupHour],
+        [Day, PerIpSignupDay],
     ]);
 }
 
