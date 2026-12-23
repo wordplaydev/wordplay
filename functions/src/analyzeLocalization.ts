@@ -1,6 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { isRecord } from './shared/guards.js';
-import type { CallableRequest } from 'firebase-functions/v2/https';
+import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
+import { countAgainstDailyLimit } from './dailyLimit.js';
 import type {
     AnalyzeLocalizationInputs,
     AnalyzeLocalizationOutput,
@@ -12,6 +13,12 @@ import { PLAIN_LANGUAGE_GUIDANCE } from './shared/readingLevel.js';
 
 const MODEL = 'claude-opus-5-5';
 const MAX_TOKENS = 16000;
+/** What one in-app call may carry. The workspace sends a single string, so
+ *  these only bound a hand-rolled caller; `submitLocalization` calls `analyze`
+ *  directly and is bounded by its own edit cap. */
+const MAX_STRINGS_PER_CALL = 10;
+const MAX_STRING_LENGTH = 8_000;
+const MAX_GLOSSARY_PER_CALL = 500;
 /** Strings per request, to bound tokens on large bundles. */
 const CHUNK_SIZE = 40;
 
@@ -271,5 +278,28 @@ export async function analyze(
 export default async function analyzeLocalization(
     request: CallableRequest<AnalyzeLocalizationInputs>,
 ): Promise<AnalyzeLocalizationOutput> {
+    // Each call is an Opus request, so it is asked by an account, within what
+    // the workspace actually sends (one string at a time), and counted. Open
+    // to anyone, with no bound on the strings, it was an unmetered bill.
+    const uid = request.auth?.uid;
+    if (uid === undefined)
+        throw new HttpsError(
+            'unauthenticated',
+            'Checking reading level requires an account.',
+        );
+    const { strings, glossary } = request.data;
+    if (
+        !Array.isArray(strings) ||
+        strings.length > MAX_STRINGS_PER_CALL ||
+        strings.some(
+            (string) =>
+                typeof string?.text !== 'string' ||
+                string.text.length > MAX_STRING_LENGTH,
+        ) ||
+        (Array.isArray(glossary) && glossary.length > MAX_GLOSSARY_PER_CALL)
+    )
+        throw new HttpsError('invalid-argument', 'Too much text to check.');
+    if (strings.length === 0) return [];
+    await countAgainstDailyLimit(uid, 'analysis');
     return analyze(request.data);
 }

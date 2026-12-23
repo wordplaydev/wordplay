@@ -470,6 +470,47 @@ describe('a published version', () => {
         );
     });
 
+    it("cannot be created as the next version of someone else's kit", async () => {
+        // Owned by its creator and public, so everything the rule used to ask
+        // holds: what was missing is that the kit is not theirs.
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`kitversions/${Kits.Listed}_2`)
+                .set({
+                    ...freshVersion(Users.Stranger, Kits.Listed),
+                    id: `${Kits.Listed}_2`,
+                    version: 2,
+                }),
+        );
+    });
+
+    it('cannot be created under an id that is not its kit and number', async () => {
+        await assertFails(
+            as(Users.Owner)
+                .doc(`kitversions/${Kits.Private}_2`)
+                .set({
+                    ...freshVersion(Users.Owner, Kits.Listed),
+                    id: `${Kits.Private}_2`,
+                    version: 2,
+                }),
+        );
+    });
+
+    it('can be created in the same batch as its kit, as a first publish is', async () => {
+        const db = as(Users.Owner);
+        const kit = 'rulestest-kit-first-publish';
+        const batch = db.batch();
+        batch.set(db.doc(`kits/${kit}`), {
+            ...freshKit(Users.Owner, 'owner/first'),
+            id: kit,
+        });
+        batch.set(
+            db.doc(`kitversions/${kit}_1`),
+            freshVersion(Users.Owner, kit),
+        );
+        await assertSucceeds(batch.commit());
+    });
+
     it('stays readable when only the kit is unlisted', async () => {
         // The two `public` flags do different jobs, and this is the whole point of
         // having two: unlisting a kit stops new people finding it, while every program

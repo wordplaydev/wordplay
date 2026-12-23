@@ -1,3 +1,4 @@
+import { withinDailyLimit } from './dailyLimit.js';
 import { getAuth } from 'firebase-admin/auth';
 import { FieldValue, getFirestore } from 'firebase-admin/firestore';
 import type { CallableRequest } from 'firebase-functions/v2/https';
@@ -51,6 +52,10 @@ export default async function addClassStudent(
         .getUserByEmail(student.address)
         .catch(() => undefined);
     if (existing !== undefined) return { error: 'taken' };
+
+    const teacher = request.auth?.uid;
+    if (teacher === undefined || !(await withinDailyLimit(teacher, 'students')))
+        return { error: 'failed' };
 
     const minted = await mintAccounts([student], 'password');
     if ('failure' in minted)

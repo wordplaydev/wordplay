@@ -88,9 +88,10 @@ test.each(OutwardFacingInlineSchedules)(
     },
 );
 
-// The manual trigger is deliberately unguarded: sending real mail on purpose is
-// one of the few things only a deployed test project can verify.
-test('the manual digest trigger stays open', () => {
+// The manual trigger is deliberately not project-guarded: sending real mail on
+// purpose is one of the few things only a deployed test project can verify. It
+// is held to a superuser instead, because its URL is public.
+test('the manual digest trigger runs anywhere, for a superuser only', () => {
     const source = readFileSync(join(Here, 'index.ts'), 'utf8');
     const start = source.indexOf(
         'export const emailDigestsManual = onRequest(',
@@ -98,4 +99,5 @@ test('the manual digest trigger stays open', () => {
     expect(start).toBeGreaterThan(-1);
     const end = source.indexOf('\n);', start);
     expect(source.slice(start, end)).not.toContain('isNonProdDeployment()');
+    expect(source.slice(start, end)).toContain('isAdminRequest(');
 });
