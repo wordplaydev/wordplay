@@ -1,4 +1,4 @@
-import { countAgainstDailyLimit } from './dailyLimit.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import { getFirestore } from 'firebase-admin/firestore';
 import { fieldOf, isRecord, isStringArray } from './shared/guards.js';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';

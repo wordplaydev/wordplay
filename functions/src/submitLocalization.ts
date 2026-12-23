@@ -36,7 +36,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { getPullRequestBase, githubHeaders, hasHtmlUrl } from './github.js';
 import { isRecord } from './shared/guards.js';
 import { noProxy } from './proxyGuard.js';
-import { countAgainstDailyLimit } from './dailyLimit.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import prettier from 'prettier';
 import type { StringAnalysis } from 'shared-types';
 import { analyze } from './analyzeLocalization.js';

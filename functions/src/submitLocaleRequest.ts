@@ -18,7 +18,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { isRecord } from './shared/guards.js';
 import { githubHeaders, hasHtmlUrl } from './github.js';
 import { noProxy } from './proxyGuard.js';
-import { countAgainstDailyLimit } from './dailyLimit.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 
 const REPO_OWNER = 'wordplaydev';
 const REPO_NAME = 'wordplay';

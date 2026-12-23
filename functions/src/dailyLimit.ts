@@ -1,5 +1,4 @@
 import { getFirestore } from 'firebase-admin/firestore';
-import { HttpsError } from 'firebase-functions/v2/https';
 import { countAfter, storedCount, utcDay } from './dailyCount.js';
 
 /**
@@ -10,6 +9,10 @@ import { countAfter, storedCount, utcDay } from './dailyCount.js';
  * script does in a minute: the point is that an account, once made, cannot be
  * turned into an unbounded bill or an unbounded stream of mail. App Check is
  * what makes minting more accounts to multiply these expensive.
+ *
+ * This module imports nothing from `firebase-functions`: the root test run has
+ * no `functions/node_modules`, and a handler a unit test imports reaches it.
+ * The throwing form a callable wants is in dailyLimitError.ts.
  */
 export const DailyLimits = {
     /** Reading-level checks, each an Opus call. */
@@ -31,25 +34,25 @@ export const DailyLimits = {
 export type LimitedAction = keyof typeof DailyLimits;
 
 /**
- * Count one more `action` by `uid` today, throwing `resource-exhausted` when the
- * day's allowance is spent.
+ * Count one more `action` by `uid` today, answering false when the day's
+ * allowance is spent.
  *
  * Counted before the work rather than after, for the reason the translation
  * budget charges first: concurrent requests each pass through this transaction,
  * so they cannot race past the counter while the work is under way. Stored on
  * `usage/{uid}`, which no client can write.
  */
-export async function countAgainstDailyLimit(
+export async function withinDailyLimit(
     uid: string,
     action: LimitedAction,
     amount = 1,
     now: Date = new Date(),
-): Promise<void> {
+): Promise<boolean> {
     const db = getFirestore();
     const reference = db.collection('usage').doc(uid);
     const today = utcDay(now);
     const limit = DailyLimits[action];
-    await db.runTransaction(async (transaction) => {
+    return db.runTransaction(async (transaction) => {
         const snapshot = await transaction.get(reference);
         const next = countAfter(
             storedCount(snapshot.data()?.[action]),
@@ -57,29 +60,8 @@ export async function countAgainstDailyLimit(
             amount,
             limit,
         );
-        if (next === undefined)
-            throw new HttpsError(
-                'resource-exhausted',
-                'Daily limit reached. Try again tomorrow.',
-                { action, limit },
-            );
+        if (next === undefined) return false;
         transaction.set(reference, { [action]: next }, { merge: true });
-    });
-}
-
-/** The same count, for a callable that answers with an error of its own shape
- *  rather than throwing: false when the day's allowance is spent. */
-export async function withinDailyLimit(
-    uid: string,
-    action: LimitedAction,
-    amount = 1,
-): Promise<boolean> {
-    try {
-        await countAgainstDailyLimit(uid, action, amount);
         return true;
-    } catch (error) {
-        if (error instanceof HttpsError && error.code === 'resource-exhausted')
-            return false;
-        throw error;
-    }
+    });
 }

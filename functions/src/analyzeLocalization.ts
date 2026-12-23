@@ -1,7 +1,7 @@
 import Anthropic from '@anthropic-ai/sdk';
 import { isRecord } from './shared/guards.js';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
-import { countAgainstDailyLimit } from './dailyLimit.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import type {
     AnalyzeLocalizationInputs,
     AnalyzeLocalizationOutput,
