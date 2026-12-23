@@ -433,5 +433,47 @@
             ]
         }
     ],
-    "fieldOverrides": []
+    "fieldOverrides": [
+        {
+            "collectionGroup": "projects",
+            "fieldPath": "sources",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "projects",
+            "fieldPath": "history",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "projects",
+            "fieldPath": "crdt",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "updates",
+            "fieldPath": "bytes",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "updates",
+            "fieldPath": "sentAt",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "presence",
+            "fieldPath": "lastSeen",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "presence",
+            "fieldPath": "caret",
+            "indexes": []
+        },
+        {
+            "collectionGroup": "presence",
+            "fieldPath": "expires",
+            "ttl": true,
+            "indexes": []
+        }
+    ]
 }

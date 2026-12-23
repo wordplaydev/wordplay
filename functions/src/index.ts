@@ -330,15 +330,24 @@ export const purgeArchivedProjects = onSchedule(
 );
 
 /**
- * Every hour, merge accumulated realtime CRDT updates for actively-coedited
- * projects back into the project document's `crdt` snapshot field, deleting
- * the consumed update docs. Keeps the `projects/{id}/updates` subcollection
- * bounded so Firestore costs scale with active editing time rather than
- * total keystrokes-ever. See compactProjectUpdates.ts for the algorithm.
+ * Every hour, walk on through every project's live-editing update log, merging
+ * settled updates into the project's `crdt` snapshot and deleting them. Keeps
+ * `projects/{id}/updates` bounded, since every project open reads it whole.
+ * See compactProjectUpdates.ts for the algorithm and updateSweep.ts for the walk.
  */
 export const compactProjectUpdates = onSchedule(
-    { schedule: 'every 1 hours', timeZone: 'UTC', memory: '512MiB' },
-    compactProjectUpdatesHandler,
+    {
+        schedule: 'every 1 hours',
+        timeZone: 'UTC',
+        memory: '512MiB',
+        // The run stops itself at five minutes; this is the room to finish
+        // the page it was on.
+        timeoutSeconds: 540,
+        maxInstances: 1,
+    },
+    async () => {
+        await compactProjectUpdatesHandler();
+    },
 );
 
 /**

@@ -28,5 +28,7 @@ export default async function purgeArchivedProjects(): Promise<void> {
     await PromisePool.for(projectIDs)
         .withConcurrency(3)
         // Awaited, or the function can return, and be frozen, mid-delete.
-        .process((id) => projectsRef.doc(id).delete());
+        // Recursive, because deleting a document leaves its subcollections:
+        // a purged project's update log and presence records stayed forever.
+        .process((id) => db.recursiveDelete(projectsRef.doc(id)));
 }

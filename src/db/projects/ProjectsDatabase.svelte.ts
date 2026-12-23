@@ -16,7 +16,7 @@ import firebaseErrorDetail from '#db/firebaseErrorDetail.ts';
 import { GALLERY_CHUNK_SIZE } from '#db/firestoreLimits.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import { chunkWrites, serializedByteSize } from '#db/projects/chunkWrites.ts';
-import nextSaveRetryDelay from '#db/projects/saveRetry.ts';
+import nextSaveRetryDelay, { nextSaveDelay } from '#db/projects/saveRetry.ts';
 import { shouldReplayRemotePlainCode } from '#db/projects/crdtFold.ts';
 import { EditFailure } from '#db/projects/EditFailure.ts';
 import {
@@ -274,6 +274,19 @@ export default class ProjectsDatabase {
      *  that ends without one, so a connection that comes back is not still
      *  waiting out an old outage's interval. */
     private saveAttempts = 0;
+
+    /** When the oldest save still waiting was asked for, so continuous typing
+     *  cannot put a save off forever. Cleared when a round starts. */
+    private saveRequestedAt: number | undefined = undefined;
+
+    /** Each open project's live-editing snapshot as the cloud last confirmed
+     *  it, to tell a close or a hidden tab that changed nothing from one that
+     *  owes a save. */
+    private confirmedSnapshots: Map<string, string> = new Map();
+
+    /** Sessions that were the last to leave a project, waiting for its save to
+     *  be confirmed before deleting the update documents that save replaces. */
+    private pendingLogCleanups: Map<string, YjsFirestoreProvider> = new Map();
 
     /** A list of listeners that are notified of a project change. */
     private listeners: Map<string, Set<(project: Project) => void>> = new Map();
@@ -1193,6 +1206,14 @@ export default class ProjectsDatabase {
      *    `provider.setPaused(true)` so their local edits don't escape
      *    into the shared document until a slot opens.
      *
+     * # What a session writes, and when
+     *
+     * Opening a project costs listeners, not writes. Updates and caret
+     * moves are published only while another editor is present, and the
+     * first to arrive is sent the whole document once if anything was
+     * typed alone. Alone, an editor's work leaves the device by saving the
+     * project, which already carries the merged document.
+     *
      * # Why we activate for every viewed project, even solo ones
      *
      * Wordplay's #135 bug is the offline-rename + online-code-edit
@@ -1234,6 +1255,13 @@ export default class ProjectsDatabase {
                 ? ProjectCRDT.fromSnapshot(snapshot)
                 : ProjectCRDT.fromSources(codes);
         this.projectCRDTs.set(projectID, crdt);
+        // What the cloud holds, when this copy came from it unchanged.
+        if (
+            snapshot !== null &&
+            this.projectHistories.get(projectID)?.isUnsaved() === false
+        )
+            this.confirmedSnapshots.set(projectID, snapshot);
+        else this.confirmedSnapshots.delete(projectID);
 
         // Defensive: derive lastCRDTCodes from the CRDT's actual
         // content, NOT from project.sources[].code. Under well-behaved
@@ -1338,7 +1366,12 @@ export default class ProjectsDatabase {
             // does — paste, programmatic source rewrites in shared
             // helpers, eventual auth lag) would have addDoc rejected
             // by the rule and log a permission-denied error.
-            const writable = this.isEditable(project);
+            const writable = () => {
+                const current = this.projectHistories
+                    .get(projectID)
+                    ?.getCurrent();
+                return current !== undefined && this.isEditable(current);
+            };
             const provider = new YjsFirestoreProvider(
                 firestore,
                 projectID,
@@ -1416,6 +1449,15 @@ export default class ProjectsDatabase {
                 },
             );
             tracker.onCapChange = (atCap) => provider.setPaused(atCap);
+            // Edits go to the update log only while someone else is here to
+            // read them; alone, the save is what carries them. When someone
+            // arrives, a save already waiting goes now, since it holds what
+            // they have not seen.
+            tracker.onAudienceChange = (present) => {
+                provider.setAudience(present);
+                if (present && this.saveRequestedAt !== undefined)
+                    this.saveLater(0);
+            };
             this.presenceTrackers.set(projectID, tracker);
         }
     }
@@ -1434,8 +1476,8 @@ export default class ProjectsDatabase {
      * Local typing applies edits to the in-memory Y.Doc immediately,
      * but two layers of debouncing sit between that and durable
      * Firestore storage:
-     *   - The realtime subcollection update (~200ms debounce inside
-     *     YjsFirestoreProvider — connected peers see edits this fast).
+     *   - The realtime subcollection update (a second's gathering inside
+     *     YjsFirestoreProvider, and only while another editor is present).
      *   - The project-doc snapshot (~1s debounce inside saveSoon —
      *     reloaders see edits this fast).
      *
@@ -1520,14 +1562,8 @@ export default class ProjectsDatabase {
             // existing withCRDTSnapshot path. history.edit also marks
             // the history unsaved, which is what persist() filters on.
             for (const [id, crdt] of this.projectCRDTs) {
-                const history = this.projectHistories.get(id);
-                if (history === undefined) continue;
                 try {
-                    history.edit(
-                        history.getCurrent().withCRDTSnapshot(crdt.encode()),
-                        false,
-                        false,
-                    );
+                    this.captureSnapshot(id, crdt);
                 } catch (err) {
                     console.error(
                         'save-on-unload: snapshot capture failed',
@@ -1566,16 +1602,20 @@ export default class ProjectsDatabase {
         // Step 1: synchronously hand the final snapshot to the
         // in-memory project so subsequent reads (and re-activates)
         // see it.
-        if (crdt !== undefined) {
-            const history = this.projectHistories.get(projectID);
-            if (history !== undefined) {
-                history.edit(
-                    history.getCurrent().withCRDTSnapshot(crdt.encode()),
-                    false,
-                    false,
-                );
-            }
-        }
+        const captured =
+            crdt !== undefined && this.captureSnapshot(projectID, crdt);
+
+        // The last editor to leave deletes the update documents it saw: its
+        // copy holds them all, so once that copy is saved nothing needs them,
+        // and left behind they are read in full by everyone who opens the
+        // project. Only a contributor may, and only with nobody else here.
+        const leaving = this.projectHistories.get(projectID)?.getCurrent();
+        const lastOut =
+            provider !== undefined &&
+            provider.hasSeen() &&
+            (tracker === undefined || tracker.peers.size === 0) &&
+            leaving !== undefined &&
+            this.isEditable(leaving);
 
         // Step 2: remove from activation maps synchronously so a
         // rapid re-activate doesn't see stale instances.
@@ -1583,6 +1623,7 @@ export default class ProjectsDatabase {
         this.crdtProviders.delete(projectID);
         this.presenceTrackers.delete(projectID);
         this.lastCRDTCodes.delete(projectID);
+        this.confirmedSnapshots.delete(projectID);
 
         // Step 3: flush any queued realtime updates to peers.
         if (provider !== undefined) {
@@ -1605,8 +1646,18 @@ export default class ProjectsDatabase {
         // Destroy the Y.Doc — its state has already been captured.
         if (crdt !== undefined) crdt.destroy();
 
-        // Step 5: kick off a save so the snapshot lands in Firestore.
-        this.saveSoon();
+        // Step 5: kick off a save so the snapshot lands in Firestore, when
+        // there is one to land.
+        if (provider !== undefined && lastOut) {
+            this.pendingLogCleanups.set(projectID, provider);
+            // Nothing to save means the cloud already holds it all.
+            if (
+                !captured &&
+                this.projectHistories.get(projectID)?.isUnsaved() === false
+            )
+                this.cleanUpdateLog(projectID);
+        }
+        if (captured) this.saveSoon();
     }
 
     /** Return the active presence tracker for this project, if any. The
@@ -2303,7 +2354,7 @@ export default class ProjectsDatabase {
      *  scheduled one, which would otherwise leave the edit sitting unsaved. */
     private confirmSaved(entries: WriteEntry[], trace: PersistTrace) {
         let skipped = false;
-        for (const { history, sentVersion } of entries) {
+        for (const { history, sentVersion, serialized } of entries) {
             if (history.getCurrent() !== sentVersion) {
                 trace.skippedByIdentityGuard++;
                 skipped = true;
@@ -2316,8 +2367,47 @@ export default class ProjectsDatabase {
                     Domain.Projects,
                     sentVersion.getID(),
                 );
+            if (serialized.crdt !== null)
+                this.confirmedSnapshots.set(serialized.id, serialized.crdt);
+            this.cleanUpdateLog(serialized.id);
         }
         if (skipped) this.saveSoon();
+    }
+
+    /**
+     * Fold an open project's live-editing state into its history so the next
+     * save carries it. Returns false, and changes nothing, when the cloud
+     * already holds exactly this: closing a project or hiding its tab used to
+     * rewrite the whole document every time, edited or not, and each rewrite
+     * is delivered to everyone listening to the gallery it is in.
+     */
+    private captureSnapshot(projectID: string, crdt: ProjectCRDT): boolean {
+        const history = this.projectHistories.get(projectID);
+        if (history === undefined) return false;
+        const encoded = crdt.encode();
+        if (
+            !history.isUnsaved() &&
+            this.confirmedSnapshots.get(projectID) === encoded
+        )
+            return false;
+        history.edit(
+            history.getCurrent().withCRDTSnapshot(encoded),
+            false,
+            false,
+        );
+        return true;
+    }
+
+    /** Delete the update documents a departed session saw, now that the
+     *  project's saved copy holds everything in them. Best effort: the
+     *  scheduled sweep collects whatever this leaves. */
+    private cleanUpdateLog(projectID: string) {
+        const provider = this.pendingLogCleanups.get(projectID);
+        if (provider === undefined) return;
+        this.pendingLogCleanups.delete(projectID);
+        // Reopened since: the new session will clean up when it leaves.
+        if (this.crdtProviders.has(projectID)) return;
+        void provider.deleteSeen().catch(() => undefined);
     }
 
     /** Write a project the cloud just sent to this device's storage, so a
@@ -2354,6 +2444,9 @@ export default class ProjectsDatabase {
         // before the owner backfill below, which would otherwise stamp an
         // ownerless project with the uid of the creator being looked at.
         if (isProxySession()) return;
+
+        // Whatever asks for a save from here on starts a new wait.
+        this.saveRequestedAt = undefined;
 
         // Note that we're saving.
         this.database.setStatus(SaveStatus.Saving, undefined);
@@ -2875,7 +2968,9 @@ export default class ProjectsDatabase {
      * Should be called any time this.projects is modified.
      */
     saveSoon() {
-        this.saveLater(1000);
+        const now = Date.now();
+        this.saveRequestedAt ??= now;
+        this.saveLater(nextSaveDelay(now, this.saveRequestedAt));
     }
 
     /**

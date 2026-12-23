@@ -103,20 +103,28 @@ export type PresencePayload = {
 };
 
 /**
- * How long we'll keep displaying a peer after their last heartbeat. Set
- * to be ~2× the heartbeat interval so a single dropped publish doesn't
- * make the peer flicker; longer than that risks showing ghost cursors
- * after a tab is closed.
- */
-export const PRESENCE_STALE_MS = 10_000;
-
-/**
  * How often a publisher re-writes their presence doc with a fresh
  * `lastSeen`. Without RTDB-style `onDisconnect`, this is how readers
- * know we're still alive: no heartbeat in {@link PRESENCE_STALE_MS}
- * means we've left.
+ * know we're still alive. It was five seconds, which for a class of thirty
+ * was six writes a second that said nothing new; a tab that closes normally
+ * deletes its record at once, so the interval only bounds how long a crashed
+ * one lingers.
  */
-export const PRESENCE_HEARTBEAT_MS = 5_000;
+export const PRESENCE_HEARTBEAT_MS = 30_000;
+
+/**
+ * How long we'll keep displaying a peer after their last heartbeat: two and a
+ * half intervals, so one dropped publish doesn't make the peer flicker.
+ */
+export const PRESENCE_STALE_MS = 75_000;
+
+/** How often each device looks for peers that have gone stale. Local only. */
+export const PRESENCE_SWEEP_MS = 5_000;
+
+/** How long a presence record is kept before Firestore may delete it, for the
+ *  ones a crashed tab never removed. Far longer than the stale window: the
+ *  time-to-live policy that reads it runs within about a day, not on time. */
+export const PRESENCE_EXPIRY_MS = 60 * 60 * 1000;
 
 /** The chromatic-only palette we draw from for presence colors. The
  *  achromatic three (black/white/gray) are excluded because they're

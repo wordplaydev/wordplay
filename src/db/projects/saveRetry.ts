@@ -29,3 +29,49 @@ export default function nextSaveRetryDelay(attempt: number): number {
     const doubled = FirstSaveRetryMs * Math.pow(2, Math.floor(attempt));
     return Math.min(doubled, MaxSaveRetryMs);
 }
+
+/** The pause in typing that a save waits for. */
+export const SaveQuietMs = 1_000;
+
+/** The longest unsaved work waits for that pause. Someone typing without one
+ *  would otherwise never reach the cloud, which is now the only way a solo
+ *  editor's work leaves the device. */
+export const MaxSaveWaitMs = 15_000;
+
+/**
+ * How long to wait before saving, given when the oldest unsaved request was
+ * made: the usual pause, cut short so that request is never kept waiting
+ * longer than {@link MaxSaveWaitMs}.
+ */
+export function nextSaveDelay(now: number, firstRequestedAt: number): number {
+    const remaining = firstRequestedAt + MaxSaveWaitMs - now;
+    if (!Number.isFinite(remaining)) return SaveQuietMs;
+    return Math.max(0, Math.min(SaveQuietMs, remaining));
+}
+
+/** First retry of a failed live-editing publish. */
+export const FirstPublishRetryMs = 1_000;
+
+/** Ceiling for those retries. */
+export const MaxPublishRetryMs = 30_000;
+
+/**
+ * The delay before retry `attempt` (0 is the first) of a failed live-editing
+ * publish: doubling to a ceiling, then scaled into the upper half of itself.
+ * Jittered, unlike saves, because every editor in a class fails at the same
+ * moment and a fixed schedule has them all come back at once.
+ */
+export function nextPublishRetryDelay(
+    attempt: number,
+    random: () => number = Math.random,
+): number {
+    const steps =
+        Number.isFinite(attempt) && attempt > 0 ? Math.floor(attempt) : 0;
+    const ceiling = Math.min(
+        FirstPublishRetryMs * Math.pow(2, steps),
+        MaxPublishRetryMs,
+    );
+    const roll = random();
+    const share = Number.isFinite(roll) ? Math.min(1, Math.max(0, roll)) : 1;
+    return ceiling * (0.5 + share / 2);
+}
