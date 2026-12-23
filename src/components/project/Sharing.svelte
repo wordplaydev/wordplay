@@ -66,6 +66,7 @@
                     id="gallerychooser"
                     label={(l) => l.ui.dialog.share.options.gallery}
                     value={project.getGallery() ?? undefined}
+                    {editable}
                     options={[
                         { value: undefined, label: '—' },
                         ...Array.from(
@@ -93,6 +94,7 @@
                         Projects.reviseProject(project.asPublic(choice === 1))}
                     flags={project.getFlags()}
                     checkStanding
+                    {editable}
                     visibility={projectVisibility(project, gallery)}
                 />
                 <!-- Research consent lives with public/private because it's a

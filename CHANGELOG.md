@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Changed
+
+- 🔒 A gallery's curators, such as a class's teacher, can read and comment on the projects in it and remove them from the gallery, but only a project's owner and collaborators can change it.
+
 ### Fixed
 
 - 🐛 We fixed the name of a remixed project, which could show quotes and a language code, like "Band"/en, instead of just Band.

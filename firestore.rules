@@ -215,6 +215,21 @@ service cloud.firestore {
             request.resource.data.owner == resource.data.owner);
       }
 
+      // A gallery's curator may take a project out of it, and that is all they
+      // may change. A teacher curates a class of thirty: able to write any
+      // student's project, their device rewrote whole documents it had only
+      // opened, and a rewrite that lands late replaces a student's newer work.
+      // The stamps and timestamp ride along so the owner's device takes the
+      // removal instead of saving the old gallery back. The key test comes
+      // first so that no other write pays for the gallery get().
+      function curatorRemovesFromGallery() {
+        return request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['gallery', 'stamps', 'timestamp']) &&
+          request.resource.data.gallery == null &&
+          'gallery' in resource.data && resource.data.gallery != null &&
+          isCuratorOf(request.auth.uid, resource.data.gallery);
+      }
+
       allow update:
         if request.auth != null &&
           mayUpdatePublic() &&
@@ -225,7 +240,7 @@ service cloud.firestore {
             resource.data.owner == request.auth.uid ||
             request.auth.uid in resource.data.collaborators ||
             isMod() ||
-            (resource.data.gallery != null && isCuratorOf(request.auth.uid, resource.data.gallery))
+            curatorRemovesFromGallery()
           )
           && notProxying();
       allow delete: if request.auth != null && resource.data.owner == request.auth.uid
@@ -272,8 +287,9 @@ service cloud.firestore {
       // position and a heartbeat lastSeen. Readable by anyone who can read
       // the parent project (canReadProject, so gallery curators, creators,
       // and public viewers are included); writable by anyone who can edit
-      // the project (owner, collaborators, and gallery curators — who can
-      // already update the project doc itself), and only as themselves.
+      // the project (owner and collaborators), and only as themselves. A
+      // curator reads a project and does not edit it, so appearing present
+      // would take one of its editors' slots.
       match /presence/{clientID} {
         function parent() {
           return get(/databases/$(database)/documents/projects/$(project)).data;
@@ -282,8 +298,7 @@ service cloud.firestore {
         allow write: if
           request.auth != null && (
             ('owner' in parent() && parent().owner == request.auth.uid) ||
-            ('collaborators' in parent() && request.auth.uid in parent().collaborators) ||
-            ('gallery' in parent() && parent().gallery != null && isCuratorOf(request.auth.uid, parent().gallery))
+            ('collaborators' in parent() && request.auth.uid in parent().collaborators)
           ) && 'userID' in request.resource.data
             && request.resource.data.userID == request.auth.uid
         && notProxying();
