@@ -30,6 +30,9 @@
          *  (#193). Off by default: this component is also rendered for a
          *  gallery, whose curator's own standing is what matters there. */
         checkStanding?: boolean;
+        /** Whether the viewer may change this. Off for someone reading a
+         *  project that isn't theirs, such as a curator of its gallery. */
+        editable?: boolean;
         /** Whether to title the section. Off inside the share dialog, where the
          *  tab already names it; on where this sits among other sections. */
         header?: boolean;
@@ -64,6 +67,7 @@
         flags = undefined,
         header = true,
         checkStanding = false,
+        editable = true,
         visibility = undefined,
         rules = true,
         modes = (l) => l.ui.dialog.share.mode.public,
@@ -171,6 +175,6 @@
     {modes}
     choice={isPublic ? 1 : 0}
     select={set}
-    active={!banned}
+    active={editable && !banned}
     icons={['🤫', GLOBE1_SYMBOL]}
 />

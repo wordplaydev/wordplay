@@ -1108,16 +1108,21 @@ test('resolving a color needs no basis', () => {
 // a hundredth: `expectedUnits.ts` and `numeralGroup.ts`, beside the menu code in the
 // same graph, and the rules in `Menu.ts` that order by them. Playing a changed note is
 // imported when one changes, so it isn't here.
+//
+// Making a gallery's curator a reader of its projects is **+0 files** and moves Page and
+// projects by a hundredth: a curator may no longer save a student's project, so taking one
+// out of a gallery is a three-field update that `GalleryDatabase`, which every page carries,
+// has to build itself instead of handing the whole document to the projects database.
 test.each([
     // Raised from 4.34 for the two strings that name what a "+" or "▾" in blocks adds, in en-US.json.
     ['src/routes/+layout.svelte', 545, 4.35],
-    // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
-    ['src/components/app/Page.svelte', 568, 4.6],
+    // Raised from 4.6 for a curator's field-only removal of a project, in GalleryDatabase.
+    ['src/components/app/Page.svelte', 568, 4.61],
     ['src/routes/[[locale]]/+page.svelte', 583, 4.7],
     // Raised from 4.7 for the rules in Reference.ts for what a dot's left side and an import's name may be.
     ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.71],
-    // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.74],
+    // Raised from 4.74 for a curator's field-only removal of a project, in GalleryDatabase.
+    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.75],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

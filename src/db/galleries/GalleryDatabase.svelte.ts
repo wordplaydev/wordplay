@@ -1211,12 +1211,50 @@ export default class GalleryDatabase {
         );
     }
 
+    /** Whether the project is this account's to save, not only to curate. */
+    private contributesTo(project: Project): boolean {
+        const uid = this.database.getUserID();
+        return (
+            project.getOwner() === null ||
+            (uid !== null && project.hasContributor(uid))
+        );
+    }
+
+    /** Take someone else's project out of a gallery this account curates. A
+     *  curator may not save the project, so this sends only the fields the
+     *  rules let one change; the stamps and timestamp make the owner's device
+     *  take the removal instead of saving the old gallery back. */
+    private async removeAsCurator(project: Project, galleryID: string) {
+        if (firestore === undefined) return;
+        const id = project.getID();
+        const { stamps, timestamp } = project
+            .withGallery(null)
+            .bumpStampsFrom(project, this.database.getWriterID())
+            .withNewTime()
+            .serialize();
+        const batch = writeBatch(firestore);
+        batch.update(doc(firestore, Domain.Projects, id), {
+            gallery: null,
+            stamps,
+            timestamp,
+        });
+        batch.update(doc(firestore, GalleriesCollection, galleryID), {
+            projects: arrayRemove(id),
+        });
+        this.applyLocalProjectMembership(id, null, galleryID);
+        await this.trackSave(galleryID, undefined, batch.commit());
+    }
+
     // Remove the project from the gallery that it's in.
     async removeProject(project: Project, galleryID: string | null) {
         if (firestore === undefined) return;
 
         const projectID = project.getID();
         const targetGalleryID = galleryID ?? project.getGallery();
+
+        // Someone who only curates the gallery sends the one change they may.
+        if (targetGalleryID !== null && !this.contributesTo(project))
+            return this.removeAsCurator(project, targetGalleryID);
 
         // Update the in-memory project to clear its gallery field (no persist; batched below).
         const editResult = await (
@@ -1279,6 +1317,9 @@ export default class GalleryDatabase {
     // Remove the project from whatever gallery it is in, but only the project side
     // (used by gallery deletion, where the gallery doc itself is about to be deleted).
     async removeProjectFromGallery(project: Project) {
+        const galleryID = project.getGallery();
+        if (galleryID !== null && !this.contributesTo(project))
+            return this.removeAsCurator(project, galleryID);
         await (
             await this.database.loadProjects()
         ).edit(

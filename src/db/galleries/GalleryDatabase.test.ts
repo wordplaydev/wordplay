@@ -164,12 +164,17 @@ type ProjectStub = {
     getGallery: () => string | null;
     getOwner: () => string | null;
     hasCollaborator: () => boolean;
+    hasContributor: (uid: string) => boolean;
     withGallery: (gallery: string | null) => Project;
+    bumpStampsFrom: () => ProjectStub;
+    withNewTime: () => ProjectStub;
     asPersisted: () => ProjectStub;
     serialize: () => {
         id: string;
         gallery: string | null;
         owner: string | null;
+        stamps: string;
+        timestamp: number;
     };
 };
 
@@ -178,14 +183,17 @@ function makeStubProject(
     gallery: string | null = null,
     owner: string | null = 'user-1',
 ): Project {
-    const data = { id, gallery, owner };
+    const data = { id, gallery, owner, stamps: 'bumped', timestamp: 7 };
     const project: ProjectStub = {
         getID: () => id,
         getGallery: () => gallery,
         getOwner: () => owner,
         hasCollaborator: () => false,
+        hasContributor: (uid: string) => uid === owner,
         withGallery: (newGallery: string | null) =>
             makeStubProject(id, newGallery, owner),
+        bumpStampsFrom: () => project,
+        withNewTime: () => project,
         asPersisted: () => project,
         serialize: () => data,
     };
@@ -199,6 +207,8 @@ function makeStubProject(
  *  so the one suppression lives in the factory below. */
 type DatabaseFake = {
     getUser: () => unknown;
+    getUserID: () => string | null;
+    getWriterID: () => string;
     /** Pass-through wrappers; each test supplies a generic `vi.fn`, whose type
      *  the database never sees through this fake. */
     track?: unknown;
@@ -273,6 +283,8 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
         mockDatabase = {
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             track: vi.fn(<T>(p: Promise<T>) => p),
             Locales: {
                 // getLocaleSet() returns a Locales with getMultilingualText,
@@ -666,6 +678,34 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             });
         });
 
+        // A curator reads the projects in their gallery and may not save
+        // them, so removal sends the fields the rules admit and nothing else.
+        it('a curator removing someone else’s project sends only the gallery, stamps and timestamp', async () => {
+            db.accessibleGalleries.set('g1', makeGallery('g1'));
+
+            await db.removeProject(
+                makeStubProject('p1', 'g1', 'student'),
+                'g1',
+            );
+
+            expect(projectsEditMock).not.toHaveBeenCalled();
+            expect(lastBatchOps.map((o) => o.kind)).toEqual([
+                'update',
+                'update',
+            ]);
+            expect(lastBatchOps[0]!.ref).toMatchObject({
+                _ref: { collection: 'projects', id: 'p1' },
+            });
+            expect(lastBatchOps[0]!.data).toEqual({
+                gallery: null,
+                stamps: 'bumped',
+                timestamp: 7,
+            });
+            expect(lastBatchOps[1]!.data).toEqual({
+                projects: { _op: 'arrayRemove', elements: ['p1'] },
+            });
+        });
+
         it('bails before committing if history.current was overridden by a concurrent share', async () => {
             const project = makeStubProject('p1', 'g1');
             // Concurrent share moved the project to 'g-other' between our edit
@@ -762,6 +802,8 @@ describe('find distinguishes a gallery we cannot reach from one that is not ther
         isConnectivityError = vi.fn(() => false);
         mockDatabase = {
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             track: vi.fn(<T>(p: Promise<T>) => p),
             read: vi.fn(<T>(p: Promise<T>) => p),
             isConnectivityError,
@@ -835,6 +877,8 @@ describe('watching a public gallery (#1375)', () => {
         syncMarks = [];
         db = fakeGalleryDatabase({
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             read: vi.fn(<T>(p: Promise<T>) => p),
             isConnectivityError: vi.fn(() => false),
             markSyncFailed: vi.fn((d: string) => syncMarks.push(d)),

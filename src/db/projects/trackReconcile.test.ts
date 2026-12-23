@@ -1,4 +1,4 @@
-import { Locales } from '#db/Database.ts';
+import { DB, Locales } from '#db/Database.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import Source from '#nodes/Source.ts';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -200,5 +200,59 @@ describe('starting', () => {
             new Promise((resolve) => setTimeout(() => resolve('hung'), 2000)),
         ]);
         expect(outcome).toBe('started');
+    });
+});
+
+describe('a project this account only reads', () => {
+    // A curator's device used to keep an editable copy of every project in
+    // their galleries. Those copies outlive the change that made curators
+    // readers, and one left in place is offered to every save.
+    test('an editable copy left on the device is dropped when the cloud says it is someone else’s', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('teacher');
+        const theirs = cloudProject('1').withOwner('student');
+        Projects.track(theirs, true, PersistenceType.Online, true, false, {
+            initial: true,
+            dirty: false,
+        });
+        expect(Projects.getHistory(theirs.getID())).toBeDefined();
+
+        const saved = laterVersion(theirs, '2', 1);
+        Projects.track(saved, false, PersistenceType.Online, true);
+
+        expect(Projects.getHistory(theirs.getID())).toBeUndefined();
+        expect(
+            Projects.readonlyProjects
+                .get(theirs.getID())
+                ?.getMain()
+                .code.toString(),
+        ).toBe('2');
+        vi.restoreAllMocks();
+    });
+
+    test('a copy holding code typed here and never confirmed is kept', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('teacher');
+        const theirs = cloudProject('1').withOwner('student');
+        Projects.track(
+            laterVersion(theirs, '1 + 1', 1),
+            true,
+            PersistenceType.Online,
+            false,
+            false,
+            UnconfirmedRow,
+        );
+        Projects.track(theirs, false, PersistenceType.Online, true);
+
+        expect(codeOf(theirs.getID())).toBe('1 + 1');
+        vi.restoreAllMocks();
+    });
+
+    test('a contributor’s own history is never dropped', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('student');
+        const mine = cloudProject('1').withOwner('student');
+        Projects.track(mine, true, PersistenceType.Online, true);
+        Projects.track(mine, false, PersistenceType.Online, true);
+
+        expect(Projects.getHistory(mine.getID())).toBeDefined();
+        vi.restoreAllMocks();
     });
 });

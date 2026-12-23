@@ -1321,11 +1321,11 @@ export class ChatDatabase {
             language,
         };
 
-        return this.createChat(newChat, async () =>
-            (await this.db.loadProjects()).reviseProject(
-                project.withChat(newChat.project),
-            ),
-        );
+        // Nothing to attach: a project's chat has the project's own id, and
+        // nothing reads the id a project used to be given here. Writing it was
+        // a save of the whole project by whoever spoke first, which a curator
+        // commenting on a student's project is not allowed to make.
+        return this.createChat(newChat, () => undefined);
     }
 
     async addChatToHowTo(

@@ -7,8 +7,8 @@
  * project read access (`canReadProject`), so gallery curators, gallery
  * creators, and viewers of public projects can follow the live collaboration
  * state of any project they can open — while write access stays limited to
- * those who can edit (owner, collaborators, and — for presence — gallery
- * curators, who can already update the project doc itself).
+ * those who can edit (owner and collaborators). A gallery's curator reads and
+ * comments, and may take a project out of the gallery, and nothing else.
  */
 import {
     assertFails,
@@ -367,7 +367,7 @@ describe("research consent is the owner's alone to change", () => {
     });
 
     it('their other edits still succeed', async () => {
-        for (const uid of [Users.Collaborator, Users.Curator, Users.Mod])
+        for (const uid of [Users.Collaborator, Users.Mod])
             await assertSucceeds(
                 projectDoc(uid, Projects.Unrestricted).update({
                     timestamp: 1,
@@ -555,24 +555,87 @@ describe('updates writes stay owner/collaborator-only', () => {
     });
 });
 
+describe('a curator reads a project in their gallery and does not edit it', () => {
+    // A teacher curates a class's gallery. Able to write its projects, their
+    // device rewrote documents it had only opened, over students' newer work.
+    it('cannot change its code, name, visibility or anything else', async () => {
+        for (const change of [
+            { sources: [] },
+            { name: 'renamed' },
+            { public: true },
+            { timestamp: 1 },
+            { restrictedGallery: true },
+        ])
+            await assertFails(
+                projectDoc(Users.Curator, Projects.Unrestricted).update(change),
+            );
+    });
+
+    // Students decide who works on their project; a teacher cannot add
+    // anyone to it, themselves included.
+    it('cannot add anyone as a collaborator, commenter or viewer', async () => {
+        for (const uid of [Users.Curator, Users.Stranger])
+            for (const role of ['collaborators', 'commenters', 'viewers'])
+                await assertFails(
+                    projectDoc(Users.Curator, Projects.Unrestricted).update({
+                        [role]: [uid],
+                    }),
+                );
+    });
+
+    it('cannot move it to another gallery, or remove it while changing more', async () => {
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: Galleries.Restricted,
+            }),
+        );
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: null,
+                public: true,
+            }),
+        );
+    });
+
+    it('can take it out of the gallery, and a curator of another cannot', async () => {
+        await assertFails(
+            projectDoc(Users.OtherCurator, Projects.Unrestricted).update({
+                gallery: null,
+            }),
+        );
+        await assertSucceeds(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: null,
+                stamps: { lamport: 1, fields: {} },
+                timestamp: 2,
+            }),
+        );
+        // Out of the gallery, it is no longer theirs to touch at all.
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                timestamp: 3,
+            }),
+        );
+        await env.withSecurityRulesDisabled((context) =>
+            context
+                .firestore()
+                .doc(`projects/${Projects.Unrestricted}`)
+                .update({ gallery: Galleries.Unrestricted }),
+        );
+    });
+});
+
 describe('presence writes: editors only, and only as themselves', () => {
-    it('curator can write their own presence doc in a curated gallery project', async () => {
-        await assertSucceeds(
-            subDoc(
-                Users.Curator,
-                Projects.Unrestricted,
-                'presence',
-                'curator-client',
-            ).set({ userID: Users.Curator, lastSeen: 1 }),
-        );
-        await assertSucceeds(
-            subDoc(
-                Users.Curator,
-                Projects.Restricted,
-                'presence',
-                'curator-client',
-            ).set({ userID: Users.Curator, lastSeen: 1 }),
-        );
+    it('a curator cannot appear present in a project they only read', async () => {
+        for (const project of [Projects.Unrestricted, Projects.Restricted])
+            await assertFails(
+                subDoc(
+                    Users.Curator,
+                    project,
+                    'presence',
+                    'curator-client',
+                ).set({ userID: Users.Curator, lastSeen: 1 }),
+            );
     });
     it('curator cannot write presence claiming another userID', async () => {
         await assertFails(

@@ -818,19 +818,14 @@ export default class ProjectsDatabase {
         const serialized: unknown[] = [];
         snapshot.forEach((doc) => serialized.push(doc.data()));
 
-        // Deserialize and track them. A project is editable if the user owns it,
-        // collaborates on it, or curates a gallery it belongs to.
+        // Deserialize and track them. A project is editable if the user owns it
+        // or collaborates on it. A gallery's curator reads it: a teacher's
+        // device holding thirty students' projects as its own to save is how a
+        // project it had only opened was written back over newer work.
         for (const { project, upgraded } of await this.deserializeAll(
             serialized,
         )) {
-            const gallery = project.getGallery();
-            const editable =
-                project.isOwner(user.uid) ||
-                project.hasCollaborator(user.uid) ||
-                (gallery !== null &&
-                    Galleries.accessibleGalleries
-                        .get(gallery)
-                        ?.hasCurator(user.uid) === true);
+            const editable = project.hasContributor(user.uid);
 
             // If the Firestore doc was at an older schema version, mark the
             // history as unsaved so persist() backfills the upgraded shape on
@@ -1113,7 +1108,60 @@ export default class ProjectsDatabase {
             // Return the history
             return history;
         } else {
+            if (fromCloud) this.demote(project);
             this.readonlyProjects.set(project.getID(), project);
+        }
+    }
+
+    /**
+     * Stop treating a project as this account's to save, when the cloud says
+     * it is someone else's and this account does not contribute to it.
+     *
+     * A curator's device used to keep every project in their galleries as an
+     * editable copy, and those copies are still in its storage. Left there,
+     * each is read back as editable on every page load and offered to the next
+     * save, which the rules now refuse. A copy holding code the cloud never
+     * confirmed is left alone: that is work, and its failed save says so.
+     */
+    private demote(project: Project) {
+        const id = project.getID();
+        const history = this.projectHistories.get(id);
+        const userID = this.database.getUserID();
+        if (
+            history === undefined ||
+            userID === null ||
+            project.getOwner() === null ||
+            project.hasContributor(userID) ||
+            history.getCodeState() !== 'saved'
+        )
+            return;
+        this.projectHistories.delete(id);
+        this.stopSession(id);
+        if (this.IndexedDBSupported) {
+            void this.localDB.deleteProject(id).catch(() => undefined);
+            void this.localDB
+                .markClean(Domain.Projects, id)
+                .catch(() => undefined);
+        }
+    }
+
+    /** Tear down a project's live-editing session without saving from it. */
+    private stopSession(id: string) {
+        const provider = this.crdtProviders.get(id);
+        if (provider !== undefined) {
+            void provider.stop();
+            this.crdtProviders.delete(id);
+        }
+        const tracker = this.presenceTrackers.get(id);
+        if (tracker !== undefined) {
+            void tracker.stop();
+            this.presenceTrackers.delete(id);
+        }
+        const crdt = this.projectCRDTs.get(id);
+        if (crdt !== undefined) {
+            crdt.destroy();
+            this.projectCRDTs.delete(id);
+            this.lastCRDTCodes.delete(id);
         }
     }
 
@@ -1352,7 +1400,20 @@ export default class ProjectsDatabase {
                 // ProjectView mounts; capturing userID once here
                 // would silently leave the tracker unable to publish
                 // for the rest of the session.
-                () => this.database.getUserID(),
+                // Nobody for a project this account only reads: appearing
+                // present would take one of its editors' slots.
+                () => {
+                    const userID = this.database.getUserID();
+                    const current = this.projectHistories
+                        .get(projectID)
+                        ?.getCurrent();
+                    return userID !== null &&
+                        current !== undefined &&
+                        (current.getOwner() === null ||
+                            current.hasContributor(userID))
+                        ? userID
+                        : null;
+                },
             );
             tracker.onCapChange = (atCap) => provider.setPaused(atCap);
             this.presenceTrackers.set(projectID, tracker);
@@ -1824,22 +1885,12 @@ export default class ProjectsDatabase {
                     const upgraded = needsSchemaUpgrade(raw);
                     const project = await this.parseProject(raw);
                     if (project !== undefined) {
-                        const galleryID = project.getGallery();
                         const isOwnerOrCollaborator =
-                            user !== null &&
-                            (project.isOwner(user.uid) ||
-                                project.hasCollaborator(user.uid));
-                        const gallery =
-                            galleryID && !isOwnerOrCollaborator
-                                ? await this.database.Galleries.get(galleryID)
-                                : undefined;
+                            user !== null && project.hasContributor(user.uid);
 
                         this.track(
                             project,
-                            isOwnerOrCollaborator ||
-                                (user !== null &&
-                                    gallery !== undefined &&
-                                    gallery.hasCurator(user.uid)),
+                            isOwnerOrCollaborator,
                             PersistenceType.Online,
                             // Just read from the cloud, so it's saved — unless
                             // it needs the schema-upgrade backfill, which only
@@ -2238,22 +2289,7 @@ export default class ProjectsDatabase {
         // compactor cleans up orphan updates and the security rules
         // would reject the write anyway after the parent doc deletion
         // propagates.
-        const provider = this.crdtProviders.get(id);
-        if (provider !== undefined) {
-            void provider.stop();
-            this.crdtProviders.delete(id);
-        }
-        const tracker = this.presenceTrackers.get(id);
-        if (tracker !== undefined) {
-            void tracker.stop();
-            this.presenceTrackers.delete(id);
-        }
-        const crdt = this.projectCRDTs.get(id);
-        if (crdt !== undefined) {
-            crdt.destroy();
-            this.projectCRDTs.delete(id);
-            this.lastCRDTCodes.delete(id);
-        }
+        this.stopSession(id);
     }
 
     /** Record that these projects reached the cloud: mark each history saved and
@@ -2444,7 +2480,21 @@ export default class ProjectsDatabase {
 
         // Then, try to save them in Firebase if we have a user ID.
         if (firestore && userID) {
-            const unsaved = online.filter((history) => history.isUnsaved());
+            // Only what this account may save. A project it merely reads can
+            // be here from when curators kept editable copies; it owes the
+            // cloud nothing unless it holds code the cloud never confirmed.
+            const unsaved = online.filter((history) => {
+                if (!history.isUnsaved()) return false;
+                const current = history.getCurrent();
+                if (
+                    current.getOwner() === null ||
+                    current.hasContributor(userID) ||
+                    history.getCodeState() !== 'saved'
+                )
+                    return true;
+                history.markSaved();
+                return false;
+            });
 
             // Separate PII-flagged histories (never sent) from sendable ones.
             // PII projects always fail online regardless of network state, so
