@@ -14,6 +14,7 @@ import type {
     SerializedNotice,
     Strikes as StrikesRecord,
 } from 'shared-types';
+import { ChatMessages } from './chatMessages.js';
 import { forgetMessageTranslations } from './chatTranslations.js';
 import { hasClaim } from './claims.js';
 import { ProjectsCollection, updateProjectAndCard } from './projectCard.js';
@@ -497,18 +498,23 @@ async function applyRemedy(
                 ...(violation ? { published: false, isPublic: false } : {}),
             });
     else if (kind === 'chat' && message !== undefined) {
-        await db
-            .collection(ChatsCollection)
-            .doc(subject)
-            .update({
-                [`moderation.${message}`]: violation ? 'removed' : 'approved',
-                // Keeping a message puts its words back. Removing one leaves
-                // them only on the report, where whoever is responsible can
-                // still read what they decided about.
-                ...(violation || held === undefined
-                    ? {}
-                    : { messages: await restored(db, subject, message, held) }),
-            });
+        const chat = db.collection(ChatsCollection).doc(subject);
+        // Keeping a message puts its words back. Removing one leaves them
+        // only on the report, where whoever is responsible can still read
+        // what they decided about.
+        const messages =
+            violation || held === undefined
+                ? undefined
+                : await restored(db, subject, message, held);
+        await chat.update({
+            [`moderation.${message}`]: violation ? 'removed' : 'approved',
+            ...(messages === undefined ? {} : { messages }),
+        });
+        // Not in the chat's array, so it is a document of its own.
+        if (!violation && held !== undefined && messages === undefined) {
+            const own = chat.collection(ChatMessages).doc(message);
+            if ((await own.get()).exists) await own.update({ text: held });
+        }
         // Removing a message means its words survive only on the report.
         // Reporting it already emptied the cache, but a translation pass in
         // flight when the message was hidden can land afterwards, so this is
@@ -520,16 +526,19 @@ async function applyRemedy(
     }
 }
 
-/** The chat's messages with one message's text put back. */
+/** The chat's messages with one message's text put back, or nothing if the
+ *  message is not among them. */
 async function restored(
     db: Firestore,
     chatID: string,
     messageID: string,
     text: string,
-): Promise<unknown[]> {
+): Promise<unknown[] | undefined> {
     const chat = await db.collection(ChatsCollection).doc(chatID).get();
     const messages: { id?: string }[] = chat.get('messages') ?? [];
-    return messages.map((m) => (m.id === messageID ? { ...m, text } : m));
+    return messages.some((m) => m.id === messageID)
+        ? messages.map((m) => (m.id === messageID ? { ...m, text } : m))
+        : undefined;
 }
 
 /** Note a curator's decision on the author's record, without counting it. */

@@ -62,7 +62,14 @@ let transactionReadSnap: { exists: () => boolean; data: () => unknown } = {
  *  read that throws has to mean "don't know". A module-level variable rather
  *  than `mockResolvedValueOnce`, because a `DocumentSnapshot`'s `exists` is a
  *  type predicate that a plain stub can't satisfy. */
-let chatDocRead: { exists: () => boolean } | Error = { exists: () => false };
+let chatDocRead: { exists: () => boolean; data?: () => unknown } | Error = {
+    exists: () => false,
+};
+
+/** The writes of each batch the database committed or tried to. */
+let batches: Op[][] = [];
+/** What committing a batch does, so a test can have one fail. */
+const batchCommit = vi.hoisted(() => vi.fn(async () => {}));
 
 vi.mock('firebase/firestore', () => ({
     arrayUnion: vi.fn((...elements: unknown[]) => ({
@@ -126,9 +133,30 @@ vi.mock('firebase/firestore', () => ({
             });
         },
     ),
-    onSnapshot: vi.fn(() => () => {}),
+    onSnapshot: vi.fn(() => vi.fn()),
     query: vi.fn((c: unknown) => c),
     where: vi.fn(),
+    orderBy: vi.fn(),
+    limit: vi.fn(),
+    FieldPath: class {
+        readonly segments: string[];
+        constructor(...segments: string[]) {
+            this.segments = segments;
+        }
+    },
+    writeBatch: vi.fn(() => {
+        const ops: Op[] = [];
+        batches.push(ops);
+        return {
+            set: (ref: unknown, data: unknown) => {
+                ops.push({ kind: 'set', ref, data });
+            },
+            update: (ref: unknown, data: unknown) => {
+                ops.push({ kind: 'update', ref, data });
+            },
+            commit: () => batchCommit(),
+        };
+    }),
     getDoc: vi.fn(async () => {
         if (chatDocRead instanceof Error) throw chatDocRead;
         return chatDocRead;
@@ -141,7 +169,7 @@ vi.mock('#db/firebase.ts', () => ({
 
 vi.mock('#db/moderation/report.ts', () => ({ default: vi.fn() }));
 vi.mock('#db/chats/syncChatParticipants.ts', () => ({
-    default: vi.fn(async () => true),
+    default: vi.fn(async () => ['user-1', 'user-4']),
 }));
 vi.mock('#db/moderation/moderate.ts', () => ({ default: vi.fn() }));
 
@@ -169,9 +197,26 @@ import {
 import Chat, {
     ChatDatabase,
     MAX_REACTIONS_PER_MESSAGE,
+    messageFromDocument,
+    MaxMessageLength,
+    unsentMessages,
     upgradeChat,
-    replayedMessages,
 } from './ChatDatabase.svelte';
+
+/** The one write of a kind to a collection in a batch. */
+function writeTo(ops: Op[] | undefined, kind: Op['kind'], collection: string) {
+    const found = (ops ?? []).filter(
+        (op) =>
+            op.kind === kind &&
+            isRecord(op.ref) &&
+            isRecord(op.ref._ref) &&
+            op.ref._ref.collection === collection,
+    );
+    expect(found, `one ${kind} to ${collection}`).toHaveLength(1);
+    return must(found[0], 'the write asserted above');
+}
+
+const MessagesOfProject = 'chats/project-1/messages';
 
 function makeChat(
     overrides: Partial<SerializedChat> = {},
@@ -215,6 +260,7 @@ describe('ChatDatabase granular message operations', () => {
         lastTransactionOps = [];
         transactionReadSnap = { exists: () => false, data: () => ({}) };
         chatDocRead = { exists: () => false };
+        batches = [];
 
         mockDatabase = {
             getUser: vi.fn(() => ({ uid: 'user-1' })),
@@ -238,80 +284,84 @@ describe('ChatDatabase granular message operations', () => {
     });
 
     describe('addMessage', () => {
-        it('arrayUnions the message and writes a recomputed unread list', async () => {
+        it('writes the message as a document of its own and names it on the chat', async () => {
             const chat = makeChat();
 
-            await db.addMessage(chat, 'hello world', undefined);
-
-            expect(updateDoc).toHaveBeenCalledTimes(1);
-            const [ref, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call asserted above',
+            const sent = must(
+                await db.addMessage(chat, 'hello world', undefined),
+                'the message sent',
             );
-            expect(ref).toMatchObject({
-                _ref: { collection: 'chats', id: 'project-1' },
-            });
-            const d = fieldsOf(data);
-            expect(d.messages).toMatchObject({ _op: 'arrayUnion' });
-            const elements = messagesOf(opElements(d.messages));
-            expect(elements).toHaveLength(1);
-            expect(elements[0]).toMatchObject({
+
+            // One batch, since the rule holds `latest` to a message its writer
+            // sent in the same write.
+            expect(batches).toHaveLength(1);
+            const message = writeTo(batches[0], 'set', MessagesOfProject);
+            expect(message.ref).toMatchObject({ _ref: { id: sent.id } });
+            expect(message.data).toMatchObject({
+                id: sent.id,
                 creator: 'user-1',
                 text: 'hello world',
+            });
+            expect(message.data).not.toHaveProperty('reactions');
+
+            const named = fieldsOf(writeTo(batches[0], 'update', 'chats').data);
+            // Never the list of messages: that sent the whole conversation.
+            expect(Object.keys(named).toSorted()).toEqual(['latest', 'unread']);
+            expect(named.latest).toEqual({
+                id: sent.id,
+                time: sent.time,
+                creator: 'user-1',
             });
             // Everyone except the sender is marked unread.
             expect(
                 must(
-                    Array.isArray(d.unread) ? d.unread : undefined,
+                    Array.isArray(named.unread) ? named.unread : undefined,
                     'the unread list',
                 ).toSorted(),
             ).toEqual(['user-2', 'user-3']);
+            expect(updateDoc).not.toHaveBeenCalled();
+        });
+
+        it('shows the sender the message, as the latest, at once', async () => {
+            const chat = makeChat();
+            db.updateChat(chat);
+
+            const sent = must(
+                await db.addMessage(chat, 'hello world', undefined),
+                'the message sent',
+            );
+
+            const shown = must(db.chats.get('project-1'), 'the chat');
+            expect(shown.getMessages().map((m) => m.id)).toEqual([sent.id]);
+            expect(shown.getLatestID()).toBe(sent.id);
         });
 
         it('tags the message with the chosen language when provided', async () => {
-            const chat = makeChat();
+            await db.addMessage(makeChat(), 'hola', 'es');
 
-            await db.addMessage(chat, 'hola', 'es');
-
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call the operation made',
-            );
-            const elements = messagesOf(opElements(fieldsOf(data).messages));
-            expect(elements[0]).toMatchObject({
-                text: 'hola',
-                language: 'es',
-            });
+            expect(
+                writeTo(batches[0], 'set', MessagesOfProject).data,
+            ).toMatchObject({ text: 'hola', language: 'es' });
         });
 
         it('leaves the language field unset when no language is chosen', async () => {
-            const chat = makeChat();
+            await db.addMessage(makeChat(), 'hello world', undefined);
 
-            await db.addMessage(chat, 'hello world', undefined);
-
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call the operation made',
-            );
-            const elements = messagesOf(opElements(fieldsOf(data).messages));
-            expect(elements[0]?.language).toBeUndefined();
+            expect(
+                writeTo(batches[0], 'set', MessagesOfProject).data,
+            ).not.toHaveProperty('language');
         });
 
         it('carries a reply parent and a code reference when given', async () => {
-            const chat = makeChat();
-
-            await db.addMessage(chat, 'this bit', undefined, 'root-1', {
+            await db.addMessage(makeChat(), 'this bit', undefined, 'root-1', {
                 source: 0,
                 path: [{ type: 'Program', index: 1 }],
                 code: '1 + 1',
             });
 
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call the operation made',
-            );
-            const elements = messagesOf(opElements(fieldsOf(data).messages));
-            expect(elements[0]).toMatchObject({
+            expect(
+                writeTo(batches[0], 'set', MessagesOfProject).data,
+            ).toMatchObject({
                 replyTo: 'root-1',
                 reference: {
                     source: 0,
@@ -322,17 +372,165 @@ describe('ChatDatabase granular message operations', () => {
         });
 
         it('leaves the reply and reference fields unset for an ordinary send', async () => {
+            await db.addMessage(makeChat(), 'hello world', undefined);
+
+            const data = writeTo(batches[0], 'set', MessagesOfProject).data;
+            expect(data).not.toHaveProperty('replyTo');
+            expect(data).not.toHaveProperty('reference');
+        });
+
+        it('does not send a message longer than the rule takes', async () => {
+            const long = 'a'.repeat(MaxMessageLength + 1);
+            // Asked before a composer clears itself, so the words are kept.
+            expect(db.canSend(long)).toBe(false);
+            expect(db.canSend('a'.repeat(MaxMessageLength))).toBe(true);
+
+            expect(
+                await db.addMessage(makeChat(), long, undefined),
+            ).toBeUndefined();
+            expect(batches).toHaveLength(0);
+        });
+    });
+
+    describe('a message that is a document of its own', () => {
+        /** Hand the listener on a conversation's messages some documents. */
+        function deliver(documents: Record<string, unknown>[]) {
+            const listener: unknown = vi
+                .mocked(onSnapshot)
+                .mock.calls.at(-1)?.[1];
+            if (typeof listener !== 'function')
+                throw new Error('nothing is listening');
+            listener({
+                docChanges: () =>
+                    documents.map((data) => ({
+                        type: 'added',
+                        doc: { id: data.id, data: () => data },
+                    })),
+            });
+        }
+
+        const stored = {
+            id: 'm1',
+            time: 1000,
+            creator: 'user-2',
+            text: 'look at this',
+        };
+
+        it('is listened to once, for as long as anything shows it', () => {
+            const first = db.watchMessages('project-1');
+            const second = db.watchMessages('project-1');
+            expect(onSnapshot).toHaveBeenCalledTimes(1);
+            const stop = must(
+                vi.mocked(onSnapshot).mock.results[0],
+                'the listener',
+            ).value;
+
+            first();
+            // Stopping twice is not the other watcher stopping.
+            first();
+            expect(stop).not.toHaveBeenCalled();
+            second();
+            expect(stop).toHaveBeenCalledTimes(1);
+
+            db.watchMessages('project-1');
+            expect(onSnapshot).toHaveBeenCalledTimes(2);
+        });
+
+        it('is shown in its conversation, with reactions by emoji', () => {
+            db.updateChat(makeChat());
+            const heard = vi.fn();
+            db.onChatUpdated('project-1', heard);
+            db.watchMessages('project-1');
+
+            deliver([
+                {
+                    ...stored,
+                    reactions: { 'user-1': ['👍', '🎉'], 'user-3': ['👍'] },
+                },
+            ]);
+
+            const shown = must(db.chats.get('project-1'), 'the chat');
+            expect(shown.getMessages()).toEqual([
+                {
+                    ...stored,
+                    reactions: { '👍': ['user-1', 'user-3'], '🎉': ['user-1'] },
+                },
+            ]);
+            expect(heard).toHaveBeenCalledTimes(1);
+        });
+
+        it('is how the message is, whatever the chat’s list still holds', () => {
+            db.watchMessages('project-1');
+            deliver([{ ...stored, text: null }]);
+
+            // Copied to a document and then withdrawn there; the list's copy
+            // is the older one, and arrives after.
+            db.updateChat(makeChat({}, [stored]));
+
+            expect(
+                must(db.chats.get('project-1'), 'the chat').getMessage('m1')
+                    ?.text,
+            ).toBeNull();
+        });
+
+        it('takes a reaction as a change to the reactor’s own key', async () => {
             const chat = makeChat();
+            db.updateChat(chat);
+            db.watchMessages('project-1');
+            deliver([stored]);
 
-            await db.addMessage(chat, 'hello world', undefined);
+            expect(db.toggleReaction(chat, stored, '👍', true)).toBe(true);
 
-            const [, data] = must(
+            expect(updateDoc).toHaveBeenCalledTimes(1);
+            const [ref, path, operation] = must(
                 vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call the operation made',
+                'the updateDoc call asserted above',
             );
-            const elements = messagesOf(opElements(fieldsOf(data).messages));
-            expect(elements[0]?.replyTo).toBeUndefined();
-            expect(elements[0]?.reference).toBeUndefined();
+            expect(ref).toMatchObject({
+                _ref: { collection: MessagesOfProject, id: 'm1' },
+            });
+            // By person, which is what lets the rule say whose it is.
+            expect(path).toMatchObject({ segments: ['reactions', 'user-1'] });
+            expect(opElements(operation)).toEqual(['👍']);
+            expect(operation).toMatchObject({ _op: 'arrayUnion' });
+            expect(lastTransactionOps).toHaveLength(0);
+
+            db.toggleReaction(chat, stored, '👍', false);
+            expect(vi.mocked(updateDoc).mock.calls[1]?.[2]).toMatchObject({
+                _op: 'arrayRemove',
+            });
+        });
+
+        it('is withdrawn by taking its words away, and nothing else', async () => {
+            const chat = makeChat();
+            db.updateChat(chat);
+            db.watchMessages('project-1');
+            const mine = { ...stored, creator: 'user-1' };
+            deliver([mine]);
+
+            await db.deleteMessage(chat, mine);
+
+            const [ref, data] = must(
+                vi.mocked(updateDoc).mock.calls[0],
+                'the updateDoc call the withdrawal made',
+            );
+            expect(ref).toMatchObject({
+                _ref: { collection: MessagesOfProject, id: 'm1' },
+            });
+            expect(data).toEqual({ text: null });
+            expect(lastTransactionOps).toHaveLength(0);
+            // And it stays withdrawn when the chat next arrives.
+            db.updateChat(makeChat());
+            expect(
+                must(db.chats.get('project-1'), 'the chat').getMessage('m1')
+                    ?.text,
+            ).toBeNull();
+        });
+
+        it('is not read from something that is not a message', () => {
+            expect(messageFromDocument({ id: 'm1' })).toBeUndefined();
+            expect(messageFromDocument(undefined)).toBeUndefined();
+            expect(messageFromDocument(stored)).toEqual(stored);
         });
     });
 
@@ -397,12 +595,26 @@ describe('ChatDatabase granular message operations', () => {
             await db.requestParticipants(chat, ['user-1', 'user-4']);
             expect(syncChatParticipants).toHaveBeenCalledTimes(1);
 
+            vi.mocked(syncChatParticipants).mockResolvedValueOnce(['user-1']);
             await db.requestParticipants(chat, ['user-1']);
             expect(syncChatParticipants).toHaveBeenCalledTimes(2);
         });
 
+        it('asks once more when the server had yet to see the change, and then stops', async () => {
+            // An edit is asked about before its save lands, so the server
+            // answers with the list as the project still says it.
+            vi.mocked(syncChatParticipants).mockResolvedValue(['user-1']);
+            const chat = makeChat();
+            const wanted = ['user-1', 'user-9'];
+            await db.requestParticipants(chat, wanted);
+            await db.requestParticipants(chat, wanted);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
+            await db.requestParticipants(chat, wanted);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
+        });
+
         it('asks again after a request that did not get through', async () => {
-            vi.mocked(syncChatParticipants).mockResolvedValueOnce(false);
+            vi.mocked(syncChatParticipants).mockResolvedValueOnce(undefined);
             const chat = makeChat();
             await db.requestParticipants(chat, ['user-1', 'user-4']);
             await db.requestParticipants(chat, ['user-1', 'user-4']);
@@ -861,108 +1073,163 @@ describe('ChatDatabase granular message operations', () => {
      * every time a message is reported or decided. The refusal is silent, and
      * the replay used to push the same refused document forever (#1349).
      */
-    describe('writes only the fields the rule admits', () => {
-        /** Leave a conversation unsaved without latching it: an ordinary
-         *  failure is retryable, so it stays queued for the replay. */
+    describe('a retried save sends what this account wrote and the cloud lacks', () => {
         /** The replay reads the stored chat before it writes, and
          *  flushUnsaved does not wait for it, so let it run to its end. */
         const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
 
-        async function leaveUnsaved(chat: Chat) {
-            vi.mocked(updateDoc).mockRejectedValueOnce(new Error('offline'));
-            await db.updateChat(chat, true);
+        /** Send a message whose save fails in a way worth retrying, so its
+         *  conversation stays queued for the replay. */
+        async function sendUnsaved(): Promise<SerializedMessage> {
+            const chat = makeChat({ language: 'en-US' });
+            db.updateChat(chat);
+            batchCommit.mockRejectedValueOnce(new Error('offline'));
+            const sent = must(
+                await db.addMessage(chat, 'sent offline', undefined),
+                'the message sent',
+            );
+            await settled();
             vi.clearAllMocks();
+            batches = [];
+            return sent;
         }
 
-        it('persists only messages and unread, never who is in the chat', async () => {
-            await db.updateChat(makeChat({ language: 'en-US' }), true);
+        /** The chat as the cloud holds it, with these in its list. */
+        function cloudHolds(messages: SerializedMessage[]) {
+            chatDocRead = {
+                exists: () => true,
+                data: () => ({
+                    ...makeChat({ language: 'en-US' }).getData(),
+                    messages,
+                }),
+            };
+        }
 
-            expect(vi.mocked(updateDoc)).toHaveBeenCalledTimes(1);
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call asserted above',
+        /** The newest message documents the cloud holds. */
+        function cloudPage(messages: SerializedMessage[]) {
+            vi.mocked(getDocs).mockResolvedValue(
+                // @ts-expect-error Only the part the database reads.
+                { docs: messages.map((message) => ({ data: () => message })) },
             );
-            expect(Object.keys(data).toSorted()).toEqual([
-                'messages',
-                'unread',
-            ]);
-        });
+        }
 
-        it('replays only those fields too', async () => {
-            await leaveUnsaved(makeChat({ language: 'en-US' }));
+        it('sends the message again as a document, and never the list', async () => {
+            const sent = await sendUnsaved();
+            cloudHolds([
+                { id: 'old', time: 1, creator: 'user-2', text: 'earlier' },
+            ]);
 
             await db.flushUnsaved();
             await settled();
 
-            expect(vi.mocked(updateDoc)).toHaveBeenCalledTimes(1);
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call asserted above',
-            );
-            for (const field of ['moderation', 'v', 'type', 'language'])
-                expect(
-                    data,
-                    `a replay must not carry "${field}"`,
-                ).not.toHaveProperty(field);
-            expect(data).toHaveProperty('messages');
-            expect(vi.mocked(setDoc)).not.toHaveBeenCalled();
+            expect(batches).toHaveLength(1);
+            expect(
+                writeTo(batches[0], 'set', MessagesOfProject).data,
+            ).toMatchObject({ id: sent.id, text: 'sent offline' });
+            const named = fieldsOf(writeTo(batches[0], 'update', 'chats').data);
+            // This device's list sent blind is what erased other people's
+            // messages, and who is in the chat is the server's to say.
+            expect(Object.keys(named).toSorted()).toEqual(['latest', 'unread']);
+            expect(named.latest).toMatchObject({ id: sent.id });
+            expect(batchCommit).toHaveBeenCalledTimes(1);
+            expect(setDoc).not.toHaveBeenCalled();
+            expect(updateDoc).not.toHaveBeenCalled();
         });
 
-        it('falls back to the whole document when there is none to update', async () => {
-            // A chat created offline may never have reached the server at all —
+        it('sends nothing the cloud already holds', async () => {
+            const sent = await sendUnsaved();
+            cloudHolds([]);
+            // It arrived after all: the commit's answer was what was lost.
+            cloudPage([sent]);
+
+            await db.flushUnsaved();
+            await settled();
+
+            expect(batches[0]).toEqual([]);
+        });
+
+        it('does not name its message the latest when the cloud holds a newer one', async () => {
+            const sent = await sendUnsaved();
+            cloudHolds([]);
+            cloudPage([
+                {
+                    id: 'newer',
+                    time: sent.time + 1000,
+                    creator: 'user-2',
+                    text: 'said meanwhile',
+                },
+            ]);
+
+            await db.flushUnsaved();
+            await settled();
+
+            expect(batches[0]?.map((op) => op.kind)).toEqual(['set']);
+        });
+
+        it('creates the conversation with its message when there is none', async () => {
+            // A chat created offline may never have reached the server at all:
             // Firestore keeps an in-memory cache only, so this replay is the
-            // durability. The refusal says `permission-denied`, not
-            // `not-found`, because the rule's own `resource.data != null` test
-            // fails first, so only the read can tell "never created" from "not
-            // allowed".
-            await leaveUnsaved(makeChat());
-            vi.mocked(updateDoc).mockRejectedValueOnce(
-                new FirebaseError('permission-denied', 'Missing permissions'),
-            );
+            // durability.
+            const sent = await sendUnsaved();
             chatDocRead = { exists: () => false };
 
             await db.flushUnsaved();
             await settled();
 
-            expect(vi.mocked(setDoc)).toHaveBeenCalledTimes(1);
-            const [, data, options] = must(
-                vi.mocked(setDoc).mock.calls[0],
-                'the setDoc call asserted above',
-            );
+            const born = fieldsOf(writeTo(batches[0], 'set', 'chats').data);
             // Born complete, or the next reader can't parse it: the listener
             // uses the raw document rather than what ChatSchema.parse returns,
             // so zod's `moderation` default never lands.
-            expect(data).toHaveProperty('moderation');
-            expect(data).toHaveProperty('v', 3);
-            expect(options).toBeUndefined();
-        });
-
-        it('does not create one that is merely refused', async () => {
-            await leaveUnsaved(makeChat());
-            vi.mocked(updateDoc).mockRejectedValueOnce(
-                new FirebaseError('permission-denied', 'Missing permissions'),
-            );
-            chatDocRead = { exists: () => true };
-
-            await db.flushUnsaved();
-            await settled();
-
-            expect(vi.mocked(setDoc)).not.toHaveBeenCalled();
+            expect(born).toHaveProperty('moderation');
+            expect(born).toHaveProperty('v', 3);
+            expect(born.messages).toEqual([]);
+            expect(born).not.toHaveProperty('latest');
+            expect(
+                writeTo(batches[0], 'set', MessagesOfProject).data,
+            ).toMatchObject({ id: sent.id });
+            expect(
+                fieldsOf(writeTo(batches[0], 'update', 'chats').data).latest,
+            ).toMatchObject({ id: sent.id });
         });
 
         it('does not create one it could not check for', async () => {
             // Not knowing must never create: a chat conjured out of a failed
             // read would overwrite whatever is actually stored.
-            await leaveUnsaved(makeChat());
-            vi.mocked(updateDoc).mockRejectedValueOnce(
-                new FirebaseError('permission-denied', 'Missing permissions'),
-            );
+            await sendUnsaved();
             chatDocRead = new FirebaseError('unavailable', 'Offline');
 
             await db.flushUnsaved();
             await settled();
 
-            expect(vi.mocked(setDoc)).not.toHaveBeenCalled();
+            expect(batchCommit).not.toHaveBeenCalled();
+        });
+
+        it('keeps a message queued while nobody is signed in to send it', async () => {
+            await sendUnsaved();
+            cloudHolds([]);
+            mockDatabase.getUser = vi.fn(() => null);
+
+            await db.flushUnsaved();
+            await settled();
+            expect(batchCommit).not.toHaveBeenCalled();
+            expect(db.unsavedIDs.has('project-1')).toBe(true);
+
+            // Signed in again, it goes.
+            mockDatabase.getUser = vi.fn(() => ({ uid: 'user-1' }));
+            await db.flushUnsaved();
+            await settled();
+            expect(batchCommit).toHaveBeenCalledTimes(1);
+            expect(batches[0]).toHaveLength(2);
+        });
+
+        it('leaves alone one it cannot read', async () => {
+            await sendUnsaved();
+            chatDocRead = { exists: () => true, data: () => ({ v: 99 }) };
+
+            await db.flushUnsaved();
+            await settled();
+
+            expect(batchCommit).not.toHaveBeenCalled();
         });
     });
 });
@@ -1248,37 +1515,59 @@ describe('upgradeChat (upgrade-on-load)', () => {
 });
 
 describe('the messages a retry sends', () => {
-    it('a retry adds what the cloud lacks and keeps what it has', () => {
-        const stored = [
-            { id: 'a', text: 'hello' },
-            { id: 'c', text: 'said while the other was offline' },
-        ];
-        const local = [
-            { id: 'a', text: 'hello' },
-            { id: 'b', text: 'sent offline' },
-        ];
-        expect(replayedMessages(stored, local).map((m) => m.id)).toEqual([
-            'a',
-            'c',
-            'b',
+    const mine = (id: string, time: number): SerializedMessage => ({
+        id,
+        time,
+        creator: 'me',
+        text: id,
+    });
+    const theirs = { id: 't', time: 5, creator: 'them', text: 'hello' };
+
+    it('sends what this account wrote that the cloud has never seen', () => {
+        const local = [mine('a', 1), theirs, mine('b', 6)];
+        expect(
+            unsentMessages(local, 'me', [mine('a', 1)], [], true).map(
+                (m) => m.id,
+            ),
+        ).toEqual(['b']);
+        // In the chat's list or a document of its own: either is seen.
+        expect(unsentMessages(local, 'me', [], [mine('a', 1)], true)).toEqual([
+            mine('b', 6),
         ]);
     });
 
-    it('a message both have stays as the cloud has it', () => {
-        // The cloud's copy may be a later edit, a deletion, or what a moderator
-        // left; this device's is whatever it last saw.
-        type Message = { id: string; text: string | null };
-        const stored: Message[] = [{ id: 'a', text: null }];
-        const local: Message[] = [
-            { id: 'a', text: 'what it said before it was removed' },
-        ];
-        expect(replayedMessages(stored, local)).toEqual(stored);
+    it('never sends what someone else wrote, or words since withdrawn', () => {
+        // Someone else's is theirs to send, and a message with no words is
+        // one the rule would refuse to create.
+        expect(
+            unsentMessages(
+                [theirs, { ...mine('c', 7), text: null }],
+                'me',
+                [],
+                [],
+                true,
+            ),
+        ).toEqual([]);
     });
 
-    it('a retry never sends fewer messages than the cloud holds', () => {
-        // The update rule refuses a shorter list, and a refused retry is retried
-        // forever.
-        const stored = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
-        expect(replayedMessages(stored, [{ id: 'a' }]).length).toBe(3);
+    it('takes one older than the newest page as sent', () => {
+        // Past what was read, it cannot be told from one that arrived, and
+        // sending it again would be refused as a change to it.
+        const page = [mine('p', 10), { ...theirs, time: 12 }];
+        expect(
+            unsentMessages(
+                [mine('old', 3), mine('new', 11)],
+                'me',
+                [],
+                page,
+                false,
+            ).map((m) => m.id),
+        ).toEqual(['new']);
+        // When the page is the whole conversation, an old one is unsent.
+        expect(
+            unsentMessages([mine('old', 3)], 'me', [], page, true).map(
+                (m) => m.id,
+            ),
+        ).toEqual(['old']);
     });
 });

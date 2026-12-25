@@ -2224,7 +2224,8 @@
                 "message": {
                     "description": "$~Ang mensahe sa chat na isusumite",
                     "placeholder": "$~Mag-type ng mensahe"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

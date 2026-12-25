@@ -18006,9 +18006,13 @@
                                         "message": {
                                             "$ref": "#/definitions/FieldText",
                                             "description": "The chat message input field"
+                                        },
+                                        "tooLong": {
+                                            "description": "[plain] Shown under the message field, and announced, when the message being written is too long to send",
+                                            "type": "string"
                                         }
                                     },
-                                    "required": ["message"],
+                                    "required": ["message", "tooLong"],
                                     "type": "object"
                                 },
                                 "label": {

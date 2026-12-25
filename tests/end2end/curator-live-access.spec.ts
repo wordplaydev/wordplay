@@ -215,18 +215,39 @@ test('a curator reads a student project live, comments on it and removes it, wit
         await expect
             .poll(
                 async () => {
-                    const chat = await getTestFirestore()
+                    const messages = await getTestFirestore()
                         .collection('chats')
                         .doc(projectId)
+                        .collection('messages')
                         .get();
-                    const messages: unknown = chat.data()?.messages;
-                    return Array.isArray(messages)
-                        ? messages.map((message) => message.creator)
-                        : [];
+                    return messages.docs.map(
+                        (message) => message.data().creator,
+                    );
                 },
                 { timeout: PROPAGATION_TIMEOUT },
             )
             .toContain(teacherUid);
+
+        // A gallery that gains a curator puts them in the conversation about
+        // each of its projects, with no session asking: a curator's device
+        // holds cards, not projects, so the server derives the list.
+        const participants = async () => {
+            const list: unknown = (
+                await getTestFirestore()
+                    .collection('chats')
+                    .doc(projectId)
+                    .get()
+            ).data()?.participants;
+            return Array.isArray(list) ? list : [];
+        };
+        const coTeacher = `co-teacher-${galleryId}`;
+        await getTestFirestore()
+            .collection('galleries')
+            .doc(galleryId)
+            .update({ curators: [teacherUid, coTeacher] });
+        await expect
+            .poll(participants, { timeout: PROPAGATION_TIMEOUT })
+            .toContain(coTeacher);
 
         // And may take the project out of the gallery, changing nothing else
         // about it: the student's marker is still in its code afterwards.

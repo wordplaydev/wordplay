@@ -2425,7 +2425,8 @@
                 "message": {
                     "description": "$~അയയ്ക്കാനുള്ള ചാറ്റ് സന്ദേശം",
                     "placeholder": "$~ഒരു സന്ദേശം ടൈപ്പ് ചെയ്യുക"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "thread": {
                 "reply": "$~മറുപടി",

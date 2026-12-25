@@ -51,6 +51,36 @@ export function sameMembers(a: string[], b: string[]): boolean {
     return new Set(a).size === other.size && a.every((uid) => other.has(uid));
 }
 
+/**
+ * The conversations about a gallery's projects whose list is behind, now that
+ * the gallery's curators are `curators`. A change of curators is the one
+ * change to who is in a conversation that no session of the project's makers
+ * is there to notice, and since a curator reads cards and not projects, no
+ * session of the curator's notices either.
+ */
+export function galleryChatCorrections(
+    galleryID: string,
+    curators: string[],
+    chats: { id: string; data: Record<string, unknown> | undefined }[],
+    projects: Map<string, Record<string, unknown> | undefined>,
+): { id: string; participants: string[] }[] {
+    const corrections: { id: string; participants: string[] }[] = [];
+    for (const chat of chats) {
+        if (chat.data === undefined || chat.data.type === 'howto') continue;
+        const project = projects.get(chat.id);
+        // Listed by the gallery but no longer in it: its makers' sessions
+        // correct that list, from the project as it is.
+        if (project === undefined || project.gallery !== galleryID) continue;
+        const current = isStringArray(chat.data.participants)
+            ? chat.data.participants
+            : [];
+        const participants = projectChatParticipants(project, curators);
+        if (!sameMembers(current, participants))
+            corrections.push({ id: chat.id, participants });
+    }
+    return corrections;
+}
+
 export default async function syncChatParticipants(
     request: CallableRequest<SyncChatParticipantsInputs>,
 ): Promise<SyncChatParticipantsOutput> {

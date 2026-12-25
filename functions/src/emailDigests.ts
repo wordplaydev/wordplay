@@ -178,6 +178,7 @@ export async function sendChatDigests(dry = false): Promise<number> {
                 unread.docs.map((chat) => ({
                     id: chat.id,
                     messages: fieldOf(chat, 'messages'),
+                    latest: fieldOf(chat, 'latest'),
                 })),
                 (await db.collection('chatReads').doc(uid).get()).data(),
             );

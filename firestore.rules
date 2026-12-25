@@ -704,10 +704,24 @@ service cloud.firestore {
           ("galleryId" in howTo.data && takesPartInHowTosGallery(howTo.data))
         );
       }
+      // `latest` names the newest message, so a badge and a digest need not
+      // read the messages. It has to be a message that exists once this write
+      // lands and that the writer sent: it is written with the message, in one
+      // batch, and nothing else may move it.
+      function latestIsSenders() {
+        let latest = request.resource.data.latest;
+        let said = getAfter(/databases/$(database)/documents/chats/$(chat)/messages/$(latest.id));
+        return latest.keys().hasOnly(['id', 'time', 'creator'])
+          && latest.creator == request.auth.uid
+          && said != null
+          && said.data.creator == request.auth.uid
+          && said.data.time == latest.time;
+      }
       allow create: if request.auth != null
         && request.resource.data.project == chat
         && request.resource.data.get("moderation", {}).size() == 0
         && request.auth.uid in request.resource.data.participants
+        && (!("latest" in request.resource.data) || latestIsSenders())
         && (
           request.resource.data.get("type", "project") == 'howto'
             ? mayStartHowToChat()
@@ -730,17 +744,19 @@ service cloud.firestore {
       // everyone else out of it. A client still notices; the
       // syncChatParticipants callable derives the list and writes it.
       //
-      // One hole stays open, needing work beyond a rule. A participant can
-      // still rewrite another participant's message *text*, because an
-      // append-only guard over `messages` would make soft-deleting your own
-      // message inexpressible and risks the rules expression limits on a 128KB
-      // array; messages as a subcollection is the real fix. It is recorded in
-      // chatRules.test.ts rather than left silent.
+      // One hole stays open while messages are still accepted in the
+      // `messages` array, which a session running the previous release writes
+      // to. A participant can rewrite another participant's message *text*
+      // there, because a rule cannot reach inside an array. A message in the
+      // `messages` subcollection below is held to its author; the array goes
+      // once those sessions are gone. It is recorded in chatRules.test.ts
+      // rather than left silent.
       allow update: if request.auth != null && resource.data != null
         && request.auth.uid in resource.data.participants
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['messages', 'unread'])
+             .hasOnly(['messages', 'unread', 'latest'])
         && request.resource.data.messages.size() >= resource.data.messages.size()
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['latest']) || latestIsSenders())
         && notProxying();
       // Which subject to ask about is the chat's own `type`. A pre-v2 document
       // has none and is a project's, and a document that is already gone has no
@@ -757,6 +773,57 @@ service cloud.firestore {
         )
       )
         && notProxying();
+
+      // One message of the conversation, a document each. As one array on the
+      // chat, every message sent the whole conversation to every participant
+      // again, a conversation stopped taking messages at the size of a
+      // document, and anyone in it could rewrite what anyone else had said.
+      //
+      // One document access per request, the chat, and the same one for every
+      // message a list matches. See src/db/firestoreLimits.ts.
+      match /messages/{message} {
+        function participatesIn(parent) {
+          return parent != null
+            && "participants" in parent.data
+            && request.auth.uid in parent.data.participants;
+        }
+        allow read: if request.auth != null
+          && participatesIn(get(/databases/$(database)/documents/chats/$(chat)));
+        // Sent as oneself, under its own id, with nobody's reactions on it.
+        // The chat is read as this write leaves it, since a conversation's
+        // first message is written with the chat.
+        allow create: if request.auth != null
+          && participatesIn(getAfter(/databases/$(database)/documents/chats/$(chat)))
+          && request.resource.data.id == message
+          && request.resource.data.creator == request.auth.uid
+          && request.resource.data.time is number
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 16384
+          && !("reactions" in request.resource.data)
+          && notProxying();
+        // Its author may take its words away, and nothing else: putting words
+        // back is how a message held for review would be restored, which is
+        // the server's to do. Anyone in the conversation may change their own
+        // reactions, kept by person so that this rule can say whose they are.
+        allow update: if request.auth != null
+          && participatesIn(get(/databases/$(database)/documents/chats/$(chat)))
+          && (
+            (
+              resource.data.creator == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+              && request.resource.data.text == null
+            ) || (
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+              && request.resource.data.reactions
+                   .diff(resource.data.get("reactions", {})).affectedKeys()
+                   .hasOnly([request.auth.uid])
+              && request.resource.data.reactions.get(request.auth.uid, []).size() <= 20
+            )
+          )
+          && notProxying();
+        // A message leaves with its conversation, by the `chatDeleted` trigger.
+        allow delete: if false;
+      }
 
       // Cached machine translations of this conversation, one document per
       // target language holding {messageID: translated text} (#1214).

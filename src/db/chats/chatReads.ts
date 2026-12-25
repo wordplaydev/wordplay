@@ -19,17 +19,26 @@ export const ChatReadsCollection = 'chatReads';
 
 type Message = { id: string; time: number };
 
-/** The id of a conversation's latest message: the last of those with the
- *  greatest time, which is the last one the client's time-sorted list shows
- *  and, since it does not depend on stored order, the one the server finds. */
+/**
+ * The id of a conversation's latest message: the last of those held with the
+ * greatest time, which is the last one the client's time-sorted list shows
+ * and, since it does not depend on stored order, the one the server finds; or
+ * the one the chat's `latest` names, if that is as new. A message kept as a
+ * document of its own is named there, and is held only by a session that has
+ * the conversation open.
+ */
 export function latestMessageID(
     messages: readonly Message[],
+    latest?: Message,
 ): string | undefined {
-    let latest: Message | undefined = undefined;
+    let newest: Message | undefined = undefined;
     for (const message of messages)
-        if (latest === undefined || message.time >= latest.time)
-            latest = message;
-    return latest?.id;
+        if (newest === undefined || message.time >= newest.time)
+            newest = message;
+    return latest !== undefined &&
+        (newest === undefined || latest.time >= newest.time)
+        ? latest.id
+        : newest?.id;
 }
 
 /**
@@ -40,10 +49,11 @@ export function isUnread(
     listed: boolean,
     messages: readonly Message[],
     readUpTo: string | undefined,
+    latest?: Message,
 ): boolean {
     if (!listed) return false;
-    const latest = latestMessageID(messages);
-    return latest !== undefined && latest !== readUpTo;
+    const newest = latestMessageID(messages, latest);
+    return newest !== undefined && newest !== readUpTo;
 }
 
 /** The markers in a stored `chatReads` document, ignoring anything malformed. */

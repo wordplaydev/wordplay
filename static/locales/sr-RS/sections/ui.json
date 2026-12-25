@@ -1958,7 +1958,8 @@
                 "message": {
                     "description": "$~Порука за ћаскање за слање",
                     "placeholder": "$~Унесите поруку"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

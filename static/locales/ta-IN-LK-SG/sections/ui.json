@@ -1966,7 +1966,8 @@
                 "message": {
                     "description": "$~சமர்ப்பிக்க வேண்டிய அரட்டை செய்தி",
                     "placeholder": "$~செய்தியைத் தட்டச்சு செய்யவும்"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

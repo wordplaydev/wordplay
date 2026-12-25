@@ -2234,7 +2234,8 @@
                 "message": {
                     "description": "$~पठाउनुपर्ने कुराकानी सन्देश",
                     "placeholder": "$~सन्देश टाइप गर्नुहोस्"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

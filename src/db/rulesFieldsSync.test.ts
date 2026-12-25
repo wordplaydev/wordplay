@@ -1,8 +1,10 @@
-import { first, matchGroups, must } from '#util/nullable.ts';
+import { matchGroups, must } from '#util/nullable.ts';
 import { readFileSync } from 'fs';
 import { describe, expect, test } from 'vitest';
 import {
-    ChatWritableFields,
+    ChatLatestFields,
+    ChatMessageFields,
+    ChatUpdateFields,
     ClassServerOwnedFields,
     GalleryServerOwnedFields,
     HowToFields,
@@ -58,10 +60,20 @@ function hasOnlyLists(rules: string): string[][] {
 
 describe('the client writes exactly what firestore.rules admits', () => {
     test('a chat update carries only the keys the rule allows', () => {
-        const lists = hasOnlyLists(block('chats'));
-        expect(lists).toHaveLength(1);
-        expect(first(lists)?.toSorted()).toEqual(
-            [...ChatWritableFields].toSorted(),
+        // The chat's own update, what its `latest` may hold, and the two
+        // changes to a message of its own document. Nothing else is open.
+        const lists = hasOnlyLists(block('chats')).map((list) =>
+            list.toSorted().join(','),
+        );
+        expect(lists.toSorted()).toEqual(
+            [
+                ChatUpdateFields,
+                ChatLatestFields,
+                ChatMessageFields.Withdraw,
+                ChatMessageFields.React,
+            ]
+                .map((fields) => [...fields].toSorted().join(','))
+                .toSorted(),
         );
     });
 

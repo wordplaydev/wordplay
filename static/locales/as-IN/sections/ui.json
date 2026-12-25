@@ -2191,7 +2191,8 @@
                 "message": {
                     "description": "$~জমা দিবলগীয়া আড্ডা বাৰ্তাটো",
                     "placeholder": "$~এটা বাৰ্তা টাইপ কৰক"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

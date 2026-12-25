@@ -2175,7 +2175,8 @@
                 "message": {
                     "description": "$~رسالة الدردشة المراد إرسالها",
                     "placeholder": "$~اكتب رسالة"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

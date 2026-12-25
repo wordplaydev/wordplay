@@ -2183,7 +2183,8 @@
                 "message": {
                     "description": "$~సమర్పించాల్సిన చాట్ సందేశం",
                     "placeholder": "$~సందేశాన్ని టైప్ చేయండి"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {
