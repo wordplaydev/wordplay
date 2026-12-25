@@ -10,14 +10,14 @@ import type {
  * writes it. Its own module, imported when a list is first found behind, so
  * the Firebase functions SDK stays off every page's import graph.
  *
- * Answers whether the server took the request; what the list became arrives
- * through the chat listener like any other change.
+ * Answers who the server says is in the conversation, or nothing if it did
+ * not take the request; the chat itself arrives through its listener.
  */
 export default async function syncChatParticipants(
     chat: string,
-): Promise<boolean> {
+): Promise<string[] | undefined> {
     const functions = await getFunctionsInstance();
-    if (functions === undefined) return false;
+    if (functions === undefined) return undefined;
     const { httpsCallable } = await import('firebase/functions');
     const sync = httpsCallable<
         SyncChatParticipantsInputs,
@@ -25,9 +25,9 @@ export default async function syncChatParticipants(
     >(functions, 'syncChatParticipants');
     try {
         const { data } = await sync({ chat });
-        return data.error === undefined;
+        return data.error === undefined ? (data.participants ?? []) : undefined;
     } catch (error) {
         console.error(error);
-        return false;
+        return undefined;
     }
 }

@@ -1253,6 +1253,9 @@ export default class GalleryDatabase {
         });
         this.applyLocalProjectMembership(id, null, galleryID);
         await this.trackSave(galleryID, undefined, batch.commit());
+        // Its curators are no longer in the conversation about it, and this
+        // session, which holds no copy of the project, is the one that knows.
+        void this.database.Chats.resync(id);
     }
 
     // Remove the project from the gallery that it's in.

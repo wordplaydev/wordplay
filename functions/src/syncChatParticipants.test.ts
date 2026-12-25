@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+    galleryChatCorrections,
     mayAsk,
     projectChatParticipants,
     sameMembers,
@@ -54,5 +55,44 @@ describe('sameMembers', () => {
         expect(sameMembers(['a', 'a', 'b'], ['a', 'b'])).toBe(true);
         expect(sameMembers(['a'], ['a', 'b'])).toBe(false);
         expect(sameMembers(['a', 'c'], ['a', 'b'])).toBe(false);
+    });
+});
+
+describe('galleryChatCorrections', () => {
+    const project = {
+        owner: 'student',
+        collaborators: [],
+        commenters: [],
+        gallery: 'class',
+    };
+    const projects = new Map<string, Record<string, unknown> | undefined>([
+        ['behind', project],
+        ['current', project],
+        ['left', { ...project, gallery: null }],
+        ['howto', project],
+    ]);
+    const chats = [
+        { id: 'behind', data: { participants: ['student', 'old-teacher'] } },
+        { id: 'current', data: { participants: ['new-teacher', 'student'] } },
+        { id: 'left', data: { participants: ['student', 'old-teacher'] } },
+        { id: 'howto', data: { type: 'howto', participants: ['student'] } },
+        { id: 'gone', data: undefined },
+    ];
+
+    it('corrects only a project’s conversation whose list is behind', () => {
+        expect(
+            galleryChatCorrections('class', ['new-teacher'], chats, projects),
+        ).toEqual([{ id: 'behind', participants: ['new-teacher', 'student'] }]);
+    });
+
+    it('leaves a project that is no longer in the gallery to its makers', () => {
+        expect(
+            galleryChatCorrections(
+                'class',
+                ['new-teacher'],
+                chats.filter((chat) => chat.id === 'left'),
+                projects,
+            ),
+        ).toEqual([]);
     });
 });

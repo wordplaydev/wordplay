@@ -649,7 +649,6 @@ export class ChatDatabase {
     private listenDefer: (() => void) | undefined = undefined;
 
     private projectsListener: (project: Project) => void;
-    private galleryListener: (gallery: Gallery) => void;
     private howToListener: (howto: HowTo) => void;
 
     /** Whether this is a browser with IndexedDB support. */
@@ -693,7 +692,6 @@ export class ChatDatabase {
     constructor(db: Database) {
         this.db = db;
         this.projectsListener = this.handleRevisedProject.bind(this);
-        this.galleryListener = this.handleRevisedGallery.bind(this);
         this.howToListener = this.handleRevisedHowTo.bind(this);
 
         // Warm `chats` from the local cache before any cloud sync.
@@ -815,9 +813,6 @@ export class ChatDatabase {
         } else {
             this.db.HowTos.addListener(projectID, this.howToListener);
         }
-
-        // Make sure we're listening to the gallery of the project.
-        this.db.Galleries.listen(projectID, this.galleryListener);
 
         // If asked to persist, mirror to the local cache and update remotely.
         if (persist && firestore) {
@@ -1011,6 +1006,9 @@ export class ChatDatabase {
      *  change to its project. */
     private readonly participantRequests = new Set<string>();
 
+    /** Requests asked again because the server had yet to see the change. */
+    private readonly participantRetries = new Set<string>();
+
     /**
      * Ask the server to bring a chat's participants up to date. A client sees
      * that the list has fallen behind its project or how-to, but the list
@@ -1024,9 +1022,32 @@ export class ChatDatabase {
         this.participantRequests.add(request);
         const { default: sync } =
             await import('#db/chats/syncChatParticipants.ts');
+        const settled = await sync(chat.getProjectID());
         // Refused or unreachable: let the next change to the subject ask again.
-        if (!(await sync(chat.getProjectID())))
+        if (settled === undefined) this.participantRequests.delete(request);
+        // The server read a subject that does not say this yet: an edit made
+        // here is asked about before its save lands. Ask once more, when the
+        // saved copy comes back; a list that still differs then is the
+        // server's to say, and asking at every save would not change it.
+        else if (
+            [...settled].sort().join() !== [...intended].sort().join() &&
+            !this.participantRetries.has(request)
+        ) {
+            this.participantRetries.add(request);
             this.participantRequests.delete(request);
+        }
+    }
+
+    /**
+     * Ask for a conversation's list to be derived again after this session
+     * changed who its subject belongs to in a way no listener here will see:
+     * a curator who takes a project out of a gallery holds no copy of it.
+     */
+    async resync(id: string) {
+        if (isProxySession() || !this.chats.has(id)) return;
+        const { default: sync } =
+            await import('#db/chats/syncChatParticipants.ts');
+        await sync(id);
     }
 
     /**
@@ -1435,24 +1456,6 @@ export class ChatDatabase {
 
         // Ensure the chat has the correct eligible participants based on the project and gallery.
         this.syncParticipants(project, gallery);
-    }
-
-    /** Should be called when a gallery updates, to synchronize chat participants */
-    async handleRevisedGallery(gallery: Gallery) {
-        // Synchronize the participants of all the projects in the gallery if this person is a curator of the gallery.
-        // The user doesn't have permissions otherwise.
-        const uid = this.db.getUser()?.uid;
-        if (uid !== undefined && gallery.getCurators().includes(uid)) {
-            for (const projectID of gallery.getProjects()) {
-                // Only a project with a conversation has a list to correct;
-                // reading the rest would download a class's every project.
-                if (!this.chats.has(projectID)) continue;
-                const project = await (
-                    await this.db.loadProjects()
-                ).get(projectID);
-                if (project) this.syncParticipants(project, gallery);
-            }
-        }
     }
 
     /** Should be called when a how-to updates, to synchronize chat participants */
