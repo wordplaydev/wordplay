@@ -700,7 +700,12 @@
         // Never in a proxy session (#1313): reading somebody's conversation to
         // work out what went wrong for them should not clear the unread badge
         // they were going to come back to.
-        if (chat && $user && !isProxySession() && chat.hasUnread($user.uid)) {
+        if (
+            chat &&
+            $user &&
+            !isProxySession() &&
+            Chats.isUnread(chat, $user.uid)
+        ) {
             untrack(() => {
                 Chats.markChatRead(chat, $user.uid);
             });

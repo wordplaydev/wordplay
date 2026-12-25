@@ -1117,17 +1117,18 @@ test('resolving a color needs no basis', () => {
 // Handling only what a snapshot changed is **+1 file on every graph**: `changed.ts`, a
 // leaf that imports nothing, which the chat, character and how-to databases every page
 // carries use to stop parsing every document they hold each time one of them is saved.
+//
+// Keeping what someone has read apart from the conversation is **+1 file on every
+// graph**: `chatReads.ts`, a leaf that imports nothing, which holds the rule the chat
+// database and the digest function both answer "is this unread" by.
 test.each([
-    // Raised from 4.35 for changed.ts and the three snapshot handlers that use it.
-    ['src/routes/+layout.svelte', 546, 4.36],
-    // Raised from 4.6 for a curator's field-only removal of a project, in GalleryDatabase.
-    ['src/components/app/Page.svelte', 569, 4.61],
-    // Raised from 4.7 for changed.ts and the three snapshot handlers that use it.
-    ['src/routes/[[locale]]/+page.svelte', 584, 4.71],
-    // Raised from 4.7 for the rules in Reference.ts for what a dot's left side and an import's name may be.
-    ['src/routes/[[locale]]/galleries/+page.svelte', 589, 4.71],
-    // Raised from 4.74 for a curator's field-only removal of a project, in GalleryDatabase.
-    ['src/routes/[[locale]]/projects/+page.svelte', 598, 4.75],
+    // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
+    // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
+    ['src/routes/+layout.svelte', 547, 4.37],
+    ['src/components/app/Page.svelte', 570, 4.62],
+    ['src/routes/[[locale]]/+page.svelte', 585, 4.72],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 590, 4.72],
+    ['src/routes/[[locale]]/projects/+page.svelte', 599, 4.76],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

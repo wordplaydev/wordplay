@@ -49,7 +49,7 @@
     import Toggle from '#components/widgets/Toggle.svelte';
     import type Chat from '#db/chats/ChatDatabase.svelte.ts';
     import type { Creator } from '#db/creators/CreatorDatabase.ts';
-    import { locales } from '#db/Database.ts';
+    import { Chats, locales } from '#db/Database.ts';
     import { Projects } from '#db/projects/Projects.ts';
     import { MAX_NAME_LENGTH } from '#db/limits.ts';
     import {
@@ -351,7 +351,7 @@
                 notification={tile.kind === TileKind.Collaborate &&
                     !!chat &&
                     isAuthenticated($user) &&
-                    chat.hasUnread($user.uid)}
+                    Chats.isUnread(chat, $user.uid)}
             />
         {/if}
     {:else}

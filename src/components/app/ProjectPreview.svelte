@@ -211,7 +211,7 @@
     let unread = $derived(
         chat !== undefined &&
             isAuthenticated($user) &&
-            chat.hasUnread($user.uid),
+            Chats.isUnread(chat, $user.uid),
     );
 </script>
 

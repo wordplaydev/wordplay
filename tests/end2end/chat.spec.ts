@@ -2,12 +2,18 @@ import type { Page } from '../../playwright/pageErrors';
 import { expect, test } from '../../playwright/fixtures';
 import addBlankSource from '../helpers/addBlankSource';
 import { createTestProject } from '../helpers/createProject';
-import { getTestDocument, waitForDocumentUpdate } from '../helpers/firestore';
+import { FieldValue } from 'firebase-admin/firestore';
+import {
+    getTestDocument,
+    getTestFirestore,
+    waitForDocumentUpdate,
+} from '../helpers/firestore';
 
 /**
  * E2E coverage for the granular chat operations that replaced the full-doc
  * updateDoc on Chat: addMessage uses arrayUnion so concurrent senders'
- * messages accumulate, and markChatRead uses arrayRemove on the unread list.
+ * messages accumulate, and markChatRead writes the reader's own `chatReads`
+ * document instead of the chat.
  *
  * Plus the three things a message can now carry (#821, #820) — a reply's
  * parent, everyone's reactions, and the code it is about. Each is asserted on
@@ -145,6 +151,35 @@ test('the first message creates the chat and arrayUnions onto its messages array
         (m) => m.text === 'Hello chat',
     );
     expect(matching).toBeDefined();
+
+    // Someone else speaks while the conversation is open. Reading it is
+    // recorded in the reader's own document and leaves the chat alone: marked
+    // on the chat, each reader's mark sent every message of the conversation
+    // to every participant again. Rides along here because the conversation
+    // is already open, which is the whole of the state it needs.
+    const reader = String(updatedChat?.participants?.[0]);
+    const theirs = {
+        id: 'from-someone-else',
+        text: 'Hello back',
+        time: Date.now() + 1000,
+        creator: 'someone-else',
+    };
+    await getTestFirestore()
+        .collection('chats')
+        .doc(projectId)
+        .update({
+            messages: FieldValue.arrayUnion(theirs),
+            unread: [reader],
+        });
+    await expect
+        .poll(
+            async () =>
+                (await getTestDocument('chatReads', reader))?.read?.[projectId],
+        )
+        .toBe(theirs.id);
+    expect((await getTestDocument('chats', projectId))?.unread).toEqual([
+        reader,
+    ]);
 });
 
 /**

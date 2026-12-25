@@ -6,6 +6,12 @@ import {
     type SaveError,
 } from '#db/Database.ts';
 import { arrivals } from '#db/changed.ts';
+import {
+    ChatReadsCollection,
+    isUnread,
+    latestMessageID,
+    readMarkersOf,
+} from '#db/chats/chatReads.ts';
 import { Domain } from '#db/Domains.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
 import { firestore } from '#db/firebase.ts';
@@ -20,7 +26,6 @@ import deferToIdle from '#util/deferToIdle.ts';
 import { FirebaseError } from 'firebase/app';
 import type { Unsubscribe, User } from 'firebase/auth';
 import {
-    arrayRemove,
     arrayUnion,
     collection,
     deleteDoc,
@@ -564,14 +569,6 @@ export default class Chat {
         return this.data.moderation[id];
     }
 
-    /** With the unread user unread */
-    asRead(creator: string) {
-        return new Chat({
-            ...this.data,
-            unread: this.data.unread.filter((u) => u !== creator),
-        });
-    }
-
     getType() {
         return this.data.type;
     }
@@ -635,6 +632,17 @@ export class ChatDatabase {
     >();
 
     private unsubscribe: Unsubscribe | undefined = undefined;
+
+    /** The last message this account has read in each conversation, from its
+     *  own `chatReads` document; see chatReads.ts. */
+    private readonly readUpTo = $state(new SvelteMap<string, string>());
+
+    /** Whether that document has been read. Until it has, nothing is called
+     *  unread: every conversation would otherwise show a badge on each page
+     *  load and lose it a moment later. */
+    private readsKnown = $state(false);
+
+    private unsubscribeReads: Unsubscribe | undefined = undefined;
 
     /** Cancels a pending idle-deferred `listen()` (see `listen`/`ignore`). */
     private listenDefer: (() => void) | undefined = undefined;
@@ -749,6 +757,8 @@ export class ChatDatabase {
      *  explicit sign-out, mirroring Projects' local wipe. */
     async clearLocal() {
         this.chats.clear();
+        this.readUpTo.clear();
+        this.readsKnown = false;
         await this.saves.clearTracking();
         if (this.IndexedDBSupported) await this.db.localDB.deleteAllChats();
     }
@@ -959,13 +969,39 @@ export class ChatDatabase {
         );
     }
 
-    /** Atomically remove a UID from the unread list. */
+    /** Whether a conversation holds something this account has not seen. */
+    isUnread(chat: Chat, uid: string): boolean {
+        return (
+            this.readsKnown &&
+            isUnread(
+                chat.hasUnread(uid),
+                chat.getMessages(),
+                this.readUpTo.get(chat.getProjectID()),
+            )
+        );
+    }
+
+    /** Record that this account has read a conversation as it now stands. In
+     *  a document of the reader's own, so that reading sends the conversation
+     *  to nobody: written onto the chat, each reader's mark was delivered,
+     *  with every message, to every participant. */
     async markChatRead(chat: Chat, uid: string) {
-        // Optimistic local update.
-        this.chats.set(chat.getProjectID(), chat.asRead(uid));
-        await this.writeAtomicChat(chat.getProjectID(), {
-            unread: arrayRemove(uid),
-        });
+        const chatID = chat.getProjectID();
+        const latest = latestMessageID(chat.getMessages());
+        if (latest === undefined || this.readUpTo.get(chatID) === latest)
+            return;
+        this.readUpTo.set(chatID, latest);
+        if (firestore === undefined) return;
+        try {
+            await setDoc(
+                doc(firestore, ChatReadsCollection, uid),
+                { read: { [chatID]: latest } },
+                { merge: true },
+            );
+        } catch (error) {
+            // Kept for this session regardless; the next read tries again.
+            console.error(error);
+        }
     }
 
     /**
@@ -1582,6 +1618,10 @@ export class ChatDatabase {
             this.unsubscribe();
             this.unsubscribe = undefined;
         }
+        if (this.unsubscribeReads) {
+            this.unsubscribeReads();
+            this.unsubscribeReads = undefined;
+        }
     }
 
     listen(firestore: Firestore, user: User) {
@@ -1599,6 +1639,21 @@ export class ChatDatabase {
 
     private startListening(firestore: Firestore, user: User) {
         this.db.markSyncing(Domain.Chats);
+
+        // What this account has read, which another of its devices may change.
+        // A mark made here is in what arrives, since a pending write is part
+        // of what a listener is shown.
+        this.unsubscribeReads = onSnapshot(
+            doc(firestore, ChatReadsCollection, user.uid),
+            (snapshot) => {
+                for (const [chat, message] of readMarkersOf(snapshot.data()))
+                    this.readUpTo.set(chat, message);
+                this.readsKnown = true;
+            },
+            // Not this account's to read, as when acting for another creator:
+            // nothing is shown as unread, which is what that session wants.
+            (error) => console.error(error),
+        );
 
         this.unsubscribe = onSnapshot(
             query(

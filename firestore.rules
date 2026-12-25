@@ -322,6 +322,18 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid && notProxying();
     }
+    // Which message someone has read up to in each conversation they are in.
+    // Their own document, so that reading does not rewrite the chat, which
+    // sent the whole conversation to every participant each time anyone
+    // opened it. Nobody else has any use for it: the chat's `unread` list
+    // still says who has not seen its latest message.
+    match /chatReads/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['read'])
+        && request.resource.data.read is map
+        && notProxying();
+    }
     // Server-authoritative usage counters, currently the daily translation
     // budget (#1073). Readable by its owner so the meter is live without a
     // round trip; never client-writable, since a creator who could write this

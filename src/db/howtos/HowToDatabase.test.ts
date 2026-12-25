@@ -89,6 +89,14 @@ vi.mock('firebase/firestore', () => ({
         _op: 'arrayRemove',
         elements,
     })),
+    increment: vi.fn((by: number) => ({ _op: 'increment', by })),
+    // A path as its dotted segments, which is all a test needs to read.
+    FieldPath: class {
+        readonly path: string;
+        constructor(...segments: string[]) {
+            this.path = segments.join('.');
+        }
+    },
     doc: vi.fn((_firestore: unknown, collection: string, id: string) => ({
         _ref: { collection, id },
     })),
@@ -166,6 +174,7 @@ import HowTo, {
     howToListingInitial,
     howToRepostsInitial,
     upgradeHowTo,
+    withSocialChange,
 } from './HowToDatabase.svelte';
 import Gallery from '#db/galleries/Gallery.ts';
 import { HowToFields } from '#db/rulesFields.ts';
@@ -631,6 +640,140 @@ describe('HowToDatabase atomic how-to + gallery updates', () => {
             expect(data).toHaveProperty('title');
             expect(data).toHaveProperty('social');
         });
+    });
+
+    /**
+     * What a viewer does to a how-to is sent as the change it is. Sent as
+     * their copy of the `social` map, two people viewing at once counted one
+     * view, and a reaction saved from a copy a moment old removed everyone's
+     * since.
+     */
+    describe('social changes', () => {
+        /** The `[path, operation]` pairs of the one update a change made. */
+        function fieldsOfUpdate(): [unknown, unknown][] {
+            expect(vi.mocked(updateDoc)).toHaveBeenCalledTimes(1);
+            const [, ...rest]: unknown[] = must(
+                vi.mocked(updateDoc).mock.calls[0],
+                'the updateDoc call asserted above',
+            );
+            const pairs: [unknown, unknown][] = [];
+            for (let index = 0; index < rest.length; index += 2)
+                pairs.push([rest[index], rest[index + 1]]);
+            return pairs;
+        }
+
+        it('a view adds one to the count and the viewer to the list, in the cloud’s copy', async () => {
+            const changed = await db.changeSocial(new HowTo(makeHowToDoc()), {
+                kind: 'view',
+                viewer: 'user-9',
+            });
+
+            expect(fieldsOfUpdate()).toEqual([
+                [{ path: 'social.viewCount' }, { _op: 'increment', by: 1 }],
+                [
+                    { path: 'social.seenByUsers' },
+                    { _op: 'arrayUnion', elements: ['user-9'] },
+                ],
+            ]);
+            // And here, before the cloud answers.
+            expect(changed.getViewCount()).toBe(1);
+            expect(changed.getSeenByUsers()).toEqual(['user-9']);
+        });
+
+        it('a reaction names its own label, so one with a dot in it is one key', async () => {
+            await db.changeSocial(new HowTo(makeHowToDoc()), {
+                kind: 'reaction',
+                label: 'so.good',
+                uid: 'user-9',
+                on: true,
+            });
+            const [path, operation] = must(
+                fieldsOfUpdate()[0],
+                'the one field the reaction changed',
+            );
+            expect(path).toEqual({ path: 'social.reactions.so.good' });
+            expect(operation).toEqual({
+                _op: 'arrayUnion',
+                elements: ['user-9'],
+            });
+        });
+
+        it('taking a bookmark off removes one person and nobody else', async () => {
+            const howTo = new HowTo(makeHowToDoc());
+            const marked = new HowTo({
+                ...howTo.getData(),
+                social: {
+                    ...howTo.getSocial(),
+                    bookmarkers: ['user-1', 'user-9'],
+                },
+            });
+            const changed = await db.changeSocial(marked, {
+                kind: 'bookmark',
+                uid: 'user-9',
+                on: false,
+            });
+
+            expect(fieldsOfUpdate()).toEqual([
+                [
+                    { path: 'social.bookmarkers' },
+                    { _op: 'arrayRemove', elements: ['user-9'] },
+                ],
+            ]);
+            expect(changed.getBookmarkers()).toEqual(['user-1']);
+        });
+    });
+});
+
+describe('withSocialChange', () => {
+    const social = new HowTo(makeHowToDoc()).getSocial();
+
+    it('counts a signed-out view without naming anyone', () => {
+        const viewed = withSocialChange(social, { kind: 'view', viewer: null });
+        expect(viewed.viewCount).toBe(social.viewCount + 1);
+        expect(viewed.seenByUsers).toEqual(social.seenByUsers);
+    });
+
+    it('names a viewer once, however often they look', () => {
+        const once = withSocialChange(social, { kind: 'view', viewer: 'a' });
+        const twice = withSocialChange(once, { kind: 'view', viewer: 'a' });
+        expect(twice.seenByUsers).toEqual(['a']);
+        expect(twice.viewCount).toBe(social.viewCount + 2);
+    });
+
+    it('adds and removes one reaction without touching another', () => {
+        const liked = withSocialChange(social, {
+            kind: 'reaction',
+            label: 'like',
+            uid: 'a',
+            on: true,
+        });
+        const both = withSocialChange(liked, {
+            kind: 'reaction',
+            label: 'wow',
+            uid: 'b',
+            on: true,
+        });
+        const unliked = withSocialChange(both, {
+            kind: 'reaction',
+            label: 'like',
+            uid: 'a',
+            on: false,
+        });
+        expect(unliked.reactions.like).toEqual([]);
+        expect(unliked.reactions.wow).toEqual(['b']);
+    });
+
+    it('records and removes a project that used it', () => {
+        const used = withSocialChange(social, {
+            kind: 'usedBy',
+            project: 'p',
+            on: true,
+        });
+        expect(used.usedByProjects).toEqual(['p']);
+        expect(
+            withSocialChange(used, { kind: 'usedBy', project: 'p', on: false })
+                .usedByProjects,
+        ).toEqual([]);
     });
 });
 
