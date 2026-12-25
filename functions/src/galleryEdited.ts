@@ -3,6 +3,7 @@ import { foldWords, sameWords } from './searchWords.js';
 import { fieldOf, isRecord, isStringArray } from './shared/guards.js';
 import { nextModeration } from './moderationRequest.js';
 import { refreshRepostsInto } from './repostHowTo.js';
+import { galleryChatCorrections } from './syncChatParticipants.js';
 import type {
     DocumentReference,
     DocumentSnapshot,
@@ -474,6 +475,41 @@ export default async function galleryEdited(
             .get();
         for (const report of open.docs)
             updates.push({ ref: report.ref, data: { moderators: curators } });
+
+        // Who is in the conversation about each of its projects, too. A
+        // curator's session reads cards, not projects, so nobody's device is
+        // sure to notice; a digest reaches a new curator only once they are
+        // on the list. Not in a transaction with the project: a project
+        // changed in the same moment is corrected by its makers' sessions
+        // through the callable, which is.
+        const projectIDs = isStringArray(after.projects) ? after.projects : [];
+        const chats =
+            projectIDs.length === 0
+                ? []
+                : (
+                      await db.getAll(
+                          ...projectIDs.map((id) =>
+                              db.collection('chats').doc(id),
+                          ),
+                      )
+                  ).filter((chat) => chat.exists);
+        if (chats.length > 0) {
+            const projects = await db.getAll(
+                ...chats.map((chat) => db.collection('projects').doc(chat.id)),
+            );
+            for (const { id, participants } of galleryChatCorrections(
+                galleryId,
+                curators,
+                chats.map((chat) => ({ id: chat.id, data: chat.data() })),
+                new Map(
+                    projects.map((project) => [project.id, project.data()]),
+                ),
+            ))
+                updates.push({
+                    ref: db.collection('chats').doc(id),
+                    data: { participants },
+                });
+        }
     }
 
     return flush();

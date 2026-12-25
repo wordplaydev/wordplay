@@ -141,7 +141,7 @@ vi.mock('#db/firebase.ts', () => ({
 
 vi.mock('#db/moderation/report.ts', () => ({ default: vi.fn() }));
 vi.mock('#db/chats/syncChatParticipants.ts', () => ({
-    default: vi.fn(async () => true),
+    default: vi.fn(async () => ['user-1', 'user-4']),
 }));
 vi.mock('#db/moderation/moderate.ts', () => ({ default: vi.fn() }));
 
@@ -397,12 +397,26 @@ describe('ChatDatabase granular message operations', () => {
             await db.requestParticipants(chat, ['user-1', 'user-4']);
             expect(syncChatParticipants).toHaveBeenCalledTimes(1);
 
+            vi.mocked(syncChatParticipants).mockResolvedValueOnce(['user-1']);
             await db.requestParticipants(chat, ['user-1']);
             expect(syncChatParticipants).toHaveBeenCalledTimes(2);
         });
 
+        it('asks once more when the server had yet to see the change, and then stops', async () => {
+            // An edit is asked about before its save lands, so the server
+            // answers with the list as the project still says it.
+            vi.mocked(syncChatParticipants).mockResolvedValue(['user-1']);
+            const chat = makeChat();
+            const wanted = ['user-1', 'user-9'];
+            await db.requestParticipants(chat, wanted);
+            await db.requestParticipants(chat, wanted);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
+            await db.requestParticipants(chat, wanted);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
+        });
+
         it('asks again after a request that did not get through', async () => {
-            vi.mocked(syncChatParticipants).mockResolvedValueOnce(false);
+            vi.mocked(syncChatParticipants).mockResolvedValueOnce(undefined);
             const chat = makeChat();
             await db.requestParticipants(chat, ['user-1', 'user-4']);
             await db.requestParticipants(chat, ['user-1', 'user-4']);

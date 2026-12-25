@@ -246,12 +246,16 @@ type DatabaseFakeWithDomains = DatabaseFake & {
         saveSoon: ReturnType<typeof vi.fn>;
         syncUser: ReturnType<typeof vi.fn>;
     };
+    Chats: { resync: ReturnType<typeof vi.fn> };
     Characters: {
         byID: Map<string, unknown>;
         updateCharacter: ReturnType<typeof vi.fn>;
         getByID: ReturnType<typeof vi.fn>;
     };
 };
+
+/** Stands in for the chat database's request to derive a list again. */
+const resyncMock = vi.fn(async () => undefined);
 
 function fakeGalleryDatabase(fake: DatabaseFake): GalleryDatabase {
     // @ts-expect-error The fake implements only what this database calls.
@@ -310,6 +314,7 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             // Characters are held in memory rather than lazily loaded, so
             // the fake mirrors that: updateCharacter writes into byID, which
             // is what the membership writers read back.
+            Chats: { resync: resyncMock },
             Characters: {
                 byID: new Map<string, unknown>(),
                 updateCharacter: vi.fn(async (character: { id: string }) => {
@@ -727,6 +732,9 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             expect(lastBatchOps[2]!.data).toEqual({
                 projects: { _op: 'arrayRemove', elements: ['p1'] },
             });
+            // The curator's session holds no copy of the project, so it is the
+            // one to say the conversation's list is now behind.
+            expect(resyncMock).toHaveBeenCalledWith('p1');
         });
 
         it('bails before committing if history.current was overridden by a concurrent share', async () => {
