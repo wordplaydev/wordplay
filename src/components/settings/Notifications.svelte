@@ -227,6 +227,17 @@
             let galleryID: string | null = null;
             let title = '';
 
+            // Asked before anything is awaited, or the effect does not depend
+            // on what this reader has read and an opened conversation stays
+            // in the list. Unread is durable state, so unlike the push this
+            // replaces, a message that arrived while the tab was closed still
+            // counts as news.
+            const time = chat.getLatestTime() ?? 0;
+            if (!Chats.isUnread(chat, uid)) {
+                synthesized.delete(`chat-${itemID}`);
+                return;
+            }
+
             // Name and gallery read from the stored document rather than a
             // constructed Project: this renders in the footer on every page,
             // and building a Project would pull in the language runtime.
@@ -250,22 +261,22 @@
                 }
             }
 
-            // Unread is durable state on the chat itself, so unlike the push
-            // this replaces, a message that arrived while the tab was closed
-            // still counts as news.
-            if (Chats.isUnread(chat, uid)) {
-                synthesized.set(`chat-${itemID}`, {
-                    id: `chat-${itemID}`,
-                    kind: 'chat-message',
-                    subject: {
-                        kind: 'chat',
-                        id: itemID,
-                        gallery: isProject ? null : galleryID,
-                    },
-                    title,
-                    time: chat.getLatestTime() ?? 0,
-                });
-            } else synthesized.delete(`chat-${itemID}`);
+            // Read since the name was asked for.
+            if (!Chats.isUnread(chat, uid)) {
+                synthesized.delete(`chat-${itemID}`);
+                return;
+            }
+            synthesized.set(`chat-${itemID}`, {
+                id: `chat-${itemID}`,
+                kind: 'chat-message',
+                subject: {
+                    kind: 'chat',
+                    id: itemID,
+                    gallery: isProject ? null : galleryID,
+                },
+                title,
+                time,
+            });
         });
     });
 

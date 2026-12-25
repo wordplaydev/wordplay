@@ -816,8 +816,15 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
                     o.kind === 'update' && refCollection(o.ref) === 'projects',
             );
             expect(projectUpdates).toHaveLength(2);
+            // Stamped, so the owner's device takes the removal and does not
+            // save the old gallery back.
             for (const u of projectUpdates) {
-                expect(u.data).toEqual({ gallery: null });
+                expect(u.data).toMatchObject({ gallery: null });
+                expect(Object.keys(u.data ?? {}).sort()).toEqual([
+                    'gallery',
+                    'stamps',
+                    'timestamp',
+                ]);
             }
             expect(projectUpdates.map((u) => refID(u.ref)).sort()).toEqual([
                 'p1',

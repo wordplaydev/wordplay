@@ -30,7 +30,7 @@ type Placed = {
 };
 
 function fail(
-    kind: 'account' | 'limit' | 'affirmation' | 'inflight' | 'generic',
+    kind: NonNullable<CreateClassOutput['error']>['kind'],
     info: string,
 ): CreateClassOutput {
     return { classid: undefined, error: { kind, info } };
@@ -175,10 +175,7 @@ export default async function createClass(
     // them. Counted only for an attempt that is about to run, never a retry.
     if (!(await withinDailyLimit(teacher, 'classes'))) {
         await forgetAttempt();
-        return fail(
-            'limit',
-            'You have created as many classes as one day allows; try again tomorrow',
-        );
+        return fail('daily', '');
     }
 
     // Okay, we're ready to create the user accounts!

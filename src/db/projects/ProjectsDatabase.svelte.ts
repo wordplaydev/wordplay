@@ -71,6 +71,7 @@ import { type Observable } from 'dexie';
 import { FirebaseError } from 'firebase/app';
 import type { User } from 'firebase/auth';
 import {
+    deleteDoc,
     collection,
     doc,
     getDoc,
@@ -311,6 +312,9 @@ export default class ProjectsDatabase {
      *  it, to tell a close or a hidden tab that changed nothing from one that
      *  owes a save. */
     private confirmedSnapshots: Map<string, string> = new Map();
+
+    /** Snapshot handlers that are still reading the projects they were sent. */
+    private trackingSnapshots = 0;
 
     /** Sessions that were the last to leave a project, waiting for its save to
      *  be confirmed before deleting the update documents that save replaces. */
@@ -852,42 +856,50 @@ export default class ProjectsDatabase {
         // or collaborates on it. A gallery's curator reads it: a teacher's
         // device holding thirty students' projects as its own to save is how a
         // project it had only opened was written back over newer work.
-        for (const { project, upgraded } of await this.deserializeAll(
-            serialized,
-        )) {
-            const editable = project.hasContributor(user.uid);
+        // Counted while its projects are being read: another listener's
+        // empty snapshot finishes first, and the sweep and card check below
+        // must not run on what this one has yet to track.
+        this.trackingSnapshots++;
+        try {
+            for (const { project, upgraded } of await this.deserializeAll(
+                serialized,
+            )) {
+                const editable = project.hasContributor(user.uid);
 
-            // If the Firestore doc was at an older schema version, mark the
-            // history as unsaved so persist() backfills the upgraded shape on
-            // the next saveSoon tick. Only contributors (owner/collaborators)
-            // backfill — a curator's browser tracking a whole gallery would
-            // otherwise enqueue rewrites of every student's older-schema doc
-            // on every snapshot round (a mass-write storm at teacher scale);
-            // each student's own client backfills their doc on next open, and
-            // upgrade-on-read serves everyone meanwhile.
-            const contributor = project.hasContributor(user.uid);
-            const history = this.track(
-                project,
-                editable,
-                PersistenceType.Online,
-                contributor ? !upgraded : true,
-            );
-            if (contributor && upgraded) {
-                // track() may have merged into a pre-existing history whose
-                // `saved=true` wasn't touched by the `saved` arg above (that
-                // only seeds the new-history path). Force the bit so persist()
-                // rewrites the doc at the latest schema.
-                history?.markUnsaved();
-                this.saveSoon();
+                // If the Firestore doc was at an older schema version, mark the
+                // history as unsaved so persist() backfills the upgraded shape on
+                // the next saveSoon tick. Only contributors (owner/collaborators)
+                // backfill — a curator's browser tracking a whole gallery would
+                // otherwise enqueue rewrites of every student's older-schema doc
+                // on every snapshot round (a mass-write storm at teacher scale);
+                // each student's own client backfills their doc on next open, and
+                // upgrade-on-read serves everyone meanwhile.
+                const contributor = project.hasContributor(user.uid);
+                const history = this.track(
+                    project,
+                    editable,
+                    PersistenceType.Online,
+                    contributor ? !upgraded : true,
+                );
+                if (contributor && upgraded) {
+                    // track() may have merged into a pre-existing history whose
+                    // `saved=true` wasn't touched by the `saved` arg above (that
+                    // only seeds the new-history path). Force the bit so persist()
+                    // rewrites the doc at the latest schema.
+                    history?.markUnsaved();
+                    this.saveSoon();
+                }
+
+                // Tell whoever follows this project what it is now. Only a local
+                // edit used to, so a chat never learned its project had left a
+                // gallery or lost a collaborator on another device.
+                const arrived = history?.getCurrent() ?? project;
+                this.listeners
+                    .get(project.getID())
+                    ?.forEach((listener) => listener(arrived));
             }
-
-            // Tell whoever follows this project what it is now. Only a local
-            // edit used to, so a chat never learned its project had left a
-            // gallery or lost a collaborator on another device.
-            const arrived = history?.getCurrent() ?? project;
-            this.listeners
-                .get(project.getID())
-                ?.forEach((listener) => listener(arrived));
+        } finally {
+            this.trackingSnapshots--;
         }
 
         // Cross-listener cleanup: a locally-known, cloud-persisted project that
@@ -897,6 +909,7 @@ export default class ProjectsDatabase {
         // to load.
         if (
             !snapshot.metadata.fromCache &&
+            this.trackingSnapshots === 0 &&
             this.listenerProjectIDs.size === this.expectedProjectListeners
         ) {
             const union = new Set<string>();
@@ -1926,11 +1939,25 @@ export default class ProjectsDatabase {
         }
 
         // First, check memory. If it's in the local DB, it should be in memory.
-        const project = this.projectHistories.get(id)?.getCurrent();
-        if (project !== undefined) return project;
+        const held = this.projectHistories.get(id);
+        const project = held?.getCurrent();
+        // A copy left on a curator's device from when it held their galleries'
+        // projects as its own. Nothing listens for it now, so it is as old as
+        // that session: the cloud is asked, which also sets it aside as a
+        // read-only copy the open project page keeps current.
+        const reader = this.database.getUserID();
+        const leftover =
+            held !== undefined &&
+            project !== undefined &&
+            firestore !== undefined &&
+            reader !== null &&
+            project.getOwner() !== null &&
+            !project.hasContributor(reader) &&
+            held.getCodeState() === 'saved';
+        if (project !== undefined && !leftover) return project;
 
         // Not there? Check the local database. We may not have finished hydrating yet.
-        if (this.IndexedDBSupported) {
+        if (this.IndexedDBSupported && !leftover) {
             const localProject = await this.localDB.getProject(id);
             if (localProject !== undefined) {
                 const proj = await this.deserialize(localProject);
@@ -1988,7 +2015,8 @@ export default class ProjectsDatabase {
                     return project;
                 }
             } catch (err) {
-                return undefined;
+                // Unreachable: the copy this device holds is better than none.
+                return leftover ? project : undefined;
             }
         }
 
@@ -2540,8 +2568,30 @@ export default class ProjectsDatabase {
                                 write.card.id,
                                 sentCard(write.card, now),
                             );
-                } catch (error) {
-                    console.error('project cards not repaired', error);
+                } catch {
+                    // One card the rules refuse refuses the batch it is in,
+                    // every session, so the rest go one at a time.
+                    for (const write of chunk) {
+                        const ref = doc(
+                            db,
+                            ProjectCardsCollection,
+                            write.kind === 'set' ? write.card.id : write.id,
+                        );
+                        try {
+                            await this.database.write(
+                                write.kind === 'set'
+                                    ? setDoc(ref, write.card)
+                                    : deleteDoc(ref),
+                            );
+                            if (write.kind === 'set')
+                                this.sentCards.set(
+                                    write.card.id,
+                                    sentCard(write.card, now),
+                                );
+                        } catch (error) {
+                            console.error('project card not repaired', error);
+                        }
+                    }
                 }
             }
         } catch (error) {

@@ -85,7 +85,9 @@ export default async function getWebpage(
     // Every address the name answers with has to be public, since which one a
     // connection would use is not ours to choose.
     const addresses = await lookup(url.hostname, { all: true }).catch(() => []);
-    const first = addresses[0];
+    // An IPv4 answer where there is one: a function has no IPv6 route out, so
+    // a name that answers with both and lists IPv6 first could not be fetched.
+    const first = addresses.find(({ family }) => family === 4) ?? addresses[0];
     if (
         first === undefined ||
         addresses.some(({ address }) => isPrivateAddress(address))

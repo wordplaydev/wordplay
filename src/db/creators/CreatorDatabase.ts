@@ -137,7 +137,19 @@ export default class CreatorDatabase {
                 UserIdentifier[],
                 CreatorSchema[]
             >(functions, 'getCreators');
-            const request = getCreatorsFn(missing.map((uid) => ({ uid })))
+            // The callable answers at most this many at once, and a refused
+            // call names nobody, so a longer list is asked for in parts.
+            const parts: string[][] = [];
+            for (let start = 0; start < missing.length; start += 500)
+                parts.push(missing.slice(start, start + 500));
+            const request = Promise.all(
+                parts.map((part) =>
+                    getCreatorsFn(part.map((uid) => ({ uid }))),
+                ),
+            )
+                .then((answers) => ({
+                    data: answers.flatMap((answer) => answer.data),
+                }))
                 .then((res) => {
                     // The callable's result is data from the network until
                     // it is checked; anything else counts as nobody found.

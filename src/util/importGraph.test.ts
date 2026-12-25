@@ -1136,13 +1136,19 @@ test('resolving a color needs no basis', () => {
 // graph by a hundredth: the chat database every page carries now sends a message as
 // its own document, listens to an open conversation's newest ones, and reads a message
 // from either place while chats are moved. It goes back down when the list is retired.
+//
+// The fixes from the audit of that release are **+0 files** and move the layout, the
+// home page and the galleries page by a hundredth: a member's removal from a gallery is
+// stamped and retried without cards, a curator's leftover copy of a project is read
+// from the cloud, the card check repairs one card at a time when a batch is refused,
+// and the bell reads a project's name from its card.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 548, 4.38],
+    ['src/routes/+layout.svelte', 548, 4.39],
     ['src/components/app/Page.svelte', 571, 4.64],
-    ['src/routes/[[locale]]/+page.svelte', 586, 4.73],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.74],
+    ['src/routes/[[locale]]/+page.svelte', 586, 4.74],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.75],
     ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.78],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);

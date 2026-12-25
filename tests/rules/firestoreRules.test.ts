@@ -237,6 +237,27 @@ describe('project doc read (regression matrix for the canReadProject refactor)',
             projectDoc(Users.Classmate, Projects.Restricted).get(),
         );
     });
+    // A query is judged once, by its constraints, with every other field
+    // unknown. A rule that grants on a field being absent grants an unfiltered
+    // query, which then returns the restricted projects too.
+    it('a classmate’s query must leave restricted projects out, and a curator’s need not', async () => {
+        const inGallery = (uid: string) =>
+            as(uid)
+                .collection('projects')
+                .where('gallery', '==', Galleries.Restricted);
+        await assertFails(inGallery(Users.Classmate).get());
+        await assertFails(
+            inGallery(Users.Classmate)
+                .where('restrictedGallery', '==', true)
+                .get(),
+        );
+        await assertSucceeds(
+            inGallery(Users.Classmate)
+                .where('restrictedGallery', '==', false)
+                .get(),
+        );
+        await assertSucceeds(inGallery(Users.Curator).get());
+    });
     it('curator cannot read a project in a gallery they do not curate', async () => {
         await assertFails(
             projectDoc(Users.Curator, Projects.OtherGallery).get(),

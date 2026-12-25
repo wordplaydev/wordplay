@@ -27,12 +27,13 @@ const PerAddressDay = 10;
  *  see. */
 const PerIpHour = 30;
 
-/** Password accounts made from one address. A school is one IP and a class
- *  joins in the same ten minutes, so this allows several classes an hour; it
- *  exists to stop one machine minting accounts without end, which is what
- *  every per-account limit elsewhere would otherwise be multiplied by. */
-const PerIpSignupHour = 150;
-const PerIpSignupDay = 600;
+/** Password accounts made from one address. A school, or a whole district,
+ *  is one IP, and a class joins in the same ten minutes, so this allows some
+ *  thirty classes an hour, tries at a taken name included; it exists to stop
+ *  one machine minting accounts without end, which is what every per-account
+ *  limit elsewhere would otherwise be multiplied by. */
+const PerIpSignupHour = 1000;
+const PerIpSignupDay = 5000;
 
 const Hour = 60 * 60 * 1000;
 const Day = 24 * Hour;

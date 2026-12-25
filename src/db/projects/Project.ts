@@ -83,6 +83,7 @@ import {
 } from '#db/projects/ProjectSchemas.ts';
 import {
     bumpField,
+    compareStamps,
     emptyStamps,
     type FieldStamp,
     getStamp,
@@ -2771,7 +2772,19 @@ export default class Project {
             public: pick('public'),
             listed: pick('listed'),
             archived: pick('archived'),
-            gallery: pick('gallery'),
+            // A project taken out of a gallery by someone who may not stamp
+            // it (a curator removing a member, a tab on an earlier release)
+            // arrives with the stamp unchanged. Keeping ours on that tie
+            // saved the old gallery back, which the rules now refuse for
+            // someone no longer in it, so the project stopped saving.
+            gallery:
+                other.data.gallery === null &&
+                compareStamps(
+                    getStamp(localStamps, 'gallery'),
+                    getStamp(remoteStamps, 'gallery'),
+                ) === 0
+                    ? null
+                    : pick('gallery'),
             flags: pick('flags'),
             nonPII: pick('nonPII'),
             chat: pick('chat'),
