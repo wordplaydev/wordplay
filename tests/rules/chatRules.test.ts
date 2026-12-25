@@ -669,3 +669,47 @@ describe('chats: started by someone who may take part, about something that exis
         );
     });
 });
+
+/**
+ * A reader's place in each conversation is theirs alone. It is kept apart from
+ * the chat so that reading rewrites nothing the other participants listen to.
+ */
+describe('what someone has read', () => {
+    const mine = () => as(Users.Owner).doc(`chatReads/${Users.Owner}`);
+
+    it('is written and read by them, a conversation at a time', async () => {
+        await assertSucceeds(
+            mine().set({ read: { [Chat]: 'm1' } }, { merge: true }),
+        );
+        await assertSucceeds(
+            mine().set({ read: { [HowToChat]: 'm9' } }, { merge: true }),
+        );
+        await assertSucceeds(mine().get());
+    });
+
+    it('is neither read nor written by anyone else', async () => {
+        const theirs = as(Users.Collaborator).doc(`chatReads/${Users.Owner}`);
+        await assertFails(theirs.get());
+        await assertFails(theirs.set({ read: { [Chat]: 'm1' } }));
+    });
+
+    it('holds nothing but the places', async () => {
+        await assertFails(mine().set({ read: {}, anything: 'else' }));
+        await assertFails(mine().set({ read: 'not a map' }));
+    });
+
+    it('is not written while acting for another creator', async () => {
+        await assertFails(
+            as(Users.Owner, { proxy: true })
+                .doc(`chatReads/${Users.Owner}`)
+                .set({ read: { [Chat]: 'm1' } }),
+        );
+    });
+
+    it('marking a chat read no longer needs to touch the chat', async () => {
+        // The old path still works for a tab on the previous deploy.
+        await assertSucceeds(
+            as(Users.Owner).doc(`chats/${Chat}`).update({ unread: [] }),
+        );
+    });
+});

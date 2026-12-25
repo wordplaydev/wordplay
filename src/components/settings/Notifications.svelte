@@ -253,7 +253,7 @@
             // Unread is durable state on the chat itself, so unlike the push
             // this replaces, a message that arrived while the tab was closed
             // still counts as news.
-            if (chat.hasUnread(uid)) {
+            if (Chats.isUnread(chat, uid)) {
                 const messages = chat.getMessages();
                 synthesized.set(`chat-${itemID}`, {
                     id: `chat-${itemID}`,

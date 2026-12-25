@@ -333,22 +333,44 @@ describe('ChatDatabase granular message operations', () => {
     });
 
     describe('markChatRead', () => {
-        it("arrayRemoves the uid from the chat's unread list", async () => {
-            const chat = makeChat({ unread: ['user-1', 'user-2'] });
+        const message = (id: string, time: number): SerializedMessage => ({
+            id,
+            text: 'hi',
+            time,
+            creator: 'user-2',
+        });
+
+        it("writes the reader's place to their own document and leaves the chat alone", async () => {
+            const chat = makeChat({ unread: ['user-1'] }, [
+                message('m1', 1),
+                message('m2', 2),
+            ]);
 
             await db.markChatRead(chat, 'user-1');
 
-            expect(updateDoc).toHaveBeenCalledTimes(1);
-            const [ref, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call asserted above',
+            // The chat is what every participant listens to: a write to it
+            // sends the whole conversation to all of them.
+            expect(updateDoc).not.toHaveBeenCalled();
+            expect(setDoc).toHaveBeenCalledTimes(1);
+            const [ref, data, options] = must(
+                vi.mocked(setDoc).mock.calls[0],
+                'the setDoc call asserted above',
             );
             expect(ref).toMatchObject({
-                _ref: { collection: 'chats', id: 'project-1' },
+                _ref: { collection: 'chatReads', id: 'user-1' },
             });
-            expect(data).toEqual({
-                unread: { _op: 'arrayRemove', elements: ['user-1'] },
-            });
+            expect(data).toEqual({ read: { 'project-1': 'm2' } });
+            expect(options).toEqual({ merge: true });
+        });
+
+        it('writes nothing when the latest message is already the one read', async () => {
+            const chat = makeChat({ unread: ['user-1'] }, [message('m1', 1)]);
+            await db.markChatRead(chat, 'user-1');
+            await db.markChatRead(chat, 'user-1');
+            expect(setDoc).toHaveBeenCalledTimes(1);
+
+            await db.markChatRead(makeChat({ unread: ['user-1'] }), 'user-1');
+            expect(setDoc).toHaveBeenCalledTimes(1);
         });
     });
 

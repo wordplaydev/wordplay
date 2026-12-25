@@ -42,6 +42,7 @@ import {
     collection,
     doc,
     FieldPath,
+    increment,
     getDoc,
     getDocs,
     limit,
@@ -89,6 +90,114 @@ const HowToSocialSchemaV1 = z.object({
 const HowToSocialSchema = HowToSocialSchemaV1;
 
 export type HowToSocialDocument = z.infer<typeof HowToSocialSchema>;
+
+/**
+ * One thing one person does to a how-to's social fields. Named as the change
+ * it is, because it used to be sent as the whole `social` map from that
+ * person's copy: two views at once counted one, and a reaction saved from a
+ * copy a moment old took off everyone's since.
+ */
+export type SocialChange =
+    | { kind: 'view'; viewer: string | null }
+    | { kind: 'bookmark'; uid: string; on: boolean }
+    | { kind: 'reaction'; label: string; uid: string; on: boolean }
+    | { kind: 'usedBy'; project: string; on: boolean };
+
+function withMember(list: readonly string[], member: string, on: boolean) {
+    const without = list.filter((item) => item !== member);
+    return on ? [...without, member] : without;
+}
+
+/** What a change does to this device's copy, to show before the cloud answers. */
+export function withSocialChange(
+    social: HowToSocialDocument,
+    change: SocialChange,
+): HowToSocialDocument {
+    switch (change.kind) {
+        case 'view':
+            return {
+                ...social,
+                viewCount: social.viewCount + 1,
+                seenByUsers:
+                    change.viewer === null
+                        ? social.seenByUsers
+                        : withMember(social.seenByUsers, change.viewer, true),
+            };
+        case 'bookmark':
+            return {
+                ...social,
+                bookmarkers: withMember(
+                    social.bookmarkers,
+                    change.uid,
+                    change.on,
+                ),
+            };
+        case 'reaction':
+            return {
+                ...social,
+                reactions: {
+                    ...social.reactions,
+                    [change.label]: withMember(
+                        social.reactions[change.label] ?? [],
+                        change.uid,
+                        change.on,
+                    ),
+                },
+            };
+        case 'usedBy':
+            return {
+                ...social,
+                usedByProjects: withMember(
+                    social.usedByProjects,
+                    change.project,
+                    change.on,
+                ),
+            };
+    }
+}
+
+/** The same change as field operations the server applies to whatever it
+ *  holds, as the `[path, value]` pairs of an update. By path, because a
+ *  reaction's label may hold a dot. */
+function socialChangeFields(change: SocialChange): [FieldPath, unknown][] {
+    const member = (on: boolean, value: string) =>
+        on ? arrayUnion(value) : arrayRemove(value);
+    switch (change.kind) {
+        case 'view':
+            return [
+                [new FieldPath('social', 'viewCount'), increment(1)],
+                ...(change.viewer === null
+                    ? []
+                    : [
+                          [
+                              new FieldPath('social', 'seenByUsers'),
+                              arrayUnion(change.viewer),
+                          ] satisfies [FieldPath, unknown],
+                      ]),
+            ];
+        case 'bookmark':
+            return [
+                [
+                    new FieldPath('social', 'bookmarkers'),
+                    member(change.on, change.uid),
+                ],
+            ];
+        case 'reaction':
+            return [
+                [
+                    new FieldPath('social', 'reactions', change.label),
+                    member(change.on, change.uid),
+                ],
+            ];
+        case 'usedBy':
+            return [
+                [
+                    new FieldPath('social', 'usedByProjects'),
+                    member(change.on, change.project),
+                ],
+            ];
+    }
+}
 
 const HowToSchemaV1 = z.object({
     /** Metadata */
@@ -1032,6 +1141,35 @@ export class HowToDatabase {
                 ),
             );
         }
+    }
+
+    /**
+     * Apply one person's change to a how-to's social fields: here at once, and
+     * in the cloud as a change to whatever it holds, never as this device's
+     * copy of the map. Still only `social`, which is the one opening a viewer
+     * has. Returns the how-to as it now is here.
+     */
+    async changeSocial(howTo: HowTo, change: SocialChange): Promise<HowTo> {
+        const changed = new HowTo({
+            ...howTo.getData(),
+            social: withSocialChange(howTo.getSocial(), change),
+        });
+        await this.updateHowTo(changed, false);
+        if (firestore === undefined) return changed;
+        this.cacheHowTosLocally([changed]);
+        const [first, ...rest] = socialChangeFields(change);
+        if (first === undefined) return changed;
+        void this.trackSave(
+            changed.getHowToId(),
+            changed.getTitle(),
+            updateDoc(
+                doc(firestore, HowTosCollection, changed.getHowToId()),
+                first[0],
+                first[1],
+                ...rest.flat(),
+            ),
+        );
+        return changed;
     }
 
     /**

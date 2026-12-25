@@ -13,8 +13,6 @@
     import ReportButton from '#components/project/ReportButton.svelte';
     import getResponsibility from '#db/moderation/responsibility.ts';
     import { howToVisibility } from '#db/moderation/visibility.ts';
-    import HowTo from '#db/howtos/HowToDatabase.svelte.ts';
-    import { HowToFields } from '#db/rulesFields.ts';
     import { onMount } from 'svelte';
     import { must } from '#util/nullable.ts';
     import MarkupHTMLView from './MarkupHTMLView.svelte';
@@ -67,25 +65,14 @@
         // `canInteractSocially` is the same question the rule asks.
         if (!canInteractSocially(concept.howTo, gallery, $user.uid)) return;
 
-        const seen = concept.howTo.getSeenByUsers();
-        const seenByUsers = seen.includes($user.uid)
-            ? seen
-            : [...seen, $user.uid];
-
-        HowTos.updateHowTo(
-            new HowTo({
-                ...concept.howTo.getData(),
-                social: {
-                    ...concept.howTo.getSocial(),
-                    seenByUsers: seenByUsers,
-                    viewCount: concept.howTo.getViewCount() + 1,
-                },
-            }),
-            true,
-            // A viewer reaches the document only through the rule's
-            // `hasOnly(["social"])` opening; see HowToFields.
-            HowToFields.Social,
-        );
+        // A count added to and a name added to a list, in whatever the cloud
+        // holds: sent as this reader's copy of the map, two views at once
+        // counted one. A viewer reaches the document only through the rule's
+        // `hasOnly(["social"])` opening, which this stays inside.
+        void HowTos.changeSocial(concept.howTo, {
+            kind: 'view',
+            viewer: $user.uid,
+        });
     });
 </script>
 

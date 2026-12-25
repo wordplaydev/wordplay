@@ -44,7 +44,6 @@
         repostDestinations,
     } from '#db/howtos/howToAccess.ts';
     import { enqueuePreviewCompute } from '#db/projects/previewQueue.ts';
-    import { HowToFields } from '#db/rulesFields.ts';
     import Project from '#db/projects/Project.ts';
     import Source from '#nodes/Source.ts';
     import { toMarkup } from '#parser/toMarkup.ts';
@@ -650,55 +649,25 @@
 
     async function addRemoveBookmark() {
         if (!$user || !howTo) return;
-        let newBookmarkers;
-
-        if (userHasBookmarked) {
-            // remove bookmark
-
-            newBookmarkers = howTo
-                .getBookmarkers()
-                .filter((uid) => uid !== $user.uid);
-        } else {
-            // add bookmark
-
-            newBookmarkers = [...howTo.getBookmarkers(), $user.uid];
-        }
-
-        howTo = howTo.withFields({
-            social: { bookmarkers: newBookmarkers },
+        // As a change to the list, not this copy of it: an expanded-access
+        // viewer and a gallery creator may write `social` and nothing else,
+        // and a list sent whole took off whoever bookmarked it since.
+        howTo = await HowTos.changeSocial(howTo, {
+            kind: 'bookmark',
+            uid: $user.uid,
+            on: !userHasBookmarked,
         });
-
-        // Only `social`: an expanded-access viewer and a gallery creator hold
-        // that opening and no other, and a whole-document write is refused
-        // outright — silently, leaving the how-to permanently unsaved on that
-        // device (#1348-#1350, same class).
-        await HowTos.updateHowTo(howTo, true, HowToFields.Social);
     }
 
-    function addRemoveReaction(reactionLabel: string) {
+    async function addRemoveReaction(reactionLabel: string) {
         if (!$user || !howTo) return;
-        let newReactions;
-
         const reacted = reactions[reactionLabel] ?? [];
-        if (reacted.includes($user.uid)) {
-            // remove reaction
-
-            newReactions = {
-                ...reactions,
-                [reactionLabel]: reacted.filter((uid) => uid !== $user.uid),
-            };
-        } else {
-            // add reaction
-
-            newReactions = {
-                ...reactions,
-                [reactionLabel]: [...reacted, $user.uid],
-            };
-        }
-
-        howTo = howTo.withFields({ social: { reactions: newReactions } });
-
-        HowTos.updateHowTo(howTo, true, HowToFields.Social);
+        howTo = await HowTos.changeSocial(howTo, {
+            kind: 'reaction',
+            label: reactionLabel,
+            uid: $user.uid,
+            on: !reacted.includes($user.uid),
+        });
     }
 
     /** Who may take part in this how-to's social pane, and so who may be added
