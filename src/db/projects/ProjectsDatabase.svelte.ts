@@ -836,8 +836,9 @@ export default class ProjectsDatabase {
         snapshot.forEach((doc) => seen.add(doc.id));
         this.listenerProjectIDs.set(key, seen);
 
-        // Metadata-only updates carry no doc changes; nothing else to do.
-        if (snapshot.docChanges().length === 0) return;
+        // A snapshot with no changes is not skipped: the last listener to
+        // report is usually an empty one, and returning here left the sweep
+        // and the check of cards below unrun until some project changed.
 
         // Only the projects this snapshot added or changed. The snapshot holds
         // every project the listener matches, and parsing all of them on each

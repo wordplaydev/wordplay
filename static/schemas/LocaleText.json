@@ -26267,6 +26267,10 @@
                                         "error": {
                                             "additionalProperties": false,
                                             "properties": {
+                                                "dailyLimit": {
+                                                    "description": "[plain] When an account has done something as many times as one day allows: renamed itself, added student accounts, or submitted localizations",
+                                                    "type": "string"
+                                                },
                                                 "deletePartial": {
                                                     "description": "[plain] When account deletion removed the account's data but couldn't finish removing the account itself (partial deletion)",
                                                     "type": "string"
@@ -26338,6 +26342,7 @@
                                                 "invalidPassword",
                                                 "mismatched",
                                                 "tooMany",
+                                                "dailyLimit",
                                                 "unsaved"
                                             ],
                                             "type": "object"

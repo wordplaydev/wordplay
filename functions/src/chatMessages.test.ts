@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
     messageDocument,
     newestMessage,
+    reconciled,
     reactionsByPerson,
 } from './chatMessages';
 
@@ -71,5 +72,40 @@ describe('newestMessage', () => {
     it('is nothing for a conversation nobody has spoken in', () => {
         expect(newestMessage([], undefined)).toBeUndefined();
         expect(newestMessage(undefined, 'nonsense')).toBeUndefined();
+    });
+});
+
+describe('reconciled', () => {
+    const base = { id: 'm1', creator: 'a', time: 1, text: 'hi' };
+
+    it('asks for nothing when the copies agree', () => {
+        expect(
+            reconciled(
+                { ...base, reactions: { '👍': ['b'] } },
+                { ...base, reactions: { b: ['👍'] } },
+            ),
+        ).toBeUndefined();
+        expect(reconciled(base, base)).toBeUndefined();
+    });
+
+    it('takes away words withdrawn in the array', () => {
+        expect(reconciled({ ...base, text: null }, base)).toEqual({
+            text: null,
+        });
+    });
+
+    it('never gives back words withdrawn in the document', () => {
+        expect(reconciled(base, { ...base, text: null })).toBeUndefined();
+    });
+
+    it('keeps a reaction made in either copy', () => {
+        expect(
+            reconciled(
+                { ...base, reactions: { '👍': ['b', 'c'], '🎉': ['b'] } },
+                { ...base, reactions: { b: ['👍'], d: ['❤️'] } },
+            ),
+        ).toEqual({
+            reactions: { b: ['👍', '🎉'], c: ['👍'], d: ['❤️'] },
+        });
     });
 });

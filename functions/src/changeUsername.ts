@@ -113,10 +113,6 @@ export default async function changeUsername(
     // double submit should not report a collision with themselves.
     if (previous?.folded === folded) return { changed: true };
 
-    // Every change leaves a reservation behind for good, so a script renaming
-    // in a loop would take names out of circulation without limit.
-    if (!(await withinDailyLimit(uid, 'username'))) return { error: 'failed' };
-
     try {
         const taken = await db.collection(UsernameCollection).doc(folded).get();
         if (taken.exists) {
@@ -126,6 +122,13 @@ export default async function changeUsername(
             if (!isReservation(stored)) return { error: 'failed' };
             if (stored.uid !== uid) return { error: 'taken' };
         }
+
+        // Every change leaves a reservation behind for good, so a script
+        // renaming in a loop would take names out of circulation without
+        // limit. Counted after a taken name is refused, which changes
+        // nothing, and answered as itself so the form can say to wait.
+        if (!(await withinDailyLimit(uid, 'username')))
+            return { error: 'limit' };
 
         const now = Date.now();
         const batch = db.batch();

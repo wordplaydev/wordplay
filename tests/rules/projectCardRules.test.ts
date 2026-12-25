@@ -259,8 +259,10 @@ describe('a card may only say what its project says', () => {
 
     it('refuses a card for someone else’s project, and for no project', async () => {
         await assertFails(
+            // Changed in some way: writing a card exactly as it stands
+            // changes nothing, and is nobody's to refuse.
             card(Users.Stranger, Projects.Private).set(
-                cardFor(Projects.Private),
+                cardFor(Projects.Private, { name: 'theirs' }),
             ),
         );
         await assertFails(
@@ -358,6 +360,19 @@ describe('a curator says only that a project left the gallery', () => {
     it('with the project’s own removal, whether or not it has a card', async () => {
         await assertSucceeds(removal(Users.Curator, Projects.InGallery));
         await assertSucceeds(removal(Users.Curator, Projects.Cardless));
+    });
+
+    // A card left saying "no gallery" by a tab that shared the project
+    // without writing one: the removal changes nothing on it, and must not
+    // be refused for that.
+    it('even when its card already says so', async () => {
+        await env.withSecurityRulesDisabled((context) =>
+            context
+                .firestore()
+                .doc(`projectcards/${Projects.InGallery}`)
+                .set({ gallery: null }, { merge: true }),
+        );
+        await assertSucceeds(removal(Users.Curator, Projects.InGallery));
     });
 
     it('and not while the project is still in it, or with anything else', async () => {

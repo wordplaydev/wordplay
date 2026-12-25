@@ -217,6 +217,7 @@ export default async function galleryEdited(
     // referencing-gallery query below is unbounded.
     const updates: { ref: DocumentReference; data: Record<string, unknown> }[] =
         [];
+    const corrections: Promise<unknown>[] = [];
     const flush = async () => {
         const promises: Promise<unknown>[] = [];
         for (let i = 0; i < updates.length; i += BATCH_LIMIT) {
@@ -505,12 +506,19 @@ export default async function galleryEdited(
                     projects.map((project) => [project.id, project.data()]),
                 ),
             ))
-                updates.push({
-                    ref: db.collection('chats').doc(id),
-                    data: { participants },
-                });
+                corrections.push(
+                    db
+                        .collection('chats')
+                        .doc(id)
+                        .update({ participants })
+                        // A chat deleted since it was read has no list to
+                        // correct, and must not cost the others theirs.
+                        .catch((error: unknown) => console.error(error)),
+                );
         }
     }
 
-    return flush();
+    // Each conversation on its own, and apart from the updates above: in one
+    // batch, a chat deleted meanwhile would refuse every write beside it.
+    return Promise.all([flush(), ...corrections]);
 }

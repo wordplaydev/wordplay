@@ -562,7 +562,8 @@
                     "mismatched": "$~Hasła nie są takie same.",
                     "usernameTaken": "$~Ta nazwa użytkownika jest już zajęta.",
                     "unsaved": "$~Masz zmiany, które nie zostały jeszcze zapisane online. Jeśli teraz się wylogujesz, znikną z tego urządzenia.",
-                    "deletePartial": "$~Usunęliśmy dane Twojego konta, ale nie udało nam się go dokończyć. Spróbuj ponownie lub skontaktuj się z nami, jeśli problem będzie się powtarzał."
+                    "deletePartial": "$~Usunęliśmy dane Twojego konta, ale nie udało nam się go dokończyć. Spróbuj ponownie lub skontaktuj się z nami, jeśli problem będzie się powtarzał.",
+                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
                 },
                 "feedback": {
                     "changing": "$~Wysyłanie nowego e-maila...",

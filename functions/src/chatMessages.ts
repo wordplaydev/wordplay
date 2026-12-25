@@ -42,6 +42,36 @@ export function messageDocument(
         : { ...rest, reactions: byPerson };
 }
 
+/**
+ * What a message's document has to gain from the array's copy before the
+ * array is emptied, or nothing. Both copies can have been changed since one
+ * was made from the other: a session on an earlier release withdraws and
+ * reacts in the array. Words taken away in either stay away, and a reaction
+ * made in either is kept; one removed in only one of them comes back, since
+ * nothing says which copy is the later.
+ */
+export function reconciled(
+    inArray: Record<string, unknown>,
+    document: Record<string, unknown>,
+): Record<string, unknown> | undefined {
+    const changes: Record<string, unknown> = {};
+    if (inArray.text === null && document.text !== null) changes.text = null;
+    const mine = reactionsByPerson(inArray.reactions);
+    const theirs = isRecord(document.reactions) ? document.reactions : {};
+    const united: Record<string, unknown> = { ...theirs };
+    let gained = false;
+    for (const [person, emoji] of Object.entries(mine)) {
+        const held: unknown = theirs[person];
+        const had = Array.isArray(held) ? held : [];
+        const added = emoji.filter((one) => !had.includes(one));
+        if (added.length === 0) continue;
+        united[person] = [...had, ...added];
+        gained = true;
+    }
+    if (gained) changes.reactions = united;
+    return Object.keys(changes).length === 0 ? undefined : changes;
+}
+
 type Dated = { id: string; time: number };
 
 function isDated(value: unknown): value is Dated {

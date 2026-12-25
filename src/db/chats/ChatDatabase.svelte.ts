@@ -745,7 +745,7 @@ export class ChatDatabase {
     /** Listeners on conversations' newest messages, counted by who asked. */
     private readonly watchers = new Map<
         string,
-        { count: number; stop: Unsubscribe }
+        { count: number; stop: Unsubscribe; dead: boolean }
     >();
 
     /** This is a global reactive map that stores chats obtained from Firestore */
@@ -885,36 +885,44 @@ export class ChatDatabase {
     watchMessages(chatID: string): () => void {
         if (firestore === undefined) return () => undefined;
         let watcher = this.watchers.get(chatID);
-        if (watcher === undefined) {
-            watcher = {
-                count: 0,
-                stop: onSnapshot(
-                    newestMessages(firestore, chatID),
-                    (snapshot) => {
-                        const read = arrivals(snapshot)
-                            .map((document) =>
-                                messageFromDocument(document.data()),
-                            )
-                            .filter((message) => message !== undefined);
-                        if (read.length > 0) this.showDocuments(chatID, read);
-                    },
-                    // No longer in the conversation, or it is gone.
-                    (error) => console.error(error),
-                ),
-            };
+        if (watcher === undefined || watcher.dead) {
+            watcher = this.listenToMessages(firestore, chatID, watcher?.count);
             this.watchers.set(chatID, watcher);
         }
         watcher.count++;
-        const watching = watcher;
         let stopped = false;
         return () => {
             if (stopped) return;
             stopped = true;
-            if (--watching.count > 0) return;
+            // By id: a refused listener may have been replaced since.
+            const watching = this.watchers.get(chatID);
+            if (watching === undefined || --watching.count > 0) return;
             watching.stop();
-            if (this.watchers.get(chatID) === watching)
-                this.watchers.delete(chatID);
+            this.watchers.delete(chatID);
         };
+    }
+
+    private listenToMessages(store: Firestore, chatID: string, count = 0) {
+        const watcher = {
+            count,
+            dead: false,
+            stop: onSnapshot(
+                newestMessages(store, chatID),
+                (snapshot) => {
+                    const read = arrivals(snapshot)
+                        .map((document) => messageFromDocument(document.data()))
+                        .filter((message) => message !== undefined);
+                    if (read.length > 0) this.showDocuments(chatID, read);
+                },
+                (error) => {
+                    // Refused, as for a chat not yet in the cloud. Its next
+                    // arrival from the cloud starts another.
+                    console.error(error);
+                    watcher.dead = true;
+                },
+            ),
+        };
+        return watcher;
     }
 
     /** Take message documents that arrived, and show the chat with them. */
@@ -958,6 +966,7 @@ export class ChatDatabase {
         for (const watcher of this.watchers.values()) watcher.stop();
         this.watchers.clear();
         this.participantRequests.clear();
+        this.participantRetries.clear();
         this.readUpTo.clear();
         this.readsKnown = false;
         await this.saves.clearTracking();
@@ -1122,32 +1131,43 @@ export class ChatDatabase {
     }
 
     /**
-     * Atomically replace a specific message in the messages array, using a
-     * transaction so concurrent message additions aren't clobbered. The
-     * `transform` returns the new message body to substitute for the matching
-     * message id; if no message matches, the transaction is a no-op.
+     * Change one message where the cloud keeps it: its document if this
+     * session read one, else the chat's list in a transaction, else a
+     * document this session never read (older than the newest page).
      */
-    private async modifyChatMessage(
+    private async changeMessage(
         chatID: string,
         messageID: string,
-        transform: (m: SerializedMessage) => SerializedMessage,
+        inList: (m: SerializedMessage) => SerializedMessage,
+        inDocument: (reference: ReturnType<typeof doc>) => Promise<unknown>,
     ) {
         if (firestore === undefined) return;
-        const chatRef = doc(firestore, ChatsCollection, chatID);
-        await this.trackSave(
-            chatID,
-            runTransaction(firestore, async (tx) => {
+        const store = firestore;
+        const own = doc(chatMessages(store, chatID), messageID);
+        if (this.documents.get(chatID)?.has(messageID)) {
+            await this.trackSave(chatID, inDocument(own));
+            return;
+        }
+        const chatRef = doc(store, ChatsCollection, chatID);
+        const change = async () => {
+            const listed = await runTransaction(store, async (tx) => {
                 const snap = await tx.get(chatRef);
-                if (!snap.exists()) return;
+                if (!snap.exists()) return false;
                 const stored = parseUnknownChat(snap.data());
-                if (stored === undefined) return;
+                if (stored === undefined) return false;
                 const current = upgradeChat(stored);
-                const messages = current.messages.map((m) =>
-                    m.id === messageID ? transform(m) : m,
-                );
-                tx.update(chatRef, { messages });
-            }),
-        );
+                if (!current.messages.some((m) => m.id === messageID))
+                    return false;
+                tx.update(chatRef, {
+                    messages: current.messages.map((m) =>
+                        m.id === messageID ? inList(m) : m,
+                    ),
+                });
+                return true;
+            });
+            if (!listed) await inDocument(own);
+        };
+        await this.trackSave(chatID, change());
     }
 
     /** Whether a conversation holds something this account has not seen. */
@@ -1330,26 +1350,25 @@ export class ChatDatabase {
         );
         const chatID = chat.getProjectID();
         const document = this.documents.get(chatID)?.get(message.id);
-        if (document !== undefined && firestore !== undefined) {
-            // A document of its own keeps reactions by person, so this
-            // changes only this account's key and the rule can hold it to
-            // that. A FieldPath, since the key is not ours to choose.
+        if (document !== undefined)
             this.noteDocument(
                 chatID,
                 withReactionToggled(document, emoji, user, on),
             );
-            void this.trackSave(
-                chatID,
+        void this.changeMessage(
+            chatID,
+            message.id,
+            (m) => withReactionToggled(m, emoji, user, on),
+            // A document of its own keeps reactions by person, so this
+            // changes only this account's key and the rule can hold it to
+            // that. A FieldPath, since the key is not ours to choose.
+            (own) =>
                 updateDoc(
-                    doc(chatMessages(firestore, chatID), message.id),
+                    own,
                     new FieldPath('reactions', user),
                     on ? arrayUnion(emoji) : arrayRemove(emoji),
                 ),
-            );
-        } else
-            this.modifyChatMessage(chatID, message.id, (m) =>
-                withReactionToggled(m, emoji, user, on),
-            );
+        );
         return true;
     }
 
@@ -1358,19 +1377,14 @@ export class ChatDatabase {
         const chatID = chat.getProjectID();
         this.chats.set(chatID, chat.withoutMessage(message));
         const document = this.documents.get(chatID)?.get(message.id);
-        if (document !== undefined && firestore !== undefined) {
+        if (document !== undefined)
             this.noteDocument(chatID, { ...document, text: null });
-            await this.trackSave(
-                chatID,
-                updateDoc(doc(chatMessages(firestore, chatID), message.id), {
-                    text: null,
-                }),
-            );
-        } else
-            await this.modifyChatMessage(chatID, message.id, (m) => ({
-                ...m,
-                text: null,
-            }));
+        await this.changeMessage(
+            chatID,
+            message.id,
+            (m) => ({ ...m, text: null }),
+            (own) => updateDoc(own, { text: null }),
+        );
         // The text is gone from the chat, but a cached translation of it is a
         // separate document and would outlive it. Moderator takedowns are
         // evicted server-side, where the decision is made; this is the one
@@ -1927,6 +1941,17 @@ export class ChatDatabase {
                         // assume it's a chat of unknown version and upgrade it
                         this.updateChat(new Chat(upgraded));
                         synced.push(upgraded.project);
+                        // Readable now, so a refused listener starts again.
+                        const watcher = this.watchers.get(upgraded.project);
+                        if (watcher?.dead)
+                            this.watchers.set(
+                                upgraded.project,
+                                this.listenToMessages(
+                                    firestore,
+                                    upgraded.project,
+                                    watcher.count,
+                                ),
+                            );
                     } catch (error) {
                         // If the chat doesn't succeed, then we don't save it.
                         console.error(error);

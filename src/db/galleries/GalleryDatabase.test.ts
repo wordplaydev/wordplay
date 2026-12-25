@@ -142,7 +142,8 @@ vi.mock('#db/projects/ProjectsDatabase.svelte.ts', () => ({
 
 import GalleryDatabase, { toMergeUpdate } from './GalleryDatabase.svelte';
 import type { SerializedGallery } from './Gallery';
-import { getDoc, setDoc } from 'firebase/firestore';
+import { FirebaseError } from 'firebase/app';
+import { getDoc, setDoc, writeBatch } from 'firebase/firestore';
 
 function makeGallery(
     id: string,
@@ -735,6 +736,36 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             // The curator's session holds no copy of the project, so it is the
             // one to say the conversation's list is now behind.
             expect(resyncMock).toHaveBeenCalledWith('p1');
+        });
+
+        // The rules hold a card to its project, so a card that had fallen
+        // behind refuses the batch it is in; the removal must not wait on it.
+        it('a curator’s removal goes again without the card when the card is refused', async () => {
+            db.accessibleGalleries.set('g1', makeGallery('g1'));
+            vi.mocked(writeBatch).mockImplementationOnce(() => {
+                const batch = {
+                    set: vi.fn(),
+                    update: vi.fn(),
+                    delete: vi.fn(),
+                    commit: vi.fn(async () => {
+                        throw new FirebaseError('permission-denied', 'refused');
+                    }),
+                };
+                return batch;
+            });
+
+            await db.removeProject(
+                makeStubProject('p1', 'g1', 'student'),
+                'g1',
+            );
+
+            expect(
+                lastBatchOps.map((o) =>
+                    isRecord(o.ref) && isRecord(o.ref._ref)
+                        ? o.ref._ref.collection
+                        : undefined,
+                ),
+            ).toEqual(['projects', 'galleries']);
         });
 
         it('bails before committing if history.current was overridden by a concurrent share', async () => {

@@ -13,6 +13,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 💾 A gallery's list of projects now shows a new name or picture within about a minute instead of right away.
 - 🔎 Searching on the [Projects](https://wordplay.dev/projects) page now finds other people's gallery projects by their names, not by their code.
 - 📝 A chat message that is too long to send now says so, and can be made shorter or sent as a few messages.
+- ⏳ When you have changed your username, added student accounts, or sent translations as many times as one day allows, we now say so and ask you to try again tomorrow.
 
 ### Fixed
 

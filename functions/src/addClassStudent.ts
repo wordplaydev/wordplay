@@ -54,8 +54,9 @@ export default async function addClassStudent(
     if (existing !== undefined) return { error: 'taken' };
 
     const teacher = request.auth?.uid;
-    if (teacher === undefined || !(await withinDailyLimit(teacher, 'students')))
-        return { error: 'failed' };
+    if (teacher === undefined) return { error: 'failed' };
+    if (!(await withinDailyLimit(teacher, 'students')))
+        return { error: 'daily' };
 
     const minted = await mintAccounts([student], 'password');
     if ('failure' in minted)

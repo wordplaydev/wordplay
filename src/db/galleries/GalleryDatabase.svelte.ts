@@ -1,3 +1,4 @@
+import { isPermanentSaveError } from '#db/firebaseErrorDetail.ts';
 import type { ProjectID } from '#db/projects/ProjectSchemas.ts';
 import {
     and,
@@ -1235,24 +1236,39 @@ export default class GalleryDatabase {
             .bumpStampsFrom(project, this.database.getWriterID())
             .withNewTime()
             .serialize();
-        const batch = writeBatch(firestore);
-        batch.update(doc(firestore, Domain.Projects, id), {
-            gallery: null,
-            stamps,
-            timestamp,
-        });
-        // Merged, so a project that has no card yet is still removed; a card
-        // holding only this is treated as missing until its owner's next visit.
-        batch.set(
-            doc(firestore, ProjectCardsCollection, id),
-            { gallery: null },
-            { merge: true },
-        );
-        batch.update(doc(firestore, GalleriesCollection, galleryID), {
-            projects: arrayRemove(id),
-        });
+        const store = firestore;
+        const removal = (withCard: boolean) => {
+            const batch = writeBatch(store);
+            batch.update(doc(store, Domain.Projects, id), {
+                gallery: null,
+                stamps,
+                timestamp,
+            });
+            // Merged, so a project that has no card yet is still removed; a
+            // card holding only this is treated as missing until its owner's
+            // next visit.
+            if (withCard)
+                batch.set(
+                    doc(store, ProjectCardsCollection, id),
+                    { gallery: null },
+                    { merge: true },
+                );
+            batch.update(doc(store, GalleriesCollection, galleryID), {
+                projects: arrayRemove(id),
+            });
+            return batch.commit();
+        };
         this.applyLocalProjectMembership(id, null, galleryID);
-        await this.trackSave(galleryID, undefined, batch.commit());
+        // A card already behind its project refuses the batch it is in, so
+        // the removal goes again without it; its owner's next visit mends it.
+        await this.trackSave(
+            galleryID,
+            undefined,
+            removal(true).catch((error: unknown) => {
+                if (!isPermanentSaveError(error)) throw error;
+                return removal(false);
+            }),
+        );
         // Its curators are no longer in the conversation about it, and this
         // session, which holds no copy of the project, is the one that knows.
         void this.database.Chats.resync(id);
