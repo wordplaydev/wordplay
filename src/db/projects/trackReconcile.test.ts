@@ -256,3 +256,24 @@ describe('a project this account only reads', () => {
         vi.restoreAllMocks();
     });
 });
+
+describe('rows read from this device', () => {
+    test('only the rows that changed since the last read are parsed', async () => {
+        // The device cache hands over every row whenever any one is written.
+        const parse = vi.spyOn(Projects, 'deserializeAll');
+        const rows = [cloudProject('1'), cloudProject('2')].map((project) =>
+            project.serialize(),
+        );
+        await Projects.trackLocal(rows, true);
+        expect(parse.mock.lastCall?.[0]).toHaveLength(2);
+
+        await Projects.trackLocal(rows);
+        expect(parse.mock.lastCall?.[0]).toHaveLength(0);
+
+        const [first, second] = rows;
+        const renamed = { ...second!, name: 'another name' };
+        await Projects.trackLocal([first!, renamed]);
+        expect(parse.mock.lastCall?.[0]).toEqual([renamed]);
+        vi.restoreAllMocks();
+    });
+});

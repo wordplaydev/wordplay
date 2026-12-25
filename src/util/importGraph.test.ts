@@ -1113,16 +1113,21 @@ test('resolving a color needs no basis', () => {
 // projects by a hundredth: a curator may no longer save a student's project, so taking one
 // out of a gallery is a three-field update that `GalleryDatabase`, which every page carries,
 // has to build itself instead of handing the whole document to the projects database.
+//
+// Handling only what a snapshot changed is **+1 file on every graph**: `changed.ts`, a
+// leaf that imports nothing, which the chat, character and how-to databases every page
+// carries use to stop parsing every document they hold each time one of them is saved.
 test.each([
-    // Raised from 4.34 for the two strings that name what a "+" or "▾" in blocks adds, in en-US.json.
-    ['src/routes/+layout.svelte', 545, 4.35],
+    // Raised from 4.35 for changed.ts and the three snapshot handlers that use it.
+    ['src/routes/+layout.svelte', 546, 4.36],
     // Raised from 4.6 for a curator's field-only removal of a project, in GalleryDatabase.
-    ['src/components/app/Page.svelte', 568, 4.61],
-    ['src/routes/[[locale]]/+page.svelte', 583, 4.7],
+    ['src/components/app/Page.svelte', 569, 4.61],
+    // Raised from 4.7 for changed.ts and the three snapshot handlers that use it.
+    ['src/routes/[[locale]]/+page.svelte', 584, 4.71],
     // Raised from 4.7 for the rules in Reference.ts for what a dot's left side and an import's name may be.
-    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.71],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 589, 4.71],
     // Raised from 4.74 for a curator's field-only removal of a project, in GalleryDatabase.
-    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.75],
+    ['src/routes/[[locale]]/projects/+page.svelte', 598, 4.75],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

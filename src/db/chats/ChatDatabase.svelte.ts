@@ -5,6 +5,7 @@ import {
     type SaveCounts,
     type SaveError,
 } from '#db/Database.ts';
+import { arrivals } from '#db/changed.ts';
 import { Domain } from '#db/Domains.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
 import { firestore } from '#db/firebase.ts';
@@ -1605,10 +1606,11 @@ export class ChatDatabase {
                 where('participants', 'array-contains', user.uid),
             ),
             async (snapshot) => {
-                // First, go through the entire set, gathering the latest versions and remembering what project IDs we know
-                // so we can delete ones that are gone from the server.
+                // Take the chats this snapshot added or changed. It holds
+                // every chat the account is in, and parsing them all meant one
+                // message had everyone in a class's chats parse all of theirs.
                 const synced: string[] = [];
-                snapshot.forEach((doc) => {
+                arrivals(snapshot).forEach((doc) => {
                     const chat = parseUnknownChat(doc.data());
                     if (chat === undefined) {
                         console.error(

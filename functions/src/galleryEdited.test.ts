@@ -4,6 +4,7 @@ import {
     deriveHowToViewers,
     flattenHowToViewers,
     galleryContentChanged,
+    needsIndex,
     howToViewersChanged,
     repostInputsChanged,
     sameIdList,
@@ -151,6 +152,33 @@ describe('galleryContentChanged', () => {
 
     it('treats a newly created gallery as changed, so it gets indexed', () => {
         expect(galleryContentChanged(undefined, base)).toBe(true);
+    });
+});
+
+/** When the word index is rebuilt: the one step that reads every project. */
+describe('needsIndex', () => {
+    const shut = { public: false, projects: ['a'] };
+    const open = { public: true, projects: ['a'] };
+
+    it('leaves a private gallery alone, whatever is added to it', () => {
+        expect(needsIndex(shut, { ...shut, projects: ['a', 'b'] }, true)).toBe(
+            false,
+        );
+        expect(needsIndex(undefined, shut, true)).toBe(false);
+    });
+
+    it('indexes a gallery when it is made public, though nothing else changed', () => {
+        expect(needsIndex(shut, open, false)).toBe(true);
+    });
+
+    it('indexes a public gallery whose content changed, and only then', () => {
+        expect(needsIndex(open, { ...open, projects: ['a', 'b'] }, true)).toBe(
+            true,
+        );
+        expect(needsIndex(open, { ...open, words: ['fun'] }, false)).toBe(
+            false,
+        );
+        expect(needsIndex(undefined, open, true)).toBe(true);
     });
 });
 

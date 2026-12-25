@@ -4,6 +4,7 @@ import {
     type SaveCounts,
     type SaveError,
 } from '#db/Database.ts';
+import { arrivals } from '#db/changed.ts';
 import { Domain } from '#db/Domains.ts';
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
@@ -1838,24 +1839,37 @@ export class HowToDatabase {
             .join(',');
     }
 
+    /** Cloud copies passed over while this device's own was the one to keep,
+     *  looked at again on the next snapshot though they have not changed. */
+    private readonly deferred = new Set<string>();
+
     private handleSnapshot(key: string, snapshot: QuerySnapshot<DocumentData>) {
-        // (a) Parse, upgrade, and cache every doc this listener saw.
-        //     Track the IDs so we can garbage-collect later.
+        // (a) Track every ID this listener saw, so we can garbage-collect
+        //     later. A listener owns each now, so none needs the one-shot
+        //     read's exemption from collection.
         const seen = new Set<string>();
-        const synced: HowTo[] = [];
         snapshot.forEach((doc) => {
-            const howto = doc.data();
             seen.add(doc.id);
-            // A listener owns it now, so it no longer needs the one-shot read's
-            // exemption from collection.
             this.directReadIDs.delete(doc.id);
+        });
+
+        // Parse, upgrade, and cache what this snapshot added or changed, and
+        // what was held back earlier. It holds every how-to the listener
+        // matches, and one view of one how-to re-parsed all of them.
+        const synced: HowTo[] = [];
+        arrivals(snapshot, this.deferred).forEach((doc) => {
+            const howto = doc.data();
             // Keep it in `seen` (so GC doesn't prune our own how-to), but skip
             // applying/caching it while it has unsaved local edits not yet
             // pushed — our local copy is authoritative until flushUnsaved
             // replays it. Not once the write has been refused permanently,
             // though — there is then nothing to replay, and holding authority
             // would blind the how-to to every later snapshot.
-            if (this.isLocallyAuthoritative(doc.id)) return;
+            if (this.isLocallyAuthoritative(doc.id)) {
+                this.deferred.add(doc.id);
+                return;
+            }
+            this.deferred.delete(doc.id);
             const stored = parseUnknownHowTo(howto);
             if (stored === undefined) {
                 console.error(`How-to ${doc.id} matched no known version`);
