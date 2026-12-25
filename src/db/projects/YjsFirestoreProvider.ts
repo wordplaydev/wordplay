@@ -4,20 +4,30 @@ import { FirebaseError } from 'firebase/app';
 import {
     addDoc,
     collection,
+    doc,
     onSnapshot,
+    writeBatch,
     type Firestore,
     type Unsubscribe,
 } from 'firebase/firestore';
+import { nextPublishRetryDelay } from '#db/projects/saveRetry.ts';
 import * as Y from 'yjs';
 import ProjectCRDT, {
     base64ToBytes,
     bytesToBase64,
 } from '#db/projects/ProjectCRDT.ts';
 
-/** Debounce window (ms) for batching consecutive keystrokes into a single
- *  Firestore write. Wide enough to fold a burst of typing into one update
- *  doc; narrow enough to feel live. */
-const UPDATE_DEBOUNCE_MS = 200;
+/** How long keystrokes are gathered into one update document. It was 200ms,
+ *  five writes a second per typist; a second still reads as live to someone
+ *  watching, and is a fifth of the writes. */
+export const UPDATE_DEBOUNCE_MS = 1_000;
+
+/** The most update documents one session deletes when it is the last to
+ *  leave; the scheduled sweep takes whatever is beyond this. */
+const MAX_LOG_CLEANUP = 2_000;
+
+/** Firestore's limit on writes in one batch is 500. */
+const CLEANUP_BATCH = 400;
 
 /** Schema for one update doc inside `projects/{id}/updates/{updateId}`. */
 const UpdateDocSchema = z.object({
@@ -57,6 +67,25 @@ export default class YjsFirestoreProvider {
     private stopped = false;
     private paused = false;
 
+    /** Whether anyone else is editing this project now. Updates are published
+     *  only while someone is: each save already puts the merged document in
+     *  the project itself, which is how an editor who arrives later, or
+     *  another device of the same person, catches up. The log only makes an
+     *  edit reach someone *present* sooner, so writing it for nobody was a
+     *  document per second of typing that nothing ever read. */
+    private audience = false;
+
+    /** Whether anything was typed with nobody here, and so never published. */
+    private unsent = false;
+
+    /** Consecutive failed publishes, for the backoff. */
+    private failures = 0;
+
+    /** Every update document this session has seen, its own included: all are
+     *  in its copy of the document, so once that copy is saved they are
+     *  redundant and the last editor to leave may delete them. */
+    private seen: Set<string> = new Set();
+
     /** True when this provider may publish local edits. Set at
      *  construction from the caller's editability check (owner or
      *  collaborator per `firestore.rules`). When false, the local→remote
@@ -65,7 +94,7 @@ export default class YjsFirestoreProvider {
      *  rules would reject. The snapshot listener still runs so the user
      *  sees peers' edits — read access is granted to the broader
      *  read-allowed set (commenters, viewers, mods) by the rule. */
-    private readonly writable: boolean;
+    private readonly mayWrite: () => boolean;
 
     /** Defense-in-depth flag set when a publish actually returns
      *  `permission-denied`. The constructor-time `writable` check is the
@@ -108,7 +137,7 @@ export default class YjsFirestoreProvider {
         projectID: string,
         crdt: ProjectCRDT,
         writer: string,
-        writable: boolean = true,
+        writable: boolean | (() => boolean) = true,
         refreshAuth?: () => Promise<void>,
         onSyncError?: (error: unknown) => void,
         onWriteForbidden?: () => void,
@@ -117,7 +146,8 @@ export default class YjsFirestoreProvider {
         this.projectID = projectID;
         this.crdt = crdt;
         this.writer = writer;
-        this.writable = writable;
+        this.mayWrite =
+            typeof writable === 'function' ? writable : () => writable;
         this.refreshAuth = refreshAuth;
         this.onSyncError = onSyncError;
         this.onWriteForbidden = onWriteForbidden;
@@ -131,32 +161,40 @@ export default class YjsFirestoreProvider {
         // auth) skip the listener entirely — Firestore would reject
         // every addDoc anyway, so producing the events would just spam
         // the console and burn quota.
-        if (this.writable) {
-            const yDoc = this.getYDoc();
-            const updateHandler = (
-                update: Uint8Array,
-                origin: unknown,
-            ): void => {
-                if (origin === 'remote') return;
-                if (this.stopped) return;
-                this.pendingUpdates.push(update);
-                this.scheduleFlush();
-            };
-            // V2 format throughout — the encode/apply/merge calls
-            // below are all V2, so we must listen on `updateV2` not
-            // `update`. See the comment in ProjectCRDT's constructor
-            // for the RangeError this mismatch produces.
-            yDoc.on('updateV2', updateHandler);
-            this.detachLocal = () => yDoc.off('updateV2', updateHandler);
-        }
+        // Asked at each edit, not once here: a project read from this device
+        // is often open before sign-in has settled, and a session judged
+        // read-only at that instant never published for as long as it lasted.
+        const yDoc = this.getYDoc();
+        const updateHandler = (update: Uint8Array, origin: unknown): void => {
+            if (origin === 'remote') return;
+            if (this.stopped) return;
+            // Nobody to send it to. Remembered, so that whoever arrives next
+            // is sent the whole document: they may have loaded the project
+            // before the save that holds this edit.
+            if (!this.audience) {
+                this.unsent = true;
+                return;
+            }
+            if (!this.mayWrite()) return;
+            this.pendingUpdates.push(update);
+            this.scheduleFlush();
+        };
+        // V2 format throughout — the encode/apply/merge calls
+        // below are all V2, so we must listen on `updateV2` not
+        // `update`. See the comment in ProjectCRDT's constructor
+        // for the RangeError this mismatch produces.
+        yDoc.on('updateV2', updateHandler);
+        this.detachLocal = () => yDoc.off('updateV2', updateHandler);
 
         // Remote → local: subscribe to the updates subcollection.
         this.unsubscribe = onSnapshot(
             collection(this.db, Domain.Projects, this.projectID, 'updates'),
             (snapshot) => {
                 for (const change of snapshot.docChanges()) {
-                    if (change.type !== 'added') continue;
                     const id = change.doc.id;
+                    if (change.type === 'removed') this.seen.delete(id);
+                    if (change.type !== 'added') continue;
+                    this.seen.add(id);
                     if (this.ownDocIDs.has(id)) {
                         this.ownDocIDs.delete(id);
                         continue;
@@ -214,10 +252,69 @@ export default class YjsFirestoreProvider {
         // would just rediscover the same permission-denied error.
         if (this.stopped || this.writeForbidden) return;
         if (this.flushTimer !== undefined) return;
-        this.flushTimer = setTimeout(() => {
+        this.flushTimer = setTimeout(
+            () => {
+                this.flushTimer = undefined;
+                void this.flush();
+            },
+            // After a failure, wait longer each time and not in step with
+            // everyone else who failed at the same moment.
+            this.failures === 0
+                ? UPDATE_DEBOUNCE_MS
+                : nextPublishRetryDelay(this.failures - 1),
+        );
+    }
+
+    /**
+     * Say whether anyone else is editing this project.
+     *
+     * When the first of them arrives and something was typed alone, the whole
+     * document is published once. Leaving it to the next save was not enough:
+     * updates published from then on depend on those edits, and a newcomer who
+     * never received them (another tab on this device reliably did not) showed
+     * none of what followed either.
+     */
+    setAudience(present: boolean): void {
+        const arrived = present && !this.audience;
+        this.audience = present;
+        if (!arrived || !this.unsent) return;
+        this.unsent = false;
+        if (this.stopped || !this.mayWrite()) return;
+        this.pendingUpdates = [Y.encodeStateAsUpdateV2(this.getYDoc())];
+        if (this.flushTimer !== undefined) {
+            clearTimeout(this.flushTimer);
             this.flushTimer = undefined;
-            void this.flush();
-        }, UPDATE_DEBOUNCE_MS);
+        }
+        void this.flush();
+    }
+
+    /**
+     * Delete the update documents this session has seen, for the last editor
+     * to leave a project. Only safe once the project itself has been saved
+     * from a copy that holds them all, which is the caller's to know.
+     */
+    async deleteSeen(): Promise<void> {
+        const ids = [...this.seen].slice(0, MAX_LOG_CLEANUP);
+        this.seen.clear();
+        for (let start = 0; start < ids.length; start += CLEANUP_BATCH) {
+            const batch = writeBatch(this.db);
+            for (const id of ids.slice(start, start + CLEANUP_BATCH))
+                batch.delete(
+                    doc(
+                        this.db,
+                        Domain.Projects,
+                        this.projectID,
+                        'updates',
+                        id,
+                    ),
+                );
+            await batch.commit();
+        }
+    }
+
+    /** True when this session has seen update documents it could delete. */
+    hasSeen(): boolean {
+        return this.seen.size > 0;
     }
 
     /** Pause or resume publishing. Used by ProjectsDatabase to suspend
@@ -254,6 +351,8 @@ export default class YjsFirestoreProvider {
         try {
             const ref = await addDoc(updatesCollection, payload);
             this.ownDocIDs.add(ref.id);
+            this.seen.add(ref.id);
+            this.failures = 0;
         } catch (err) {
             if (
                 err instanceof FirebaseError &&
@@ -266,7 +365,7 @@ export default class YjsFirestoreProvider {
                 // and missed the 55-minute refresh. Force a refresh
                 // and try once before giving up.
                 if (
-                    this.writable &&
+                    this.mayWrite() &&
                     !this.authRefreshAttempted &&
                     this.refreshAuth !== undefined
                 ) {
@@ -278,6 +377,8 @@ export default class YjsFirestoreProvider {
                             payload,
                         );
                         this.ownDocIDs.add(retryRef.id);
+                        this.seen.add(retryRef.id);
+                        this.failures = 0;
                         return;
                     } catch (retryErr) {
                         if (!(
@@ -293,6 +394,7 @@ export default class YjsFirestoreProvider {
                                 'YjsFirestoreProvider publish retry failed',
                                 retryErr,
                             );
+                            this.failures++;
                             this.pendingUpdates.unshift(merged);
                             this.scheduleFlush();
                             return;
@@ -320,8 +422,21 @@ export default class YjsFirestoreProvider {
                 this.onWriteForbidden?.();
                 return;
             }
+            if (
+                err instanceof FirebaseError &&
+                err.code === 'invalid-argument'
+            ) {
+                // The document itself was refused (too large, most often), and
+                // will be every time. Dropping it loses nothing: the edits are
+                // in the project's next save, and later updates wait for them.
+                console.warn(
+                    'YjsFirestoreProvider: update refused as invalid; leaving it to the next save.',
+                );
+                return;
+            }
             console.error('YjsFirestoreProvider publish failed', err);
-            // Transient error — re-queue and retry on the next flush.
+            // Transient error — re-queue and retry, backing off.
+            this.failures++;
             this.pendingUpdates.unshift(merged);
             this.scheduleFlush();
         }
@@ -332,7 +447,7 @@ export default class YjsFirestoreProvider {
      *
      * Before tearing down we flush any pending updates that the
      * debounce timer hadn't gotten to yet. Without this, a user
-     * navigating away from a project within the 200ms publish window
+     * navigating away from a project within the publish window
      * after a keystroke would silently drop those updates on the
      * floor for connected peers — the local Y.Doc still has the
      * edits and {@link ProjectsDatabase.deactivateCRDT} persists the

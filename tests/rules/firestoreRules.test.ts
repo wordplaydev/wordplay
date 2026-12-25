@@ -544,6 +544,36 @@ describe('updates writes stay owner/collaborator-only', () => {
             ).set({ writer: 'w3', update: 'CCCC' }),
         );
     });
+    it('the last editor out may delete updates, whether owner or collaborator', async () => {
+        // Whoever closes a project last deletes the updates its saved copy
+        // replaced. Owner-only, a collaborator's clean-up was refused and the
+        // log was read whole by everyone who opened the project afterwards.
+        for (const uid of [Users.Owner, Users.Collaborator]) {
+            const id = `u-delete-${uid}-${runId}`;
+            await assertSucceeds(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).set({
+                    writer: 'w5',
+                    update: 'EEEE',
+                }),
+            );
+            await assertSucceeds(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).delete(),
+            );
+        }
+    });
+    it('curator, commenter, and viewer cannot delete updates', async () => {
+        const id = `u-kept-${runId}`;
+        await assertSucceeds(
+            subDoc(Users.Owner, Projects.Unrestricted, 'updates', id).set({
+                writer: 'w6',
+                update: 'FFFF',
+            }),
+        );
+        for (const uid of [Users.Curator, Users.Commenter, Users.Viewer])
+            await assertFails(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).delete(),
+            );
+    });
     it('curator, commenter, and viewer cannot append updates', async () => {
         for (const uid of [Users.Curator, Users.Commenter, Users.Viewer])
             await assertFails(

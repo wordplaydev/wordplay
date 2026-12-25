@@ -7,6 +7,7 @@ import {
     doc,
     onSnapshot,
     setDoc,
+    Timestamp,
     type Firestore,
     type Unsubscribe,
 } from 'firebase/firestore';
@@ -16,16 +17,18 @@ import { MAX_CONCURRENT_EDITORS } from '#db/projects/Project.ts';
 import {
     isPresenceStale,
     pickColorForClient,
+    PRESENCE_EXPIRY_MS,
     PRESENCE_HEARTBEAT_MS,
+    PRESENCE_STALE_MS,
+    PRESENCE_SWEEP_MS,
     type PresencePayload,
     PresencePayloadSchema,
 } from '#db/projects/ProjectPresence.ts';
 import type { RemoteCaret } from '#db/projects/caretEncoding.ts';
 
-/** Throttle for caret-position publishes. Lower than the heartbeat so
- *  typing-induced caret moves are smooth, but high enough to avoid one
- *  write per keystroke. */
-const PUBLISH_THROTTLE_MS = 150;
+/** Throttle for caret-position publishes: twice a second follows someone's
+ *  caret closely enough to read, at under a third of the writes 150ms cost. */
+export const PUBLISH_THROTTLE_MS = 500;
 
 /**
  * Subscribes to `projects/{projectID}/presence/{clientID}` and exposes
@@ -67,6 +70,16 @@ export class PresenceTracker {
      *  slot status. */
     onCapChange: ((atCap: boolean) => void) | undefined = undefined;
 
+    /** Fired when the first peer arrives or the last one leaves.
+     *  ProjectsDatabase uses it to publish edits only while someone is there
+     *  to receive them. */
+    onAudienceChange: ((present: boolean) => void) | undefined = undefined;
+    private hadAudience = false;
+
+    /** When this device last published, to know on returning to a hidden tab
+     *  whether peers have stopped counting it. */
+    private lastPublished = 0;
+
     private readonly db: Firestore;
     private readonly projectID: string;
     /** Per-tab session identifier — readable from components that need
@@ -90,6 +103,12 @@ export class PresenceTracker {
         undefined;
     private staleTimer: ReturnType<typeof setInterval> | undefined = undefined;
     private publishTimer: ReturnType<typeof setTimeout> | undefined = undefined;
+
+    /** Retries of the first publish. Sign-in often settles a moment after a
+     *  project opens, and with the heartbeat at half a minute an editor who
+     *  missed that first write was invisible to a collaborator for as long. */
+    private arrivalTimer: ReturnType<typeof setTimeout> | undefined = undefined;
+    private arrivalAttempts = 0;
 
     private currentSourceIndex = -1;
     private currentCaret: RemoteCaret = null;
@@ -144,6 +163,7 @@ export class PresenceTracker {
                 }
                 // Snapshot changes can open or close a slot for us.
                 this.reconsiderSlot();
+                this.reconsiderAudience();
             },
             (err) => {
                 // The SDK terminates an errored listener either way; a
@@ -162,10 +182,13 @@ export class PresenceTracker {
 
         // Heartbeat: re-publish so peers know we're still here, and also
         // re-try to claim a slot if we're currently waiting at the cap.
-        this.heartbeatTimer = setInterval(
-            () => this.publishNow(),
-            PRESENCE_HEARTBEAT_MS,
-        );
+        // Not from a hidden tab: nobody is editing there, and a classroom's
+        // worth of background tabs was most of the heartbeats.
+        this.heartbeatTimer = setInterval(() => {
+            if (!this.isHidden()) void this.publishNow();
+        }, PRESENCE_HEARTBEAT_MS);
+        if (typeof document !== 'undefined')
+            document.addEventListener('visibilitychange', this.onVisibility);
 
         // Stale sweep: drop peers from the local map when their lastSeen
         // is too old (server-side TTL is in Stage 5).
@@ -178,8 +201,11 @@ export class PresenceTracker {
                     changed = true;
                 }
             }
-            if (changed) this.reconsiderSlot();
-        }, PRESENCE_HEARTBEAT_MS);
+            if (changed) {
+                this.reconsiderSlot();
+                this.reconsiderAudience();
+            }
+        }, PRESENCE_SWEEP_MS);
 
         // Publish our initial presence immediately.
         void this.publishNow();
@@ -193,6 +219,9 @@ export class PresenceTracker {
         if (this.writeForbidden) return;
         this.currentSourceIndex = sourceIndex;
         this.currentCaret = caret;
+        // A caret is shown to peers; with none, the next heartbeat or the
+        // first peer's arrival carries wherever it is by then.
+        if (this.peers.size === 0) return;
         if (this.publishTimer !== undefined) return;
         this.publishTimer = setTimeout(() => {
             this.publishTimer = undefined;
@@ -212,7 +241,10 @@ export class PresenceTracker {
         // through the getter (not a cached value) catches the case where
         // auth hydrates slightly after this tracker was constructed.
         const userID = this.getUserID();
-        if (userID === null) return;
+        if (userID === null) {
+            this.retryArrival();
+            return;
+        }
 
         // Live-presence cap: if we haven't yet claimed a slot and there are
         // already MAX-1 other peers (so adding us would exceed the cap),
@@ -230,6 +262,7 @@ export class PresenceTracker {
             color: pickColorForClient(this.clientID),
             lastSeen: Date.now(),
         };
+        this.lastPublished = payload.lastSeen;
         try {
             await setDoc(
                 doc(
@@ -239,7 +272,14 @@ export class PresenceTracker {
                     'presence',
                     this.clientID,
                 ),
-                payload,
+                // `expires` is for Firestore's time-to-live policy alone, which
+                // needs a timestamp; readers ignore it.
+                {
+                    ...payload,
+                    expires: Timestamp.fromMillis(
+                        payload.lastSeen + PRESENCE_EXPIRY_MS,
+                    ),
+                },
             );
             this.claimedSlot = true;
             this.setAtCap(false);
@@ -262,8 +302,24 @@ export class PresenceTracker {
                 console.warn(
                     'PresenceTracker: presence write denied by Firestore rules; this session will not appear present to peers.',
                 );
-            } else console.error('PresenceTracker publish failed', err);
+            } else {
+                console.error('PresenceTracker publish failed', err);
+                this.retryArrival();
+            }
         }
+    }
+
+    /** Try the first publish again soon: after one, two, four, eight and
+     *  sixteen seconds, and then leave it to the heartbeat. */
+    private retryArrival(): void {
+        if (this.stopped || this.claimedSlot || this.writeForbidden) return;
+        if (this.arrivalTimer !== undefined || this.arrivalAttempts >= 5)
+            return;
+        const delay = 1_000 * Math.pow(2, this.arrivalAttempts++);
+        this.arrivalTimer = setTimeout(() => {
+            this.arrivalTimer = undefined;
+            if (!this.isHidden()) void this.publishNow();
+        }, delay);
     }
 
     /** Re-check the cap when peers change. If we were waiting and a peer
@@ -275,6 +331,33 @@ export class PresenceTracker {
             void this.publishNow();
         }
     }
+
+    /** Tell the owner when the first peer arrives or the last leaves, and show
+     *  a newcomer where this device's caret is. */
+    private reconsiderAudience(): void {
+        const present = this.peers.size > 0;
+        if (present === this.hadAudience) return;
+        this.hadAudience = present;
+        if (this.onAudienceChange !== undefined) this.onAudienceChange(present);
+        if (present && this.claimedSlot && !this.isHidden())
+            void this.publishNow();
+    }
+
+    private isHidden(): boolean {
+        return (
+            typeof document !== 'undefined' &&
+            document.visibilityState === 'hidden'
+        );
+    }
+
+    /** Coming back to a tab: say so at once. If it was away long enough for
+     *  peers to stop counting it, its slot is no longer its own to assume. */
+    private readonly onVisibility = (): void => {
+        if (this.stopped || this.isHidden()) return;
+        if (Date.now() - this.lastPublished > PRESENCE_STALE_MS)
+            this.claimedSlot = false;
+        void this.publishNow();
+    };
 
     private setAtCap(value: boolean): void {
         if (this.isAtCap === value) return;
@@ -298,10 +381,16 @@ export class PresenceTracker {
             clearTimeout(this.publishTimer);
             this.publishTimer = undefined;
         }
+        if (this.arrivalTimer !== undefined) {
+            clearTimeout(this.arrivalTimer);
+            this.arrivalTimer = undefined;
+        }
         if (this.subUnsub !== undefined) {
             this.subUnsub();
             this.subUnsub = undefined;
         }
+        if (typeof document !== 'undefined')
+            document.removeEventListener('visibilitychange', this.onVisibility);
         // Only delete our presence doc if we actually claimed a slot — if
         // we were waiting at the cap we never wrote one.
         if (this.claimedSlot) {

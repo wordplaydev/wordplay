@@ -276,8 +276,13 @@ service cloud.firestore {
         // follow-up: Cloud Function) replaces them by writing a new
         // snapshot to the parent doc and deleting consumed updates.
         allow update: if false;
+        // A collaborator too: the last editor to leave a project deletes the
+        // updates its saved copy has replaced, and that editor is often not
+        // the owner. Deleting one loses nothing a collaborator could not
+        // already change by saving the project.
         allow delete: if request.auth != null && (
           ('owner' in parent() && parent().owner == request.auth.uid) ||
+          ('collaborators' in parent() && request.auth.uid in parent().collaborators) ||
           isMod()
         )
         && notProxying();
