@@ -35,6 +35,7 @@
         authAttempted,
         disconnected,
         Galleries,
+        LoadedProjects,
         locales,
     } from '#db/Database.ts';
     import { MAX_DESCRIPTION_LENGTH, MAX_NAME_LENGTH } from '#db/limits.ts';
@@ -189,7 +190,7 @@
      * below, and only while this page is showing them. Undefined until the
      * first answer.
      */
-    let cards: ProjectCard[] | undefined = $derived(
+    let listed: ProjectCard[] | undefined = $derived(
         isExample
             ? exampleCards
             : reader !== undefined &&
@@ -198,6 +199,24 @@
               ? reader.inGallery(galleryID)
               : undefined,
     );
+
+    /**
+     * With this account's own projects in the gallery. A member's question
+     * leaves out every project restricted to curators, their own included,
+     * so one a student restricted vanished from the gallery for them.
+     */
+    let cards: ProjectCard[] | undefined = $derived.by(() => {
+        if (listed === undefined || isExample) return listed;
+        const shown = new Set(listed.map((card) => card.id));
+        const own = ($LoadedProjects?.allEditableProjects ?? [])
+            .filter(
+                (project) =>
+                    project.getGallery() === galleryID &&
+                    !shown.has(project.getID()),
+            )
+            .map((project) => project.getCard());
+        return own.length === 0 ? listed : [...listed, ...own];
+    });
 
     /**
      * The characters shared in this gallery (#822).

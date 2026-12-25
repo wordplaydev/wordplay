@@ -62,11 +62,16 @@
         const example = Galleries.getExampleGalleries().some(
             (known) => known.getID() === gallery.getID(),
         );
+        // Asked again once sign-in settles: asked while signed out, the
+        // answer was the public projects only, kept for the tile's lifetime.
         let cards: Promise<ProjectCard[]> | undefined = undefined;
+        let askedAs: string | null | undefined = undefined;
         function galleryCards(): Promise<ProjectCard[]> {
-            cards ??= import('#db/projects/ProjectCards.svelte.ts').then(
+            const uid = $user?.uid ?? null;
+            if (cards !== undefined && askedAs === uid) return cards;
+            askedAs = uid;
+            cards = import('#db/projects/ProjectCards.svelte.ts').then(
                 ({ ProjectCards }) => {
-                    const uid = $user?.uid ?? null;
                     return ProjectCards.forGallery(
                         gallery.getID(),
                         accessTo(gallery.getCurators(), uid),

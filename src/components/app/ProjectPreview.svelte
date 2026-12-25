@@ -236,11 +236,16 @@
 
     const owner = $derived(card?.owner ?? null);
     const collaborators = $derived(card?.collaborators ?? []);
-    // Whether the viewer may edit it, which only a list of one's own
-    // projects asks, and those hold the project.
+    // Whether the viewer may edit it. A list of one's own projects holds the
+    // project; a gallery's list holds only the card, which names the same
+    // people, so one's own tile there still shows who works on it.
     const editable = $derived(
-        project !== undefined &&
-            ($LoadedProjects?.isEditable(project) ?? false),
+        project !== undefined
+            ? ($LoadedProjects?.isEditable(project) ?? false)
+            : card !== undefined &&
+                  isAuthenticated($user) &&
+                  (card.owner === $user.uid ||
+                      card.collaborators.includes($user.uid)),
     );
 
     // Read the chat from the global chats cache (kept current by the single

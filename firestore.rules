@@ -65,10 +65,15 @@ service cloud.firestore {
     // budget (10 per query request) of distinct gallery get()s.
     function galleryGrantsRead(uid, data) {
       let gallery = get(/databases/$(database)/documents/galleries/$(data.gallery)).data;
+      // A curator reads every project in the gallery. Anyone else reads one
+      // only where it says it is not restricted: a query is judged once, by
+      // its constraints, with every other field unknown, so granting on the
+      // field being absent granted an unfiltered query, which returned the
+      // restricted projects too. No stored project lacks the field.
       return gallery != null && (
-        ("restrictedGallery" in data && data.restrictedGallery && uid in gallery.curators) ||
-        ((gallery.public || uid in gallery.creators || uid in gallery.curators) &&
-          (!("restrictedGallery" in data) || !data.restrictedGallery))
+        uid in gallery.curators ||
+        ((gallery.public || uid in gallery.creators) &&
+          "restrictedGallery" in data && data.restrictedGallery == false)
       );
     }
 

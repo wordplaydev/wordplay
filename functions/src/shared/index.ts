@@ -135,7 +135,10 @@ export type CreateClassInputs = {
 
 // FUNCTION createClass
 export type CreateClassError = {
-    kind: 'account' | 'limit' | 'affirmation' | 'inflight' | 'generic';
+    /** `limit` is a class too large; `daily` is as many classes as one day
+     *  allows, which waiting fixes. */
+    kind:
+        'account' | 'limit' | 'daily' | 'affirmation' | 'inflight' | 'generic';
     info: string;
 };
 export type CreateClassOutput = {

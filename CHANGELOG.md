@@ -10,14 +10,15 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 - 🔒 A gallery's curators, such as a class's teacher, can read and comment on the projects in it and remove them from the gallery, but only a project's owner and collaborators can change it.
 - 🤝 When people edit a project together, each other's typing now arrives about once a second instead of right away.
-- 💾 A gallery's list of projects now shows a new name or picture within about a minute instead of right away.
-- 🔎 Searching on the [Projects](https://wordplay.dev/projects) page now finds other people's gallery projects by their names, not by their code.
+- 💾 A gallery's list of projects now updates while you look at it, and a project's new picture or description can take about a minute to show.
 - 📝 A chat message that is too long to send now says so, and can be made shorter or sent as a few messages.
-- ⏳ When you have changed your username, added student accounts, or sent translations as many times as one day allows, we now say so and ask you to try again tomorrow.
+- ⏳ When you have changed your username, made classes, added student accounts, or sent translations as many times as one day allows, we now say so and ask you to try again tomorrow.
 
 ### Fixed
 
 - 🐛 We fixed the name of a remixed project, which could show quotes and a language code, like "Band"/en, instead of just Band.
+- 📖 We fixed reactions and bookmarks on a how-to, which could disappear when someone else reacted or bookmarked at the same time, and views that were sometimes not counted.
+- 🤝 We fixed a problem where your typing sometimes did not reach the people editing a project with you until you reloaded the page.
 
 ## 0.46.0 - 2026-12-19
 
