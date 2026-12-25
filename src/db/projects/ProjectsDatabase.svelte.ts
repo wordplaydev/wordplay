@@ -13,6 +13,7 @@ import { Domain } from '#db/Domains.ts';
 import { ensureAuth, firestore } from '#db/firebase.ts';
 import { isProxySession } from '#db/proxySession.ts';
 import firebaseErrorDetail from '#db/firebaseErrorDetail.ts';
+import { arrivals, Seen } from '#db/changed.ts';
 import { GALLERY_CHUNK_SIZE } from '#db/firestoreLimits.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import { chunkWrites, serializedByteSize } from '#db/projects/chunkWrites.ts';
@@ -248,7 +249,18 @@ export default class ProjectsDatabase {
      *  values) and `or` (≤ 30 disjunctions), so a single `or(... gallery in
      *  [all galleries])` query is rejected once a user belongs to ~27+
      *  galleries. (HowToDatabase chunks the same way.) */
-    private projectsQueryUnsubscribes: Unsubscribe[] = [];
+    /** The live project listeners, by what each one asks for. Keyed so that a
+     *  change in which galleries are watched restarts only the listeners whose
+     *  question changed: restarting them all re-read every project the account
+     *  can see, and the first gallery snapshot of every page load did that. */
+    private projectListeners: Map<string, Unsubscribe> = new Map();
+
+    /** Whose listeners those are. */
+    private listeningAs: string | null = null;
+
+    /** Device rows already tracked as they now are. The cache re-emits every
+     *  row when any is written, and every row was parsed again each time. */
+    private readonly trackedRows = new Seen<SerializedProject>((row) => row.id);
 
     /** The set of project IDs each project listener currently matches, keyed by
      *  listener id ('base' + one per gallery chunk). Because no single listener
@@ -511,8 +523,12 @@ export default class ProjectsDatabase {
     }
 
     async trackLocal(serialized: SerializedProject[], initial = false) {
-        // Get all the projects from disk, deserialize them.
-        const projects = await this.deserializeAll(serialized);
+        // Deserialize the rows that are new or different since the last read:
+        // every row arrives each time any one is written, this device's own
+        // writes included.
+        const projects = await this.deserializeAll(
+            this.trackedRows.changed(serialized),
+        );
 
         // Drop tutorial rows saved under the old position-only id scheme. Tutorial step ids now
         // end in a hash of the step's program (`tutorial-6-6-3-a1f2`), so that a saved edit can
@@ -576,8 +592,9 @@ export default class ProjectsDatabase {
     /** Tear down all realtime project listeners and reset their bookkeeping.
      *  Safe to call when none are active. */
     private stopProjectsQuery() {
-        for (const unsubscribe of this.projectsQueryUnsubscribes) unsubscribe();
-        this.projectsQueryUnsubscribes = [];
+        for (const unsubscribe of this.projectListeners.values()) unsubscribe();
+        this.projectListeners.clear();
+        this.listeningAs = null;
         this.listenerProjectIDs.clear();
         this.expectedProjectListeners = 0;
         if (this.fromCacheTimer !== undefined) {
@@ -654,14 +671,13 @@ export default class ProjectsDatabase {
         // If there's no firestore access, do nothing.
         if (firestore === undefined) return;
 
-        // Tear down any previous listeners before re-subscribing.
-        this.stopProjectsQuery();
+        // A different account, or none: nothing of the last one's stays.
+        if (user === null || user.uid !== this.listeningAs)
+            this.stopProjectsQuery();
 
         // If there's no more user, do nothing.
         if (user === null) return;
-
-        // Report sync status for the save-status dialog.
-        this.database.markSyncing(Domain.Projects);
+        this.listeningAs = user.uid;
 
         // Capture firestore so the narrowing survives into the listener closures.
         const fs = firestore;
@@ -692,25 +708,13 @@ export default class ProjectsDatabase {
                 chunks.push(ids.slice(i, i + GALLERY_CHUNK_SIZE));
             return chunks;
         };
-        const curatorChunks = chunk(curatorGalleryIDs);
-        const creatorChunks = chunk(creatorGalleryIDs);
-        // Four base listeners, not one: see the `BaseClauses` comment below.
-        this.expectedProjectListeners =
-            BaseClauses.length + curatorChunks.length + creatorChunks.length;
+        // Sorted, so the same galleries always fall into the same chunks.
+        const curatorChunks = chunk(curatorGalleryIDs.sort());
+        const creatorChunks = chunk(creatorGalleryIDs.sort());
 
         // `includeMetadataChanges: true` lets us observe Firestore's connection
         // state passively via snapshot.metadata.fromCache.
         const options = { includeMetadataChanges: true };
-        // A permission or index error is terminal for the listener but is NOT
-        // a disconnection: with several chunked listeners, one denied chunk
-        // alternating with healthy ones (which mark Firebase reachable) made
-        // the connection banner and save status flap.
-        const onError = (error: unknown) =>
-            this.database.reportListenerError(
-                Domain.Projects,
-                error,
-                (l) => l.ui.project.save.projectsNotLoadingOnline,
-            );
 
         // Base listeners: projects owned by or shared with the user — one per
         // way of being shared with, because Firestore permits exactly one
@@ -723,62 +727,65 @@ export default class ProjectsDatabase {
         // reads as flaky sync rather than as a broken query. The gallery-chunk
         // listeners below were always fine; they carry one clause each.
         //
-        // The deletion sweep already unions each listener's matched IDs by key
-        // (see handleProjectsSnapshot), so four keys need no other change.
-        BaseClauses.forEach(({ key, constraint }) => {
-            this.projectsQueryUnsubscribes.push(
-                onSnapshot(
-                    query(collection(fs, ProjectsCollection), constraint(user)),
-                    options,
-                    (snapshot) =>
-                        this.handleProjectsSnapshot(key, user, snapshot),
-                    onError,
-                ),
-            );
-        });
-
+        // The deletion sweep unions each listener's matched IDs by key (see
+        // handleProjectsSnapshot), so any number of keys needs no other change.
+        const wanted = new Map<string, QueryFieldFilterConstraint[]>();
+        for (const { key, constraint } of BaseClauses)
+            wanted.set(key, [constraint(user)]);
         // Curator galleries: every project (curators may read restricted ones).
-        curatorChunks.forEach((galleryIDs, index) => {
-            this.projectsQueryUnsubscribes.push(
-                onSnapshot(
-                    query(
-                        collection(fs, ProjectsCollection),
-                        where('gallery', 'in', galleryIDs),
-                    ),
-                    options,
-                    (snapshot) =>
-                        this.handleProjectsSnapshot(
-                            `gallery-curator:${index}`,
-                            user,
-                            snapshot,
-                        ),
-                    onError,
-                ),
-            );
-        });
-
+        for (const galleryIDs of curatorChunks)
+            wanted.set(`gallery-curator:${galleryIDs.join(',')}`, [
+                where('gallery', 'in', galleryIDs),
+            ]);
         // Creator-only galleries: exclude restricted projects, which the security
         // rules forbid creators from reading (and which would otherwise deny the
         // whole query). Needs the (restrictedGallery, gallery) composite index.
-        creatorChunks.forEach((galleryIDs, index) => {
-            this.projectsQueryUnsubscribes.push(
+        for (const galleryIDs of creatorChunks)
+            wanted.set(`gallery-creator:${galleryIDs.join(',')}`, [
+                where('gallery', 'in', galleryIDs),
+                where('restrictedGallery', '==', false),
+            ]);
+
+        // Stop the listeners nobody wants any more, start the ones that are
+        // missing, and leave the rest running with what they already hold.
+        for (const [key, unsubscribe] of [...this.projectListeners])
+            if (!wanted.has(key)) {
+                unsubscribe();
+                this.projectListeners.delete(key);
+                this.listenerProjectIDs.delete(key);
+            }
+        this.expectedProjectListeners = wanted.size;
+        // Report sync status for the save-status dialog, but only when a
+        // listener is starting: one left running has no snapshot coming to
+        // say it is synced, and the status would spin for good.
+        if ([...wanted.keys()].some((key) => !this.projectListeners.has(key)))
+            this.database.markSyncing(Domain.Projects);
+        for (const [key, constraints] of wanted) {
+            if (this.projectListeners.has(key)) continue;
+            this.projectListeners.set(
+                key,
                 onSnapshot(
-                    query(
-                        collection(fs, ProjectsCollection),
-                        where('gallery', 'in', galleryIDs),
-                        where('restrictedGallery', '==', false),
-                    ),
+                    query(collection(fs, ProjectsCollection), ...constraints),
                     options,
                     (snapshot) =>
-                        this.handleProjectsSnapshot(
-                            `gallery-creator:${index}`,
-                            user,
-                            snapshot,
-                        ),
-                    onError,
+                        this.handleProjectsSnapshot(key, user, snapshot),
+                    // A permission or index error is terminal for the listener
+                    // but is NOT a disconnection: with several chunked
+                    // listeners, one denied chunk alternating with healthy
+                    // ones (which mark Firebase reachable) made the connection
+                    // banner and save status flap. Forgotten, so that the next
+                    // change of galleries starts it again.
+                    (error: unknown) => {
+                        this.projectListeners.delete(key);
+                        this.database.reportListenerError(
+                            Domain.Projects,
+                            error,
+                            (l) => l.ui.project.save.projectsNotLoadingOnline,
+                        );
+                    },
                 ),
             );
-        });
+        }
 
         // If we have a user, save the current database to the cloud, in case there
         // were any local edits.
@@ -821,15 +828,21 @@ export default class ProjectsDatabase {
         // Record the full set this listener currently matches, for the
         // cross-listener deletion sweep below.
         const seen = new Set<string>();
-        snapshot.forEach((doc) => seen.add(doc.data().id));
+        // By document name, which is the project's id: reading each one's
+        // data just to learn its id materialized every project on every delivery.
+        snapshot.forEach((doc) => seen.add(doc.id));
         this.listenerProjectIDs.set(key, seen);
 
         // Metadata-only updates carry no doc changes; nothing else to do.
         if (snapshot.docChanges().length === 0) return;
 
-        // Gather the latest versions of every project this listener matched.
-        const serialized: unknown[] = [];
-        snapshot.forEach((doc) => serialized.push(doc.data()));
+        // Only the projects this snapshot added or changed. The snapshot holds
+        // every project the listener matches, and parsing all of them on each
+        // delivery meant one student's save had every classmate and the
+        // teacher parse the whole gallery.
+        const serialized: unknown[] = arrivals(snapshot).map((doc) =>
+            doc.data(),
+        );
 
         // Deserialize and track them. A project is editable if the user owns it
         // or collaborates on it. A gallery's curator reads it: a teacher's
@@ -2418,11 +2431,9 @@ export default class ProjectsDatabase {
             history.getPersisted() === PersistenceType.None
         )
             return;
-        void this.localDB
-            .saveProjects([
-                this.withCRDTSnapshot(history.getCurrent()).serialize(),
-            ])
-            .catch(() => undefined);
+        const row = this.withCRDTSnapshot(history.getCurrent()).serialize();
+        this.trackedRows.note(row);
+        void this.localDB.saveProjects([row]).catch(() => undefined);
     }
 
     /** Note that a write made outside {@link persist} reached the cloud. Only
@@ -2512,11 +2523,12 @@ export default class ProjectsDatabase {
                 // device is full) is actually caught here — saveProjects used to
                 // be fire-and-forget, so the catch never ran and we'd report
                 // "Saved" despite the local write failing.
-                await this.localDB.saveProjects(
-                    local.map((history) =>
-                        this.withCRDTSnapshot(history.getCurrent()).serialize(),
-                    ),
+                const rows = local.map((history) =>
+                    this.withCRDTSnapshot(history.getCurrent()).serialize(),
                 );
+                // What this writes is what this already holds.
+                for (const row of rows) this.trackedRows.note(row);
+                await this.localDB.saveProjects(rows);
             } catch (err) {
                 console.error(err);
                 const detail = isQuotaError(err)

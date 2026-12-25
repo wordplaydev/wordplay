@@ -13,6 +13,7 @@ import {
     type SaveCounts,
     type SaveError,
 } from '#db/Database.ts';
+import { arrivals } from '#db/changed.ts';
 import { Domain } from '#db/Domains.ts';
 import { firestore } from '#db/firebase.ts';
 import isQuotaError from '#db/isQuotaError.ts';
@@ -365,25 +366,33 @@ export class CharactersDatabase {
         this.listen(firestore, user);
     }
 
+    /** Cloud copies passed over while this device's own was the one to keep,
+     *  looked at again on the next snapshot though they have not changed. */
+    private readonly deferred = new Set<string>();
+
     private handleSnapshot(
         key: string,
         user: User,
         snapshot: QuerySnapshot<DocumentData>,
     ) {
-        // Record the full set this listener matches, for the sweep below.
+        // Record the full set this listener matches, for the sweep below, by
+        // document name, which is the character's id. That the cloud has a
+        // character is true whether or not we take its copy.
         const seen = new Set<string>();
-
-        const synced: Character[] = [];
         snapshot.forEach((doc) => {
+            seen.add(doc.id);
+            this.seenInCloud.add(doc.id);
+        });
+
+        // Parse only what this snapshot added or changed, and what was held
+        // back earlier: it holds every character the listener matches.
+        const synced: Character[] = [];
+        arrivals(snapshot, this.deferred).forEach((doc) => {
             const character = doc.data();
 
             // Try to parse the character and save on success.
             try {
                 const parsed = CharacterSchema.parse(character);
-                seen.add(parsed.id);
-                // Before the skip below: this records that the cloud has this
-                // character, which is true whether or not we take its copy.
-                this.seenInCloud.add(parsed.id);
 
                 // Skip characters with unsaved local edits not yet
                 // pushed: our local copy is authoritative until
@@ -392,7 +401,11 @@ export class CharactersDatabase {
                 // write has been refused permanently, though — there is then
                 // nothing to replay, and holding authority would blind the
                 // character to every later snapshot.
-                if (this.isLocallyAuthoritative(parsed.id)) return;
+                if (this.isLocallyAuthoritative(parsed.id)) {
+                    this.deferred.add(doc.id);
+                    return;
+                }
+                this.deferred.delete(doc.id);
 
                 // Nor one older than ours, or the next page load reads it from
                 // the cache. Unsaved here means ours was refused, so take it.

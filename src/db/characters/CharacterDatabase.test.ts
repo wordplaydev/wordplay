@@ -54,11 +54,43 @@ function fakeCharactersDatabase(fake: DatabaseFake): CharactersDatabase {
     return new CharactersDatabase(fake);
 }
 
+/** A document with just the parts `handleSnapshot` reads. */
+type DocFake = { id: string; data: () => unknown };
+
 /** A snapshot with just the parts `handleSnapshot` reads. */
 type SnapshotFake = {
     metadata: { fromCache: boolean };
-    forEach: (visit: (doc: { data: () => unknown }) => void) => void;
+    forEach: (visit: (doc: DocFake) => void) => void;
+    docChanges: () => { type: string; doc: DocFake }[];
 };
+
+/** A snapshot holding `characters`, of which `changed` are the ones it says
+ *  were added or modified: all of them, unless told otherwise. */
+function snapshotOf(
+    characters: unknown[],
+    fromCache = false,
+    changed: unknown[] = characters,
+): SnapshotFake {
+    const docOf = (character: unknown): DocFake => ({
+        id:
+            typeof character === 'object' &&
+            character !== null &&
+            'id' in character &&
+            typeof character.id === 'string'
+                ? character.id
+                : 'unreadable',
+        data: () => character,
+    });
+    return {
+        metadata: { fromCache },
+        forEach: (visit) => characters.map(docOf).forEach(visit),
+        docChanges: () =>
+            changed.map((character) => ({
+                type: 'modified',
+                doc: docOf(character),
+            })),
+    };
+}
 
 /** Drive the private snapshot handler with a stand-in snapshot and user. */
 function deliverSnapshot(
@@ -239,12 +271,14 @@ describe('CharactersDatabase', () => {
             /** Drive the private snapshot handler with one server document.
              *  `fromCache` skips the cross-listener sweep, which is a different
              *  mechanism and needs every listener to have reported. */
-            function deliver(character: Character) {
+            function deliver(character: Character, changed = true) {
                 mockDatabase.markSynced = vi.fn();
-                deliverSnapshot(charactersDb, 'base', mockUser, {
-                    metadata: { fromCache: true },
-                    forEach: (visit) => visit({ data: () => character }),
-                });
+                deliverSnapshot(
+                    charactersDb,
+                    'base',
+                    mockUser,
+                    snapshotOf([character], true, changed ? [character] : []),
+                );
             }
 
             // A real UUID: CharacterSchema requires one, and a snapshot that
@@ -274,6 +308,50 @@ describe('CharactersDatabase', () => {
                     must(charactersDb.byID.get(ID), 'the stored character')
                         .description,
                 ).toBe('');
+            });
+
+            it('takes a copy it passed over once the write is refused, though that copy never changes again', async () => {
+                await charactersDb['trackSave'](
+                    ID,
+                    'user/A',
+                    Promise.reject(new Error('offline')),
+                );
+                const cloud = {
+                    ...stored(),
+                    updated: 99,
+                    description: 'from cloud',
+                };
+                deliver(cloud);
+
+                // The retry is refused for good, and the next snapshot says
+                // nothing about this character changing.
+                await charactersDb['trackSave'](
+                    ID,
+                    'user/A',
+                    Promise.reject(
+                        new FirebaseError(
+                            'permission-denied',
+                            'Missing permissions',
+                        ),
+                    ),
+                );
+                deliver(cloud, false);
+
+                expect(
+                    must(charactersDb.byID.get(ID), 'the stored character')
+                        .description,
+                ).toBe('from cloud');
+            });
+
+            it('does not read a character the snapshot did not change', () => {
+                const data = vi.fn(() => stored());
+                mockDatabase.markSynced = vi.fn();
+                deliverSnapshot(charactersDb, 'base', mockUser, {
+                    metadata: { fromCache: true },
+                    forEach: (visit) => visit({ id: ID, data }),
+                    docChanges: () => [],
+                });
+                expect(data).not.toHaveBeenCalled();
             });
 
             it('takes the cloud copy once the write has been refused', async () => {
@@ -641,15 +719,7 @@ describe('the sweep only deletes what the cloud has actually shown us', () => {
         };
     }
 
-    /** A QuerySnapshot with just the parts handleSnapshot reads. */
-    function snapshot(characters: unknown[], fromCache = false): SnapshotFake {
-        return {
-            metadata: { fromCache },
-            forEach(visit: (doc: { data: () => unknown }) => void) {
-                for (const c of characters) visit({ data: () => c });
-            },
-        };
-    }
+    const snapshot = snapshotOf;
 
     beforeEach(() => {
         db = fakeCharactersDatabase({

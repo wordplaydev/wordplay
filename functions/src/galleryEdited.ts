@@ -185,6 +185,20 @@ export function galleryContentChanged(
     );
 }
 
+/**
+ * Whether to rebuild a gallery's word index, which costs a read of every
+ * project and character in it. Only the public galleries are ever searched, so
+ * a class's private gallery, which gains a project each time a student makes
+ * one, is not indexed until it is made public.
+ */
+export function needsIndex(
+    before: Record<string, unknown> | undefined,
+    after: Record<string, unknown>,
+    contentChanged: boolean,
+): boolean {
+    return after.public === true && (contentChanged || before?.public !== true);
+}
+
 export default async function galleryEdited(
     event: FirestoreEvent<Change<DocumentSnapshot> | undefined, { id: string }>,
 ): Promise<unknown> {
@@ -379,7 +393,7 @@ export default async function galleryEdited(
         // A project renamed inside the gallery doesn't touch the gallery
         // document, so its words stay as they were until the next gallery
         // write. Accepted: this is a search prefilter, not an authority.
-        if (contentChanged) {
+        if (needsIndex(before, after, contentChanged)) {
             const projectIDs: string[] = (after.projects ?? []).slice(
                 0,
                 MAX_INDEXED_PROJECTS,
