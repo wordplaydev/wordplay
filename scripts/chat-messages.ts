@@ -14,8 +14,10 @@
  *             at any time: a client that reads both keeps the document where
  *             an id is in both. A message that already has a document is left
  *             as it is, since the document may have changed since.
- *   --empty   Copy, then empty the array and record the newest message on the
- *             chat. ONLY once the release whose clients read the documents is
+ *   --empty   Copy, bring each document up to date with what its array copy
+ *             says was withdrawn or reacted to since, then empty the array and
+ *             record the newest message on the chat. A chat whose array holds
+ *             something that cannot become a document is left alone. ONLY once the release whose clients read the documents is
  *             live: a client that reads only the array shows an emptied
  *             conversation as having nothing in it.
  *
@@ -43,6 +45,7 @@ import {
     ChatMessages,
     messageDocument,
     newestMessage,
+    reconciled,
 } from '../functions/src/chatMessages';
 import { isRecord } from '#util/guards.ts';
 
@@ -115,6 +118,12 @@ function arrayOf(data: unknown): Stored[] {
         : [];
 }
 
+/** How many entries a chat's array holds, whatever they are. */
+function held(data: unknown): number {
+    const messages: unknown = isRecord(data) ? data.messages : undefined;
+    return Array.isArray(messages) ? messages.length : 0;
+}
+
 /** Write a document for each message that has none. Answers how many. */
 async function copy(chat: DocumentReference, messages: Stored[]) {
     let written = 0;
@@ -153,7 +162,7 @@ for await (const page of pages()) {
     for (const chat of page) {
         seen++;
         const messages = arrayOf(chat.data());
-        if (messages.length === 0) continue;
+        if (messages.length === 0 && held(chat.data()) === 0) continue;
         holding++;
         inArrays += messages.length;
         if (check) continue;
@@ -169,6 +178,25 @@ for await (const page of pages()) {
             const now = arrayOf(current.data());
             const known = new Set(messages.map((message) => message.id));
             if (now.some((message) => !known.has(message.id))) return false;
+            // An entry with no id has no document, and emptying would delete it.
+            if (now.length !== held(current.data())) return false;
+            // The array's copy may have been withdrawn or reacted to since its
+            // document was written, by a session on an earlier release.
+            const refs = now.map((message) =>
+                chat.ref.collection(ChatMessages).doc(message.id),
+            );
+            const documents =
+                refs.length === 0 ? [] : await transaction.getAll(...refs);
+            for (const [index, document] of documents.entries()) {
+                const inArray = now[index];
+                const data = document.data();
+                // Every message was copied above, so one without a document
+                // was deleted since, and the chat is going with it.
+                if (inArray === undefined || data === undefined) return false;
+                const changes = reconciled(inArray, data);
+                if (changes !== undefined)
+                    transaction.update(document.ref, changes);
+            }
             const newest = newestMessage(now, current.get('latest'));
             const sender = now.find((message) => message.id === newest?.id);
             transaction.update(chat.ref, {
@@ -200,7 +228,7 @@ console.log(
 );
 if (skipped.length > 0)
     console.log(
-        `${skipped.length} gained a message while being moved and were left for the next run: ${skipped.join(', ')}`,
+        `${skipped.length} gained a message while being moved, or hold one with no id, and were left: ${skipped.join(', ')}`,
     );
 // A check that finds something left is a failure, as an audit.
 if (check && holding > 0) process.exit(1);

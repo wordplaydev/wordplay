@@ -1062,7 +1062,8 @@
                     "wrongPassword": "$~使用者名稱或密碼唔啱。可能你嘅密碼錯咗，或者有人已經用咗呢個使用者名稱。",
                     "mismatched": "$~兩個密碼唔一樣。",
                     "tooMany": "$~你登入失敗咗太多次。要等一陣先可以再試。",
-                    "unsaved": "$~你有啲改動未儲存到網上。如果你而家登出，呢部裝置上嘅改動就會冇咗。"
+                    "unsaved": "$~你有啲改動未儲存到網上。如果你而家登出，呢部裝置上嘅改動就會冇咗。",
+                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
                 },
                 "feedback": {
                     "changing": "$~提交緊新電郵……",

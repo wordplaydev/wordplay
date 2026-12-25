@@ -15,6 +15,7 @@ import {
     query,
     where,
     type DocumentData,
+    type Firestore,
     type QueryConstraint,
     type QuerySnapshot,
 } from 'firebase/firestore';
@@ -78,8 +79,8 @@ function constraintsFor(
 type Listener = {
     watchers: number;
     stop: () => void;
-    /** The cards its last snapshot held. */
-    ids: Set<string>;
+    /** Whether it was refused or failed, and so will deliver nothing more. */
+    dead: boolean;
 };
 
 export class ProjectCardsReader {
@@ -125,6 +126,44 @@ export class ProjectCardsReader {
     }
 
     /**
+     * Drop the cards held for a gallery that a full reading of it no longer
+     * holds: they left it, were deleted, or are no longer this reader's to
+     * see. By what is held and not by what a listener last saw, since a list
+     * that was closed and opened again starts a listener that has seen nothing.
+     */
+    private prune(galleryID: string, ids: Set<string>) {
+        for (const [id, card] of this.cards)
+            if (card.gallery === galleryID && !ids.has(id))
+                this.cards.delete(id);
+    }
+
+    private listenTo(galleryID: string, access: GalleryAccess, db: Firestore) {
+        const listener: Listener = {
+            watchers: 0,
+            dead: false,
+            stop: onSnapshot(
+                query(
+                    collection(db, ProjectCardsCollection),
+                    ...constraintsFor(galleryID, access),
+                ),
+                (snapshot) => {
+                    this.prune(galleryID, this.take(snapshot));
+                    this.settled.add(galleryID);
+                },
+                (error) => {
+                    // Refused, most likely: a gallery this reader may not
+                    // see. Nothing to list, and nothing to wait for. The next
+                    // list to ask starts another, in case that has changed.
+                    console.error('project cards', galleryID, error);
+                    listener.dead = true;
+                    this.settled.add(galleryID);
+                },
+            ),
+        };
+        return listener;
+    }
+
+    /**
      * Keep a gallery's cards current until the returned function is called.
      * Several lists may watch one gallery; they share a listener.
      */
@@ -137,36 +176,14 @@ export class ProjectCardsReader {
         const db = firestore;
         if (db === undefined) return () => undefined;
         const key = `${access}:${galleryID}`;
-        const existing = this.listeners.get(key);
-        if (existing !== undefined) existing.watchers++;
-        else {
-            const listener: Listener = {
-                watchers: 1,
-                ids: new Set(),
-                stop: onSnapshot(
-                    query(
-                        collection(db, ProjectCardsCollection),
-                        ...constraintsFor(galleryID, access),
-                    ),
-                    (snapshot) => {
-                        const ids = this.take(snapshot);
-                        // A card that left the gallery, or was deleted, is no
-                        // longer this list's to show.
-                        for (const id of listener.ids)
-                            if (!ids.has(id)) this.cards.delete(id);
-                        listener.ids = ids;
-                        this.settled.add(galleryID);
-                    },
-                    (error) => {
-                        // Refused, most likely: a gallery this reader may not
-                        // see. Nothing to list, and nothing to wait for.
-                        console.error('project cards', galleryID, error);
-                        this.settled.add(galleryID);
-                    },
-                ),
-            };
+        let listener = this.listeners.get(key);
+        if (listener === undefined || listener.dead) {
+            const watchers = listener?.watchers ?? 0;
+            listener = this.listenTo(galleryID, access, db);
+            listener.watchers = watchers;
             this.listeners.set(key, listener);
         }
+        listener.watchers++;
         const reader = this.reader;
         let stopped = false;
         return () => {
@@ -204,7 +221,7 @@ export class ProjectCardsReader {
                 ),
             );
             if (this.reader !== uid) return [];
-            this.take(snapshot);
+            this.prune(galleryID, this.take(snapshot));
             const cards: ProjectCard[] = [];
             for (const document of snapshot.docs) {
                 const card = this.cards.get(document.id);

@@ -232,11 +232,12 @@ async function hideMessage(
         const stored = fieldOf(chat, 'messages');
         const messages = Array.isArray(stored) ? stored.filter(isRecord) : [];
         const found = messages.find((m) => m.id === messageID);
-        // A message is in the chat's array or a document of its own.
+        // A message copied to a document before the array was emptied is in
+        // both places, and a client shows the document. Hiding only the
+        // array's copy left the words on screen.
         const own = ref.collection(ChatMessages).doc(messageID);
-        const kept =
-            found === undefined ? await transaction.get(own) : undefined;
-        const text = found?.text ?? kept?.get('text');
+        const kept = await transaction.get(own);
+        const text = kept.get('text') ?? found?.text;
         transaction.update(ref, {
             ...(found === undefined
                 ? {}
@@ -247,7 +248,7 @@ async function hideMessage(
                   }),
             [`moderation.${messageID}`]: 'pending',
         });
-        if (kept?.exists) transaction.update(own, { text: null });
+        if (kept.exists) transaction.update(own, { text: null });
         return typeof text === 'string' ? text : undefined;
     });
 }

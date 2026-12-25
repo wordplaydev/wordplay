@@ -1079,7 +1079,8 @@
                     "wrongPassword": "$~Username aur password durust nahin hain. Ya to aap ka password ghalat hai, ya yeh username kisi aur ke paas hai.",
                     "mismatched": "$~Dono password aapas mein nahin milte.",
                     "tooMany": "$~Aap ne bahut baar login karne ki koshish ki aur nakaam rahe. Dobara koshish ke liye aap ko intezaar karna hoga.",
-                    "unsaved": "$~Aap ki kuch tabdeeliyan abhi online mehfooz nahin hui hain. Agar aap abhi log out karte hain, to woh is device se zaya ho jayengi."
+                    "unsaved": "$~Aap ki kuch tabdeeliyan abhi online mehfooz nahin hui hain. Agar aap abhi log out karte hain, to woh is device se zaya ho jayengi.",
+                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
                 },
                 "feedback": {
                     "changing": "$~Naya email jama kiya ja raha hai...",

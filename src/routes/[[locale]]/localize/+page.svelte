@@ -111,9 +111,9 @@
     let tab = $state(0);
 
     /** Result of the last submit attempt. */
-    let submitResult = $state<'success' | 'error' | 'skipped' | undefined>(
-        undefined,
-    );
+    let submitResult = $state<
+        'success' | 'error' | 'limit' | 'skipped' | undefined
+    >(undefined);
 
     /** True when a submission left out edits whose official text has changed. */
     let someSkipped = $state(false);
@@ -978,7 +978,7 @@
      *  On failure, leave everything as-is so the contributor can retry. */
     async function submitBundle(): Promise<
         | { status: 'success'; prUrl: string; someSkipped: boolean }
-        | { status: 'error' | 'skipped' }
+        | { status: 'error' | 'limit' | 'skipped' }
     > {
         const functions = await getFunctionsInstance();
         if (functions === undefined) {
@@ -1022,6 +1022,13 @@
         } catch (e) {
             if (e instanceof FirebaseError && e.code === 'functions/aborted')
                 return { status: 'skipped' };
+            // The day's allowance of submissions is spent, which waiting
+            // fixes and trying again does not.
+            if (
+                e instanceof FirebaseError &&
+                e.code === 'functions/resource-exhausted'
+            )
+                return { status: 'limit' };
             console.error('Localization submit failed', e);
             return { status: 'error' };
         }
@@ -1088,6 +1095,8 @@
             );
         else if (submitResult === 'error')
             announceSubmit('ignored', (l) => l.ui.page.localize.submitError);
+        else if (submitResult === 'limit')
+            announceSubmit('ignored', (l) => l.ui.page.login.error.dailyLimit);
         if (someSkipped)
             announceSubmit('ignored', (l) => l.ui.page.localize.skipped);
     }
@@ -1764,6 +1773,11 @@
                                     <Notice
                                         text={(l) =>
                                             l.ui.page.localize.submitError}
+                                    />
+                                {:else if submitResult === 'limit'}
+                                    <Notice
+                                        text={(l) =>
+                                            l.ui.page.login.error.dailyLimit}
                                     />
                                 {/if}
 

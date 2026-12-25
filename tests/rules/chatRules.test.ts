@@ -645,6 +645,22 @@ describe('chats: started by someone who may take part, about something that exis
         );
     });
 
+    // A chat is found by its subject's id. Started as a how-to's under a
+    // project's id, it passed as "not saved yet" and was the project's chat
+    // from then on, which its own people could not read, replace or delete.
+    it('nobody can take a subject’s conversation by calling it the other kind', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${Fresh}`)
+                .set(starting(Fresh, Users.Stranger, 'howto')),
+        );
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${FreshHowTo}`)
+                .set(starting(FreshHowTo, Users.Stranger, 'project')),
+        );
+    });
+
     it('it starts undecided, under its own id, with its starter in it', async () => {
         const chat = as(Users.Owner).doc(`chats/${Fresh}`);
         const good = starting(Fresh, Users.Owner, 'project');
@@ -829,8 +845,35 @@ describe('a message of its own: held to its author, read by the conversation', (
         await assertFails(
             message(Users.Collaborator, 's1').update({
                 reactions: {
-                    [Users.Collaborator]: Array.from({ length: 21 }, String),
+                    [Users.Collaborator]: Array.from({ length: 13 }, String),
                 },
+            }),
+        );
+    });
+
+    // Every reader parses a message, so one person's key holding anything
+    // but a short list of short strings would hide the message from all.
+    it('takes only a short list of short strings as someone’s reactions', async () => {
+        for (const reactions of [
+            'x',
+            { a: 1 },
+            [1, 2],
+            [{ emoji: '👍' }],
+            ['x'.repeat(65)],
+        ])
+            await assertFails(
+                message(Users.Collaborator, 's1').update({
+                    reactions: { [Users.Collaborator]: reactions },
+                }),
+            );
+        await assertSucceeds(
+            message(Users.Collaborator, 's1').update({
+                reactions: { [Users.Collaborator]: ['👍', '🧑‍🤝‍🧑'] },
+            }),
+        );
+        await assertSucceeds(
+            message(Users.Collaborator, 's1').update({
+                reactions: { [Users.Collaborator]: [] },
             }),
         );
     });

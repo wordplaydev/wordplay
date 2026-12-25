@@ -174,6 +174,10 @@ type PageText = {
         mismatched: string;
         /** [plain] When there are too mant failed attempts */
         tooMany: string;
+        /** [plain] When an account has done something as many times as one
+         *  day allows: renamed itself, added student accounts, or submitted
+         *  localizations */
+        dailyLimit: string;
         /** [plain] Warning shown before logging out when there are edits not
          *  yet saved online (e.g. made offline); logging out discards them
          *  from this device. */

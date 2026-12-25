@@ -95,6 +95,36 @@ async function* pages(
     }
 }
 
+/** The card a project document should have, or nothing if it is no project. */
+function derive(id: string, data: unknown): ProjectCard | undefined {
+    const parsed = SerializedProjectUnknownVersionSchema.safeParse(data);
+    if (!parsed.success) return undefined;
+    // The document's own name is its id, whatever the data says.
+    const upgraded = upgradeProject(parsed.data);
+    const main = upgraded.sources[0];
+    return cardOf(
+        { ...upgraded, id },
+        main === undefined
+            ? null
+            : describeSource(new Source('main', main.code)),
+    );
+}
+
+/**
+ * Write a project's card from the project as it is now, not as the page read
+ * it: a save that landed since carries a newer card, and a card derived from
+ * the older read would replace it.
+ */
+async function repair(id: string): Promise<boolean> {
+    return db.runTransaction(async (transaction) => {
+        const project = await transaction.get(projects.doc(id));
+        const card = derive(id, project.data());
+        if (card === undefined) return false;
+        transaction.set(cards.doc(id), card);
+        return true;
+    });
+}
+
 let seen = 0;
 let missing = 0;
 let differing = 0;
@@ -105,38 +135,22 @@ for await (const page of pages(projects)) {
     const stored = await db.getAll(...page.map((doc) => cards.doc(doc.id)));
     const existing = new Map(stored.map((card) => [card.id, card.data()]));
 
-    const repairs: ProjectCard[] = [];
+    const repairs: string[] = [];
     for (const doc of page) {
         seen++;
-        const parsed = SerializedProjectUnknownVersionSchema.safeParse(
-            doc.data(),
-        );
-        if (!parsed.success) {
+        const card = derive(doc.id, doc.data());
+        if (card === undefined) {
             unreadable.push(doc.id);
             continue;
         }
-        // The document's own name is its id, whatever the data says.
-        const upgraded = upgradeProject(parsed.data);
-        const main = upgraded.sources[0];
-        const card = cardOf(
-            { ...upgraded, id: doc.id },
-            main === undefined
-                ? null
-                : describeSource(new Source('main', main.code)),
-        );
         const current = existing.get(doc.id);
         if (current === undefined) missing++;
         else if (!sameCard(current, card)) differing++;
         else continue;
-        repairs.push(card);
+        repairs.push(card.id);
     }
 
-    if (!check && repairs.length > 0) {
-        const batch = db.batch();
-        for (const card of repairs) batch.set(cards.doc(card.id), card);
-        await batch.commit();
-        written += repairs.length;
-    }
+    if (!check) for (const id of repairs) if (await repair(id)) written++;
     console.log(
         `${seen} projects read, ${missing} without a card, ${differing} with a card that differs`,
     );
@@ -148,11 +162,14 @@ for await (const page of pages(cards)) {
     const owners = await db.getAll(...page.map((doc) => projects.doc(doc.id)));
     const gone = owners.filter((doc) => !doc.exists).map((doc) => doc.id);
     orphaned += gone.length;
-    if (!check && gone.length > 0) {
-        const batch = db.batch();
-        for (const id of gone) batch.delete(cards.doc(id));
-        await batch.commit();
-    }
+    // Only if the project is still gone: one made since the page was read
+    // wrote its card in the batch that made it.
+    if (!check)
+        for (const id of gone)
+            await db.runTransaction(async (transaction) => {
+                if (!(await transaction.get(projects.doc(id))).exists)
+                    transaction.delete(cards.doc(id));
+            });
 }
 
 console.log(

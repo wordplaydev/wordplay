@@ -1075,7 +1075,8 @@
                     "wrongPassword": "$~Iōng-tsia̍h-miâ kap bi̍t-bé m̄-tio̍h. Ia̍h-sī lí ê bi̍t-bé tshò, ia̍h-sī ū pat-ê lâng teh iōng tsit-ê iōng-tsia̍h-miâ.",
                     "mismatched": "$~Nn̄g-pái ê bi̍t-bé bô sio-kâng.",
                     "tooMany": "$~Lí teng-ji̍p tshì-khuànn siuⁿ-kòo pái-sòo, lóng bô sêng-kong. Tio̍h-ài tán tsi̍t-tsūn-á tsiah ē-tàng koh tshì.",
-                    "unsaved": "$~Lí ū siu-kái iáu-buē khǹg tī bāng-ló͘ téng. Nā-sī lí tann teng-chhut, tsia-ê siu-kái ē tuì tsit-ê tsông-tī sit-khì."
+                    "unsaved": "$~Lí ū siu-kái iáu-buē khǹg tī bāng-ló͘ téng. Nā-sī lí tann teng-chhut, tsia-ê siu-kái ē tuì tsit-ê tsông-tī sit-khì.",
+                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
                 },
                 "feedback": {
                     "changing": "$~Teh kā sin ê ēmail sàng-chhut-khì...",

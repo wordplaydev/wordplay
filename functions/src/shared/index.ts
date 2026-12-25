@@ -705,6 +705,8 @@ export type AddClassStudentError =
     | 'not-teacher'
     | 'not-password-class'
     | 'limit'
+    /** The teacher has added as many accounts as a day allows. */
+    | 'daily'
     | 'invalid'
     | 'taken'
     | 'failed'
@@ -874,7 +876,8 @@ export type SwitchToPasswordOutput = {
 export type ChangeUsernameInputs = { username: string };
 export type ChangeUsernameOutput = {
     changed?: true;
-    error?: 'unauthenticated' | 'invalid' | 'taken' | 'failed';
+    /** `limit`: the account has changed its name as often as a day allows. */
+    error?: 'unauthenticated' | 'invalid' | 'taken' | 'limit' | 'failed';
 };
 
 // FUNCTION getClaimHolders, setClaims

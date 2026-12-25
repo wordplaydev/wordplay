@@ -80,7 +80,7 @@ export async function switchToPassword(
  */
 export async function changeUsername(
     username: string,
-): Promise<'changed' | 'taken' | 'invalid' | 'failed'> {
+): Promise<'changed' | 'taken' | 'invalid' | 'limit' | 'failed'> {
     const functions = await getFunctionsInstance();
     if (functions === undefined) return 'failed';
     const { httpsCallable } = await import('firebase/functions');
@@ -91,7 +91,9 @@ export async function changeUsername(
     try {
         const { data } = await change({ username });
         if (data.changed === true) return 'changed';
-        return data.error === 'taken' || data.error === 'invalid'
+        return data.error === 'taken' ||
+            data.error === 'invalid' ||
+            data.error === 'limit'
             ? data.error
             : 'failed';
     } catch (error) {

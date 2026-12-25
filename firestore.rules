@@ -349,7 +349,7 @@ service cloud.firestore {
             // the write must change exactly that, so it is never a way to
             // rewrite a card that already agrees.
             (card.gallery == null &&
-              card.diff(resource == null ? {} : resource.data).affectedKeys() == ['gallery'].toSet())
+              card.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(['gallery']))
           );
       }
       // The project's own read rule, over the same fields. A card missing a
@@ -671,12 +671,18 @@ service cloud.firestore {
       // project is saved a moment after it is made, and its owner may say
       // something first. Its id is a random one only their device knows, so
       // nobody else can name it, and they start the conversation by themselves.
-      function startsAlone() {
-        return request.resource.data.participants.size() == 1;
+      //
+      // It must be unseen as the other kind of subject too. A chat is found by
+      // its subject's id, so one started as a how-to's under a project's id
+      // (or the reverse) would be that project's chat, which its own people
+      // could neither read, replace nor delete.
+      function startsAlone(otherKind) {
+        return request.resource.data.participants.size() == 1
+          && !exists(/databases/$(database)/documents/$(otherKind)/$(chat));
       }
       function mayStartProjectChat() {
         let project = get(/databases/$(database)/documents/projects/$(chat));
-        return project == null ? startsAlone() : (
+        return project == null ? startsAlone('howtos') : (
           ("owner" in project.data && project.data.owner == request.auth.uid) ||
           ("collaborators" in project.data && request.auth.uid in project.data.collaborators) ||
           ("commenters" in project.data && request.auth.uid in project.data.commenters) ||
@@ -697,7 +703,7 @@ service cloud.firestore {
       }
       function mayStartHowToChat() {
         let howTo = get(/databases/$(database)/documents/howtos/$(chat));
-        return howTo == null ? startsAlone() : (
+        return howTo == null ? startsAlone('projects') : (
           ("creator" in howTo.data && howTo.data.creator == request.auth.uid) ||
           request.auth.uid in howTo.data.get("collaborators", []) ||
           request.auth.uid in howTo.data.get("repostReaders", []) ||
@@ -787,6 +793,18 @@ service cloud.firestore {
             && "participants" in parent.data
             && request.auth.uid in parent.data.participants;
         }
+        // Every reader parses a message, so one person's reactions are a
+        // short list of short strings, or one bad entry would hide the message
+        // from everyone. A rule cannot loop, hence a test per place.
+        function isText(list, at) {
+          return list.size() <= at || (list[at] is string && list[at].size() <= 64);
+        }
+        function areReactions(list) {
+          return list is list && list.size() <= 12
+            && isText(list, 0) && isText(list, 1) && isText(list, 2) && isText(list, 3)
+            && isText(list, 4) && isText(list, 5) && isText(list, 6) && isText(list, 7)
+            && isText(list, 8) && isText(list, 9) && isText(list, 10) && isText(list, 11);
+        }
         allow read: if request.auth != null
           && participatesIn(get(/databases/$(database)/documents/chats/$(chat)));
         // Sent as oneself, under its own id, with nobody's reactions on it.
@@ -817,7 +835,7 @@ service cloud.firestore {
               && request.resource.data.reactions
                    .diff(resource.data.get("reactions", {})).affectedKeys()
                    .hasOnly([request.auth.uid])
-              && request.resource.data.reactions.get(request.auth.uid, []).size() <= 20
+              && areReactions(request.resource.data.reactions.get(request.auth.uid, []))
             )
           )
           && notProxying();

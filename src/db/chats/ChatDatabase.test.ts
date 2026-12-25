@@ -119,7 +119,7 @@ vi.mock('firebase/firestore', () => ({
         ) => {
             const ops: Op[] = [];
             lastTransactionOps = ops;
-            await fn({
+            return fn({
                 get: async () => transactionReadSnap,
                 set: (ref, data) => {
                     ops.push({ kind: 'set', ref, data });
@@ -436,6 +436,28 @@ describe('ChatDatabase granular message operations', () => {
             expect(onSnapshot).toHaveBeenCalledTimes(2);
         });
 
+        // A conversation started offline is listened to before it is in
+        // the cloud, and that listener is refused for good.
+        it('is listened to again by the next view after a refusal', () => {
+            const stop = db.watchMessages('project-1');
+            const refuse: unknown = vi.mocked(onSnapshot).mock.calls[0]?.[2];
+            if (typeof refuse !== 'function') throw new Error('no handler');
+            vi.spyOn(console, 'error').mockImplementationOnce(() => undefined);
+            refuse(new Error('permission-denied'));
+
+            const again = db.watchMessages('project-1');
+            expect(onSnapshot).toHaveBeenCalledTimes(2);
+            const live = must(
+                vi.mocked(onSnapshot).mock.results[1],
+                'the second listener',
+            ).value;
+            // Both watchers now hold the one that works.
+            stop();
+            expect(live).not.toHaveBeenCalled();
+            again();
+            expect(live).toHaveBeenCalledTimes(1);
+        });
+
         it('is shown in its conversation, with reactions by emoji', () => {
             db.updateChat(makeChat());
             const heard = vi.fn();
@@ -525,6 +547,29 @@ describe('ChatDatabase granular message operations', () => {
                 must(db.chats.get('project-1'), 'the chat').getMessage('m1')
                     ?.text,
             ).toBeNull();
+        });
+
+        // Older than the newest page, or shown from this device's cache: the
+        // list does not hold it and this session never read its document.
+        // Deciding by what the session held wrote the list back unchanged.
+        it('is withdrawn there even when this session never read it', async () => {
+            const chat = makeChat({}, [{ ...stored, creator: 'user-1' }]);
+            transactionReadSnap = {
+                exists: () => true,
+                data: () => makeChat().getData(),
+            };
+
+            await db.deleteMessage(chat, { ...stored, creator: 'user-1' });
+
+            expect(lastTransactionOps).toHaveLength(0);
+            const [ref, data] = must(
+                vi.mocked(updateDoc).mock.calls[0],
+                'the updateDoc call the withdrawal made',
+            );
+            expect(ref).toMatchObject({
+                _ref: { collection: MessagesOfProject, id: 'm1' },
+            });
+            expect(data).toEqual({ text: null });
         });
 
         it('is not read from something that is not a message', () => {

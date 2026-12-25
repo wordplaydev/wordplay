@@ -510,8 +510,9 @@ async function applyRemedy(
             [`moderation.${message}`]: violation ? 'removed' : 'approved',
             ...(messages === undefined ? {} : { messages }),
         });
-        // Not in the chat's array, so it is a document of its own.
-        if (!violation && held !== undefined && messages === undefined) {
+        // A document of its own too, if it has one: a message can be in both
+        // places, and the document is the copy a client shows.
+        if (!violation && held !== undefined) {
             const own = chat.collection(ChatMessages).doc(message);
             if ((await own.get()).exists) await own.update({ text: held });
         }
