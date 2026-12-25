@@ -254,7 +254,6 @@
             // this replaces, a message that arrived while the tab was closed
             // still counts as news.
             if (Chats.isUnread(chat, uid)) {
-                const messages = chat.getMessages();
                 synthesized.set(`chat-${itemID}`, {
                     id: `chat-${itemID}`,
                     kind: 'chat-message',
@@ -264,7 +263,7 @@
                         gallery: isProject ? null : galleryID,
                     },
                     title,
-                    time: messages[messages.length - 1]?.time ?? 0,
+                    time: chat.getLatestTime() ?? 0,
                 });
             } else synthesized.delete(`chat-${itemID}`);
         });

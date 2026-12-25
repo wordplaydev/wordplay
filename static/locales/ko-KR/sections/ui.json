@@ -2177,7 +2177,8 @@
                 "message": {
                     "description": "$~제출할 채팅 메시지",
                     "placeholder": "$~메시지를 입력하세요"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

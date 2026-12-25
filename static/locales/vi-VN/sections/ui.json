@@ -2216,7 +2216,8 @@
                 "message": {
                     "description": "$~Tin nhắn trò chuyện cần gửi",
                     "placeholder": "$~Nhập tin nhắn"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

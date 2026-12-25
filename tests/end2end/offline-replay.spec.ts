@@ -3,7 +3,11 @@ import { expect, test } from '../../playwright/fixtures';
 import { createTestProject } from '../helpers/createProject';
 import { createTestCharacter } from '../helpers/createCharacter';
 import { joinViaUI } from '../helpers/joinViaUI';
-import { waitForDocumentUpdate, getTestDocument } from '../helpers/firestore';
+import {
+    waitForChat,
+    waitForDocumentUpdate,
+    getTestDocument,
+} from '../helpers/firestore';
 import {
     cutFirestore,
     restoreFirestore,
@@ -282,14 +286,14 @@ test.describe('offline edits replay after reload + reconnect', () => {
         // dirty row + cached chat remain.
         await page.reload();
 
-        // Reconnect + reload → flushUnsaved replays the never-created chat with
-        // setDoc. Pre-fix this used updateDoc and 404'd forever.
+        // Reconnect + reload → flushUnsaved replays the never-created chat,
+        // creating it with its message. Pre-fix this used updateDoc and 404'd
+        // forever.
         await restoreFirestore(page);
         await page.reload();
 
-        const chat = await waitForDocumentUpdate(
+        const chat = await waitForChat(
             page,
-            'chats',
             projectId,
             (d) =>
                 Array.isArray(d?.messages) &&

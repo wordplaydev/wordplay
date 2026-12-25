@@ -2431,7 +2431,8 @@
                 "message": {
                     "description": "$~Bhejne ke liye chat ka paigham",
                     "placeholder": "$~Paigham likhein"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "thread": {
                 "reply": "$~jawab",

@@ -2189,7 +2189,8 @@
                 "message": {
                     "description": "$~Die zu übermittelnde Chat-Nachricht",
                     "placeholder": "$~Geben Sie eine Nachricht ein"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

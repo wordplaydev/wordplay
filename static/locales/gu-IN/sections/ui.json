@@ -1958,7 +1958,8 @@
                 "message": {
                     "description": "$~સબમિટ કરવા માટે ચેટ સંદેશ",
                     "placeholder": "$~એક સંદેશ લખો"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

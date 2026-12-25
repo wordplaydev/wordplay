@@ -1956,7 +1956,8 @@
                 "message": {
                     "description": "$~ਸਪੁਰਦ ਕਰਨ ਲਈ ਚੈਟ ਸੁਨੇਹਾ",
                     "placeholder": "$~ਇੱਕ ਸੁਨੇਹਾ ਟਾਈਪ ਕਰੋ"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

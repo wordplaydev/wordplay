@@ -2442,7 +2442,8 @@
                 "message": {
                     "description": "$~Beh sàng-tshut ê liâu-thian sìn-sit",
                     "placeholder": "$~Phah tsi̍t-tsâng sìn-sit"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "thread": {
                 "reply": "$~tuè-huê",

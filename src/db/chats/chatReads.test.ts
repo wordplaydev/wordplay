@@ -13,6 +13,18 @@ test('the latest message is by time, whatever order it is stored in', () => {
     expect(latestMessageID([])).toBeUndefined();
 });
 
+test('the message the chat names is the latest when it is as new as any held', () => {
+    const named = { id: 'n', time: 2 };
+    // Kept as a document of its own, so this session may hold none of them.
+    expect(latestMessageID([], named)).toBe('n');
+    expect(latestMessageID([first], named)).toBe('n');
+    expect(latestMessageID([first, second], named)).toBe('n');
+    // An earlier release still appends to the list, which may then be newer.
+    expect(latestMessageID([first, { id: 'c', time: 3 }], named)).toBe('c');
+    expect(isUnread(true, [], 'n', named)).toBe(false);
+    expect(isUnread(true, [], 'a', named)).toBe(true);
+});
+
 test('a conversation is unread until its latest message is the one read', () => {
     expect(isUnread(true, [first, second], undefined)).toBe(true);
     expect(isUnread(true, [first, second], 'a')).toBe(true);
@@ -45,18 +57,36 @@ test('markers are read from the stored document and nothing else is', () => {
 
 test('the digest counts as unread exactly what the app shows a badge for', () => {
     // functions/ keeps its own copy of the rule, since it cannot import src/.
-    const table: [(typeof first)[], string | undefined][] = [
-        [[first, second], undefined],
-        [[first, second], 'a'],
-        [[first, second], 'b'],
-        [[second, first], 'b'],
-        [[first, { id: 'c', time: 1 }], 'a'],
-        [[], undefined],
+    const named = { id: 'n', time: 2, creator: 'u' };
+    const table: [
+        (typeof first)[],
+        string | undefined,
+        typeof named | undefined,
+    ][] = [
+        [[first, second], undefined, undefined],
+        [[first, second], 'a', undefined],
+        [[first, second], 'b', undefined],
+        [[second, first], 'b', undefined],
+        [[first, { id: 'c', time: 1 }], 'a', undefined],
+        [[], undefined, undefined],
+        [[], undefined, named],
+        [[], 'n', named],
+        [[first], 'a', named],
+        [[first, second], 'b', named],
+        [[first, { id: 'c', time: 3 }], 'c', named],
+        [[first, { id: 'c', time: 3 }], 'n', named],
     ];
-    for (const [messages, marker] of table)
+    for (const [messages, marker, latest] of table)
         expect(
-            unreadCount([{ id: 'c', messages }], {
-                read: marker === undefined ? {} : { c: marker },
-            }),
-        ).toBe(isUnread(true, messages, marker) ? 1 : 0);
+            unreadCount(
+                [
+                    {
+                        id: 'c',
+                        messages,
+                        ...(latest === undefined ? {} : { latest }),
+                    },
+                ],
+                { read: marker === undefined ? {} : { c: marker } },
+            ),
+        ).toBe(isUnread(true, messages, marker, latest) ? 1 : 0);
 });

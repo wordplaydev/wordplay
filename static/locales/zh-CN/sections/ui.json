@@ -2153,7 +2153,8 @@
                 "message": {
                     "description": "$~要提交的聊天信息",
                     "placeholder": "$~键入信息"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

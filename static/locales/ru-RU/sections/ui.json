@@ -2430,7 +2430,8 @@
                 "message": {
                     "description": "$~Сообщение, которое нужно отправить в чат",
                     "placeholder": "$~Напиши сообщение"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "thread": {
                 "reply": "$~ответить",

@@ -2211,6 +2211,16 @@
             });
     });
 
+    // The code a message is about is marked in the editor whether or not the
+    // conversation is shown, so its messages are listened to while the project
+    // is open. Keyed on the id, so a new message doesn't restart it.
+    const watchedChat = $derived(chat ? chat.getProjectID() : undefined);
+    $effect(() => {
+        const id = watchedChat;
+        if (id === undefined) return;
+        return untrack(() => Chats.watchMessages(id));
+    });
+
     let currentArrangement = $state<ArrangementType>($arrangement);
 
     /** Whether a source can be shown in a second view. Only the one-tile

@@ -215,14 +215,14 @@ test('a curator reads a student project live, comments on it and removes it, wit
         await expect
             .poll(
                 async () => {
-                    const chat = await getTestFirestore()
+                    const messages = await getTestFirestore()
                         .collection('chats')
                         .doc(projectId)
+                        .collection('messages')
                         .get();
-                    const messages: unknown = chat.data()?.messages;
-                    return Array.isArray(messages)
-                        ? messages.map((message) => message.creator)
-                        : [];
+                    return messages.docs.map(
+                        (message) => message.data().creator,
+                    );
                 },
                 { timeout: PROPAGATION_TIMEOUT },
             )

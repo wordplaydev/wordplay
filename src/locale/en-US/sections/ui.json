@@ -2409,7 +2409,8 @@
                 "message": {
                     "description": "The chat message to submit",
                     "placeholder": "Type a message"
-                }
+                },
+                "tooLong": "This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "thread": {
                 "reply": "reply",

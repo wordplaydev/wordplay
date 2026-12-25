@@ -1131,14 +1131,19 @@ test('resolving a color needs no basis', () => {
 // page by a hundredth: a tile renders from a card, so the tile and `Project.getCard`
 // carry what a card's description and link are derived from. The reader of other
 // people's cards is imported by the pages that list them, so it isn't here.
+//
+// Keeping a chat's messages as documents of their own is **+0 files** and moves every
+// graph by a hundredth: the chat database every page carries now sends a message as
+// its own document, listens to an open conversation's newest ones, and reads a message
+// from either place while chats are moved. It goes back down when the list is retired.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 548, 4.37],
-    ['src/components/app/Page.svelte', 571, 4.63],
-    ['src/routes/[[locale]]/+page.svelte', 586, 4.72],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.73],
-    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.77],
+    ['src/routes/+layout.svelte', 548, 4.38],
+    ['src/components/app/Page.svelte', 571, 4.64],
+    ['src/routes/[[locale]]/+page.svelte', 586, 4.73],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.74],
+    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.78],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

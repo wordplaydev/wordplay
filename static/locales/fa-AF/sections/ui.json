@@ -2275,7 +2275,8 @@
                 "message": {
                     "description": "$~پیام گپی که فرستاده می‌شود",
                     "placeholder": "$~یک پیام بنویسید"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {

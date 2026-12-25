@@ -2193,7 +2193,8 @@
                 "message": {
                     "description": "$~Le message de discussion à soumettre",
                     "placeholder": "$~Tapez un message"
-                }
+                },
+                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
             },
             "button": {
                 "submit": {
