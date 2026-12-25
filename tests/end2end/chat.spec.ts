@@ -164,18 +164,29 @@ test('the first message creates the chat and arrayUnions onto its messages array
         time: Date.now() + 1000,
         creator: 'someone-else',
     };
-    await getTestFirestore()
-        .collection('chats')
-        .doc(projectId)
-        .update({
-            messages: FieldValue.arrayUnion(theirs),
-            unread: [reader],
-        });
+    // A first message is two writes, the chat's creation and then the message
+    // as an update, and the second lists everyone but its sender as unread. It
+    // can land after this one and leave nobody listed, so the reply is put
+    // back until the reader is.
+    const speak = () =>
+        getTestFirestore()
+            .collection('chats')
+            .doc(projectId)
+            .update({
+                messages: FieldValue.arrayUnion(theirs),
+                unread: [reader],
+            });
+    await speak();
     await expect
-        .poll(
-            async () =>
-                (await getTestDocument('chatReads', reader))?.read?.[projectId],
-        )
+        .poll(async () => {
+            const unread: unknown = (await getTestDocument('chats', projectId))
+                ?.unread;
+            if (!Array.isArray(unread) || !unread.includes(reader))
+                await speak();
+            return (await getTestDocument('chatReads', reader))?.read?.[
+                projectId
+            ];
+        })
         .toBe(theirs.id);
     expect((await getTestDocument('chats', projectId))?.unread).toEqual([
         reader,

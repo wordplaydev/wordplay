@@ -664,9 +664,8 @@ service cloud.firestore {
         )
         && notProxying();
       allow read: if request.auth != null && (resource == null || (resource.data != null && request.auth.uid in resource.data.participants));
-      // Participants send messages, mark themselves read, and keep the
-      // participant list in step with the project's own permissions. What was
-      // *decided* about a message is the server's alone.
+      // Participants send messages. What was *decided* about a message is the
+      // server's alone, and so is who is in the conversation.
       //
       // `moderation` is a top-level map rather than a field on each message
       // precisely so this rule can refuse it: a rule can name a key, but cannot
@@ -674,20 +673,22 @@ service cloud.firestore {
       // why a participant could previously set their own reported message back
       // to `approved` (#938).
       //
-      // Two holes stay open here, both with the same shape and both needing
-      // work beyond a rule. `participants` is client-written because
-      // syncParticipants mirrors the project's permissions from whichever
-      // client notices the change; moving that to a trigger is what would close
-      // it. And a participant can still rewrite another participant's message
-      // *text*, because an append-only guard over `messages` would make
-      // soft-deleting your own message inexpressible and risks the rules
-      // expression limits on a 128KB array; messages as a subcollection is the
-      // real fix. Both are recorded in chatRules.test.ts rather than left
-      // silent.
+      // `participants` was client-written, because whichever client noticed a
+      // project's permissions change mirrored them here, and so any
+      // participant could add a stranger to a class's conversation or take
+      // everyone else out of it. A client still notices; the
+      // syncChatParticipants callable derives the list and writes it.
+      //
+      // One hole stays open, needing work beyond a rule. A participant can
+      // still rewrite another participant's message *text*, because an
+      // append-only guard over `messages` would make soft-deleting your own
+      // message inexpressible and risks the rules expression limits on a 128KB
+      // array; messages as a subcollection is the real fix. It is recorded in
+      // chatRules.test.ts rather than left silent.
       allow update: if request.auth != null && resource.data != null
         && request.auth.uid in resource.data.participants
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['messages', 'unread', 'participants'])
+             .hasOnly(['messages', 'unread'])
         && request.resource.data.messages.size() >= resource.data.messages.size()
         && notProxying();
       // Which subject to ask about is the chat's own `type`. A pre-v2 document
