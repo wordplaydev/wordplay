@@ -301,6 +301,18 @@ export default class Markup extends Content {
      * no text.
      */
     getFirstSentence(locales: Locales): Markup | undefined {
+        const prose = this.getFirstProse();
+        return prose === undefined
+            ? undefined
+            : Markup.firstSentence(prose, locales);
+    }
+
+    /**
+     * The plain prose of the first paragraph (or first bullet, if bulleted),
+     * which is what a project's card keeps of its description: a reader's own
+     * locale decides where its first sentence ends.
+     */
+    getFirstProse(): string | undefined {
         const first = this.paragraphs[0];
         if (first === undefined) return undefined;
 
@@ -317,8 +329,11 @@ export default class Markup extends Content {
         let prose = this.getParagraphProse(paragraph);
         if (prose.startsWith(BULLET_SYMBOL))
             prose = prose.slice(BULLET_SYMBOL.length).trim();
-        if (prose.length === 0) return undefined;
+        return prose.length === 0 ? undefined : prose;
+    }
 
+    /** The first sentence of plain prose, as markup to render. */
+    static firstSentence(prose: string, locales: Locales): Markup | undefined {
         // Locale-aware ICU sentence segmentation on plain prose only.
         const segmenter = new Intl.Segmenter(locales.getLocaleString(), {
             granularity: 'sentence',

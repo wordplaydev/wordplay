@@ -1,4 +1,6 @@
 import { withoutEchoes } from '#conflicts/causes.ts';
+import { cardOf, type ProjectCard } from '#db/projects/projectCard.ts';
+import { describeSource } from '#db/projects/cardDescription.ts';
 import Templates from '#concepts/Templates.ts';
 import type Conflict from '#conflicts/Conflict.ts';
 import { Permission, type PermissionName } from '#input/permissions.ts';
@@ -52,7 +54,7 @@ import {
 } from '#parser/Keywords.ts';
 import Sym, { type SymType } from '#nodes/Sym.ts';
 import { toTokens } from '#parser/toTokens.ts';
-import { PROJECT_PARAM_MODE } from '../../routes/[[locale]]/project/constants';
+import { getProjectLink } from '../../routes/[[locale]]/project/constants';
 import { type ModerationState, unknownFlags } from '#db/projects/Moderation.ts';
 import { ScratchPrefix } from '#db/projects/ScratchPrefix.ts';
 import {
@@ -556,9 +558,7 @@ export default class Project {
     }
 
     getLink(fullscreen: boolean): AppPath {
-        return `/project/${encodeURI(this.getID())}?${PROJECT_PARAM_MODE}=${
-            fullscreen ? 'play' : 'edit'
-        }`;
+        return getProjectLink(this.getID(), fullscreen);
     }
 
     getNodeByID(id: number): Node | undefined {
@@ -2383,6 +2383,11 @@ export default class Project {
 
     withChat(id: string | null) {
         return this.revised({ chat: id });
+    }
+
+    /** What a list of projects shows of this one, and who may see it. */
+    getCard(): ProjectCard {
+        return cardOf(this.data, describeSource(this.getMain()));
     }
 
     getPreview(): SerializedPreview | undefined {

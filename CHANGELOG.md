@@ -10,6 +10,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 - 🔒 A gallery's curators, such as a class's teacher, can read and comment on the projects in it and remove them from the gallery, but only a project's owner and collaborators can change it.
 - 🤝 When people edit a project together, each other's typing now arrives about once a second instead of right away.
+- 💾 A gallery's list of projects now shows a new name or picture within about a minute instead of right away.
 
 ### Fixed
 

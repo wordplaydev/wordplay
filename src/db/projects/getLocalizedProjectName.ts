@@ -112,7 +112,12 @@ export function getLocalizedProjectName(
     project: Project,
     locales: Locales,
 ): string {
-    const raw = project.getName();
+    return getLocalizedName(project.getName(), locales);
+}
+
+/** The same, of a name alone: a list of other people's projects holds their
+ *  cards, not the projects. */
+export function getLocalizedName(raw: string, locales: Locales): string {
     if (raw.length === 0) return '';
     const parsed = parseAsMultilingualName(raw);
     if (!parsed) return raw;

@@ -1,8 +1,6 @@
 import {
-    cardOf,
     ProjectCardFields,
     type ProjectCard,
-    type ProjectCardSource,
 } from '#db/projects/projectCard.ts';
 
 /**
@@ -23,17 +21,24 @@ function canonical(value: unknown): string {
             .sort()
             .map((key) => `${JSON.stringify(key)}:${canonical(value[key])}`)
             .join()}}`;
-    return JSON.stringify(value) ?? 'null';
+    // A field that is not there is not the same as one that is null.
+    return JSON.stringify(value) ?? 'absent';
 }
 
+/** The fields that follow the code as it is typed, and so may lag it. */
+const SlowFields: readonly string[] = ['preview', 'description'];
+
 /**
- * What a card says, leaving out when it was derived, and optionally its
- * preview. Taken of a document as stored as readily as of a derived card, so a
- * stored card that is missing a field never reads equal to a whole one.
+ * What a card says, leaving out when it was derived, and optionally the
+ * fields that may lag. Taken of a document as stored as readily as of a
+ * derived card, so a stored card that is missing a field never reads equal to
+ * a whole one.
  */
-export function cardSignature(card: unknown, preview = true): string {
+export function cardSignature(card: unknown, slow = true): string {
     if (!isRecord(card)) return '';
-    return ProjectCardFields.filter((field) => preview || field !== 'preview')
+    return ProjectCardFields.filter(
+        (field) => slow || !SlowFields.includes(field),
+    )
         .map((field) => canonical(card[field]))
         .join('|');
 }
@@ -43,16 +48,16 @@ export function sameCard(stored: unknown, card: ProjectCard): boolean {
     return cardSignature(stored) === cardSignature(card);
 }
 
-/** How long a card may lag a preview that is all that changed. */
+/** How long a card may lag a preview or description that is all that changed. */
 export const PreviewCardHoldMs = 60_000;
 
 /** What is known of the card the cloud holds for a project. */
 export type SentCard = {
     /** Everything it says. */
     signature: string;
-    /** Everything it says but its preview. */
+    /** Everything it says but its preview and description. */
     rest: string;
-    /** When its preview was last sent. */
+    /** When its preview and description were last sent. */
     previewAt: number;
 };
 
@@ -67,10 +72,11 @@ export function sentCard(card: unknown, at: number): SentCard {
 
 /**
  * Whether a save should carry the project's card: `send` when the card says
- * something new, `hold` when only an automatic preview changed and one was
- * sent within the last minute, `none` when nothing changed. A program whose
- * output changes every second rewrites its preview every second, and a card is
- * delivered to everyone looking at its gallery.
+ * something new, `hold` when only an automatic preview or the description
+ * changed and one was sent within the last minute, `none` when nothing
+ * changed. A program whose output changes every second rewrites its preview
+ * every second, a description changes with each word typed into it, and a
+ * card is delivered to everyone looking at its gallery.
  */
 export function cardWrite(
     sent: SentCard | undefined,
@@ -95,7 +101,7 @@ export function cardWrite(
  * carries their card, so they are neither written nor removed here.
  */
 export function planCardRepairs(
-    projects: ProjectCardSource[],
+    cards: ProjectCard[],
     stored: ReadonlyMap<string, unknown>,
     uid: string,
     unsettled: ReadonlySet<string> = new Set(),
@@ -103,12 +109,11 @@ export function planCardRepairs(
     const write: ProjectCard[] = [];
     const settled = new Map<string, unknown>();
     const held = new Set<string>(unsettled);
-    for (const project of projects) {
-        held.add(project.id);
-        const card = cardOf(project);
-        const existing = stored.get(project.id);
+    for (const card of cards) {
+        held.add(card.id);
+        const existing = stored.get(card.id);
         if (existing !== undefined && sameCard(existing, card))
-            settled.set(project.id, existing);
+            settled.set(card.id, existing);
         else write.push(card);
     }
     const remove: string[] = [];

@@ -192,6 +192,26 @@ describe('a card is read by whoever may read its project', () => {
         );
     });
 
+    it('answers each kind of reader the question a gallery page asks for them', async () => {
+        const cards = (uid: string | null) =>
+            as(uid).collection('projectcards').where('gallery', '==', Gallery);
+        // A curator reads every card in the gallery.
+        await assertSucceeds(cards(Users.Curator).get());
+        // A member asks only for the ones their owners have not restricted,
+        // and may not ask for all of them.
+        await assertSucceeds(
+            cards(Users.Classmate)
+                .where('restrictedGallery', '==', false)
+                .get(),
+        );
+        // A visitor asks only for public ones, and may not ask for more.
+        await assertSucceeds(cards(null).where('public', '==', true).get());
+        await assertFails(cards(null).get());
+        await assertFails(
+            cards(Users.Stranger).where('restrictedGallery', '==', false).get(),
+        );
+    });
+
     it('grants nothing by a field a card does not have', async () => {
         await env.withSecurityRulesDisabled((context) =>
             context

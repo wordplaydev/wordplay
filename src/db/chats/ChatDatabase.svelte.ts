@@ -1444,6 +1444,9 @@ export class ChatDatabase {
         const uid = this.db.getUser()?.uid;
         if (uid !== undefined && gallery.getCurators().includes(uid)) {
             for (const projectID of gallery.getProjects()) {
+                // Only a project with a conversation has a list to correct;
+                // reading the rest would download a class's every project.
+                if (!this.chats.has(projectID)) continue;
                 const project = await (
                     await this.db.loadProjects()
                 ).get(projectID);

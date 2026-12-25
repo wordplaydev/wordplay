@@ -25,4 +25,5 @@ export const ProjectCardFields = [
     'flags',
     'remixOf',
     'preview',
+    'description',
 ] as const;

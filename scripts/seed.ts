@@ -9,6 +9,19 @@ import DefaultLocale from '../src/locale/DefaultLocale';
 import Source from '../src/nodes/Source';
 import { SEED_PROJECTS, type SeedProject } from './seedProjects';
 import { must } from '#util/nullable.ts';
+import { describeSource } from '../src/db/projects/cardDescription';
+import { cardOf } from '../src/db/projects/projectCard';
+import type { SerializedProject } from '../src/db/projects/ProjectSchemas';
+
+/** The card a client would have saved with this project: lists read cards. */
+function cardFor(project: SerializedProject) {
+    return cardOf(
+        project,
+        describeSource(
+            new Source('main', must(project.sources[0], 'a main source').code),
+        ),
+    );
+}
 
 process.env.FIREBASE_AUTH_EMULATOR_HOST = '127.0.0.1:9099';
 process.env.FIRESTORE_EMULATOR_HOST = '127.0.0.1:8080';
@@ -422,6 +435,10 @@ async function seedDataProject(): Promise<void> {
         .collection('projects')
         .doc(SEEDED_DATA_PROJECT_ID)
         .set(project);
+    await firestore
+        .collection('projectcards')
+        .doc(SEEDED_DATA_PROJECT_ID)
+        .set(cardFor(project));
     console.log(
         `[seed] Wrote data project "${SEEDED_DATA_PROJECT_ID}" (owner: ${creator.username})`,
     );
@@ -471,6 +488,10 @@ async function seedCollaborativeProject(): Promise<void> {
         .collection('projects')
         .doc(SEEDED_COLLAB_PROJECT_ID)
         .set(project);
+    await firestore
+        .collection('projectcards')
+        .doc(SEEDED_COLLAB_PROJECT_ID)
+        .set(cardFor(project));
     console.log(
         `[seed] Wrote collaborative project "${SEEDED_COLLAB_PROJECT_ID}" (owner: ${creator.username}, collaborator: ${creator2.username})`,
     );
@@ -725,6 +746,10 @@ async function seedPublicProjectsAndGalleries(): Promise<void> {
             batch.set(
                 firestore.collection('projects').doc(project.id),
                 project,
+            );
+            batch.set(
+                firestore.collection('projectcards').doc(project.id),
+                cardFor(project),
             );
         }
     }

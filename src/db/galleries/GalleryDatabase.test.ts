@@ -169,6 +169,7 @@ type ProjectStub = {
     bumpStampsFrom: () => ProjectStub;
     withNewTime: () => ProjectStub;
     asPersisted: () => ProjectStub;
+    getCard: () => { id: string; gallery: string | null };
     serialize: () => {
         id: string;
         gallery: string | null;
@@ -196,6 +197,7 @@ function makeStubProject(
         withNewTime: () => project,
         asPersisted: () => project,
         serialize: () => data,
+        getCard: () => ({ id, gallery }),
     };
     // @ts-expect-error `Project` is a class with private state, so a stub of
     // what the gallery database calls can never be assignable to it.

@@ -8,7 +8,7 @@
     import Notice from '#components/app/Notice.svelte';
     import PageHeader from '#components/app/PageHeader.svelte';
     import PreviewPlaceholder from '#components/app/PreviewPlaceholder.svelte';
-    import ProjectPreviewSet from '#components/app/ProjectPreviewSet.svelte';
+    import ProjectCardSet from '#components/app/ProjectCardSet.svelte';
     import Subheader from '#components/app/Subheader.svelte';
     import Tabbed from '#components/widgets/Tabbed.svelte';
     import Writing from '#components/app/Writing.svelte';
@@ -49,7 +49,9 @@
         getClasses,
         type Class,
     } from '#db/teachers/TeacherDatabase.svelte.ts';
-    import type Project from '#db/projects/Project.ts';
+    import { accessTo, type ProjectCard } from '#db/projects/projectCard.ts';
+    import type { ProjectCardsReader } from '#db/projects/ProjectCards.svelte.ts';
+    import { getProjectLink } from '../../project/constants';
     import {
         bareCharacterName,
         type Character,
@@ -156,7 +158,46 @@
 
     // onDestroy(() => pageUnsubscribe());
 
-    let projects: Project[] | undefined = $state(undefined);
+    /** The reader of other people's project cards, once it has loaded. */
+    let reader = $state<ProjectCardsReader | undefined>(undefined);
+
+    /** The cards of a built-in gallery's examples, which are files, not documents. */
+    let exampleCards = $state<ProjectCard[] | undefined>(undefined);
+
+    // What the list is keyed on, as plain values: the gallery arrives as a
+    // new object on every change to it, and listening again each time would
+    // read every card again.
+    let galleryID = $derived(gallery?.getID());
+    let isExample = $derived(
+        galleryID !== undefined &&
+            Galleries.getExampleGalleries().some(
+                (example) => example.getID() === galleryID,
+            ),
+    );
+    let access = $derived(
+        gallery
+            ? accessTo(gallery.getCurators(), $user?.uid ?? null)
+            : undefined,
+    );
+    let exampleIDs = $derived(
+        isExample && gallery ? gallery.getProjects().join(' ') : '',
+    );
+
+    /**
+     * The projects in this gallery, as their cards: what a tile shows, without
+     * the code. Read by each card's own `gallery` field, like the characters
+     * below, and only while this page is showing them. Undefined until the
+     * first answer.
+     */
+    let cards: ProjectCard[] | undefined = $derived(
+        isExample
+            ? exampleCards
+            : reader !== undefined &&
+                galleryID !== undefined &&
+                reader.settled.has(galleryID)
+              ? reader.inGallery(galleryID)
+              : undefined,
+    );
 
     /**
      * The characters shared in this gallery (#822).
@@ -179,18 +220,11 @@
             : undefined,
     );
 
-    async function loadProjects() {
-        if (gallery === undefined || gallery === null) return;
-        projects = (
-            await Promise.all(
-                gallery
-                    .getProjects()
-                    .map(async (projectID) =>
-                        (await DB.loadProjects()).get(projectID),
-                    ),
-            )
-        ).filter((proj): proj is Project => proj !== undefined);
+    /** The project behind a card, for the actions that need its code. */
+    async function projectOf(card: ProjectCard) {
+        return (await DB.loadProjects()).get(card.id);
     }
+
     let name = $derived(gallery?.getName($locales));
     let description = $derived(gallery?.getDescription($locales));
     let editable = $derived(
@@ -224,9 +258,41 @@
     let addable = $derived(
         gallery && $user ? gallery.getCreators().includes($user.uid) : false,
     );
-    // Anytime the gallery changes, refresh the project list.
+    // Listen to the gallery's cards for as long as this page shows them.
     $effect(() => {
-        if (gallery) loadProjects();
+        if (galleryID === undefined || access === undefined) return;
+        const id = galleryID;
+        const how = access;
+        const uid = $user?.uid ?? null;
+        let cancelled = false;
+        if (isExample) {
+            const ids = exampleIDs.length === 0 ? [] : exampleIDs.split(' ');
+            DB.loadProjects()
+                .then((projects) =>
+                    Promise.all(ids.map((example) => projects.get(example))),
+                )
+                .then((examples) => {
+                    if (cancelled) return;
+                    exampleCards = examples
+                        .filter((example) => example !== undefined)
+                        .map((example) => example.getCard());
+                });
+            return () => {
+                cancelled = true;
+            };
+        }
+        let stop: (() => void) | undefined = undefined;
+        import('#db/projects/ProjectCards.svelte.ts').then(
+            ({ ProjectCards }) => {
+                if (cancelled) return;
+                reader = ProjectCards;
+                stop = ProjectCards.watch(id, how, uid);
+            },
+        );
+        return () => {
+            cancelled = true;
+            stop?.();
+        };
     });
 
     // Pull in any of this gallery's characters the cache doesn't hold. A
@@ -385,37 +451,40 @@
                 controls={editable || addable ? addProject : undefined}
             />
 
-            {#if projects}
-                <ProjectPreviewSet
-                    set={projects}
+            {#if cards}
+                <ProjectCardSet
+                    set={cards}
                     anonymize={credit}
                     showCollaborators={projectsEditable}
                     edit={projectsEditable
                         ? {
                               description: (l) =>
                                   l.ui.page.projects.button.editproject,
-                              action: (project) =>
-                                  localeGoto(project.getLink(false)),
+                              action: (card) =>
+                                  localeGoto(getProjectLink(card.id, false)),
                               label: EDIT_SYMBOL,
                           }
                         : {
                               description: (l) =>
                                   l.ui.page.projects.button.viewproject,
-                              action: (project) =>
-                                  localeGoto(project.getLink(false)),
+                              action: (card) =>
+                                  localeGoto(getProjectLink(card.id, false)),
                               label: '👁️',
                           }}
                     copy={{
                         description: (l) => l.ui.project.button.remix.tip,
-                        action: async (project) =>
-                            localeGoto(
-                                (await DB.loadProjects())
-                                    .remix(project)
-                                    .getLink(false),
-                            ),
+                        action: async (card) => {
+                            const project = await projectOf(card);
+                            if (project !== undefined)
+                                localeGoto(
+                                    (await DB.loadProjects())
+                                        .remix(project)
+                                        .getLink(false),
+                                );
+                        },
                         label: REMIX_SYMBOL,
                     }}
-                    remove={(project) => {
+                    remove={(card) => {
                         return editable
                             ? {
                                   prompt: (l) =>
@@ -423,13 +492,14 @@
                                   description: (l) =>
                                       l.ui.gallery.confirm.remove.description,
 
-                                  action: () =>
-                                      gallery
-                                          ? Galleries.removeProject(
-                                                project,
-                                                gallery.getID(),
-                                            )
-                                          : false,
+                                  action: async () => {
+                                      const project = await projectOf(card);
+                                      if (gallery && project !== undefined)
+                                          Galleries.removeProject(
+                                              project,
+                                              gallery.getID(),
+                                          );
+                                  },
                                   label: CANCEL_SYMBOL,
                               }
                             : false;
