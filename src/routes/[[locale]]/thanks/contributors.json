@@ -1,6 +1,66 @@
 {
-    "created": "2026-12-18T10:05:29.438Z",
+    "created": "2026-12-25T10:05:44.615Z",
     "contributors": [
+        {
+            "login": "amyjko",
+            "name": "Amy J. Ko",
+            "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
+            "html_url": "https://github.com/amyjko",
+            "counts": {
+                "commit": 7380,
+                "issue": 518,
+                "pull_request": 306,
+                "issue_comment": 2213,
+                "pr_review": 360,
+                "pr_review_comment": 80
+            },
+            "latest": "2026-12-25T06:49:21Z"
+        },
+        {
+            "login": "Frecesca",
+            "name": "Frecesca",
+            "avatar_url": "https://avatars.githubusercontent.com/u/166247320?v=4",
+            "html_url": "https://github.com/Frecesca",
+            "counts": {
+                "commit": 3,
+                "issue": 0,
+                "pull_request": 1,
+                "issue_comment": 6,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-20T14:47:38Z"
+        },
+        {
+            "login": "yazouv",
+            "name": "Yazouv",
+            "avatar_url": "https://avatars.githubusercontent.com/u/74146898?v=4",
+            "html_url": "https://github.com/yazouv",
+            "counts": {
+                "commit": 12,
+                "issue": 0,
+                "pull_request": 10,
+                "issue_comment": 4,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-19T16:16:27Z"
+        },
+        {
+            "login": "ruhiikk",
+            "name": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/339949011?v=4",
+            "html_url": "https://github.com/ruhiikk",
+            "counts": {
+                "commit": 0,
+                "issue": 0,
+                "pull_request": 0,
+                "issue_comment": 1,
+                "pr_review": 0,
+                "pr_review_comment": 0
+            },
+            "latest": "2026-12-19T02:03:01Z"
+        },
         {
             "login": "yanchengw",
             "name": null,
@@ -62,36 +122,6 @@
             "latest": "2026-12-16T03:17:05Z"
         },
         {
-            "login": "amyjko",
-            "name": "Amy J. Ko",
-            "avatar_url": "https://avatars.githubusercontent.com/u/552276?v=4",
-            "html_url": "https://github.com/amyjko",
-            "counts": {
-                "commit": 7332,
-                "issue": 515,
-                "pull_request": 285,
-                "issue_comment": 2205,
-                "pr_review": 357,
-                "pr_review_comment": 80
-            },
-            "latest": "2026-12-16T00:59:23Z"
-        },
-        {
-            "login": "Frecesca",
-            "name": null,
-            "avatar_url": "https://avatars.githubusercontent.com/u/166247320?v=4",
-            "html_url": "https://github.com/Frecesca",
-            "counts": {
-                "commit": 0,
-                "issue": 0,
-                "pull_request": 1,
-                "issue_comment": 5,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-12-14T02:49:34Z"
-        },
-        {
             "login": "ellipsis7449",
             "name": "Aditi K",
             "avatar_url": "https://avatars.githubusercontent.com/u/210096731?v=4",
@@ -105,21 +135,6 @@
                 "pr_review_comment": 0
             },
             "latest": "2026-12-13T20:12:12Z"
-        },
-        {
-            "login": "yazouv",
-            "name": "Yazouv",
-            "avatar_url": "https://avatars.githubusercontent.com/u/74146898?v=4",
-            "html_url": "https://github.com/yazouv",
-            "counts": {
-                "commit": 8,
-                "issue": 0,
-                "pull_request": 10,
-                "issue_comment": 3,
-                "pr_review": 0,
-                "pr_review_comment": 0
-            },
-            "latest": "2026-12-13T08:32:44Z"
         },
         {
             "login": "claude",
