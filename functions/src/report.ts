@@ -11,6 +11,7 @@ import type {
 // `main` names a file the source package doesn't have — the same split
 // `notices.ts` makes for `MAX_NOTICES`.
 import { ReportSubjectKinds } from './shared/index.js';
+import { ChatMessages } from './chatMessages.js';
 import { forgetMessageTranslations } from './chatTranslations.js';
 import getResponsibility from './responsibility.js';
 import reportId from './reportId.js';
@@ -231,13 +232,22 @@ async function hideMessage(
         const stored = fieldOf(chat, 'messages');
         const messages = Array.isArray(stored) ? stored.filter(isRecord) : [];
         const found = messages.find((m) => m.id === messageID);
-        const text = found?.text;
+        // A message is in the chat's array or a document of its own.
+        const own = ref.collection(ChatMessages).doc(messageID);
+        const kept =
+            found === undefined ? await transaction.get(own) : undefined;
+        const text = found?.text ?? kept?.get('text');
         transaction.update(ref, {
-            messages: messages.map((m) =>
-                m.id === messageID ? { ...m, text: null } : m,
-            ),
+            ...(found === undefined
+                ? {}
+                : {
+                      messages: messages.map((m) =>
+                          m.id === messageID ? { ...m, text: null } : m,
+                      ),
+                  }),
             [`moderation.${messageID}`]: 'pending',
         });
+        if (kept?.exists) transaction.update(own, { text: null });
         return typeof text === 'string' ? text : undefined;
     });
 }
