@@ -97,11 +97,21 @@
         project = history?.getCurrent();
     });
 
-    // A project this account only reads has no history, so follow the copy the
-    // cloud keeps sending instead: a teacher watching a student's project sees
-    // each save. Only when the code or name changed, since a gallery's listener
-    // hands over a new copy of every project whenever any one of them is saved,
-    // and a new project restarts the program on stage.
+    // A project this account only reads has no history, so listen to its one
+    // document while it is open: a teacher watching a student's project sees
+    // each save. Keyed on whether there is something to follow, not on the
+    // project, which is a new object at each save.
+    let following = $derived(
+        browser && history === undefined && project !== undefined
+            ? projectID
+            : undefined,
+    );
+    $effect(() => {
+        if (following !== undefined) return Projects.follow(following);
+    });
+
+    // Take a copy that arrived only when its code or name changed, since a
+    // new project restarts the program on stage.
     let reading = $derived(
         projectID && history === undefined
             ? Projects.readonlyProjects.get(projectID)

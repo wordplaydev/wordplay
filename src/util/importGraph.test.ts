@@ -1126,6 +1126,11 @@ test('resolving a color needs no basis', () => {
 // that imports nothing, which the gallery database every page carries needs because it
 // writes a project's gallery and so has to write the same on its card. It moves Page
 // and the galleries page by a hundredth.
+//
+// Listing a gallery's projects from their cards is **+0 files** and moves the projects
+// page by a hundredth: a tile renders from a card, so the tile and `Project.getCard`
+// carry what a card's description and link are derived from. The reader of other
+// people's cards is imported by the pages that list them, so it isn't here.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
@@ -1133,7 +1138,7 @@ test.each([
     ['src/components/app/Page.svelte', 571, 4.63],
     ['src/routes/[[locale]]/+page.svelte', 586, 4.72],
     ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.73],
-    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.76],
+    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.77],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

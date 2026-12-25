@@ -30,7 +30,7 @@ import {
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
 import { unknownFlags } from '#db/projects/Moderation.ts';
-import { cardOf, ProjectCardsCollection } from '#db/projects/projectCard.ts';
+import { ProjectCardsCollection } from '#db/projects/projectCard.ts';
 import { MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import { Domain } from '#db/Domains.ts';
 import isQuotaError from '#db/isQuotaError.ts';
@@ -510,12 +510,9 @@ export default class GalleryDatabase {
                         }
                     });
 
-                    // Re-subscribe the projects query only when the SET of accessible
-                    // galleries changed — its `gallery in [...]` filter depends on
-                    // that set. Re-subscribing on every gallery content/metadata
-                    // change churned the whole projects query for nothing; project
-                    // updates *within* already-watched galleries keep streaming on
-                    // the live listeners regardless.
+                    // Only when the SET of accessible galleries changed, since
+                    // the listeners below filter on it; a gallery's content or
+                    // metadata changing asks for nothing new.
                     const watchedKey = Array.from(
                         this.accessibleGalleries.keys(),
                     )
@@ -523,7 +520,6 @@ export default class GalleryDatabase {
                         .join(',');
                     if (watchedKey !== this.watchedGalleryKey) {
                         this.watchedGalleryKey = watchedKey;
-                        this.database.MaybeProjects?.syncUser(false);
                         // Characters are filtered by gallery too (#822), so their
                         // chunk listeners depend on the same set.
                         this.database.Characters.galleriesChanged();
@@ -1166,12 +1162,14 @@ export default class GalleryDatabase {
         // arrays. arrayUnion/arrayRemove are atomic at the field level on the server,
         // so concurrent shares to the same gallery accumulate rather than clobber.
         const batch = writeBatch(firestore);
-        const serialized = updated.asPersisted().serialize();
-        batch.set(doc(firestore, Domain.Projects, projectID), serialized);
+        batch.set(
+            doc(firestore, Domain.Projects, projectID),
+            updated.asPersisted().serialize(),
+        );
         // Its card says which gallery it is in, so it changes with it.
         batch.set(
             doc(firestore, ProjectCardsCollection, projectID),
-            cardOf(serialized),
+            updated.getCard(),
         );
         batch.update(doc(firestore, GalleriesCollection, galleryID), {
             projects: arrayUnion(projectID),
@@ -1291,12 +1289,14 @@ export default class GalleryDatabase {
 
         // Atomic batch: clear project.gallery and remove from the gallery's projects array.
         const batch = writeBatch(firestore);
-        const serialized = updated.asPersisted().serialize();
-        batch.set(doc(firestore, Domain.Projects, projectID), serialized);
+        batch.set(
+            doc(firestore, Domain.Projects, projectID),
+            updated.asPersisted().serialize(),
+        );
         // Its card says which gallery it is in, so it changes with it.
         batch.set(
             doc(firestore, ProjectCardsCollection, projectID),
-            cardOf(serialized),
+            updated.getCard(),
         );
         if (targetGalleryID !== null) {
             batch.update(doc(firestore, GalleriesCollection, targetGalleryID), {

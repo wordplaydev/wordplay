@@ -231,6 +231,11 @@ test('a curator reads a student project live, comments on it and removes it, wit
         // And may take the project out of the gallery, changing nothing else
         // about it: the student's marker is still in its code afterwards.
         await page.goto(`/en-US/gallery/${galleryId}`);
+        // The gallery lists the project from its card: the teacher's session
+        // no longer holds every project in the gallery, only the one opened.
+        await expect(
+            page.locator(`a[href*="/project/${projectId}"]`).first(),
+        ).toBeVisible({ timeout: PROPAGATION_TIMEOUT });
         await page
             .getByRole('button', { name: 'remove project from gallery' })
             .first()
@@ -319,9 +324,9 @@ test('a curator session does not mass-rewrite older-schema student projects it h
 
     await page.goto(`/en-US/project/${opened.projectId}`);
     await page.getByTestId('editor').first().waitFor();
-    // Give the gallery listener, the tracked-project sweep, and the save
-    // debounce (1s) ample time to have fired if the backfill were (wrongly)
-    // enqueued for a curator.
+    // Give the open project's listener, the tracked-project sweep, and the
+    // save debounce (1s) ample time to have fired if the backfill were
+    // (wrongly) enqueued for a curator.
     await page.waitForTimeout(6_000);
 
     const doc = await getTestFirestore()

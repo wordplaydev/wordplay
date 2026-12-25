@@ -34,6 +34,8 @@ import {
     type ProjectCard,
 } from '#db/projects/projectCard.ts';
 import { sameCard } from '#db/projects/cardLedger.ts';
+import { describeSource } from '#db/projects/cardDescription.ts';
+import Source from '#nodes/Source.ts';
 import {
     SerializedProjectUnknownVersionSchema,
     upgradeProject,
@@ -114,7 +116,14 @@ for await (const page of pages(projects)) {
             continue;
         }
         // The document's own name is its id, whatever the data says.
-        const card = cardOf({ ...upgradeProject(parsed.data), id: doc.id });
+        const upgraded = upgradeProject(parsed.data);
+        const main = upgraded.sources[0];
+        const card = cardOf(
+            { ...upgraded, id: doc.id },
+            main === undefined
+                ? null
+                : describeSource(new Source('main', main.code)),
+        );
         const current = existing.get(doc.id);
         if (current === undefined) missing++;
         else if (!sameCard(current, card)) differing++;
