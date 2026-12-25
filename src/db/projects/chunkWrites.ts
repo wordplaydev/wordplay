@@ -1,3 +1,4 @@
+import { MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import type { SerializedProject } from '#db/projects/ProjectSchemas.ts';
 
 /**
@@ -32,28 +33,38 @@ export function serializedByteSize(serialized: SerializedProject): number {
  * it — on every retry, forever. That is how a backlog of permanently "unsaved"
  * projects builds up.
  *
+ * And by the documents the rules must read to allow it (`lookups`), for the
+ * same reason: one over the limit refuses everything batched with it.
+ *
  * An entry larger than `maxBytes` still gets its own chunk rather than being
  * dropped; callers screen individually-oversized documents before this.
  */
-export function chunkWrites<T extends { bytes: number }>(
+export function chunkWrites<T extends { bytes: number; lookups?: number }>(
     entries: T[],
     maxCount: number = MAX_BATCH_WRITES,
     maxBytes: number = MAX_BATCH_BYTES,
+    maxLookups: number = MAX_BATCH_LOOKUPS,
 ): T[][] {
     const chunks: T[][] = [];
     let pending: T[] = [];
     let pendingBytes = 0;
+    let pendingLookups = 0;
     for (const entry of entries) {
+        const lookups = entry.lookups ?? 0;
         if (
             pending.length >= maxCount ||
-            (pending.length > 0 && pendingBytes + entry.bytes > maxBytes)
+            (pending.length > 0 &&
+                (pendingBytes + entry.bytes > maxBytes ||
+                    pendingLookups + lookups > maxLookups))
         ) {
             chunks.push(pending);
             pending = [];
             pendingBytes = 0;
+            pendingLookups = 0;
         }
         pending.push(entry);
         pendingBytes += entry.bytes;
+        pendingLookups += lookups;
     }
     if (pending.length > 0) chunks.push(pending);
     return chunks;

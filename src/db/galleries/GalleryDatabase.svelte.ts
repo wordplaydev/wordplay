@@ -30,6 +30,8 @@ import {
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
 import { unknownFlags } from '#db/projects/Moderation.ts';
+import { cardOf, ProjectCardsCollection } from '#db/projects/projectCard.ts';
+import { MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import { Domain } from '#db/Domains.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
@@ -1164,9 +1166,12 @@ export default class GalleryDatabase {
         // arrays. arrayUnion/arrayRemove are atomic at the field level on the server,
         // so concurrent shares to the same gallery accumulate rather than clobber.
         const batch = writeBatch(firestore);
+        const serialized = updated.asPersisted().serialize();
+        batch.set(doc(firestore, Domain.Projects, projectID), serialized);
+        // Its card says which gallery it is in, so it changes with it.
         batch.set(
-            doc(firestore, Domain.Projects, projectID),
-            updated.asPersisted().serialize(),
+            doc(firestore, ProjectCardsCollection, projectID),
+            cardOf(serialized),
         );
         batch.update(doc(firestore, GalleriesCollection, galleryID), {
             projects: arrayUnion(projectID),
@@ -1238,6 +1243,13 @@ export default class GalleryDatabase {
             stamps,
             timestamp,
         });
+        // Merged, so a project that has no card yet is still removed; a card
+        // holding only this is treated as missing until its owner's next visit.
+        batch.set(
+            doc(firestore, ProjectCardsCollection, id),
+            { gallery: null },
+            { merge: true },
+        );
         batch.update(doc(firestore, GalleriesCollection, galleryID), {
             projects: arrayRemove(id),
         });
@@ -1279,9 +1291,12 @@ export default class GalleryDatabase {
 
         // Atomic batch: clear project.gallery and remove from the gallery's projects array.
         const batch = writeBatch(firestore);
+        const serialized = updated.asPersisted().serialize();
+        batch.set(doc(firestore, Domain.Projects, projectID), serialized);
+        // Its card says which gallery it is in, so it changes with it.
         batch.set(
-            doc(firestore, Domain.Projects, projectID),
-            updated.asPersisted().serialize(),
+            doc(firestore, ProjectCardsCollection, projectID),
+            cardOf(serialized),
         );
         if (targetGalleryID !== null) {
             batch.update(doc(firestore, GalleriesCollection, targetGalleryID), {
@@ -1549,10 +1564,18 @@ export default class GalleryDatabase {
         }
 
         const batch = writeBatch(firestore);
-        for (const projectID of projectsToRemove) {
+        for (const [index, projectID] of projectsToRemove.entries()) {
             batch.update(doc(firestore, Domain.Projects, projectID), {
                 gallery: null,
             });
+            // Each card costs the rules a read of its project, so only as many
+            // as one batch may carry; the owner's next visit repairs the rest.
+            if (index < MAX_BATCH_LOOKUPS)
+                batch.set(
+                    doc(firestore, ProjectCardsCollection, projectID),
+                    { gallery: null },
+                    { merge: true },
+                );
         }
         for (const characterID of charactersToRemove) {
             batch.update(doc(firestore, Domain.Characters, characterID), {

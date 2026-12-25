@@ -16,12 +16,12 @@ import type {
 } from 'shared-types';
 import { forgetMessageTranslations } from './chatTranslations.js';
 import { hasClaim } from './claims.js';
+import { ProjectsCollection, updateProjectAndCard } from './projectCard.js';
 import getResponsibility from './responsibility.js';
 import { noStrikes, withFinding, withStrike } from './strikes.js';
 import deliver, { emailNotice } from './notices.js';
 import describeSubject, { curatorsOf } from './subject.js';
 
-const ProjectsCollection = 'projects';
 const GalleriesCollection = 'galleries';
 const HowTosCollection = 'howtos';
 const ChatsCollection = 'chats';
@@ -399,10 +399,11 @@ async function applyRemedy(
     if (kind === 'project')
         // Something that broke the rules also stops being public: leaving it up
         // while warning its creator would be a warning with nothing behind it.
-        await db
-            .collection(ProjectsCollection)
-            .doc(subject)
-            .update(violation ? { flags, public: false } : { flags });
+        await updateProjectAndCard(
+            db,
+            subject,
+            violation ? { flags, public: false } : { flags },
+        );
     else if (kind === 'gallery')
         await db
             .collection(GalleriesCollection)
@@ -566,8 +567,9 @@ async function ban(db: Firestore, owner: string): Promise<void> {
     let batch = db.batch();
     let pending = 0;
     for (const doc of published.docs) {
-        batch.update(doc.ref, { public: false });
-        if (++pending >= BatchLimit) {
+        await updateProjectAndCard(db, doc.id, { public: false }, batch);
+        // Two writes a project: itself and its card.
+        if ((pending += 2) >= BatchLimit) {
             await batch.commit();
             batch = db.batch();
             pending = 0;

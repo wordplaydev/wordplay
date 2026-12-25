@@ -14,9 +14,21 @@ import { ensureAuth, firestore } from '#db/firebase.ts';
 import { isProxySession } from '#db/proxySession.ts';
 import firebaseErrorDetail from '#db/firebaseErrorDetail.ts';
 import { arrivals, Seen } from '#db/changed.ts';
-import { GALLERY_CHUNK_SIZE } from '#db/firestoreLimits.ts';
+import { GALLERY_CHUNK_SIZE, MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import { chunkWrites, serializedByteSize } from '#db/projects/chunkWrites.ts';
+import {
+    cardOf,
+    ProjectCardsCollection,
+    type ProjectCard,
+} from '#db/projects/projectCard.ts';
+import {
+    cardWrite,
+    planCardRepairs,
+    PreviewCardHoldMs,
+    sentCard,
+    type SentCard,
+} from '#db/projects/cardLedger.ts';
 import nextSaveRetryDelay, { nextSaveDelay } from '#db/projects/saveRetry.ts';
 import { shouldReplayRemotePlainCode } from '#db/projects/crdtFold.ts';
 import { EditFailure } from '#db/projects/EditFailure.ts';
@@ -62,7 +74,6 @@ import { FirebaseError } from 'firebase/app';
 import type { User } from 'firebase/auth';
 import {
     collection,
-    deleteDoc,
     doc,
     getDoc,
     getDocs,
@@ -125,6 +136,10 @@ type WriteEntry = {
     sentVersion: Project;
     serialized: SerializedProject;
     bytes: number;
+    /** The project's card, when this save has to carry it. */
+    card: ProjectCard | undefined;
+    /** Documents the rules read to allow this entry: a card's rule reads its project. */
+    lookups: number;
 };
 
 /** `sessionStorage` key under which the per-tab session id is persisted so
@@ -254,6 +269,17 @@ export default class ProjectsDatabase {
      *  question changed: restarting them all re-read every project the account
      *  can see, and the first gallery snapshot of every page load did that. */
     private projectListeners: Map<string, Unsubscribe> = new Map();
+
+    /** What the cloud holds for each project's card, as far as this session
+     *  knows, so a save that changes nothing a card says writes no card. */
+    private sentCards = new Map<string, SentCard>();
+
+    /** Projects whose card is behind by an automatic preview alone. */
+    private heldCards = new Set<string>();
+    private cardTimer: ReturnType<typeof setTimeout> | undefined = undefined;
+
+    /** The account whose cards were checked against its projects this session. */
+    private reconciledAs: string | null = null;
 
     /** Whose listeners those are. */
     private listeningAs: string | null = null;
@@ -595,6 +621,11 @@ export default class ProjectsDatabase {
         for (const unsubscribe of this.projectListeners.values()) unsubscribe();
         this.projectListeners.clear();
         this.listeningAs = null;
+        this.sentCards.clear();
+        this.heldCards.clear();
+        clearTimeout(this.cardTimer);
+        this.cardTimer = undefined;
+        this.reconciledAs = null;
         this.listenerProjectIDs.clear();
         this.expectedProjectListeners = 0;
         if (this.fromCacheTimer !== undefined) {
@@ -898,6 +929,10 @@ export default class ProjectsDatabase {
             const union = new Set<string>();
             for (const ids of this.listenerProjectIDs.values())
                 for (const id of ids) union.add(id);
+
+            // Every listener has now heard from the server, so what this
+            // device holds is what the account's cards should say.
+            void this.reconcileCards();
 
             // Absence from every listener is only evidence of a server-side
             // delete when the local copy holds nothing the cloud doesn't — see
@@ -1592,6 +1627,9 @@ export default class ProjectsDatabase {
                     );
                 }
             }
+            // A card held back for its preview goes now, with the save below
+            // or on its own.
+            this.flushHeldCards();
             // Fire-and-forget. We can't await — the page is going away.
             // Firestore's transport uses fetch keepalive, which the
             // browser will best-effort flush after unload.
@@ -1678,6 +1716,8 @@ export default class ProjectsDatabase {
             )
                 this.cleanUpdateLog(projectID);
         }
+        // Leaving a project is when its list preview should catch up.
+        this.flushHeldCards();
         if (captured) this.saveSoon();
     }
 
@@ -2134,23 +2174,26 @@ export default class ProjectsDatabase {
             // fire-and-forget (a setDoc resolves only on server ack and would
             // otherwise hang the action offline) and surface a SaveFailure on
             // rejection instead of dropping the edit silently with no feedback.
-            void this.database
-                .track(
-                    setDoc(
-                        doc(firestore, ProjectsCollection, project.getID()),
-                        project.serialize(),
-                    ),
-                )
-                .catch((error) =>
-                    this.database.setSaveFailures([
-                        {
-                            projectId: project.getID(),
-                            projectName: project.getName(),
-                            reason: SaveFailureReason.FirestoreBatchFailed,
-                            detail: firebaseErrorDetail(error),
-                        },
-                    ]),
-                );
+            const serialized = project.serialize();
+            const batch = writeBatch(firestore);
+            batch.set(
+                doc(firestore, ProjectsCollection, serialized.id),
+                serialized,
+            );
+            batch.set(
+                doc(firestore, ProjectCardsCollection, serialized.id),
+                cardOf(serialized),
+            );
+            void this.database.track(batch.commit()).catch((error) =>
+                this.database.setSaveFailures([
+                    {
+                        projectId: project.getID(),
+                        projectName: project.getName(),
+                        reason: SaveFailureReason.FirestoreBatchFailed,
+                        detail: firebaseErrorDetail(error),
+                    },
+                ]),
+            );
             return undefined;
         }
         // Not editable? Return false.
@@ -2308,10 +2351,14 @@ export default class ProjectsDatabase {
         // participants read access to a conversation whose project is gone.
         await this.database.Chats.deleteChat(id);
 
-        // Delete the project doc
-        await this.database.track(
-            deleteDoc(doc(firestore, ProjectsCollection, id)),
-        );
+        // Delete the project and its card together, so no list shows a tile
+        // for a project that is gone.
+        const batch = writeBatch(firestore);
+        batch.delete(doc(firestore, ProjectsCollection, id));
+        batch.delete(doc(firestore, ProjectCardsCollection, id));
+        await this.database.track(batch.commit());
+        this.sentCards.delete(id);
+        this.heldCards.delete(id);
 
         // Delete from the local cache.
         this.deleteLocalProject(id);
@@ -2375,7 +2422,9 @@ export default class ProjectsDatabase {
      *  scheduled one, which would otherwise leave the edit sitting unsaved. */
     private confirmSaved(entries: WriteEntry[], trace: PersistTrace) {
         let skipped = false;
-        for (const { history, sentVersion, serialized } of entries) {
+        for (const { history, sentVersion, serialized, card } of entries) {
+            // Sent is sent, whether or not the project has moved on since.
+            if (card !== undefined) this.noteCardSent(card);
             if (history.getCurrent() !== sentVersion) {
                 trace.skippedByIdentityGuard++;
                 skipped = true;
@@ -2393,6 +2442,140 @@ export default class ProjectsDatabase {
             this.cleanUpdateLog(serialized.id);
         }
         if (skipped) this.saveSoon();
+    }
+
+    private noteCardSent(card: ProjectCard) {
+        this.sentCards.set(card.id, sentCard(card, Date.now()));
+        this.heldCards.delete(card.id);
+    }
+
+    /** Send a card by itself: one held for its preview, or one a batch could
+     *  not carry. Best effort, since the next session's check repairs a miss. */
+    private async sendCard(card: ProjectCard) {
+        if (firestore === undefined) return;
+        try {
+            await this.database.write(
+                setDoc(doc(firestore, ProjectCardsCollection, card.id), card),
+            );
+            this.noteCardSent(card);
+        } catch (error) {
+            console.error('project card not written', card.id, error);
+        }
+    }
+
+    /** Remember that a project's card is behind by a preview, and come back
+     *  for it within a minute. */
+    private holdCard(projectID: string) {
+        this.heldCards.add(projectID);
+        this.cardTimer ??= setTimeout(
+            () => this.flushHeldCards(),
+            PreviewCardHoldMs,
+        );
+    }
+
+    /** Send every card held back for its preview. */
+    private flushHeldCards() {
+        clearTimeout(this.cardTimer);
+        this.cardTimer = undefined;
+        const held = [...this.heldCards];
+        this.heldCards.clear();
+        for (const id of held) {
+            const history = this.projectHistories.get(id);
+            if (history === undefined) continue;
+            // An unsaved project's next save carries its card, so only stop
+            // that save from holding the preview back again. Sent alone, the
+            // card could say what the cloud's project does not yet.
+            if (history.isUnsaved()) {
+                const sent = this.sentCards.get(id);
+                if (sent !== undefined)
+                    this.sentCards.set(id, { ...sent, previewAt: 0 });
+                this.saveSoon();
+            } else void this.sendCard(cardOf(history.getCurrent().serialize()));
+        }
+    }
+
+    /**
+     * Once a session, hold this account's cards to its projects: write the
+     * ones that are missing or say something else, and delete the ones whose
+     * project is gone. This is what repairs a save from a tab still running
+     * code that wrote no card, and anything the backfill missed.
+     */
+    private async reconcileCards() {
+        const uid = this.database.getUserID();
+        const db = firestore;
+        if (db === undefined || uid === null || this.reconciledAs === uid)
+            return;
+        this.reconciledAs = uid;
+        try {
+            const cards = collection(db, ProjectCardsCollection);
+            const [owned, shared] = await Promise.all([
+                getDocs(query(cards, where('owner', '==', uid))),
+                getDocs(
+                    query(cards, where('collaborators', 'array-contains', uid)),
+                ),
+            ]);
+            // Signed out or switched while reading: these are not ours to fix.
+            if (this.reconciledAs !== uid) return;
+            const stored = new Map<string, unknown>();
+            for (const snapshot of [owned, shared])
+                for (const card of snapshot.docs)
+                    stored.set(card.id, card.data());
+
+            // Only what the cloud holds as this device does: an unsaved
+            // project's card goes with its save.
+            const projects: SerializedProject[] = [];
+            const unsettled = new Set<string>();
+            for (const [id, history] of this.projectHistories) {
+                const project = history.getCurrent();
+                if (!project.isPersisted() || !project.hasContributor(uid))
+                    continue;
+                if (history.isUnsaved()) unsettled.add(id);
+                else projects.push(project.serialize());
+            }
+            const plan = planCardRepairs(projects, stored, uid, unsettled);
+            const now = Date.now();
+            for (const [id, card] of plan.settled)
+                if (!this.sentCards.has(id))
+                    this.sentCards.set(id, sentCard(card, 0));
+
+            type Repair =
+                | { kind: 'set'; card: ProjectCard }
+                | { kind: 'delete'; id: string };
+            const writes: Repair[] = [];
+            for (const card of plan.write) writes.push({ kind: 'set', card });
+            for (const id of plan.remove) writes.push({ kind: 'delete', id });
+            for (
+                let start = 0;
+                start < writes.length;
+                start += MAX_BATCH_LOOKUPS
+            ) {
+                const chunk = writes.slice(start, start + MAX_BATCH_LOOKUPS);
+                const batch = writeBatch(db);
+                for (const write of chunk)
+                    if (write.kind === 'set')
+                        batch.set(
+                            doc(db, ProjectCardsCollection, write.card.id),
+                            write.card,
+                        );
+                    else
+                        batch.delete(doc(db, ProjectCardsCollection, write.id));
+                try {
+                    await this.database.write(batch.commit());
+                    for (const write of chunk)
+                        if (write.kind === 'set')
+                            this.sentCards.set(
+                                write.card.id,
+                                sentCard(write.card, now),
+                            );
+                } catch (error) {
+                    console.error('project cards not repaired', error);
+                }
+            }
+        } catch (error) {
+            // Asked again next session; a card that is behind shows an old
+            // tile, never code or access the project would not.
+            console.error('project cards not checked', error);
+        }
     }
 
     /**
@@ -2697,13 +2880,26 @@ export default class ProjectsDatabase {
                                 `${bytes} bytes`,
                             ),
                         );
-                    else
+                    else {
+                        // The card rides in the project's batch when it says
+                        // something the cloud's doesn't. Typing changes
+                        // nothing a card holds, so most saves carry none.
+                        const card = cardOf(serialized);
+                        const decision = cardWrite(
+                            this.sentCards.get(serialized.id),
+                            card,
+                            Date.now(),
+                        );
+                        if (decision === 'hold') this.holdCard(serialized.id);
                         entries.push({
                             history,
                             sentVersion,
                             serialized,
                             bytes,
+                            card: decision === 'send' ? card : undefined,
+                            lookups: decision === 'send' ? 1 : 0,
                         });
+                    }
                 }
 
                 // Bounded by operation count AND payload size — see chunkWrites.
@@ -2716,11 +2912,17 @@ export default class ProjectsDatabase {
                     // permission-denied retry below has to rebuild it.
                     const buildBatch = () => {
                         const batch = writeBatch(db);
-                        for (const { serialized } of chunk)
+                        for (const { serialized, card } of chunk) {
                             batch.set(
                                 doc(db, ProjectsCollection, serialized.id),
                                 serialized,
                             );
+                            if (card !== undefined)
+                                batch.set(
+                                    doc(db, ProjectCardsCollection, card.id),
+                                    card,
+                                );
+                        }
                         return batch;
                     };
 
@@ -2813,7 +3015,14 @@ export default class ProjectsDatabase {
                                     entry.serialized,
                                 ),
                             );
-                            this.confirmSaved([entry], trace);
+                            // The project alone, so a refused card can never
+                            // hold a save back; then its card, on its own.
+                            this.confirmSaved(
+                                [{ ...entry, card: undefined }],
+                                trace,
+                            );
+                            if (entry.card !== undefined)
+                                await this.sendCard(entry.card);
                         } catch (error) {
                             failures.push(
                                 projectFailure(

@@ -181,6 +181,23 @@ test('a curator reads a student project live, comments on it and removes it, wit
             timeout: PROPAGATION_TIMEOUT,
         });
 
+        // The student's save brought the project's card with it: this
+        // project was stored before cards existed, and a list of the gallery
+        // reads cards. It says who may see it exactly as the project does.
+        const card = () =>
+            getTestFirestore().collection('projectcards').doc(projectId).get();
+        await expect
+            .poll(async () => (await card()).data(), {
+                timeout: PROPAGATION_TIMEOUT,
+            })
+            .toMatchObject({
+                id: projectId,
+                name: 'Student project',
+                owner: student.uid,
+                gallery: galleryId,
+                public: false,
+            });
+
         // Reading is not being present: the teacher takes no editor's slot.
         expect(await waitForPresence(projectId, teacherUid, 1)).toBe(false);
 
@@ -231,6 +248,14 @@ test('a curator reads a student project live, comments on it and removes it, wit
                 { timeout: PROPAGATION_TIMEOUT },
             )
             .toBeNull();
+
+        // The card left the gallery in the same write, so no list of the
+        // gallery goes on showing it. Nothing else of it is the curator's.
+        expect((await card()).data()).toMatchObject({
+            gallery: null,
+            name: 'Student project',
+            owner: student.uid,
+        });
 
         // Out of the gallery, the teacher is no longer in the conversation.
         // No client may write that list, so this is the server deriving it

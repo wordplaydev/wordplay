@@ -584,8 +584,15 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.addProject(project, 'g-new');
 
-            // 1 project set + 1 new-gallery update + 1 old-gallery update = 3
-            expect(lastBatchOps).toHaveLength(3);
+            // 1 project set + its card + 1 new-gallery update + 1 old-gallery
+            // update. The card says which gallery a project is in, so it is
+            // never left behind by the write that moves it.
+            expect(lastBatchOps).toHaveLength(4);
+            expect(
+                lastBatchOps.find(
+                    (o) => refCollection(o.ref) === 'projectcards',
+                )!.data,
+            ).toMatchObject({ id: 'p1', gallery: 'g-new' });
 
             const projectSet = lastBatchOps.find((o) => o.kind === 'set');
             expect(projectSet!.ref).toMatchObject({
@@ -622,8 +629,9 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.addProject(project, 'g-new');
 
-            // No old gallery, so only project set + new gallery update.
-            expect(lastBatchOps).toHaveLength(2);
+            // No old gallery, so only project set, its card and the new
+            // gallery's update.
+            expect(lastBatchOps).toHaveLength(3);
             expect(
                 lastBatchOps.find(
                     (o) => o.kind === 'update' && refID(o.ref) === 'g-new',
@@ -662,7 +670,13 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.removeProject(project, 'g1');
 
-            expect(lastBatchOps).toHaveLength(2);
+            // The project, its card and the gallery.
+            expect(lastBatchOps).toHaveLength(3);
+            expect(
+                lastBatchOps.find(
+                    (o) => refCollection(o.ref) === 'projectcards',
+                )!.data,
+            ).toMatchObject({ id: 'p1', gallery: null });
 
             const projectSet = lastBatchOps.find((o) => o.kind === 'set');
             expect(projectSet!.ref).toMatchObject({
@@ -691,8 +705,15 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             expect(projectsEditMock).not.toHaveBeenCalled();
             expect(lastBatchOps.map((o) => o.kind)).toEqual([
                 'update',
+                'set',
                 'update',
             ]);
+            // The card is told the one thing a curator may say, and merged so
+            // a project that has no card yet can still be removed.
+            expect(lastBatchOps[1]!.ref).toMatchObject({
+                _ref: { collection: 'projectcards', id: 'p1' },
+            });
+            expect(lastBatchOps[1]!.data).toEqual({ gallery: null });
             expect(lastBatchOps[0]!.ref).toMatchObject({
                 _ref: { collection: 'projects', id: 'p1' },
             });
@@ -701,7 +722,7 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
                 stamps: 'bumped',
                 timestamp: 7,
             });
-            expect(lastBatchOps[1]!.data).toEqual({
+            expect(lastBatchOps[2]!.data).toEqual({
                 projects: { _op: 'arrayRemove', elements: ['p1'] },
             });
         });
@@ -740,9 +761,14 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.removeCreator(gallery, ownerToRemove);
 
-            // 2 project clears (p1, p3) + 1 gallery update with arrayRemove on
-            // both projects and the role array.
-            expect(lastBatchOps).toHaveLength(3);
+            // 2 project clears (p1, p3), each with its card, + 1 gallery update
+            // with arrayRemove on both projects and the role array.
+            expect(lastBatchOps).toHaveLength(5);
+            expect(
+                lastBatchOps
+                    .filter((o) => refCollection(o.ref) === 'projectcards')
+                    .map((o) => o.data),
+            ).toEqual([{ gallery: null }, { gallery: null }]);
 
             const projectUpdates = lastBatchOps.filter(
                 (o) =>

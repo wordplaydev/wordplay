@@ -1121,14 +1121,19 @@ test('resolving a color needs no basis', () => {
 // Keeping what someone has read apart from the conversation is **+1 file on every
 // graph**: `chatReads.ts`, a leaf that imports nothing, which holds the rule the chat
 // database and the digest function both answer "is this unread" by.
+//
+// Giving every project a card is **+1 file on every graph**: `projectCard.ts`, a leaf
+// that imports nothing, which the gallery database every page carries needs because it
+// writes a project's gallery and so has to write the same on its card. It moves Page
+// and the galleries page by a hundredth.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 547, 4.37],
-    ['src/components/app/Page.svelte', 570, 4.62],
-    ['src/routes/[[locale]]/+page.svelte', 585, 4.72],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 590, 4.72],
-    ['src/routes/[[locale]]/projects/+page.svelte', 599, 4.76],
+    ['src/routes/+layout.svelte', 548, 4.37],
+    ['src/components/app/Page.svelte', 571, 4.63],
+    ['src/routes/[[locale]]/+page.svelte', 586, 4.72],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.73],
+    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.76],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(
