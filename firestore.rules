@@ -53,53 +53,54 @@ service cloud.firestore {
         || request.auth.token.proxy != true;
     }
 
-    match /projects/{project} {
-      // Whether the given project data's gallery grants `uid` read access:
-      // restricted projects admit only that gallery's curators; unrestricted
-      // ones also admit the gallery's creators and anyone if the gallery is
-      // public. Takes project data as a parameter (rather than reading
-      // `resource.data`) so the nested `updates`/`presence` matches can apply
-      // it to their parent project. Costs one get() per distinct gallery per
-      // evaluation; the client keeps its `gallery in [...]` query chunks small
-      // enough that a query never needs more than the rules' document-access
-      // budget (10 per query request) of distinct gallery get()s.
-      function galleryGrantsRead(uid, data) {
-        let gallery = get(/databases/$(database)/documents/galleries/$(data.gallery)).data;
-        return gallery != null && (
-          ("restrictedGallery" in data && data.restrictedGallery && uid in gallery.curators) ||
-          ((gallery.public || uid in gallery.creators || uid in gallery.curators) &&
-            (!("restrictedGallery" in data) || !data.restrictedGallery))
+    // Whether the given project data's gallery grants `uid` read access:
+    // restricted projects admit only that gallery's curators; unrestricted
+    // ones also admit the gallery's creators and anyone if the gallery is
+    // public. Takes project data as a parameter (rather than reading
+    // `resource.data`) so the nested `updates`/`presence` matches can apply
+    // it to their parent project, and declared out here so a project's card,
+    // which carries the same fields, is read by exactly the same rule. Costs one get() per distinct gallery per
+    // evaluation; the client keeps its `gallery in [...]` query chunks small
+    // enough that a query never needs more than the rules' document-access
+    // budget (10 per query request) of distinct gallery get()s.
+    function galleryGrantsRead(uid, data) {
+      let gallery = get(/databases/$(database)/documents/galleries/$(data.gallery)).data;
+      return gallery != null && (
+        ("restrictedGallery" in data && data.restrictedGallery && uid in gallery.curators) ||
+        ((gallery.public || uid in gallery.creators || uid in gallery.curators) &&
+          (!("restrictedGallery" in data) || !data.restrictedGallery))
+      );
+    }
+
+    function isCuratorOf(uid, galleryID) {
+      let gallery = get(/databases/$(database)/documents/galleries/$(galleryID)).data;
+      return gallery != null && (uid in gallery.curators);
+    }
+
+    // Projects are readable if:
+    // 1) They are public
+    // 2) The requestor is the owner, a collaborator, a commenter, or a viewer
+    // 3) The requestor is a curator or creator of the gallery that the project is in, or that gallery is public, and access to the project has not been restricted by its owner
+    // 4) The requestor is a curator of the gallery that the project is in and access to the project is restricted
+    // Shared by the project doc's read rule and the `updates`/`presence`
+    // subcollections below, so that subcollection read access is always
+    // exactly parent project read access.
+    function canReadProject(data) {
+      return
+        (data != null && 'public' in data && data.public) ||
+        (data != null && request.auth != null &&
+          (
+            isMod() ||
+            ('owner' in data && data.owner == request.auth.uid) ||
+            ('collaborators' in data && request.auth.uid in data.collaborators) ||
+            ('commenters' in data && request.auth.uid in data.commenters) ||
+            ('viewers' in data && request.auth.uid in data.viewers) ||
+            ('gallery' in data && data.gallery != null && galleryGrantsRead(request.auth.uid, data))
+          )
         );
-      }
+    }
 
-      function isCuratorOf(uid, galleryID) {
-        let gallery = get(/databases/$(database)/documents/galleries/$(galleryID)).data;
-        return gallery != null && (uid in gallery.curators);
-      }
-
-      // Projects are readable if:
-      // 1) They are public
-      // 2) The requestor is the owner, a collaborator, a commenter, or a viewer
-      // 3) The requestor is a curator or creator of the gallery that the project is in, or that gallery is public, and access to the project has not been restricted by its owner
-      // 4) The requestor is a curator of the gallery that the project is in and access to the project is restricted
-      // Shared by the project doc's read rule and the `updates`/`presence`
-      // subcollections below, so that subcollection read access is always
-      // exactly parent project read access.
-      function canReadProject(data) {
-        return
-          (data != null && 'public' in data && data.public) ||
-          (data != null && request.auth != null &&
-            (
-              isMod() ||
-              ('owner' in data && data.owner == request.auth.uid) ||
-              ('collaborators' in data && request.auth.uid in data.collaborators) ||
-              ('commenters' in data && request.auth.uid in data.commenters) ||
-              ('viewers' in data && request.auth.uid in data.viewers) ||
-              ('gallery' in data && data.gallery != null && galleryGrantsRead(request.auth.uid, data))
-            )
-          );
-      }
-
+    match /projects/{project} {
       // A project arrives owned by whoever creates it. Without this any account
       // could create one naming someone else as owner, which no later rule
       // would let that person refuse.
@@ -314,6 +315,56 @@ service cloud.firestore {
           )
         && notProxying();
       }
+    }
+    // A project's card: the little of it a list of projects shows, and the
+    // fields that decide who may see it. Lists read these instead of whole
+    // projects, so a card must never say more than its project does.
+    match /projectcards/{id} {
+      // What a card says about who may see it has to be what its project says
+      // once this write lands, with the default an older project document
+      // implies for a field it predates. One read of the project, and only on
+      // a card write.
+      function agrees(card, project, field, absent) {
+        return !(field in card) ||
+          card[field] == (field in project ? project[field] : absent);
+      }
+      function mayWriteCard() {
+        let after = getAfter(/databases/$(database)/documents/projects/$(id));
+        let card = request.resource.data;
+        return after != null &&
+          agrees(card, after.data, 'owner', null) &&
+          agrees(card, after.data, 'collaborators', []) &&
+          agrees(card, after.data, 'commenters', []) &&
+          agrees(card, after.data, 'viewers', []) &&
+          agrees(card, after.data, 'gallery', null) &&
+          agrees(card, after.data, 'restrictedGallery', false) &&
+          agrees(card, after.data, 'public', false) &&
+          agrees(card, after.data, 'flags', {}) &&
+          (
+            ('owner' in after.data && after.data.owner == request.auth.uid) ||
+            ('collaborators' in after.data && request.auth.uid in after.data.collaborators) ||
+            isMod() ||
+            // A curator taking a project out of their gallery says so on its
+            // card. Anyone may, since it is already held to the project above;
+            // the write must change exactly that, so it is never a way to
+            // rewrite a card that already agrees.
+            (card.gallery == null &&
+              card.diff(resource == null ? {} : resource.data).affectedKeys() == ['gallery'].toSet())
+          );
+      }
+      // The project's own read rule, over the same fields. A card missing a
+      // field grants nothing by it.
+      allow read: if canReadProject(resource.data);
+      allow create, update: if request.auth != null && mayWriteCard() && notProxying();
+      // Only once its project is gone, by whoever owned it. A card that was
+      // never written, or holds only what a curator or the server merged into
+      // it and so names no owner, may go too: otherwise a project from before
+      // cards existed could not be deleted in the batch that deletes both.
+      allow delete: if request.auth != null && (
+        resource == null ||
+        ((!('owner' in resource.data) || resource.data.owner == request.auth.uid) &&
+          !existsAfter(/databases/$(database)/documents/projects/$(id)))
+      ) && notProxying();
     }
     match /creators/{uid} {
       // Split so a proxy session can still *read* it: this is the settings

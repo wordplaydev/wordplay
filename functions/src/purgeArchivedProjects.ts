@@ -1,5 +1,6 @@
 import { PromisePool } from '@supercharge/promise-pool';
 import { getFirestore } from 'firebase-admin/firestore';
+import { deleteProjectAndCard, ProjectsCollection } from './projectCard.js';
 
 const PurgeDayDelay = 30;
 const MillisecondsPerDay = 24 * 60 * 60 * 1000;
@@ -10,7 +11,7 @@ const PurgePerRun = 300;
 
 export default async function purgeArchivedProjects(): Promise<void> {
     const db = getFirestore();
-    const projectsRef = db.collection('projects');
+    const projectsRef = db.collection(ProjectsCollection);
     const purgeable = await projectsRef
         .where('archived', '==', true)
         .where(
@@ -28,7 +29,5 @@ export default async function purgeArchivedProjects(): Promise<void> {
     await PromisePool.for(projectIDs)
         .withConcurrency(3)
         // Awaited, or the function can return, and be frozen, mid-delete.
-        // Recursive, because deleting a document leaves its subcollections:
-        // a purged project's update log and presence records stayed forever.
-        .process((id) => db.recursiveDelete(projectsRef.doc(id)));
+        .process((id) => deleteProjectAndCard(db, id));
 }

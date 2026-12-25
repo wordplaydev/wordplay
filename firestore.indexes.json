@@ -474,6 +474,11 @@
             "fieldPath": "expires",
             "ttl": true,
             "indexes": []
+        },
+        {
+            "collectionGroup": "projectcards",
+            "fieldPath": "preview",
+            "indexes": []
         }
     ]
 }

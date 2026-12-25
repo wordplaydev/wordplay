@@ -19,3 +19,11 @@
  * ~300 galleries.
  */
 export const GALLERY_CHUNK_SIZE = 8;
+
+/**
+ * How many writes in one batch may each make the rules read another document.
+ * A project card's rule reads its project, and the same budget that bounds a
+ * query bounds a commit: one over it is refused whole, however valid each
+ * write in it was.
+ */
+export const MAX_BATCH_LOOKUPS = 8;
