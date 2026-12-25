@@ -231,6 +231,24 @@ test('a curator reads a student project live, comments on it and removes it, wit
                 { timeout: PROPAGATION_TIMEOUT },
             )
             .toBeNull();
+
+        // Out of the gallery, the teacher is no longer in the conversation.
+        // No client may write that list, so this is the server deriving it
+        // from the project when a session notices the two disagree.
+        await expect
+            .poll(
+                async () => {
+                    const participants: unknown = (
+                        await getTestFirestore()
+                            .collection('chats')
+                            .doc(projectId)
+                            .get()
+                    ).data()?.participants;
+                    return Array.isArray(participants) ? participants : [];
+                },
+                { timeout: PROPAGATION_TIMEOUT },
+            )
+            .toEqual([student.uid]);
         const after = (
             await getTestFirestore().collection('projects').doc(projectId).get()
         ).data();

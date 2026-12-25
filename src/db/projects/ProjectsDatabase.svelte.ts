@@ -876,6 +876,14 @@ export default class ProjectsDatabase {
                 history?.markUnsaved();
                 this.saveSoon();
             }
+
+            // Tell whoever follows this project what it is now. Only a local
+            // edit used to, so a chat never learned its project had left a
+            // gallery or lost a collaborator on another device.
+            const arrived = history?.getCurrent() ?? project;
+            this.listeners
+                .get(project.getID())
+                ?.forEach((listener) => listener(arrived));
         }
 
         // Cross-listener cleanup: a locally-known, cloud-persisted project that

@@ -16,6 +16,8 @@ import type {
     ReleaseGalleryPathInputs,
     ReleaseGalleryPathOutput,
     RepostHowToInputs,
+    SyncChatParticipantsInputs,
+    SyncChatParticipantsOutput,
     RepostHowToOutput,
     UnrepostHowToInputs,
     UnrepostHowToOutput,
@@ -51,6 +53,7 @@ import type {
 } from 'shared-types';
 
 import changeUsernameHandler from './changeUsername.js';
+import syncChatParticipantsHandler from './syncChatParticipants.js';
 import chatDeletedHandler from './chatDeleted.js';
 import claimGalleryPathHandler from './claimGalleryPathCallable.js';
 import releaseGalleryPathHandler from './releaseGalleryPathCallable.js';
@@ -205,6 +208,13 @@ export const repostHowTo = onCall<
     RepostHowToInputs,
     Promise<RepostHowToOutput>
 >({ ...cors, ...appcheck }, noProxy(repostHowToHandler));
+
+/** Bring a chat's participants in step with its subject. A callable because
+ *  the list decides who may read the conversation, and no client may write it. */
+export const syncChatParticipants = onCall<
+    SyncChatParticipantsInputs,
+    Promise<SyncChatParticipantsOutput>
+>({ ...cors, ...appcheck }, noProxy(syncChatParticipantsHandler));
 
 /** Take a how-to back out of a gallery it was reposted into (#1065). */
 export const unrepostHowTo = onCall<

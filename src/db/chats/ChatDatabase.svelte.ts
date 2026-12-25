@@ -15,6 +15,7 @@ import {
 import { Domain } from '#db/Domains.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
 import { firestore } from '#db/firebase.ts';
+import { isProxySession } from '#db/proxySession.ts';
 import type Gallery from '#db/galleries/Gallery.ts';
 import { howToChatParticipants } from '#db/howtos/howToAccess.ts';
 import HowTo from '#db/howtos/HowToDatabase.svelte.ts';
@@ -757,6 +758,7 @@ export class ChatDatabase {
      *  explicit sign-out, mirroring Projects' local wipe. */
     async clearLocal() {
         this.chats.clear();
+        this.participantRequests.clear();
         this.readUpTo.clear();
         this.readsKnown = false;
         await this.saves.clearTracking();
@@ -785,8 +787,8 @@ export class ChatDatabase {
      * Update the chat's state locally and optionally write it remotely. The
      * remote write is vulnerable to lost updates when multiple participants act
      * concurrently — prefer the granular methods below (addMessage,
-     * markChatRead, reportMessage, moderateMessage, deleteMessage,
-     * setChatParticipants) for any operation that races with other writers.
+     * reportMessage, moderateMessage, deleteMessage) for any operation that
+     * races with other writers.
      * Persisting here is reserved for hydration and bootstrap paths, and
      * nothing currently passes `persist`.
      *
@@ -1004,15 +1006,27 @@ export class ChatDatabase {
         }
     }
 
+    /** Requests already made this session, as chat id and the list it should
+     *  have, so a list that stays behind is asked about once and not on every
+     *  change to its project. */
+    private readonly participantRequests = new Set<string>();
+
     /**
-     * Atomically replace the chat's participants list. Used by the participant
-     * sync paths; only writes the participants field so messages/unread are
-     * unaffected.
+     * Ask the server to bring a chat's participants up to date. A client sees
+     * that the list has fallen behind its project or how-to, but the list
+     * decides who may read the conversation, so only the server writes it, from
+     * its own reading of who belongs. What it becomes arrives by the listener.
      */
-    async setChatParticipants(chat: Chat, participants: string[]) {
-        const updated = new Chat({ ...chat.getData(), participants });
-        this.chats.set(chat.getProjectID(), updated);
-        await this.writeAtomicChat(chat.getProjectID(), { participants });
+    async requestParticipants(chat: Chat, intended: string[]) {
+        if (isProxySession()) return;
+        const request = `${chat.getProjectID()}:${intended.join()}`;
+        if (this.participantRequests.has(request)) return;
+        this.participantRequests.add(request);
+        const { default: sync } =
+            await import('#db/chats/syncChatParticipants.ts');
+        // Refused or unreachable: let the next change to the subject ask again.
+        if (!(await sync(chat.getProjectID())))
+            this.participantRequests.delete(request);
     }
 
     /**
@@ -1472,7 +1486,7 @@ export class ChatDatabase {
 
         // If they're not updated, update them.
         if (currentChatParticipantsString !== intendedChatParticipants.join()) {
-            this.setChatParticipants(chat, intendedChatParticipants);
+            void this.requestParticipants(chat, intendedChatParticipants);
         }
     }
 
@@ -1510,7 +1524,7 @@ export class ChatDatabase {
 
         // If they're not updated, update them.
         if (currentChatParticipantsString !== intendedChatParticipants.join()) {
-            this.setChatParticipants(chat, intendedChatParticipants);
+            void this.requestParticipants(chat, intendedChatParticipants);
         }
     }
 

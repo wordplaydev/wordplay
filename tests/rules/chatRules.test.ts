@@ -210,13 +210,18 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('a participant can keep the participant list in step with the project', async () => {
-        // syncParticipants mirrors the project's permissions from whichever
-        // client notices the change, so this stays client-written for now.
-        await assertSucceeds(
+    it('a participant cannot say who is in the conversation', async () => {
+        // The list decides who may read the chat. A client notices it has
+        // fallen behind the project; the syncChatParticipants callable writes it.
+        await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
                 .update({ participants: [...participants, Users.Stranger] }),
+        );
+        await assertFails(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({ participants: [Users.Collaborator] }),
         );
     });
 
@@ -306,7 +311,6 @@ describe('chats: participants take part, the project owner disposes', () => {
                 as(Users.Collaborator).doc(`chats/${Chat}`).update({
                     messages: stale.messages,
                     unread: stale.unread,
-                    participants: stale.participants,
                 }),
             );
         });
@@ -340,7 +344,6 @@ describe('chats: participants take part, the project owner disposes', () => {
                 as(Users.Collaborator).doc(`chats/${Orphan}`).update({
                     messages: stale.messages,
                     unread: stale.unread,
-                    participants: stale.participants,
                 }),
             );
             await assertFails(

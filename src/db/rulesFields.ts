@@ -16,12 +16,11 @@
  * out from under every participant, and `v`, which a pre-v3 document has not
  * reached. The refusal is silent: the message is not sent, and keeps not being
  * sent.
+ *
+ * `participants` is not among them: it decides who may read the conversation,
+ * so the `syncChatParticipants` callable derives and writes it.
  */
-export const ChatWritableFields = [
-    'messages',
-    'unread',
-    'participants',
-] as const;
+export const ChatWritableFields = ['messages', 'unread'] as const;
 
 /**
  * The gallery fields the server owns, which a client write must never carry

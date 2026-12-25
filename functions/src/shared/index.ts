@@ -816,6 +816,16 @@ export type UnrepostHowToOutput = {
         | 'failed';
 };
 
+// FUNCTION syncChatParticipants
+/** Bring a conversation's participants in step with its project or how-to. A
+ *  client notices they have fallen behind; only the server may write them. */
+export type SyncChatParticipantsInputs = { chat: string };
+export type SyncChatParticipantsOutput = {
+    /** Who is in the conversation now. */
+    participants?: string[];
+    error?: 'unauthenticated' | 'missing' | 'failed';
+};
+
 // FUNCTION usernameAvailable
 /** Whether each name could be claimed. An invalid or retired name is false. */
 export type UsernameAvailableInputs = { usernames: string[] };

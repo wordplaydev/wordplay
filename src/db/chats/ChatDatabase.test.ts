@@ -140,6 +140,9 @@ vi.mock('#db/firebase.ts', () => ({
 }));
 
 vi.mock('#db/moderation/report.ts', () => ({ default: vi.fn() }));
+vi.mock('#db/chats/syncChatParticipants.ts', () => ({
+    default: vi.fn(async () => true),
+}));
 vi.mock('#db/moderation/moderate.ts', () => ({ default: vi.fn() }));
 
 vi.mock('#db/Database.ts', () => ({
@@ -155,6 +158,7 @@ vi.mock('#db/Database.ts', () => ({
 
 import sendModerate from '#db/moderation/moderate.ts';
 import sendReport from '#db/moderation/report.ts';
+import syncChatParticipants from '#db/chats/syncChatParticipants.ts';
 import {
     getDoc,
     getDocs,
@@ -374,18 +378,35 @@ describe('ChatDatabase granular message operations', () => {
         });
     });
 
-    describe('setChatParticipants', () => {
-        it('writes only the participants field so messages/unread are untouched', async () => {
-            const chat = makeChat();
+    describe('requestParticipants', () => {
+        it('asks the server and writes nothing itself', async () => {
+            await db.requestParticipants(makeChat(), ['user-1', 'user-4']);
 
-            await db.setChatParticipants(chat, ['user-1', 'user-4']);
-
-            expect(updateDoc).toHaveBeenCalledTimes(1);
-            const [, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call the operation made',
+            expect(syncChatParticipants).toHaveBeenCalledExactlyOnceWith(
+                'project-1',
             );
-            expect(data).toEqual({ participants: ['user-1', 'user-4'] });
+            // The list decides who may read the chat; the rules refuse a
+            // client's write of it.
+            expect(updateDoc).not.toHaveBeenCalled();
+            expect(setDoc).not.toHaveBeenCalled();
+        });
+
+        it('asks once for the same list, and again when the list wanted changes', async () => {
+            const chat = makeChat();
+            await db.requestParticipants(chat, ['user-1', 'user-4']);
+            await db.requestParticipants(chat, ['user-1', 'user-4']);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(1);
+
+            await db.requestParticipants(chat, ['user-1']);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
+        });
+
+        it('asks again after a request that did not get through', async () => {
+            vi.mocked(syncChatParticipants).mockResolvedValueOnce(false);
+            const chat = makeChat();
+            await db.requestParticipants(chat, ['user-1', 'user-4']);
+            await db.requestParticipants(chat, ['user-1', 'user-4']);
+            expect(syncChatParticipants).toHaveBeenCalledTimes(2);
         });
     });
 
@@ -853,7 +874,7 @@ describe('ChatDatabase granular message operations', () => {
             vi.clearAllMocks();
         }
 
-        it('persists only messages, unread and participants', async () => {
+        it('persists only messages and unread, never who is in the chat', async () => {
             await db.updateChat(makeChat({ language: 'en-US' }), true);
 
             expect(vi.mocked(updateDoc)).toHaveBeenCalledTimes(1);
@@ -863,7 +884,6 @@ describe('ChatDatabase granular message operations', () => {
             );
             expect(Object.keys(data).toSorted()).toEqual([
                 'messages',
-                'participants',
                 'unread',
             ]);
         });
