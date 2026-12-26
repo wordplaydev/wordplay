@@ -1,4 +1,5 @@
 import type { HandLandmarker } from '@mediapipe/tasks-vision';
+import { visionFileset } from '#input/visionFileset.ts';
 import createLandmarkerRuntime, {
     fetchModel,
     isWebKit,
@@ -19,7 +20,7 @@ const runtime = createLandmarkerRuntime<HandLandmarker>(async (onProgress) => {
     const { HandLandmarker, FilesetResolver } =
         await import('@mediapipe/tasks-vision');
     const [fileset, modelAssetBuffer] = await Promise.all([
-        FilesetResolver.forVisionTasks('/wasm'),
+        visionFileset(FilesetResolver),
         fetchModel(MODEL_URL, onProgress),
     ]);
     return HandLandmarker.createFromOptions(fileset, {
