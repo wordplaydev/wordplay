@@ -1155,17 +1155,22 @@ test('resolving a color needs no basis', () => {
 // the strings for the request form, the queue and the approval email in the en-US
 // text every page carries. The form and the queue are imported only by their pages.
 //
-// Versioning the other static folders is **+0 files** and moves the layout by a
-// hundredth: four hashes in the generated table `versioned()` already reads, one a
+// Ending storage transactions when a page is kept for the Back button is **+1 file on
+// every graph**: `endTransactionsOnLeave.ts`, a leaf that imports only a type, which both
+// of the app's local databases call and every page carries both. It moves the layout by a
+// hundredth, with saving to the device while a cloud save is stalled.
+//
+// Versioning the other static folders is **+0 files** and moves the projects page by
+// a hundredth: four hashes in the generated table `versioned()` already reads, one a
 // folder and not one a file, which is what keeps it to a few hundred bytes.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 548, 4.4],
-    ['src/components/app/Page.svelte', 571, 4.65],
-    ['src/routes/[[locale]]/+page.svelte', 586, 4.75],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.76],
-    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.79],
+    ['src/routes/+layout.svelte', 549, 4.4],
+    ['src/components/app/Page.svelte', 572, 4.65],
+    ['src/routes/[[locale]]/+page.svelte', 587, 4.75],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 592, 4.76],
+    ['src/routes/[[locale]]/projects/+page.svelte', 601, 4.8],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

@@ -1,6 +1,7 @@
 import { expect, test } from '../../playwright/fixtures';
 import { createTestProject } from '../helpers/createProject';
 import { getTestFirestore } from '../helpers/firestore';
+import { continueInFreshTab } from '../helpers/freshTab';
 import { recordPage } from '../helpers/pageDiagnostics';
 
 /**
@@ -165,7 +166,6 @@ test("a kit's page renders its exports", async ({ page }) => {
     // it died at whichever step happened to be running. Matches the sibling
     // above rather than trimming the waits: each one is a real cloud latency.
     test.setTimeout(180000);
-    const dump = recordPage(page);
     const db = getTestFirestore();
     const id = '3b7c1d92-4e6a-4f18-9b52-0c8d3a6e17f4';
     const name = 'amy/palette';
@@ -251,7 +251,9 @@ test("a kit's page renders its exports", async ({ page }) => {
     // The kit's own name, its doc, and the export's name and doc — each of which can
     // only appear if a different link in the chain above held.
     await expect(page.getByText(name).first()).toBeVisible({ timeout: 30000 });
-    await expect(page.getByText('Warm colours.').first()).toBeVisible();
+    await expect(page.getByText('Warm colours.').first()).toBeVisible({
+        timeout: 30000,
+    });
     await expect(page.getByText('The colour of dusk.').first()).toBeVisible();
 
     // And reached the way a reader actually reaches it: by following a link from inside
@@ -259,8 +261,11 @@ test("a kit's page renders its exports", async ({ page }) => {
     // by URL exercises only the mount, which is why this went unnoticed — the guide read
     // the kit param on mount and on back/forward and nowhere else, so following a tile
     // left the browser showing and then rewrote the URL without the param.
-    await page.goto('/guide/kits');
-    const tile = page.locator(`a[href$="${kitPath}"]`).first();
+    // In a new tab, because Playwright's Linux WebKit crashed on a second load in this one.
+    const tab = await continueInFreshTab(page);
+    const dump = recordPage(tab);
+    await tab.goto('/guide/kits');
+    const tile = tab.locator(`a[href$="${kitPath}"]`).first();
     await expect(tile).toBeVisible({ timeout: 30000 });
 
     // The kit's owner and name are two path segments.
@@ -279,12 +284,12 @@ test("a kit's page renders its exports", async ({ page }) => {
     // unset, so an inner action would otherwise spend the whole budget on one attempt.
     try {
         await expect(async () => {
-            if (!kitPage.test(page.url())) await tile.click({ timeout: 5000 });
-            await expect(page).toHaveURL(kitPage, { timeout: 2000 });
+            if (!kitPage.test(tab.url())) await tile.click({ timeout: 5000 });
+            await expect(tab).toHaveURL(kitPage, { timeout: 2000 });
         }).toPass({ timeout: 20000 });
-        await expect(page.getByText('The colour of dusk.').first()).toBeVisible(
-            { timeout: 30000 },
-        );
+        await expect(tab.getByText('The colour of dusk.').first()).toBeVisible({
+            timeout: 30000,
+        });
     } catch (problem) {
         await dump('following the kit tile never reached the kit page');
         throw problem;
