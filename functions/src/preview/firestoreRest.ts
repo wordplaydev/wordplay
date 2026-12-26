@@ -65,10 +65,13 @@ export async function runQuery(
         filters: Record<string, unknown>[];
         select?: string[];
         limit?: number;
+        /** Read in document order, starting after this document's full name
+         *  when one is given, so a caller can read past one page. */
+        paged?: { after: string | undefined };
     },
 ): Promise<FirestoreRestDocument[] | undefined> {
     const project = process.env.GCLOUD_PROJECT ?? 'demo-wordplay';
-    const { filters, select, limit } = options;
+    const { filters, select, limit, paged } = options;
     const first = filters[0];
     if (first === undefined) return undefined;
     try {
@@ -100,6 +103,29 @@ export async function runQuery(
                                   },
                               }),
                         ...(limit === undefined ? {} : { limit }),
+                        ...(paged === undefined
+                            ? {}
+                            : {
+                                  orderBy: [
+                                      {
+                                          field: { fieldPath: '__name__' },
+                                          direction: 'ASCENDING',
+                                      },
+                                  ],
+                                  ...(paged.after === undefined
+                                      ? {}
+                                      : {
+                                            startAt: {
+                                                values: [
+                                                    {
+                                                        referenceValue:
+                                                            paged.after,
+                                                    },
+                                                ],
+                                                before: false,
+                                            },
+                                        }),
+                              }),
                     },
                 }),
             },

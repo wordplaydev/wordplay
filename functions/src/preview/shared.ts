@@ -452,7 +452,38 @@ export const StaticSitemapPaths = [
     '/rights',
 ];
 
-export function buildSitemapXml(urls: string[]): string {
+/** The most addresses one sitemap file may list, by the sitemap protocol. */
+export const MaxSitemapURLs = 50_000;
+
+/**
+ * Every page of a paged read, up to `most` items, or undefined when not even
+ * the first page could be read.
+ *
+ * `page` is given the last item of the page before. A page that fails after
+ * the first ends the read with what there is: a sitemap missing its tail is
+ * better than one missing everything.
+ */
+export async function everyPage<T>(
+    page: (after: T | undefined) => Promise<T[] | undefined>,
+    size: number,
+    most: number,
+): Promise<T[] | undefined> {
+    const all: T[] = [];
+    let after: T | undefined = undefined;
+    while (all.length < most) {
+        const next: T[] | undefined = await page(after);
+        if (next === undefined) return all.length === 0 ? undefined : all;
+        all.push(...next);
+        after = next[next.length - 1];
+        // A short page is the last one.
+        if (next.length < size || after === undefined) break;
+    }
+    return all.slice(0, most);
+}
+
+export function buildSitemapXml(all: string[]): string {
+    // A file over the protocol's limit is refused whole, so the tail goes.
+    const urls = all.slice(0, MaxSitemapURLs);
     const entries = urls
         .map((url) => `    <url><loc>${escapeHtml(url)}</loc></url>`)
         .join('\n');
