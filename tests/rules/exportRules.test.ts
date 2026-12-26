@@ -136,6 +136,7 @@ describe('the queries an account export makes', () => {
             'usage',
             'strikes',
             'notices',
+            'teacherRequests',
         ])
             await assertSucceeds(
                 as(Users.Creator).doc(`${name}/${Users.Creator}`).get(),
@@ -143,7 +144,13 @@ describe('the queries an account export makes', () => {
     });
 
     it("refuses another creator's own documents", async () => {
-        for (const name of ['creators', 'handles', 'usage', 'notices'])
+        for (const name of [
+            'creators',
+            'handles',
+            'usage',
+            'notices',
+            'teacherRequests',
+        ])
             await assertFails(
                 as(Users.Other).doc(`${name}/${Users.Creator}`).get(),
             );

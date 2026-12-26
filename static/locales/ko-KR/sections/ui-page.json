@@ -718,11 +718,24 @@
                 "error": {
                     "offline": "$~교사 상태를 확인할 수 없습니다.",
                     "login": "$~학급을 관리하려면 <로그인@://login>을 해야 합니다.",
-                    "teacher": "$~수업을 만들고 관리하려면 교사 권한이 필요합니다. 이 양식을 작성하고 서로 알아가세요!"
+                    "teacher": "$!수업을 만들고 관리하려면 교사 권한이 필요합니다. 이 양식을 작성하고 서로 알아가세요!"
                 },
                 "link": {
-                    "request": "$~교사 권한 요청",
                     "new": "$~클래스 만들기"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1443,6 +1456,25 @@
                         "label": "$~보기",
                         "tip": "$~이 창작자로서 읽기 전용 세션을 새 탭에서 열기"
                     }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

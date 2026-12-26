@@ -38,6 +38,11 @@ import type {
     UsernameAvailableOutput,
     ResetStudentPasswordInputs,
     ResetStudentPasswordOutput,
+    RequestTeacherInputs,
+    RequestTeacherOutput,
+    GetTeacherRequestsOutput,
+    DecideTeacherRequestsInputs,
+    DecideTeacherRequestsOutput,
     AddClassStudentInputs,
     AddClassStudentOutput,
     CreateClassInputs,
@@ -74,6 +79,9 @@ import compactProjectUpdatesHandler from './compactProjectUpdates.js';
 import addClassStudentHandler from './addClassStudent.js';
 import createClassHandler from './createClass.js';
 import resetStudentPasswordHandler from './resetStudentPassword.js';
+import requestTeacherHandler from './requestTeacher.js';
+import getTeacherRequestsHandler from './getTeacherRequests.js';
+import decideTeacherRequestsHandler from './decideTeacherRequests.js';
 import { CreateClassTimeoutSeconds } from './classCreation.js';
 import moderateGalleryHandler from './moderateGallery.js';
 import moderateHandler from './moderate.js';
@@ -422,6 +430,32 @@ export const resetStudentPassword = onCall<
     ResetStudentPasswordInputs,
     Promise<ResetStudentPasswordOutput>
 >({ ...cors, ...appcheck }, noProxy(resetStudentPasswordHandler));
+
+/** Ask to teach. Mails whoever approves requests, so it declares the mail
+ *  secret. */
+export const requestTeacher = onCall<
+    RequestTeacherInputs,
+    Promise<RequestTeacherOutput>
+>(
+    { ...cors, ...appcheck, secrets: [resendKey] },
+    noProxy(requestTeacherHandler),
+);
+
+/** The requests to teach that are waiting, for a superuser. */
+export const getTeacherRequests = onCall<
+    void,
+    Promise<GetTeacherRequestsOutput>
+>({ ...cors, ...appcheck }, noProxy(getTeacherRequestsHandler));
+
+/** Approve or deny requests to teach. It gives a privilege and mails whoever
+ *  was approved. */
+export const decideTeacherRequests = onCall<
+    DecideTeacherRequestsInputs,
+    Promise<DecideTeacherRequestsOutput>
+>(
+    { ...cors, ...appcheck, secrets: [resendKey] },
+    noProxy(decideTeacherRequestsHandler),
+);
 
 /** Fetches all GitHub contributors and opens a PR with the updated JSON every Friday at 2 am PT. */
 export const refreshContributors = onSchedule(

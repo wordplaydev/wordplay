@@ -3007,6 +3007,12 @@
                 "heading": "$~Novas conversas",
                 "open": "$~ler",
                 "body": "$~Há mensagens que ainda não leu em $#count[uma conversa|$#count conversas|$count conversas]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

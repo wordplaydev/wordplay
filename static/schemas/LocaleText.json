@@ -20770,9 +20770,44 @@
                                         "disclaimer"
                                     ],
                                     "type": "object"
+                                },
+                                "teacher": {
+                                    "additionalProperties": false,
+                                    "description": "Told to someone whose request to teach was approved.",
+                                    "properties": {
+                                        "body": {
+                                            "description": "[plain] The sentence under the heading saying what a teacher can now do",
+                                            "type": "string"
+                                        },
+                                        "heading": {
+                                            "description": "[plain] A few words at the top. Short: the sentence below explains it.",
+                                            "type": "string"
+                                        },
+                                        "open": {
+                                            "description": "[plain] The label on the button that opens the page where classes are made",
+                                            "type": "string"
+                                        },
+                                        "subject": {
+                                            "description": "[plain] The subject line",
+                                            "type": "string"
+                                        }
+                                    },
+                                    "required": [
+                                        "subject",
+                                        "heading",
+                                        "body",
+                                        "open"
+                                    ],
+                                    "type": "object"
                                 }
                             },
-                            "required": ["notice", "review", "chat", "signin"],
+                            "required": [
+                                "notice",
+                                "review",
+                                "teacher",
+                                "chat",
+                                "signin"
+                            ],
                             "type": "object"
                         },
                         "emoji": {
@@ -23680,6 +23715,55 @@
                                                 "start"
                                             ],
                                             "type": "object"
+                                        },
+                                        "requests": {
+                                            "additionalProperties": false,
+                                            "description": "The people who asked to teach and are waiting for a decision",
+                                            "properties": {
+                                                "about": {
+                                                    "description": "[plain] Column heading for what someone wrote about where they teach",
+                                                    "type": "string"
+                                                },
+                                                "all": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button that lets everyone listed teach"
+                                                },
+                                                "approve": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button that lets one person teach"
+                                                },
+                                                "deny": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button that turns one request down"
+                                                },
+                                                "header": {
+                                                    "description": "[plain] Heading for the section listing requests to teach",
+                                                    "type": "string"
+                                                },
+                                                "more": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] Shown when more are waiting than the list holds"
+                                                },
+                                                "none": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] Shown when nobody is waiting"
+                                                },
+                                                "prompt": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] What approving and denying a request do"
+                                                }
+                                            },
+                                            "required": [
+                                                "header",
+                                                "prompt",
+                                                "none",
+                                                "about",
+                                                "approve",
+                                                "deny",
+                                                "all",
+                                                "more"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
@@ -23694,6 +23778,7 @@
                                         "ownAdmin",
                                         "nobody",
                                         "proxy",
+                                        "requests",
                                         "error"
                                     ],
                                     "type": "object"
@@ -27755,13 +27840,9 @@
                                                 "new": {
                                                     "description": "[plain] The prompt to create a new class",
                                                     "type": "string"
-                                                },
-                                                "request": {
-                                                    "description": "[plain] The prompt to request teacher privileges",
-                                                    "type": "string"
                                                 }
                                             },
-                                            "required": ["request", "new"],
+                                            "required": ["new"],
                                             "type": "object"
                                         },
                                         "prompt": {
@@ -27778,12 +27859,52 @@
                                             },
                                             "required": ["none", "some"],
                                             "type": "object"
+                                        },
+                                        "request": {
+                                            "additionalProperties": false,
+                                            "description": "Asking to become a teacher, for someone who is not one yet",
+                                            "properties": {
+                                                "about": {
+                                                    "$ref": "#/definitions/FieldText",
+                                                    "description": "The field where someone says where and whom they teach"
+                                                },
+                                                "denied": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] Shown when a request was turned down, above the form to ask again"
+                                                },
+                                                "failed": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] When the request couldn't be sent"
+                                                },
+                                                "ineligible": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] When the account has no email address, which a teacher must have"
+                                                },
+                                                "pending": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] Shown once a request is waiting to be decided"
+                                                },
+                                                "submit": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button that sends the request"
+                                                }
+                                            },
+                                            "required": [
+                                                "about",
+                                                "submit",
+                                                "pending",
+                                                "denied",
+                                                "ineligible",
+                                                "failed"
+                                            ],
+                                            "type": "object"
                                         }
                                     },
                                     "required": [
                                         "header",
                                         "prompt",
                                         "error",
+                                        "request",
                                         "link"
                                     ],
                                     "type": "object"

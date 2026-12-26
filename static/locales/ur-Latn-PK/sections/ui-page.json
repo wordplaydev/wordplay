@@ -331,11 +331,24 @@
                 "error": {
                     "offline": "$~Hum aapki ustaad hone ki haalat check nahin kar sakay. Kya aap login hain?",
                     "login": "$~Jamaatein sambhaalne ke liye aapko <login@://login> hona zaroori hai.",
-                    "teacher": "$~Jamaatein banane aur sambhaalne ke liye aapko ustaad ke ikhtiyaar chahiye. Yeh form bharein taake hum ek doosre ko jaan sakein!"
+                    "teacher": "$!Jamaatein banane aur sambhaalne ke liye aapko ustaad ke ikhtiyaar chahiye. Yeh form bharein taake hum ek doosre ko jaan sakein!"
                 },
                 "link": {
-                    "request": "$~Ustaad ke ikhtiyaar ki darkhwast karein",
                     "new": "$~Jamaat banayein"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1454,6 +1467,25 @@
                     "offline": "$~Hum yeh load nahin kar sake ke kis ke paas ijaazatein hain. Kya aap online hain?",
                     "save": "$~Hum woh tabdeeli mehfooz nahin kar sake. Dobara koshish karein?",
                     "none": "$~Kisi ko shaamil karne se pehle kam az kam ek ijaazat chunein."
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

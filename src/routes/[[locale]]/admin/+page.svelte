@@ -19,6 +19,7 @@
     import { noClaims } from '#db/creators/getClaim.ts';
     import type { ClaimHolder, ClaimName, ClaimSet } from 'shared-types';
     import AdminsOnly from './AdminsOnly.svelte';
+    import TeacherRequests from './TeacherRequests.svelte';
 
     const user = getUser();
 
@@ -242,6 +243,7 @@
             {/if}
             <AddCreator id="creator-to-look-as" add={(uid) => void look(uid)} />
         {/if}
+        <TeacherRequests />
     </AdminsOnly>
 </Writing>
 

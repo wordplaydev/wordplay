@@ -4,6 +4,11 @@ import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import { chatDigest, reviewDigest } from './email/messages/digest.js';
 import { notifyByEmail } from './email/notify.js';
+import { FeedbackTo } from './email/addresses.js';
+import { renderEmail } from './email/layout.js';
+import { teachersWaiting } from './email/messages/teacher.js';
+import { sendEmails } from './email/send.js';
+import { TeacherRequestsCollection } from './teacherRequest.js';
 import { hasClaim } from './claims.js';
 import { unreadCount } from './chatUnread.js';
 
@@ -130,6 +135,11 @@ export async function sendReviewDigests(dry = false): Promise<number> {
     const moderators = new Set(await platformModerators());
     const reviewers = [...new Set([...moderators, ...(await curators(db))])];
 
+    // A reminder that fails must not cost the reviewers their summaries.
+    await remindOfTeacherRequests(dry).catch((error) =>
+        console.error('Could not remind of requests to teach', error),
+    );
+
     let sent = 0;
     await PromisePool.for(reviewers.slice(0, PerRun))
         .withConcurrency(3)
@@ -146,6 +156,27 @@ export async function sendReviewDigests(dry = false): Promise<number> {
             );
         });
     return sent;
+}
+
+/**
+ * With the daily review summaries, tell whoever reads `hi@` how many requests
+ * to teach are waiting.
+ *
+ * To that one mailbox and not to each superuser: finding them is a sweep of
+ * every account, and a request is mailed at once only when the queue was empty.
+ */
+async function remindOfTeacherRequests(dry: boolean): Promise<void> {
+    const waiting = await getFirestore()
+        .collection(TeacherRequestsCollection)
+        .where('status', '==', 'pending')
+        .count()
+        .get();
+    const count = waiting.data().count;
+    if (count === 0 || dry) return;
+    const { subject, html, text } = renderEmail(teachersWaiting(count));
+    await sendEmails([
+        { to: FeedbackTo, subject, html, text, unsubscribe: undefined },
+    ]);
 }
 
 export async function sendChatDigests(dry = false): Promise<number> {

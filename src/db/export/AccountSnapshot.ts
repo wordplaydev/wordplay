@@ -128,6 +128,8 @@ export type AccountSnapshot = {
         usage?: unknown;
         strikes?: unknown;
         notices?: unknown;
+        /** What they wrote when asking to teach, if they ever asked. */
+        teacherRequest?: unknown;
     };
     projects: Related[];
     galleries: Related[];

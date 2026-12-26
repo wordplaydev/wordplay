@@ -718,11 +718,24 @@
                 "error": {
                     "offline": "我们无法检查您的教师身份。",
                     "login": "$~你需要先<登录@://login>才能管理班级。",
-                    "teacher": "您需要教师权限才能创建和管理课程。填写此表单，让我们互相了解！"
+                    "teacher": "$!您需要教师权限才能创建和管理课程。填写此表单，让我们互相了解！"
                 },
                 "link": {
-                    "request": "申请教师权限",
                     "new": "创建类"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1440,6 +1453,25 @@
                         "label": "$~查看",
                         "tip": "$~在新标签页中以这位创作者的身份打开一个只读会话"
                     }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

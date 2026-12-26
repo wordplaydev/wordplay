@@ -51,6 +51,12 @@
                 "body": "$~㩒下面個按鈕就可以登入。呢個連結只可以用一次，而且只喺一段短時間內有效。",
                 "button": "$~登入",
                 "disclaimer": "$~如果你冇要求登入，唔使理呢封電郵。冇咗呢個連結，冇人可以入到你嘅帳戶。"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "font": {

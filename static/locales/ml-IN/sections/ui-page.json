@@ -328,11 +328,24 @@
                 "error": {
                     "offline": "$~നിങ്ങളുടെ അധ്യാപക നില പരിശോധിക്കാൻ കഴിഞ്ഞില്ല. നിങ്ങൾ ലോഗിൻ ചെയ്തിട്ടുണ്ടോ?",
                     "login": "$~ക്ലാസുകൾ നിയന്ത്രിക്കാൻ നിങ്ങൾ <ലോഗിൻ ചെയ്യണം@://login>.",
-                    "teacher": "$~ക്ലാസുകൾ ഉണ്ടാക്കാനും നിയന്ത്രിക്കാനും അധ്യാപക അനുമതി വേണം. ഈ ഫോം പൂരിപ്പിക്കൂ, നമുക്ക് പരസ്പരം പരിചയപ്പെടാം!"
+                    "teacher": "$!ക്ലാസുകൾ ഉണ്ടാക്കാനും നിയന്ത്രിക്കാനും അധ്യാപക അനുമതി വേണം. ഈ ഫോം പൂരിപ്പിക്കൂ, നമുക്ക് പരസ്പരം പരിചയപ്പെടാം!"
                 },
                 "link": {
-                    "request": "$~അധ്യാപക അനുമതിക്ക് അപേക്ഷിക്കുക",
                     "new": "$~ഒരു ക്ലാസ് ഉണ്ടാക്കുക"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1451,6 +1464,25 @@
                     "offline": "$~ആർക്കൊക്കെയാണ് അവകാശങ്ങളുള്ളതെന്ന് ലോഡ് ചെയ്യാൻ ഞങ്ങൾക്ക് കഴിഞ്ഞില്ല. നിങ്ങൾ ഓൺലൈനിലാണോ?",
                     "save": "$~ആ മാറ്റം സേവ് ചെയ്യാൻ ഞങ്ങൾക്ക് കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കാമോ?",
                     "none": "$~ഒരാളെ ചേർക്കുന്നതിന് മുമ്പ് ഒരു അവകാശമെങ്കിലും തിരഞ്ഞെടുക്കുക."
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

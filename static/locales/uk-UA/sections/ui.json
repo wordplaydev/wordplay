@@ -51,6 +51,12 @@
                 "body": "$~Натисни кнопку нижче, щоб увійти. Посилання працює лише один раз і недовго.",
                 "button": "$~Увійти",
                 "disclaimer": "$~Якщо ти не просив(-ла) про вхід, просто проігноруй цей лист. Без цього посилання ніхто не потрапить до твого облікового запису."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "font": {

@@ -717,11 +717,24 @@
                 "error": {
                     "offline": "$~हम आपकी शिक्षक स्थिति जाँच नहीं सके। क्या आप लॉग इन हैं?",
                     "login": "$~कक्षाएँ संभालने के लिए आपको <लॉग इन@://login> होना ज़रूरी है।",
-                    "teacher": "$~कक्षाएँ बनाने और संभालने के लिए आपको शिक्षक विशेषाधिकार चाहिए। यह फ़ॉर्म भरें और आइए एक-दूसरे को जानें!"
+                    "teacher": "$!कक्षाएँ बनाने और संभालने के लिए आपको शिक्षक विशेषाधिकार चाहिए। यह फ़ॉर्म भरें और आइए एक-दूसरे को जानें!"
                 },
                 "link": {
-                    "request": "$~शिक्षक विशेषाधिकार का अनुरोध करें",
                     "new": "$~एक कक्षा बनाएँ"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1442,6 +1455,25 @@
                         "label": "$~देखो",
                         "tip": "$~इस रचनाकार की तरह एक नए टैब में केवल-पढ़ने वाला सत्र खोलो"
                     }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

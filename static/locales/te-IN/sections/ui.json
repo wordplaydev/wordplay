@@ -3003,6 +3003,12 @@
                 "heading": "$~కొత్త చాట్‌లు",
                 "open": "$~వాటిని చదవండి",
                 "body": "$~$#count[ఒక చాట్‌లో|$count చాట్‌లలో] మీరు చదవని సందేశాలు ఉన్నాయి."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

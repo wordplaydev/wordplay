@@ -51,6 +51,12 @@
                 "body": "$~Ji̍h ē-bīn ê button lâi tuà-ji̍p. Tsit ê link kan-tan thang iōng 1 pái, mā tsí ū tsi̍t-tsūn-á ê sî-kan.",
                 "button": "$~Tuà-ji̍p",
                 "disclaimer": "$~Nā-sī lí bô sái-ji̍p tuà-ji̍p, tsit hui email thang m̄-thang tsù-ì. Bô tsit ê link, bô lâng ē-sái ji̍p lí ê tsiàu-hō."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "font": {

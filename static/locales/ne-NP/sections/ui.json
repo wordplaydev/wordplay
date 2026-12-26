@@ -3009,6 +3009,12 @@
                 "heading": "$~नयाँ कुराकानीहरू",
                 "open": "$~ती पढ्नुहोस्",
                 "body": "$~$#count[एउटा कुराकानीमा|$count वटा कुराकानीमा] तपाईंले नपढेका सन्देशहरू छन्।"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

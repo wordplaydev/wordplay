@@ -322,10 +322,23 @@
                 "error": {
                     "offline": "We weren't able to check your teacher status. Are you logged in?",
                     "login": "You need to be <logged in@://login> to manage classes.",
-                    "teacher": "You need teacher privileges to create and manage classes. Fill out this form and let's get to know each other!"
+                    "teacher": "You need teacher privileges to create and manage classes. Tell us where you teach and who your students are, and we'll email you when you're approved."
+                },
+                "request": {
+                    "about": {
+                        "description": "Where you teach and who your students are",
+                        "placeholder": "your school or program, what you teach, and how old your students are"
+                    },
+                    "submit": {
+                        "label": "Ask to teach",
+                        "tip": "Send your request to become a teacher"
+                    },
+                    "pending": "Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "We didn't approve your request to teach. If you think we got that wrong, write to us at hi@wordplay.dev.",
+                    "ineligible": "A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email first, then come back here to ask.",
+                    "failed": "We weren't able to send your request. Try again?"
                 },
                 "link": {
-                    "request": "Request teacher privileges",
                     "new": "Create a class"
                 }
             },
@@ -1430,6 +1443,25 @@
                         "label": "Look",
                         "tip": "Open a read-only session as this creator in a new tab"
                     }
+                },
+                "requests": {
+                    "header": "Teacher requests",
+                    "prompt": "These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one tells them so on their Teach page. Select an address to write to them.",
+                    "none": "Nobody is waiting.",
+                    "about": "Where they teach",
+                    "approve": {
+                        "label": "Approve",
+                        "tip": "Let this person teach"
+                    },
+                    "deny": {
+                        "label": "Deny",
+                        "tip": "Turn down this request"
+                    },
+                    "all": {
+                        "label": "Approve all",
+                        "tip": "Let everyone listed here teach"
+                    },
+                    "more": "More are waiting. Decide these to see the rest."
                 },
                 "error": {
                     "notadmin": "This is a superuser space. There is nothing here for you to change.",

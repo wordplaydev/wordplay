@@ -49,7 +49,7 @@ import { buildReadme, type ReadmeText } from './readme';
  *
  * Nothing here is a cloud function. Every record a creator owns is already
  * readable by them under the security rules — `creators`, `handles`, `usage`,
- * `strikes` and `notices` are each `allow read: if request.auth.uid == uid`,
+ * `strikes`, `notices` and `teacherRequests` are each `allow read: if request.auth.uid == uid`,
  * and every collection answers an owner-scoped query — so a callable would
  * duplicate every schema on the server, and cap the result at the 10MB a
  * callable may return, for nothing.
@@ -81,6 +81,7 @@ export type Progress = (step: ExportStep, collected: number) => void;
 /** Server-written, self-readable, and keyed by the creator's own uid. Not a
  *  `Domain`: nothing syncs these, and only their owner ever reads them. */
 const UsageCollection = 'usage';
+const TeacherRequestsCollection = 'teacherRequests';
 const ClassesCollection = 'classes';
 const FeedbackCollection = 'feedback';
 const KitVersionsCollection = 'kitversions';
@@ -300,6 +301,11 @@ export default async function exportAccount(
             usage: await selfDocument(store, UsageCollection, uid),
             strikes: await selfDocument(store, StrikesCollection, uid),
             notices: await selfDocument(store, NoticesCollection, uid),
+            teacherRequest: await selfDocument(
+                store,
+                TeacherRequestsCollection,
+                uid,
+            ),
         }),
         {},
     );

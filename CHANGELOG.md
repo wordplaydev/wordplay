@@ -9,6 +9,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 ### Added
 
 - 🔑 A teacher can now give a student a new password from the class page, for accounts the teacher created there.
+- 🧑‍🏫 You can now ask to become a teacher on the [Teach](https://wordplay.dev/teach) page, and it opens up for you as soon as you are approved.
 
 ### Changed
 

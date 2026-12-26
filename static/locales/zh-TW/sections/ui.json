@@ -2985,6 +2985,12 @@
                 "heading": "$~新的聊天",
                 "open": "$~閱讀對話",
                 "body": "$~你有 $#count[$count 則對話] 中未讀的訊息。"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {
