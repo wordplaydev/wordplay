@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { howToContentChanged, requestedForGuide } from './howToEdited.js';
+import {
+    howToContentChanged,
+    isFirstPublish,
+    requestedForGuide,
+} from './howToEdited.js';
 import { nextModeration } from './moderationRequest.js';
 
 /**
@@ -196,5 +200,37 @@ describe('reposting is not content (#1065)', () => {
                 repostPlacements: { g: { x: 1, y: 2 } },
             }),
         ).toBe(false);
+    });
+});
+
+describe('the publish notice', () => {
+    it('is sent when a how-to is first published', () => {
+        expect(
+            isFirstPublish(
+                { published: false, publishedAt: null },
+                { published: true, publishedAt: 5 },
+            ),
+        ).toBe(true);
+        // Created already published.
+        expect(isFirstPublish(undefined, { published: true })).toBe(true);
+    });
+
+    it('is not sent again when one is taken back and published again', () => {
+        expect(
+            isFirstPublish(
+                { published: false, publishedAt: 5 },
+                { published: true, publishedAt: 5 },
+            ),
+        ).toBe(false);
+    });
+
+    it('is not sent for an edit to a published how-to, or for a draft', () => {
+        expect(
+            isFirstPublish(
+                { published: true, publishedAt: 5 },
+                { published: true, publishedAt: 5 },
+            ),
+        ).toBe(false);
+        expect(isFirstPublish(undefined, { published: false })).toBe(false);
     });
 });
