@@ -424,8 +424,14 @@ export default class Project {
             const context = carry.sourceContext.get(source);
             if (context !== undefined)
                 this.sourceContext.set(source, context.withProject(this));
+            // Conflicts also depend on what the project marks as not personal:
+            // carried past a change to that, a dismissed warning stayed, and
+            // with it the hold on saving a public project.
             const analysis = carry.sourceAnalysis.get(source);
-            if (analysis !== undefined)
+            if (
+                analysis !== undefined &&
+                carry.data.nonPII === this.data.nonPII
+            )
                 this.sourceAnalysis.set(source, analysis);
             const locales = carry.sourceLocales.get(source);
             if (locales !== undefined) this.sourceLocales.set(source, locales);
