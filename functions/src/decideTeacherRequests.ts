@@ -6,6 +6,7 @@ import type {
     DecideTeacherRequestsOutput,
 } from 'shared-types';
 import { nextClaims } from './claimChanges.js';
+import { writeClaims } from './claimIndex.js';
 import { hasClaim } from './claims.js';
 import { teacherApproved } from './email/messages/teacher.js';
 import { notifyByEmail } from './email/notify.js';
@@ -53,13 +54,13 @@ export default async function decideTeacherRequests(
             return undefined;
         if (approve) {
             const user = await auth.getUser(uid);
-            // Spread what they hold: setCustomUserClaims replaces the object.
+            // Spread what they hold: the claims object is replaced whole.
             const { claims } = nextClaims(
                 user.customClaims,
                 { teacher: true },
                 { caller, subject: uid },
             );
-            await auth.setCustomUserClaims(uid, claims);
+            await writeClaims(uid, claims);
         }
         await ref.update({
             status: approve ? 'approved' : 'denied',

@@ -225,6 +225,29 @@ describe('an administrator', () => {
     });
 });
 
+describe('claimHolders', () => {
+    it('nobody reads or writes the list of privilege holders', async () => {
+        // It names every moderator, teacher and banned creator.
+        await assertFails(
+            db(Users.Mod, true).doc(`claimHolders/${Users.Mod}`).get(),
+        );
+        await assertFails(
+            db(Users.Creator)
+                .collection('claimHolders')
+                .where('teacher', '==', true)
+                .get(),
+        );
+        await assertFails(
+            db(Users.Creator).doc(`claimHolders/${Users.Creator}`).set({
+                admin: true,
+                mod: false,
+                teacher: false,
+                banned: false,
+            }),
+        );
+    });
+});
+
 describe('teacherRequests', () => {
     it('someone can read where their own request stands', async () => {
         await assertSucceeds(

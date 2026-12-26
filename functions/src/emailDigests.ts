@@ -1,6 +1,5 @@
 import { fieldOf, isStringArray } from './shared/guards.js';
 import { PromisePool } from '@supercharge/promise-pool';
-import { getAuth } from 'firebase-admin/auth';
 import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import { chatDigest, reviewDigest } from './email/messages/digest.js';
 import { notifyByEmail } from './email/notify.js';
@@ -9,7 +8,7 @@ import { renderEmail } from './email/layout.js';
 import { teachersWaiting } from './email/messages/teacher.js';
 import { sendEmails } from './email/send.js';
 import { TeacherRequestsCollection } from './teacherRequest.js';
-import { hasClaim } from './claims.js';
+import { platformReviewers } from './claimIndex.js';
 import { unreadCount } from './chatUnread.js';
 
 /**
@@ -26,8 +25,8 @@ import { unreadCount } from './chatUnread.js';
  * Review work has the opposite problem — it has several sources and no single
  * moment. A gallery, kit, or how-to entering the queue is written by a trigger
  * that tells nobody, and a platform moderator is not reachable per event at
- * all: `mod` is a custom claim set by hand, and claims cannot be queried. Once
- * a day, a `listUsers` sweep can afford to find them; once a report, it cannot.
+ * all: `mod` is a custom claim, and claims cannot be queried. They are found
+ * through `claimHolders`, the copy of each holder's claims that a query reaches.
  */
 
 /** How long before someone can be summarized again. */
@@ -100,22 +99,6 @@ async function reviewCount(
     return count;
 }
 
-/** Everyone who reviews for the platform, by uid — moderators, and the
- *  superusers whose `admin` claim implies `mod`. Paginated, and only ever once
- *  a day: a custom claim is not a field any query can reach. */
-async function platformModerators(): Promise<string[]> {
-    const auth = getAuth();
-    const uids: string[] = [];
-    let page: string | undefined;
-    do {
-        const result = await auth.listUsers(1000, page);
-        for (const user of result.users)
-            if (hasClaim(user.customClaims, 'mod')) uids.push(user.uid);
-        page = result.pageToken;
-    } while (page !== undefined);
-    return uids;
-}
-
 /** Curators of any gallery, who review what their gallery holds. */
 async function curators(db: Firestore): Promise<string[]> {
     const galleries = await db.collection('galleries').get();
@@ -132,7 +115,7 @@ async function curators(db: Firestore): Promise<string[]> {
 export async function sendReviewDigests(dry = false): Promise<number> {
     const db = getFirestore();
     const now = Date.now();
-    const moderators = new Set(await platformModerators());
+    const moderators = new Set(await platformReviewers());
     const reviewers = [...new Set([...moderators, ...(await curators(db))])];
 
     // A reminder that fails must not cost the reviewers their summaries.
@@ -162,8 +145,8 @@ export async function sendReviewDigests(dry = false): Promise<number> {
  * With the daily review summaries, tell whoever reads `hi@` how many requests
  * to teach are waiting.
  *
- * To that one mailbox and not to each superuser: finding them is a sweep of
- * every account, and a request is mailed at once only when the queue was empty.
+ * To that one mailbox and not to each superuser, as feedback is: a request is
+ * also mailed there at once when the queue was empty.
  */
 async function remindOfTeacherRequests(dry: boolean): Promise<void> {
     const waiting = await getFirestore()

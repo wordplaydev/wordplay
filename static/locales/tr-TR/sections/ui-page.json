@@ -1482,7 +1482,8 @@
                         "tip": "$?Let everyone listed here teach"
                     },
                     "more": "$?More are waiting. Decide these to see the rest."
-                }
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

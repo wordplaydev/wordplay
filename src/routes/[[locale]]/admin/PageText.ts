@@ -43,6 +43,8 @@ type PageText = {
     ownAdmin: string;
     /** [formatted] Shown when nobody holds any privilege at all */
     nobody: FormattedText;
+    /** [formatted] Shown under the list when more teachers hold the privilege than it shows */
+    moreTeachers: FormattedText;
     /** Looking at Wordplay as another creator, to debug what they see (#1313) */
     proxy: {
         /** [plain] Heading for the section that starts a read-only session as someone else */

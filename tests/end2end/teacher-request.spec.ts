@@ -116,6 +116,11 @@ test('a request to teach needs a mailbox, and is approved while the page is open
             .getByTestId('teacher-request')
             .filter({ hasText: about });
         await expect(row).toBeVisible({ timeout: 30_000 });
+        // The roster above is read from the index of holders, which is built
+        // from every account the first time anyone asks for it.
+        const roster = admin.page.locator('.roster');
+        await expect(roster).toContainText('moderator');
+        await expect(roster).not.toContainText(name);
         await expect(row.getByRole('link', { name: email })).toHaveAttribute(
             'href',
             `mailto:${email}`,
@@ -129,6 +134,12 @@ test('a request to teach needs a mailbox, and is approved while the page is open
         await expect(
             page.getByRole('link', { name: 'Create a class' }),
         ).toBeVisible({ timeout: 30_000 });
+
+        // And the approval reached the index, so the roster lists them.
+        await admin.page.reload();
+        await expect(admin.page.locator('.roster')).toContainText(name, {
+            timeout: 30_000,
+        });
     } finally {
         await asker.close();
         await admin.context.close();
