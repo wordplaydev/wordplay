@@ -1,0 +1,25 @@
+# Load test
+
+Drives classes of real browsers running the real app against test.wordplay.dev, then reads what the test project did from Cloud Monitoring. It answers what the launch-scale work was for: whether cost per class stays flat as classes are added, whether a teacher's view keeps up on a slow device, and whether a class can sign in at once.
+
+Real browsers, not a script imitating them, because what a class costs depends entirely on what the app's save, listener and chat code do.
+
+## Running it
+
+From GitHub: the **Load test** workflow, started by hand. Each class is two jobs of about 15 students, since a class of 31 browsers needs about 19 GB and a runner has 16. A free plan runs 20 jobs at once, so at most 10 classes run together there.
+
+From a machine with the test project's key (`wordplay-dev-service-key.json`) and the debug token in `WORDPLAY_LOAD_DEBUG_TOKEN`:
+
+```bash
+npx tsx tests/load/setupRun.ts <runId> <classes> [students] [largest]
+npx tsx tests/load/driveClass.ts <runId> <class> [part] [parts] [minutes]
+npx tsx tests/load/usage.ts <start ISO> <end ISO>
+npx tsx tests/load/cleanup.ts <runId>
+```
+
+## What it relies on
+
+- **An App Check debug token** registered for the test project's web app (`WORDPLAY_LOAD_DEBUG_TOKEN`), which every page presents, since reCAPTCHA scores a headless browser as a bot. Only the callables enforce App Check on the test project.
+- **Passwords derived from that token and the username**, so the jobs of a run can sign in without passwords passing between them.
+- **Monitoring Viewer** for the test project's admin service account, which `usage.ts` needs.
+- **Every account named `load<runId>…`** and listed in `loadruns/<runId>`, which is how `cleanup.ts` finds what to remove. Nothing here ever runs against production: the key is refused unless it is the test project's.
