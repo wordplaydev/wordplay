@@ -53,54 +53,104 @@ service cloud.firestore {
         || request.auth.token.proxy != true;
     }
 
+    // Whether the given project data's gallery grants `uid` read access:
+    // restricted projects admit only that gallery's curators; unrestricted
+    // ones also admit the gallery's creators and anyone if the gallery is
+    // public. Takes project data as a parameter (rather than reading
+    // `resource.data`) so the nested `updates`/`presence` matches can apply
+    // it to their parent project, and declared out here so a project's card,
+    // which carries the same fields, is read by exactly the same rule. Costs one get() per distinct gallery per
+    // evaluation; the client keeps its `gallery in [...]` query chunks small
+    // enough that a query never needs more than the rules' document-access
+    // budget (10 per query request) of distinct gallery get()s.
+    function galleryGrantsRead(uid, data) {
+      let gallery = get(/databases/$(database)/documents/galleries/$(data.gallery)).data;
+      // A curator reads every project in the gallery. Anyone else reads one
+      // only where it says it is not restricted: a query is judged once, by
+      // its constraints, with every other field unknown, so granting on the
+      // field being absent granted an unfiltered query, which returned the
+      // restricted projects too. No stored project lacks the field.
+      return gallery != null && (
+        uid in gallery.curators ||
+        ((gallery.public || uid in gallery.creators) &&
+          "restrictedGallery" in data && data.restrictedGallery == false)
+      );
+    }
+
+    function isCuratorOf(uid, galleryID) {
+      let gallery = get(/databases/$(database)/documents/galleries/$(galleryID)).data;
+      return gallery != null && (uid in gallery.curators);
+    }
+
+    // Projects are readable if:
+    // 1) They are public
+    // 2) The requestor is the owner, a collaborator, a commenter, or a viewer
+    // 3) The requestor is a curator or creator of the gallery that the project is in, or that gallery is public, and access to the project has not been restricted by its owner
+    // 4) The requestor is a curator of the gallery that the project is in and access to the project is restricted
+    // Shared by the project doc's read rule and the `updates`/`presence`
+    // subcollections below, so that subcollection read access is always
+    // exactly parent project read access.
+    function canReadProject(data) {
+      return
+        (data != null && 'public' in data && data.public) ||
+        (data != null && request.auth != null &&
+          (
+            isMod() ||
+            ('owner' in data && data.owner == request.auth.uid) ||
+            ('collaborators' in data && request.auth.uid in data.collaborators) ||
+            ('commenters' in data && request.auth.uid in data.commenters) ||
+            ('viewers' in data && request.auth.uid in data.viewers) ||
+            ('gallery' in data && data.gallery != null && galleryGrantsRead(request.auth.uid, data))
+          )
+        );
+    }
+
     match /projects/{project} {
-      // Whether the given project data's gallery grants `uid` read access:
-      // restricted projects admit only that gallery's curators; unrestricted
-      // ones also admit the gallery's creators and anyone if the gallery is
-      // public. Takes project data as a parameter (rather than reading
-      // `resource.data`) so the nested `updates`/`presence` matches can apply
-      // it to their parent project. Costs one get() per distinct gallery per
-      // evaluation; the client keeps its `gallery in [...]` query chunks small
-      // enough that a query never needs more than the rules' document-access
-      // budget (10 per query request) of distinct gallery get()s.
-      function galleryGrantsRead(uid, data) {
-        let gallery = get(/databases/$(database)/documents/galleries/$(data.gallery)).data;
+      // A project arrives owned by whoever creates it. Without this any account
+      // could create one naming someone else as owner, which no later rule
+      // would let that person refuse.
+      function createsOwnProject() {
+        return 'owner' in request.resource.data &&
+          request.resource.data.owner == request.auth.uid;
+      }
+      // A project may only be placed in a gallery its writer belongs to. The
+      // gallery listeners select on this field, so without the check any
+      // account could put a project in front of a class it has nothing to do
+      // with. One get(), and only on a write that names a gallery.
+      function belongsToNewGallery() {
+        let gallery = get(/databases/$(database)/documents/galleries/$(request.resource.data.gallery)).data;
         return gallery != null && (
-          ("restrictedGallery" in data && data.restrictedGallery && uid in gallery.curators) ||
-          ((gallery.public || uid in gallery.creators || uid in gallery.curators) &&
-            (!("restrictedGallery" in data) || !data.restrictedGallery))
+          ('curators' in gallery && request.auth.uid in gallery.curators) ||
+          ('creators' in gallery && request.auth.uid in gallery.creators)
+        );
+      }
+      function namesNoGallery() {
+        return !('gallery' in request.resource.data) ||
+          request.resource.data.gallery == null;
+      }
+      // On update the test is only for a gallery that is new to the project:
+      // someone since removed from a gallery must still be able to save the
+      // project they left in it.
+      function galleryUnchanged() {
+        return 'gallery' in resource.data && 'gallery' in request.resource.data &&
+          request.resource.data.gallery == resource.data.gallery;
+      }
+      // What a moderator decided is the server's to write. A project arrives
+      // with every flag undecided, or it could arrive already cleared.
+      function flagUndecided(flag) {
+        return request.resource.data.flags.get(flag, null) == null;
+      }
+      function arrivesUnmoderated() {
+        return !('flags' in request.resource.data) || (
+          flagUndecided('dehumanization') && flagUndecided('violence') &&
+          flagUndecided('disclosure') && flagUndecided('misinformation')
         );
       }
 
-      function isCuratorOf(uid, galleryID) {
-        let gallery = get(/databases/$(database)/documents/galleries/$(galleryID)).data;
-        return gallery != null && (uid in gallery.curators);
-      }
-
-      // Projects are readable if:
-      // 1) They are public
-      // 2) The requestor is the owner, a collaborator, a commenter, or a viewer
-      // 3) The requestor is a curator or creator of the gallery that the project is in, or that gallery is public, and access to the project has not been restricted by its owner
-      // 4) The requestor is a curator of the gallery that the project is in and access to the project is restricted
-      // Shared by the project doc's read rule and the `updates`/`presence`
-      // subcollections below, so that subcollection read access is always
-      // exactly parent project read access.
-      function canReadProject(data) {
-        return
-          (data != null && 'public' in data && data.public) ||
-          (data != null && request.auth != null &&
-            (
-              isMod() ||
-              ('owner' in data && data.owner == request.auth.uid) ||
-              ('collaborators' in data && request.auth.uid in data.collaborators) ||
-              ('commenters' in data && request.auth.uid in data.commenters) ||
-              ('viewers' in data && request.auth.uid in data.viewers) ||
-              ('gallery' in data && data.gallery != null && galleryGrantsRead(request.auth.uid, data))
-            )
-          );
-      }
-
       allow create: if request.auth != null && mayCreatePublic()
+        && createsOwnProject()
+        && (namesNoGallery() || belongsToNewGallery())
+        && arrivesUnmoderated()
         && notProxying();
       allow read: if canReadProject(resource.data);
       // Research consent is the owner's to give: it permits Wordplay to show
@@ -171,16 +221,32 @@ service cloud.firestore {
             request.resource.data.owner == resource.data.owner);
       }
 
+      // A gallery's curator may take a project out of it, and that is all they
+      // may change. A teacher curates a class of thirty: able to write any
+      // student's project, their device rewrote whole documents it had only
+      // opened, and a rewrite that lands late replaces a student's newer work.
+      // The stamps and timestamp ride along so the owner's device takes the
+      // removal instead of saving the old gallery back. The key test comes
+      // first so that no other write pays for the gallery get().
+      function curatorRemovesFromGallery() {
+        return request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['gallery', 'stamps', 'timestamp']) &&
+          request.resource.data.gallery == null &&
+          'gallery' in resource.data && resource.data.gallery != null &&
+          isCuratorOf(request.auth.uid, resource.data.gallery);
+      }
+
       allow update:
         if request.auth != null &&
           mayUpdatePublic() &&
           researchConsentUnchangedOrOwner() &&
           ownerUnchangedOrOwner() &&
+          (namesNoGallery() || galleryUnchanged() || isMod() || belongsToNewGallery()) &&
           (
             resource.data.owner == request.auth.uid ||
             request.auth.uid in resource.data.collaborators ||
             isMod() ||
-            (resource.data.gallery != null && isCuratorOf(request.auth.uid, resource.data.gallery))
+            curatorRemovesFromGallery()
           )
           && notProxying();
       allow delete: if request.auth != null && resource.data.owner == request.auth.uid
@@ -216,8 +282,13 @@ service cloud.firestore {
         // follow-up: Cloud Function) replaces them by writing a new
         // snapshot to the parent doc and deleting consumed updates.
         allow update: if false;
+        // A collaborator too: the last editor to leave a project deletes the
+        // updates its saved copy has replaced, and that editor is often not
+        // the owner. Deleting one loses nothing a collaborator could not
+        // already change by saving the project.
         allow delete: if request.auth != null && (
           ('owner' in parent() && parent().owner == request.auth.uid) ||
+          ('collaborators' in parent() && request.auth.uid in parent().collaborators) ||
           isMod()
         )
         && notProxying();
@@ -227,8 +298,9 @@ service cloud.firestore {
       // position and a heartbeat lastSeen. Readable by anyone who can read
       // the parent project (canReadProject, so gallery curators, creators,
       // and public viewers are included); writable by anyone who can edit
-      // the project (owner, collaborators, and gallery curators — who can
-      // already update the project doc itself), and only as themselves.
+      // the project (owner and collaborators), and only as themselves. A
+      // curator reads a project and does not edit it, so appearing present
+      // would take one of its editors' slots.
       match /presence/{clientID} {
         function parent() {
           return get(/databases/$(database)/documents/projects/$(project)).data;
@@ -237,8 +309,7 @@ service cloud.firestore {
         allow write: if
           request.auth != null && (
             ('owner' in parent() && parent().owner == request.auth.uid) ||
-            ('collaborators' in parent() && request.auth.uid in parent().collaborators) ||
-            ('gallery' in parent() && parent().gallery != null && isCuratorOf(request.auth.uid, parent().gallery))
+            ('collaborators' in parent() && request.auth.uid in parent().collaborators)
           ) && 'userID' in request.resource.data
             && request.resource.data.userID == request.auth.uid
         && notProxying();
@@ -250,12 +321,74 @@ service cloud.firestore {
         && notProxying();
       }
     }
+    // A project's card: the little of it a list of projects shows, and the
+    // fields that decide who may see it. Lists read these instead of whole
+    // projects, so a card must never say more than its project does.
+    match /projectcards/{id} {
+      // What a card says about who may see it has to be what its project says
+      // once this write lands, with the default an older project document
+      // implies for a field it predates. One read of the project, and only on
+      // a card write.
+      function agrees(card, project, field, absent) {
+        return !(field in card) ||
+          card[field] == (field in project ? project[field] : absent);
+      }
+      function mayWriteCard() {
+        let after = getAfter(/databases/$(database)/documents/projects/$(id));
+        let card = request.resource.data;
+        return after != null &&
+          agrees(card, after.data, 'owner', null) &&
+          agrees(card, after.data, 'collaborators', []) &&
+          agrees(card, after.data, 'commenters', []) &&
+          agrees(card, after.data, 'viewers', []) &&
+          agrees(card, after.data, 'gallery', null) &&
+          agrees(card, after.data, 'restrictedGallery', false) &&
+          agrees(card, after.data, 'public', false) &&
+          agrees(card, after.data, 'flags', {}) &&
+          (
+            ('owner' in after.data && after.data.owner == request.auth.uid) ||
+            ('collaborators' in after.data && request.auth.uid in after.data.collaborators) ||
+            isMod() ||
+            // A curator taking a project out of their gallery says so on its
+            // card. Anyone may, since it is already held to the project above;
+            // the write must change exactly that, so it is never a way to
+            // rewrite a card that already agrees.
+            (card.gallery == null &&
+              card.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(['gallery']))
+          );
+      }
+      // The project's own read rule, over the same fields. A card missing a
+      // field grants nothing by it.
+      allow read: if canReadProject(resource.data);
+      allow create, update: if request.auth != null && mayWriteCard() && notProxying();
+      // Only once its project is gone, by whoever owned it. A card that was
+      // never written, or holds only what a curator or the server merged into
+      // it and so names no owner, may go too: otherwise a project from before
+      // cards existed could not be deleted in the batch that deletes both.
+      allow delete: if request.auth != null && (
+        resource == null ||
+        ((!('owner' in resource.data) || resource.data.owner == request.auth.uid) &&
+          !existsAfter(/databases/$(database)/documents/projects/$(id)))
+      ) && notProxying();
+    }
     match /creators/{uid} {
       // Split so a proxy session can still *read* it: this is the settings
       // document the app fetches on sign-in, and a proxy that could not read it
       // would render in the administrator's settings rather than theirs.
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if request.auth != null && request.auth.uid == uid && notProxying();
+    }
+    // Which message someone has read up to in each conversation they are in.
+    // Their own document, so that reading does not rewrite the chat, which
+    // sent the whole conversation to every participant each time anyone
+    // opened it. Nobody else has any use for it: the chat's `unread` list
+    // still says who has not seen its latest message.
+    match /chatReads/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if request.auth != null && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['read'])
+        && request.resource.data.read is map
+        && notProxying();
     }
     // Server-authoritative usage counters, currently the daily translation
     // budget (#1073). Readable by its owner so the meter is live without a
@@ -532,13 +665,83 @@ service cloud.firestore {
           && "curators" in gallery
           && request.auth.uid in gallery.curators;
       }
-      // Anyone logged in can create chats
+      // A conversation is started by someone who may take part in it. Open to
+      // any account, anyone who knew a project's id could create its chat first
+      // with themselves as the only participant, and the project's own people
+      // could never read or replace it. The roles are the ones the client's
+      // eligible-participant lists name; up to two get()s, on a write made once
+      // per subject.
+      //
+      // A subject the cloud has not seen yet is its maker's alone: a new
+      // project is saved a moment after it is made, and its owner may say
+      // something first. Its id is a random one only their device knows, so
+      // nobody else can name it, and they start the conversation by themselves.
+      //
+      // It must be unseen as the other kind of subject too. A chat is found by
+      // its subject's id, so one started as a how-to's under a project's id
+      // (or the reverse) would be that project's chat, which its own people
+      // could neither read, replace nor delete.
+      function startsAlone(otherKind) {
+        return request.resource.data.participants.size() == 1
+          && !exists(/databases/$(database)/documents/$(otherKind)/$(chat));
+      }
+      function mayStartProjectChat() {
+        let project = get(/databases/$(database)/documents/projects/$(chat));
+        return project == null ? startsAlone('howtos') : (
+          ("owner" in project.data && project.data.owner == request.auth.uid) ||
+          ("collaborators" in project.data && request.auth.uid in project.data.collaborators) ||
+          ("commenters" in project.data && request.auth.uid in project.data.commenters) ||
+          ("gallery" in project.data && project.data.gallery != null && curatesGallery(project.data.gallery))
+        );
+      }
+      function takesPartInHowTosGallery(howTo) {
+        let gallery = get(/databases/$(database)/documents/galleries/$(howTo.galleryId)).data;
+        return gallery != null && (
+          ("curators" in gallery && request.auth.uid in gallery.curators) ||
+          ("creators" in gallery && request.auth.uid in gallery.creators) ||
+          (
+            !howTo.get("scopeOverwrite", false) &&
+            gallery.get("howToExpandedVisibility", false) &&
+            request.auth.uid in gallery.get("howToViewersFlat", [])
+          )
+        );
+      }
+      function mayStartHowToChat() {
+        let howTo = get(/databases/$(database)/documents/howtos/$(chat));
+        return howTo == null ? startsAlone('projects') : (
+          ("creator" in howTo.data && howTo.data.creator == request.auth.uid) ||
+          request.auth.uid in howTo.data.get("collaborators", []) ||
+          request.auth.uid in howTo.data.get("repostReaders", []) ||
+          ("galleryId" in howTo.data && takesPartInHowTosGallery(howTo.data))
+        );
+      }
+      // `latest` names the newest message, so a badge and a digest need not
+      // read the messages. It has to be a message that exists once this write
+      // lands and that the writer sent: it is written with the message, in one
+      // batch, and nothing else may move it.
+      function latestIsSenders() {
+        let latest = request.resource.data.latest;
+        let said = getAfter(/databases/$(database)/documents/chats/$(chat)/messages/$(latest.id));
+        return latest.keys().hasOnly(['id', 'time', 'creator'])
+          && latest.creator == request.auth.uid
+          && said != null
+          && said.data.creator == request.auth.uid
+          && said.data.time == latest.time;
+      }
       allow create: if request.auth != null
+        && request.resource.data.project == chat
+        && request.resource.data.get("moderation", {}).size() == 0
+        && request.auth.uid in request.resource.data.participants
+        && (!("latest" in request.resource.data) || latestIsSenders())
+        && (
+          request.resource.data.get("type", "project") == 'howto'
+            ? mayStartHowToChat()
+            : mayStartProjectChat()
+        )
         && notProxying();
       allow read: if request.auth != null && (resource == null || (resource.data != null && request.auth.uid in resource.data.participants));
-      // Participants send messages, mark themselves read, and keep the
-      // participant list in step with the project's own permissions. What was
-      // *decided* about a message is the server's alone.
+      // Participants send messages. What was *decided* about a message is the
+      // server's alone, and so is who is in the conversation.
       //
       // `moderation` is a top-level map rather than a field on each message
       // precisely so this rule can refuse it: a rule can name a key, but cannot
@@ -546,21 +749,25 @@ service cloud.firestore {
       // why a participant could previously set their own reported message back
       // to `approved` (#938).
       //
-      // Two holes stay open here, both with the same shape and both needing
-      // work beyond a rule. `participants` is client-written because
-      // syncParticipants mirrors the project's permissions from whichever
-      // client notices the change; moving that to a trigger is what would close
-      // it. And a participant can still rewrite another participant's message
-      // *text*, because an append-only guard over `messages` would make
-      // soft-deleting your own message inexpressible and risks the rules
-      // expression limits on a 128KB array; messages as a subcollection is the
-      // real fix. Both are recorded in chatRules.test.ts rather than left
-      // silent.
+      // `participants` was client-written, because whichever client noticed a
+      // project's permissions change mirrored them here, and so any
+      // participant could add a stranger to a class's conversation or take
+      // everyone else out of it. A client still notices; the
+      // syncChatParticipants callable derives the list and writes it.
+      //
+      // One hole stays open while messages are still accepted in the
+      // `messages` array, which a session running the previous release writes
+      // to. A participant can rewrite another participant's message *text*
+      // there, because a rule cannot reach inside an array. A message in the
+      // `messages` subcollection below is held to its author; the array goes
+      // once those sessions are gone. It is recorded in chatRules.test.ts
+      // rather than left silent.
       allow update: if request.auth != null && resource.data != null
         && request.auth.uid in resource.data.participants
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['messages', 'unread', 'participants'])
+             .hasOnly(['messages', 'unread', 'latest'])
         && request.resource.data.messages.size() >= resource.data.messages.size()
+        && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['latest']) || latestIsSenders())
         && notProxying();
       // Which subject to ask about is the chat's own `type`. A pre-v2 document
       // has none and is a project's, and a document that is already gone has no
@@ -577,6 +784,69 @@ service cloud.firestore {
         )
       )
         && notProxying();
+
+      // One message of the conversation, a document each. As one array on the
+      // chat, every message sent the whole conversation to every participant
+      // again, a conversation stopped taking messages at the size of a
+      // document, and anyone in it could rewrite what anyone else had said.
+      //
+      // One document access per request, the chat, and the same one for every
+      // message a list matches. See src/db/firestoreLimits.ts.
+      match /messages/{message} {
+        function participatesIn(parent) {
+          return parent != null
+            && "participants" in parent.data
+            && request.auth.uid in parent.data.participants;
+        }
+        // Every reader parses a message, so one person's reactions are a
+        // short list of short strings, or one bad entry would hide the message
+        // from everyone. A rule cannot loop, hence a test per place.
+        function isText(list, at) {
+          return list.size() <= at || (list[at] is string && list[at].size() <= 64);
+        }
+        function areReactions(list) {
+          return list is list && list.size() <= 12
+            && isText(list, 0) && isText(list, 1) && isText(list, 2) && isText(list, 3)
+            && isText(list, 4) && isText(list, 5) && isText(list, 6) && isText(list, 7)
+            && isText(list, 8) && isText(list, 9) && isText(list, 10) && isText(list, 11);
+        }
+        allow read: if request.auth != null
+          && participatesIn(get(/databases/$(database)/documents/chats/$(chat)));
+        // Sent as oneself, under its own id, with nobody's reactions on it.
+        // The chat is read as this write leaves it, since a conversation's
+        // first message is written with the chat.
+        allow create: if request.auth != null
+          && participatesIn(getAfter(/databases/$(database)/documents/chats/$(chat)))
+          && request.resource.data.id == message
+          && request.resource.data.creator == request.auth.uid
+          && request.resource.data.time is number
+          && request.resource.data.text is string
+          && request.resource.data.text.size() <= 16384
+          && !("reactions" in request.resource.data)
+          && notProxying();
+        // Its author may take its words away, and nothing else: putting words
+        // back is how a message held for review would be restored, which is
+        // the server's to do. Anyone in the conversation may change their own
+        // reactions, kept by person so that this rule can say whose they are.
+        allow update: if request.auth != null
+          && participatesIn(get(/databases/$(database)/documents/chats/$(chat)))
+          && (
+            (
+              resource.data.creator == request.auth.uid
+              && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['text'])
+              && request.resource.data.text == null
+            ) || (
+              request.resource.data.diff(resource.data).affectedKeys().hasOnly(['reactions'])
+              && request.resource.data.reactions
+                   .diff(resource.data.get("reactions", {})).affectedKeys()
+                   .hasOnly([request.auth.uid])
+              && areReactions(request.resource.data.reactions.get(request.auth.uid, []))
+            )
+          )
+          && notProxying();
+        // A message leaves with its conversation, by the `chatDeleted` trigger.
+        allow delete: if false;
+      }
 
       // Cached machine translations of this conversation, one document per
       // target language holding {messageID: translated text} (#1214).
@@ -685,8 +955,12 @@ service cloud.firestore {
           ))
         );
       }
-      // Anyone logged in can create characters
+      // A character arrives owned by its creator, and a creator who has lost
+      // public sharing (#193) cannot make a public one, as with projects.
       allow create: if request.auth != null
+        && "owner" in request.resource.data
+        && request.resource.data.owner == request.auth.uid
+        && (!isBanned() || !("public" in request.resource.data) || request.resource.data.public != true)
         && notProxying();
       // Readable if it doesn't exist, if it's public, or if the requestor is a
       // moderator, the owner, a collaborator, or a member of the gallery it's
@@ -727,11 +1001,24 @@ service cloud.firestore {
     match /feedback/{id} {
       // Anyone can see feedback
       allow read: if true;
-      // Anyone logged in can create feedback
+      // Anyone logged in can create feedback, as themselves and with the one
+      // vote that is their own. Each one is mailed to the maintainers, so a
+      // forged author would be a forged sender.
       allow create: if request.auth != null
+        && request.resource.data.creator == request.auth.uid
+        && request.resource.data.votes == 1
         && notProxying();
-      // Only the creator can read, update, or delete their feedback; anyone can vote on the feedback though
-      allow update, delete: if request.auth != null && (request.auth.uid == resource.data.creator || isMod() || request.resource.data.diff(resource.data).affectedKeys().hasOnly(["votes"]))
+      // The creator and moderators may change or delete feedback. Anyone else
+      // may only add one vote: a vote is an increment, so a write that changed
+      // only `votes` could otherwise set the count to anything.
+      allow update: if request.auth != null && (
+          request.auth.uid == resource.data.creator || isMod() || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(["votes"])
+            && request.resource.data.votes == resource.data.votes + 1
+          )
+        )
+        && notProxying();
+      allow delete: if request.auth != null && (request.auth.uid == resource.data.creator || isMod())
         && notProxying();
     }
     match /howtos/{id} {
@@ -1058,9 +1345,18 @@ service cloud.firestore {
       // claiming someone else's name, and it cannot arrive private — a version
       // exists to be borrowed; whether the kit is *discoverable* is the kit's own
       // `public`, which is a different question.
+      //
+      // It also has to be a version of a kit its creator owns, under that kit's
+      // own id. A version's id is `<kit>_<number>` and nothing else tied the two
+      // together, so anyone could create another kit's next version first: the
+      // owner's publish then failed, and a borrow of that number resolved to the
+      // squatter's code. `getAfter`, because a first publish writes the kit and
+      // its first version in one batch.
       allow create: if request.auth != null
         && request.resource.data.owner == request.auth.uid
         && request.resource.data.public == true
+        && id == request.resource.data.kit + '_' + string(request.resource.data.version)
+        && getAfter(/databases/$(database)/documents/kits/$(request.resource.data.kit)).data.owner == request.auth.uid
         && notProxying();
       // A version is immutable — that is what lets a client cache one forever — so it
       // can never be updated, only deleted, and only in the one case where deleting it

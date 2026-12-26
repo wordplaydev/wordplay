@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Les lecteurs d'écran peuvent maintenant ouvrir et fermer les flèches qui montrent plus, et appuyer sur Espace sur une flèche ou un interrupteur ne fait plus défiler la page. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Les animations de chargement restent maintenant immobiles quand tu désactives les animations. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Nous avons corrigé des traductions qui avaient des barres obliques en trop autour de certains mots. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Un <personnage@https://wordplay.dev/characters> ne perd plus son nom ni tes derniers changements quand tu le recharges ou le rouvres peu après l'avoir modifié."
+        "e114201f7ea61": "$~Un <personnage@https://wordplay.dev/characters> ne perd plus son nom ni tes derniers changements quand tu le recharges ou le rouvres peu après l'avoir modifié.",
+        "ed0240694b4cf": "$~Les organisateurs d'une galerie, comme l'enseignant d'une classe, peuvent lire les projets qu'elle contient, les commenter et les retirer de la galerie. Mais seuls le propriétaire d'un projet et ses collaborateurs peuvent le modifier.",
+        "e09333c9b0a12": "$~Quand plusieurs personnes modifient un projet ensemble, ce que chacun tape arrive maintenant environ une fois par seconde, et non plus tout de suite.",
+        "e3f18a45b6081": "$~La liste des projets d'une galerie se met maintenant à jour pendant que tu la regardes. La nouvelle image ou la nouvelle description d'un projet peut mettre environ une minute à s'afficher.",
+        "e4ed301baa324": "$~Un message de chat trop long pour être envoyé le signale maintenant. Tu peux le raccourcir ou l'envoyer en plusieurs messages.",
+        "e36260a2e839e": "$~Quand tu as changé ton nom d'utilisateur, créé des classes, ajouté des comptes d'élèves ou envoyé des traductions autant de fois qu'un jour le permet, nous te le disons maintenant et te demandons de réessayer demain.",
+        "e49209028097f": "$~Nous avons corrigé le nom d'un projet remixé, qui pouvait afficher des guillemets et un code de langue, comme \"Band\"//en, au lieu de simplement Band.",
+        "e252fe34bf196": "$~Nous avons corrigé les réactions et les signets sur un comment faire, qui pouvaient disparaître quand quelqu'un d'autre réagissait ou ajoutait un signet en même temps, ainsi que les vues qui n'étaient parfois pas comptées.",
+        "e8e256ec00de8": "$~Nous avons corrigé un problème : ce que tu tapais n'arrivait parfois pas aux personnes qui modifiaient un projet avec toi, jusqu'à ce que tu recharges la page."
     }
 }

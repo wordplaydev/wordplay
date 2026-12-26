@@ -2193,7 +2193,8 @@
                 "message": {
                     "description": "$~El mensaje de chat que quieres enviar",
                     "placeholder": "$~escribe un mensaje"
-                }
+                },
+                "tooLong": "$~Este mensaje es demasiado largo para enviarse. Hazlo más corto o envíalo en varios mensajes."
             },
             "button": {
                 "submit": {

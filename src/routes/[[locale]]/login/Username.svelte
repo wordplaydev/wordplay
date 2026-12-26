@@ -82,6 +82,8 @@
             } else if (result === 'taken') {
                 available = false;
                 feedback = (l) => l.ui.page.login.error.usernameTaken;
+            } else if (result === 'limit') {
+                feedback = (l) => l.ui.page.login.error.dailyLimit;
             } else {
                 feedback = (l) => l.ui.page.login.error.failure;
             }

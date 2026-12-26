@@ -1,4 +1,6 @@
 import { withoutEchoes } from '#conflicts/causes.ts';
+import { cardOf, type ProjectCard } from '#db/projects/projectCard.ts';
+import { describeSource } from '#db/projects/cardDescription.ts';
 import Templates from '#concepts/Templates.ts';
 import type Conflict from '#conflicts/Conflict.ts';
 import { Permission, type PermissionName } from '#input/permissions.ts';
@@ -52,7 +54,7 @@ import {
 } from '#parser/Keywords.ts';
 import Sym, { type SymType } from '#nodes/Sym.ts';
 import { toTokens } from '#parser/toTokens.ts';
-import { PROJECT_PARAM_MODE } from '../../routes/[[locale]]/project/constants';
+import { getProjectLink } from '../../routes/[[locale]]/project/constants';
 import { type ModerationState, unknownFlags } from '#db/projects/Moderation.ts';
 import { ScratchPrefix } from '#db/projects/ScratchPrefix.ts';
 import {
@@ -81,6 +83,7 @@ import {
 } from '#db/projects/ProjectSchemas.ts';
 import {
     bumpField,
+    compareStamps,
     emptyStamps,
     type FieldStamp,
     getStamp,
@@ -556,9 +559,7 @@ export default class Project {
     }
 
     getLink(fullscreen: boolean): AppPath {
-        return `/project/${encodeURI(this.getID())}?${PROJECT_PARAM_MODE}=${
-            fullscreen ? 'play' : 'edit'
-        }`;
+        return getProjectLink(this.getID(), fullscreen);
     }
 
     getNodeByID(id: number): Node | undefined {
@@ -2385,6 +2386,11 @@ export default class Project {
         return this.revised({ chat: id });
     }
 
+    /** What a list of projects shows of this one, and who may see it. */
+    getCard(): ProjectCard {
+        return cardOf(this.data, describeSource(this.getMain()));
+    }
+
     getPreview(): SerializedPreview | undefined {
         return this.data.preview;
     }
@@ -2730,7 +2736,7 @@ export default class Project {
      * - **persisted** is sticky-true — once any replica has saved it
      *   to the cloud, it stays persisted.
      */
-    mergeWith(other: Project): Project {
+    mergeWith(other: Project, fromCloud = false): Project {
         const localStamps = this.data.stamps;
         const remoteStamps = other.data.stamps;
         const fallbackPrefersLocal =
@@ -2766,7 +2772,22 @@ export default class Project {
             public: pick('public'),
             listed: pick('listed'),
             archived: pick('archived'),
-            gallery: pick('gallery'),
+            // A project taken out of a gallery by someone who may not stamp
+            // it (a curator removing a member, a tab on an earlier release)
+            // arrives with the stamp unchanged. Keeping ours on that tie
+            // saved the old gallery back, which the rules now refuse for
+            // someone no longer in it, so the project stopped saving. Only
+            // the cloud's copy says so: a row left on this device from before
+            // the project was shared ties the same way and is merely old.
+            gallery:
+                fromCloud &&
+                other.data.gallery === null &&
+                compareStamps(
+                    getStamp(localStamps, 'gallery'),
+                    getStamp(remoteStamps, 'gallery'),
+                ) === 0
+                    ? null
+                    : pick('gallery'),
             flags: pick('flags'),
             nonPII: pick('nonPII'),
             chat: pick('chat'),

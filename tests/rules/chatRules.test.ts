@@ -103,6 +103,13 @@ beforeEach(async () => {
             moderation: {},
             unread: [],
         });
+        // A message kept as its own document, as new ones are.
+        await db.doc(`chats/${Chat}/messages/s1`).set({
+            id: 's1',
+            time: 5,
+            creator: Users.Owner,
+            text: 'kept apart',
+        });
         // A cached translation for each, plus one whose conversation is gone.
         for (const id of [Chat, Orphan, Gone])
             await db.doc(`chats/${id}/translations/es-MX`).set({ m1: 'hola' });
@@ -210,13 +217,18 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('a participant can keep the participant list in step with the project', async () => {
-        // syncParticipants mirrors the project's permissions from whichever
-        // client notices the change, so this stays client-written for now.
-        await assertSucceeds(
+    it('a participant cannot say who is in the conversation', async () => {
+        // The list decides who may read the chat. A client notices it has
+        // fallen behind the project; the syncChatParticipants callable writes it.
+        await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
                 .update({ participants: [...participants, Users.Stranger] }),
+        );
+        await assertFails(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({ participants: [Users.Collaborator] }),
         );
     });
 
@@ -306,7 +318,6 @@ describe('chats: participants take part, the project owner disposes', () => {
                 as(Users.Collaborator).doc(`chats/${Chat}`).update({
                     messages: stale.messages,
                     unread: stale.unread,
-                    participants: stale.participants,
                 }),
             );
         });
@@ -340,7 +351,6 @@ describe('chats: participants take part, the project owner disposes', () => {
                 as(Users.Collaborator).doc(`chats/${Orphan}`).update({
                     messages: stale.messages,
                     unread: stale.unread,
-                    participants: stale.participants,
                 }),
             );
             await assertFails(
@@ -551,5 +561,397 @@ describe('chat translations: the cache is as private as the conversation', () =>
                 .doc(cache)
                 .set({ m1: 'not what they said' }, { merge: true }),
         );
+    });
+});
+
+describe('chats: started by someone who may take part, about something that exists', () => {
+    /** A project with no conversation yet, and what a client sends to start one. */
+    const Fresh = 'rulestest-chat-fresh';
+    const FreshHowTo = 'rulestest-chat-fresh-howto';
+    const starting = (id: string, uid: string, type: 'project' | 'howto') => ({
+        v: 3,
+        project: id,
+        type,
+        participants: [uid],
+        messages: [],
+        moderation: {},
+        unread: [],
+    });
+
+    beforeEach(async () => {
+        await env.withSecurityRulesDisabled(async (context) => {
+            const db = context.firestore();
+            await db.doc(`chats/${Fresh}`).delete();
+            await db.doc(`chats/${FreshHowTo}`).delete();
+            await db.doc(`projects/${Fresh}`).set({
+                owner: Users.Owner,
+                collaborators: [Users.Collaborator],
+                commenters: [],
+                viewers: [],
+                public: true,
+                gallery: HowToGallery,
+            });
+            await db.doc(`howtos/${FreshHowTo}`).set({
+                galleryId: HowToGallery,
+                creator: Users.Owner,
+                collaborators: [],
+                published: true,
+                scopeOverwrite: false,
+                isPublic: false,
+            });
+        });
+    });
+
+    it("a project's owner, collaborator and gallery curator can each start it", async () => {
+        for (const uid of [Users.Owner, Users.Collaborator, Users.Curator]) {
+            await assertSucceeds(
+                as(uid)
+                    .doc(`chats/${Fresh}`)
+                    .set(starting(Fresh, uid, 'project')),
+            );
+            await env.withSecurityRulesDisabled((context) =>
+                context.firestore().doc(`chats/${Fresh}`).delete(),
+            );
+        }
+    });
+
+    it('a stranger cannot take a public project’s conversation before its people do', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${Fresh}`)
+                .set(starting(Fresh, Users.Stranger, 'project')),
+        );
+    });
+
+    // A new project reaches the cloud a moment after it is made, and its owner
+    // may speak first. Nobody else can know its id, so the chat is theirs alone.
+    it('a subject not saved yet can be talked about, but only alone', async () => {
+        const unsaved = 'rulestest-chat-no-subject';
+        await assertFails(
+            as(Users.Owner)
+                .doc(`chats/${unsaved}`)
+                .set({
+                    ...starting(unsaved, Users.Owner, 'project'),
+                    participants: [Users.Owner, Users.Stranger],
+                }),
+        );
+        await assertSucceeds(
+            as(Users.Owner)
+                .doc(`chats/${unsaved}`)
+                .set(starting(unsaved, Users.Owner, 'project')),
+        );
+        await env.withSecurityRulesDisabled((context) =>
+            context.firestore().doc(`chats/${unsaved}`).delete(),
+        );
+    });
+
+    // A chat is found by its subject's id. Started as a how-to's under a
+    // project's id, it passed as "not saved yet" and was the project's chat
+    // from then on, which its own people could not read, replace or delete.
+    it('nobody can take a subject’s conversation by calling it the other kind', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${Fresh}`)
+                .set(starting(Fresh, Users.Stranger, 'howto')),
+        );
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${FreshHowTo}`)
+                .set(starting(FreshHowTo, Users.Stranger, 'project')),
+        );
+    });
+
+    it('it starts undecided, under its own id, with its starter in it', async () => {
+        const chat = as(Users.Owner).doc(`chats/${Fresh}`);
+        const good = starting(Fresh, Users.Owner, 'project');
+        await assertFails(
+            chat.set({ ...good, moderation: { m1: 'approved' } }),
+        );
+        await assertFails(chat.set({ ...good, project: Chat }));
+        await assertFails(
+            chat.set({ ...good, participants: [Users.Collaborator] }),
+        );
+    });
+
+    it("a how-to's creator and its gallery's members can start its conversation", async () => {
+        // Collaborator is a creator of the how-to's gallery in these fixtures.
+        for (const uid of [Users.Owner, Users.Collaborator, Users.Curator]) {
+            await assertSucceeds(
+                as(uid)
+                    .doc(`chats/${FreshHowTo}`)
+                    .set(starting(FreshHowTo, uid, 'howto')),
+            );
+            await env.withSecurityRulesDisabled((context) =>
+                context.firestore().doc(`chats/${FreshHowTo}`).delete(),
+            );
+        }
+    });
+
+    it('a stranger cannot start a how-to’s conversation', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`chats/${FreshHowTo}`)
+                .set(starting(FreshHowTo, Users.Stranger, 'howto')),
+        );
+    });
+});
+
+/**
+ * A reader's place in each conversation is theirs alone. It is kept apart from
+ * the chat so that reading rewrites nothing the other participants listen to.
+ */
+describe('what someone has read', () => {
+    const mine = () => as(Users.Owner).doc(`chatReads/${Users.Owner}`);
+
+    it('is written and read by them, a conversation at a time', async () => {
+        await assertSucceeds(
+            mine().set({ read: { [Chat]: 'm1' } }, { merge: true }),
+        );
+        await assertSucceeds(
+            mine().set({ read: { [HowToChat]: 'm9' } }, { merge: true }),
+        );
+        await assertSucceeds(mine().get());
+    });
+
+    it('is neither read nor written by anyone else', async () => {
+        const theirs = as(Users.Collaborator).doc(`chatReads/${Users.Owner}`);
+        await assertFails(theirs.get());
+        await assertFails(theirs.set({ read: { [Chat]: 'm1' } }));
+    });
+
+    it('holds nothing but the places', async () => {
+        await assertFails(mine().set({ read: {}, anything: 'else' }));
+        await assertFails(mine().set({ read: 'not a map' }));
+    });
+
+    it('is not written while acting for another creator', async () => {
+        await assertFails(
+            as(Users.Owner, { proxy: true })
+                .doc(`chatReads/${Users.Owner}`)
+                .set({ read: { [Chat]: 'm1' } }),
+        );
+    });
+
+    it('marking a chat read no longer needs to touch the chat', async () => {
+        // The old path still works for a tab on the previous deploy.
+        await assertSucceeds(
+            as(Users.Owner).doc(`chats/${Chat}`).update({ unread: [] }),
+        );
+    });
+});
+
+describe('a message of its own: held to its author, read by the conversation', () => {
+    const message = (uid: string, id: string) =>
+        as(uid).doc(`chats/${Chat}/messages/${id}`);
+    const said = (uid: string, id: string, extra = {}) => ({
+        id,
+        time: 9,
+        creator: uid,
+        text: 'hello',
+        ...extra,
+    });
+
+    it('is read by a participant, alone or in a page, and by nobody else', async () => {
+        await assertSucceeds(message(Users.Collaborator, 's1').get());
+        await assertSucceeds(
+            as(Users.Collaborator)
+                .collection(`chats/${Chat}/messages`)
+                .orderBy('time', 'desc')
+                .limit(50)
+                .get(),
+        );
+        await assertFails(message(Users.Stranger, 's1').get());
+        await assertFails(message(Users.Mod, 's1').get());
+        await assertFails(
+            as(Users.Stranger).collection(`chats/${Chat}/messages`).get(),
+        );
+    });
+
+    it('is sent by a participant as themselves, under its own id', async () => {
+        await assertSucceeds(
+            message(Users.Collaborator, 's2').set(
+                said(Users.Collaborator, 's2'),
+            ),
+        );
+        // As someone else, under another id, or from outside the conversation.
+        await assertFails(
+            message(Users.Collaborator, 's3').set(said(Users.Owner, 's3')),
+        );
+        await assertFails(
+            message(Users.Collaborator, 's4').set(
+                said(Users.Collaborator, 'other'),
+            ),
+        );
+        await assertFails(
+            message(Users.Stranger, 's5').set(said(Users.Stranger, 's5')),
+        );
+    });
+
+    it('is refused when too long, or sent with reactions already on it', async () => {
+        await assertFails(
+            message(Users.Owner, 's6').set(
+                said(Users.Owner, 's6', { text: 'x'.repeat(16385) }),
+            ),
+        );
+        await assertFails(
+            message(Users.Owner, 's7').set(
+                said(Users.Owner, 's7', {
+                    reactions: { [Users.Collaborator]: ['👍'] },
+                }),
+            ),
+        );
+    });
+
+    it('lets its author take its words away, and nobody put words in', async () => {
+        // The hole the array left open: someone else's words, rewritten.
+        await assertFails(
+            message(Users.Collaborator, 's1').update({
+                text: 'not what I said',
+            }),
+        );
+        await assertFails(
+            message(Users.Collaborator, 's1').update({ text: null }),
+        );
+        // Its author may not reword it either: restoring a held message's
+        // words is the server's, and a rule cannot tell the two apart.
+        await assertFails(
+            message(Users.Owner, 's1').update({ text: 'reworded' }),
+        );
+        await assertFails(
+            message(Users.Owner, 's1').update({ text: null, time: 1 }),
+        );
+        await assertSucceeds(message(Users.Owner, 's1').update({ text: null }));
+    });
+
+    it('lets each participant change their own reactions and no one else’s', async () => {
+        await assertSucceeds(
+            message(Users.Collaborator, 's1').update({
+                reactions: { [Users.Collaborator]: ['👍'] },
+            }),
+        );
+        await assertFails(
+            message(Users.Collaborator, 's1').update({
+                reactions: {
+                    [Users.Collaborator]: ['👍'],
+                    [Users.Owner]: ['👎'],
+                },
+            }),
+        );
+        await assertFails(
+            message(Users.Stranger, 's1').update({
+                reactions: { [Users.Stranger]: ['👍'] },
+            }),
+        );
+        await assertFails(
+            message(Users.Collaborator, 's1').update({
+                reactions: {
+                    [Users.Collaborator]: Array.from({ length: 13 }, String),
+                },
+            }),
+        );
+    });
+
+    // Every reader parses a message, so one person's key holding anything
+    // but a short list of short strings would hide the message from all.
+    it('takes only a short list of short strings as someone’s reactions', async () => {
+        for (const reactions of [
+            'x',
+            { a: 1 },
+            [1, 2],
+            [{ emoji: '👍' }],
+            ['x'.repeat(65)],
+        ])
+            await assertFails(
+                message(Users.Collaborator, 's1').update({
+                    reactions: { [Users.Collaborator]: reactions },
+                }),
+            );
+        await assertSucceeds(
+            message(Users.Collaborator, 's1').update({
+                reactions: { [Users.Collaborator]: ['👍', '🧑‍🤝‍🧑'] },
+            }),
+        );
+        await assertSucceeds(
+            message(Users.Collaborator, 's1').update({
+                reactions: { [Users.Collaborator]: [] },
+            }),
+        );
+    });
+
+    it('is deleted by no client, its author included', async () => {
+        await assertFails(message(Users.Owner, 's1').delete());
+    });
+
+    it('is named as the latest only by whoever sent it, in the write that sends it', async () => {
+        const send = (uid: string, id: string, latest: object) => {
+            const db = as(uid);
+            const batch = db.batch();
+            batch.set(db.doc(`chats/${Chat}/messages/${id}`), said(uid, id));
+            batch.update(db.doc(`chats/${Chat}`), { latest, unread: [] });
+            return batch.commit();
+        };
+        await assertSucceeds(
+            send(Users.Collaborator, 's8', {
+                id: 's8',
+                time: 9,
+                creator: Users.Collaborator,
+            }),
+        );
+        // Someone else's message, a message that does not exist, a time the
+        // message does not have, or a field more.
+        await assertFails(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({
+                    latest: { id: 's1', time: 5, creator: Users.Collaborator },
+                }),
+        );
+        await assertFails(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({
+                    latest: {
+                        id: 'none',
+                        time: 9,
+                        creator: Users.Collaborator,
+                    },
+                }),
+        );
+        await assertFails(
+            send(Users.Collaborator, 's9', {
+                id: 's9',
+                time: 99,
+                creator: Users.Collaborator,
+            }),
+        );
+        await assertFails(
+            send(Users.Collaborator, 's10', {
+                id: 's10',
+                time: 9,
+                creator: Users.Collaborator,
+                more: true,
+            }),
+        );
+    });
+
+    it('starts a conversation, written with the chat that holds it', async () => {
+        const fresh = 'rulestest-chat-fresh';
+        const db = as(Users.Owner);
+        const batch = db.batch();
+        batch.set(db.doc(`chats/${fresh}`), {
+            v: 3,
+            project: fresh,
+            type: 'project',
+            participants: [Users.Owner],
+            messages: [],
+            moderation: {},
+            unread: [],
+            latest: { id: 'first', time: 9, creator: Users.Owner },
+        });
+        batch.set(
+            db.doc(`chats/${fresh}/messages/first`),
+            said(Users.Owner, 'first'),
+        );
+        await assertSucceeds(batch.commit());
     });
 });

@@ -562,7 +562,8 @@
                     "mismatched": "$~Şifreler uyuşmuyor.",
                     "usernameTaken": "$~Bu kullanıcı adı zaten alınmış.",
                     "unsaved": "$~Çevrimiçi olarak kaydedilmemiş değişikliklerin var. Şimdi çıkış yaparsan, bu cihazdan silinirler.",
-                    "deletePartial": "$~Hesabınızın verilerini sildik, ancak hesabınızı tamamen silemedik. Lütfen tekrar deneyin veya sorun devam ederse bizimle iletişime geçin."
+                    "deletePartial": "$~Hesabınızın verilerini sildik, ancak hesabınızı tamamen silemedik. Lütfen tekrar deneyin veya sorun devam ederse bizimle iletişime geçin.",
+                    "dailyLimit": "$~Bugün bunu yapabileceğin kadar çok kez yaptın. Yarın tekrar dene."
                 },
                 "feedback": {
                     "changing": "$~Yeni e-posta gönderiliyor...",

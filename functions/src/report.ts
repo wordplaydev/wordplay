@@ -1,3 +1,4 @@
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import { getFirestore } from 'firebase-admin/firestore';
 import { fieldOf, isRecord, isStringArray } from './shared/guards.js';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
@@ -10,6 +11,7 @@ import type {
 // `main` names a file the source package doesn't have — the same split
 // `notices.ts` makes for `MAX_NOTICES`.
 import { ReportSubjectKinds } from './shared/index.js';
+import { ChatMessages } from './chatMessages.js';
 import { forgetMessageTranslations } from './chatTranslations.js';
 import getResponsibility from './responsibility.js';
 import reportId from './reportId.js';
@@ -79,6 +81,10 @@ export default async function report(
             'failed-precondition',
             'You cannot report your own content.',
         );
+
+    // Counted once everything that could refuse has: a report mails every
+    // reviewer of its subject, so an account gets a day's worth and no more.
+    await countAgainstDailyLimit(uid, 'report');
 
     // Curators of the responsible gallery, read now rather than joined in a
     // rule: see SerializedReport.moderators.
@@ -226,13 +232,23 @@ async function hideMessage(
         const stored = fieldOf(chat, 'messages');
         const messages = Array.isArray(stored) ? stored.filter(isRecord) : [];
         const found = messages.find((m) => m.id === messageID);
-        const text = found?.text;
+        // A message copied to a document before the array was emptied is in
+        // both places, and a client shows the document. Hiding only the
+        // array's copy left the words on screen.
+        const own = ref.collection(ChatMessages).doc(messageID);
+        const kept = await transaction.get(own);
+        const text = kept.get('text') ?? found?.text;
         transaction.update(ref, {
-            messages: messages.map((m) =>
-                m.id === messageID ? { ...m, text: null } : m,
-            ),
+            ...(found === undefined
+                ? {}
+                : {
+                      messages: messages.map((m) =>
+                          m.id === messageID ? { ...m, text: null } : m,
+                      ),
+                  }),
             [`moderation.${messageID}`]: 'pending',
         });
+        if (kept.exists) transaction.update(own, { text: null });
         return typeof text === 'string' ? text : undefined;
     });
 }

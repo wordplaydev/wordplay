@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Pembaca layar sekarang bisa membuka dan menutup panah yang menampilkan lebih banyak, dan menekan Spasi pada panah atau sakelar tidak lagi menggulir halaman. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Animasi pemuatan sekarang diam saat kamu mematikan animasi. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Kami memperbaiki beberapa terjemahan yang punya garis miring tambahan di sekitar kata. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Sebuah <karakter@https://wordplay.dev/characters> tidak lagi kehilangan namanya atau perubahan terbarumu saat kamu memuat ulang atau membukanya lagi tidak lama setelah mengedit."
+        "e114201f7ea61": "$~Sebuah <karakter@https://wordplay.dev/characters> tidak lagi kehilangan namanya atau perubahan terbarumu saat kamu memuat ulang atau membukanya lagi tidak lama setelah mengedit.",
+        "ed0240694b4cf": "$~Pengelola sebuah galeri, seperti guru di sebuah kelas, dapat membaca dan mengomentari proyek di dalamnya serta menghapusnya dari galeri, tetapi hanya pemilik dan kolaborator proyek yang dapat mengubahnya.",
+        "e09333c9b0a12": "$~Saat beberapa orang mengedit sebuah proyek bersama, ketikan satu sama lain kini muncul sekitar sekali per detik, tidak langsung seketika.",
+        "e3f18a45b6081": "$~Daftar proyek di sebuah galeri kini diperbarui saat kamu melihatnya, dan gambar atau deskripsi baru sebuah proyek bisa butuh sekitar satu menit untuk tampil.",
+        "e4ed301baa324": "$~Pesan obrolan yang terlalu panjang untuk dikirim kini diberi tahu, dan bisa dipersingkat atau dikirim sebagai beberapa pesan.",
+        "e36260a2e839e": "$~Jika kamu sudah mengganti nama pengguna, membuat kelas, menambahkan akun siswa, atau mengirim terjemahan sebanyak yang diizinkan dalam satu hari, kini kami memberi tahu hal itu dan meminta kamu mencoba lagi besok.",
+        "e49209028097f": "$~Kami memperbaiki nama proyek hasil remix, yang bisa menampilkan tanda kutip dan kode bahasa, seperti \"Band\"//en, bukan hanya Band.",
+        "e252fe34bf196": "$~Kami memperbaiki reaksi dan penanda pada sebuah panduan cara, yang bisa hilang saat orang lain memberi reaksi atau penanda pada waktu yang sama, serta jumlah tayangan yang kadang tidak dihitung.",
+        "e8e256ec00de8": "$~Kami memperbaiki masalah ketika ketikanmu kadang tidak sampai ke orang-orang yang mengedit proyek bersamamu sampai kamu memuat ulang halaman."
     }
 }

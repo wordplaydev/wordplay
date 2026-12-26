@@ -71,9 +71,11 @@
                 ? (l) => l.ui.page.login.error.usernameTaken
                 : result.error === 'limit'
                   ? (l) => l.ui.page.class.error.limit
-                  : result.error === 'unverified'
-                    ? (l) => l.ui.page.login.error.unverified
-                    : (l) => l.ui.page.class.error.create;
+                  : result.error === 'daily'
+                    ? (l) => l.ui.page.login.error.dailyLimit
+                    : result.error === 'unverified'
+                      ? (l) => l.ui.page.login.error.unverified
+                      : (l) => l.ui.page.class.error.create;
         if (result.error === 'taken') available = false;
         else error = said;
         if (announce && $announce)

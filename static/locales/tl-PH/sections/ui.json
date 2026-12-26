@@ -2224,7 +2224,8 @@
                 "message": {
                     "description": "$~Ang mensahe sa chat na isusumite",
                     "placeholder": "$~Mag-type ng mensahe"
-                }
+                },
+                "tooLong": "$~Masyadong mahaba ang mensaheng ito para ipadala. Paikliin ito, o ipadala ito bilang ilang mensahe."
             },
             "button": {
                 "submit": {

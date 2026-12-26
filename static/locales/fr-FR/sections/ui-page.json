@@ -410,7 +410,8 @@
                     "mismatched": "$~Les mots de passe ne correspondent pas.",
                     "usernameTaken": "$~Ce nom d'utilisateur est déjà pris.",
                     "unsaved": "$~Tu as des changements qui ne sont pas encore enregistrés en ligne. Si tu te déconnectes maintenant, ils seront perdus sur cet appareil.",
-                    "deletePartial": "$~Nous avons supprimé les données de votre compte, mais la suppression n'a pas pu être finalisée. Veuillez réessayer ou nous contacter si le problème persiste."
+                    "deletePartial": "$~Nous avons supprimé les données de votre compte, mais la suppression n'a pas pu être finalisée. Veuillez réessayer ou nous contacter si le problème persiste.",
+                    "dailyLimit": "$~Tu as fait cela autant de fois que possible aujourd'hui. Réessaie demain."
                 },
                 "feedback": {
                     "changing": "$~Envoi d'un nouvel e-mail...",

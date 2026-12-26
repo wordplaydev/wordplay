@@ -1,5 +1,5 @@
 import { getAuth, type UserIdentifier } from 'firebase-admin/auth';
-import type { CallableRequest } from 'firebase-functions/v2/https';
+import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import { getHandles } from './handles.js';
 import { usernameFromEmail } from './username.js';
 
@@ -22,6 +22,9 @@ export type UserMatch = {
     username: string | null;
 };
 
+/** The most creators one call may ask about. */
+const MAX_CREATORS = 500;
+
 /** Admin Auth's getUsers() accepts at most 100 identifiers per call, so chunk
  *  larger requests (e.g. a classroom gallery with >100 participants). */
 const GET_USERS_LIMIT = 100;
@@ -32,6 +35,11 @@ export default async function getCreators(
     // Uids only. Looking someone up by address goes through findCreator, which
     // requires a signed-in caller and answers a uid alone — so an address can
     // still find someone, but can never be used to read one back.
+    // A gallery page names its participants in one call; a class is a few
+    // dozen. Bounded so one unauthenticated request can't ask Auth for
+    // everyone.
+    if (!Array.isArray(request.data) || request.data.length > MAX_CREATORS)
+        throw new HttpsError('invalid-argument', 'Too many creators.');
     const identifiers = request.data.filter(
         (id): id is { uid: string } =>
             typeof id === 'object' && id !== null && 'uid' in id,

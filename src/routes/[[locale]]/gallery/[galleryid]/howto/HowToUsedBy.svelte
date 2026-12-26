@@ -5,7 +5,6 @@
     import { HowTos } from '#db/Database.ts';
     import { Projects } from '#db/projects/Projects.ts';
     import HowTo from '#db/howtos/HowToDatabase.svelte.ts';
-    import { HowToFields } from '#db/rulesFields.ts';
     import type Project from '#db/projects/Project.ts';
     import { CANCEL_SYMBOL } from '#parser/Symbols.ts';
     import LocalizedText from '#components/widgets/LocalizedText.svelte';
@@ -69,44 +68,25 @@
         howToUsedByIds.length - usedProjects.length - usedHowTos.length,
     );
 
-    function addUsedByToList() {
+    async function addUsedByToList() {
         if (!howTo || !usedByProjectToAdd) return;
-
-        let newUsedByProjects = howTo.getUsedByProjects();
-
-        if (!newUsedByProjects.includes(usedByProjectToAdd)) {
-            newUsedByProjects.push(usedByProjectToAdd);
-
-            howTo = new HowTo({
-                ...howTo.getData(),
-                social: {
-                    ...howTo.getSocial(),
-                    usedByProjects: newUsedByProjects,
-                },
-            });
-
-            HowTos.updateHowTo(howTo, true, HowToFields.Social);
-        }
-
+        const project = usedByProjectToAdd;
         usedByProjectToAdd = undefined;
+        if (!howTo.getUsedByProjects().includes(project))
+            howTo = await HowTos.changeSocial(howTo, {
+                kind: 'usedBy',
+                project,
+                on: true,
+            });
     }
 
-    function removeFromUsedByList(id: string) {
+    async function removeFromUsedByList(id: string) {
         if (!howTo) return;
-
-        let newUsedByProjects = howTo
-            .getUsedByProjects()
-            .filter((pid) => pid !== id);
-
-        howTo = new HowTo({
-            ...howTo.getData(),
-            social: {
-                ...howTo.getSocial(),
-                usedByProjects: newUsedByProjects,
-            },
+        howTo = await HowTos.changeSocial(howTo, {
+            kind: 'usedBy',
+            project: id,
+            on: false,
         });
-
-        HowTos.updateHowTo(howTo, true, HowToFields.Social);
     }
 </script>
 

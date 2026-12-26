@@ -36,6 +36,7 @@ import { HttpsError, onCall } from 'firebase-functions/v2/https';
 import { getPullRequestBase, githubHeaders, hasHtmlUrl } from './github.js';
 import { isRecord } from './shared/guards.js';
 import { noProxy } from './proxyGuard.js';
+import { countAgainstDailyLimit } from './dailyLimitError.js';
 import prettier from 'prettier';
 import type { StringAnalysis } from 'shared-types';
 import { analyze } from './analyzeLocalization.js';
@@ -440,6 +441,18 @@ export const submitLocalizationBundle = onCall<
                 'already-exists',
                 'These edits are already being submitted.',
             );
+
+        // A submission is a pull request and a model review, both outside
+        // this project, so an account gets a day's worth. Counted once the
+        // batch is known to be new: sending one twice opens nothing. A
+        // refusal gives the claim back, or tomorrow's try would be told the
+        // batch is still being submitted.
+        await countAgainstDailyLimit(auth.uid, 'localization').catch(
+            async (refused: unknown) => {
+                await claim.delete();
+                throw refused;
+            },
+        );
 
         const openPullRequest = async (): Promise<SubmitLocalizationOutput> => {
             const targets = [...Object.keys(edits), ...reviewKeys].map(

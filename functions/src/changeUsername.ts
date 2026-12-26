@@ -1,3 +1,4 @@
+import { withinDailyLimit } from './dailyLimit.js';
 import { getFirestore } from 'firebase-admin/firestore';
 import { fieldOf } from './shared/guards.js';
 import type { CallableRequest } from 'firebase-functions/v2/https';
@@ -121,6 +122,13 @@ export default async function changeUsername(
             if (!isReservation(stored)) return { error: 'failed' };
             if (stored.uid !== uid) return { error: 'taken' };
         }
+
+        // Every change leaves a reservation behind for good, so a script
+        // renaming in a loop would take names out of circulation without
+        // limit. Counted after a taken name is refused, which changes
+        // nothing, and answered as itself so the form can say to wait.
+        if (!(await withinDailyLimit(uid, 'username')))
+            return { error: 'limit' };
 
         const now = Date.now();
         const batch = db.batch();

@@ -7,8 +7,8 @@
  * project read access (`canReadProject`), so gallery curators, gallery
  * creators, and viewers of public projects can follow the live collaboration
  * state of any project they can open — while write access stays limited to
- * those who can edit (owner, collaborators, and — for presence — gallery
- * curators, who can already update the project doc itself).
+ * those who can edit (owner and collaborators). A gallery's curator reads and
+ * comments, and may take a project out of the gallery, and nothing else.
  */
 import {
     assertFails,
@@ -237,6 +237,27 @@ describe('project doc read (regression matrix for the canReadProject refactor)',
             projectDoc(Users.Classmate, Projects.Restricted).get(),
         );
     });
+    // A query is judged once, by its constraints, with every other field
+    // unknown. A rule that grants on a field being absent grants an unfiltered
+    // query, which then returns the restricted projects too.
+    it('a classmate’s query must leave restricted projects out, and a curator’s need not', async () => {
+        const inGallery = (uid: string) =>
+            as(uid)
+                .collection('projects')
+                .where('gallery', '==', Galleries.Restricted);
+        await assertFails(inGallery(Users.Classmate).get());
+        await assertFails(
+            inGallery(Users.Classmate)
+                .where('restrictedGallery', '==', true)
+                .get(),
+        );
+        await assertSucceeds(
+            inGallery(Users.Classmate)
+                .where('restrictedGallery', '==', false)
+                .get(),
+        );
+        await assertSucceeds(inGallery(Users.Curator).get());
+    });
     it('curator cannot read a project in a gallery they do not curate', async () => {
         await assertFails(
             projectDoc(Users.Curator, Projects.OtherGallery).get(),
@@ -367,7 +388,7 @@ describe("research consent is the owner's alone to change", () => {
     });
 
     it('their other edits still succeed', async () => {
-        for (const uid of [Users.Collaborator, Users.Curator, Users.Mod])
+        for (const uid of [Users.Collaborator, Users.Mod])
             await assertSucceeds(
                 projectDoc(uid, Projects.Unrestricted).update({
                     timestamp: 1,
@@ -544,6 +565,36 @@ describe('updates writes stay owner/collaborator-only', () => {
             ).set({ writer: 'w3', update: 'CCCC' }),
         );
     });
+    it('the last editor out may delete updates, whether owner or collaborator', async () => {
+        // Whoever closes a project last deletes the updates its saved copy
+        // replaced. Owner-only, a collaborator's clean-up was refused and the
+        // log was read whole by everyone who opened the project afterwards.
+        for (const uid of [Users.Owner, Users.Collaborator]) {
+            const id = `u-delete-${uid}-${runId}`;
+            await assertSucceeds(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).set({
+                    writer: 'w5',
+                    update: 'EEEE',
+                }),
+            );
+            await assertSucceeds(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).delete(),
+            );
+        }
+    });
+    it('curator, commenter, and viewer cannot delete updates', async () => {
+        const id = `u-kept-${runId}`;
+        await assertSucceeds(
+            subDoc(Users.Owner, Projects.Unrestricted, 'updates', id).set({
+                writer: 'w6',
+                update: 'FFFF',
+            }),
+        );
+        for (const uid of [Users.Curator, Users.Commenter, Users.Viewer])
+            await assertFails(
+                subDoc(uid, Projects.Unrestricted, 'updates', id).delete(),
+            );
+    });
     it('curator, commenter, and viewer cannot append updates', async () => {
         for (const uid of [Users.Curator, Users.Commenter, Users.Viewer])
             await assertFails(
@@ -555,24 +606,87 @@ describe('updates writes stay owner/collaborator-only', () => {
     });
 });
 
+describe('a curator reads a project in their gallery and does not edit it', () => {
+    // A teacher curates a class's gallery. Able to write its projects, their
+    // device rewrote documents it had only opened, over students' newer work.
+    it('cannot change its code, name, visibility or anything else', async () => {
+        for (const change of [
+            { sources: [] },
+            { name: 'renamed' },
+            { public: true },
+            { timestamp: 1 },
+            { restrictedGallery: true },
+        ])
+            await assertFails(
+                projectDoc(Users.Curator, Projects.Unrestricted).update(change),
+            );
+    });
+
+    // Students decide who works on their project; a teacher cannot add
+    // anyone to it, themselves included.
+    it('cannot add anyone as a collaborator, commenter or viewer', async () => {
+        for (const uid of [Users.Curator, Users.Stranger])
+            for (const role of ['collaborators', 'commenters', 'viewers'])
+                await assertFails(
+                    projectDoc(Users.Curator, Projects.Unrestricted).update({
+                        [role]: [uid],
+                    }),
+                );
+    });
+
+    it('cannot move it to another gallery, or remove it while changing more', async () => {
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: Galleries.Restricted,
+            }),
+        );
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: null,
+                public: true,
+            }),
+        );
+    });
+
+    it('can take it out of the gallery, and a curator of another cannot', async () => {
+        await assertFails(
+            projectDoc(Users.OtherCurator, Projects.Unrestricted).update({
+                gallery: null,
+            }),
+        );
+        await assertSucceeds(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                gallery: null,
+                stamps: { lamport: 1, fields: {} },
+                timestamp: 2,
+            }),
+        );
+        // Out of the gallery, it is no longer theirs to touch at all.
+        await assertFails(
+            projectDoc(Users.Curator, Projects.Unrestricted).update({
+                timestamp: 3,
+            }),
+        );
+        await env.withSecurityRulesDisabled((context) =>
+            context
+                .firestore()
+                .doc(`projects/${Projects.Unrestricted}`)
+                .update({ gallery: Galleries.Unrestricted }),
+        );
+    });
+});
+
 describe('presence writes: editors only, and only as themselves', () => {
-    it('curator can write their own presence doc in a curated gallery project', async () => {
-        await assertSucceeds(
-            subDoc(
-                Users.Curator,
-                Projects.Unrestricted,
-                'presence',
-                'curator-client',
-            ).set({ userID: Users.Curator, lastSeen: 1 }),
-        );
-        await assertSucceeds(
-            subDoc(
-                Users.Curator,
-                Projects.Restricted,
-                'presence',
-                'curator-client',
-            ).set({ userID: Users.Curator, lastSeen: 1 }),
-        );
+    it('a curator cannot appear present in a project they only read', async () => {
+        for (const project of [Projects.Unrestricted, Projects.Restricted])
+            await assertFails(
+                subDoc(
+                    Users.Curator,
+                    project,
+                    'presence',
+                    'curator-client',
+                ).set({ userID: Users.Curator, lastSeen: 1 }),
+            );
     });
     it('curator cannot write presence claiming another userID', async () => {
         await assertFails(
@@ -788,5 +902,153 @@ describe('an administrator', () => {
                 public: true,
             }),
         );
+    });
+});
+
+describe('a project arrives as its creator’s own', () => {
+    const fresh = (owner: string) => ({
+        owner,
+        collaborators: [],
+        commenters: [],
+        viewers: [],
+        public: false,
+        gallery: null,
+        researchConsent: false,
+        flags: {
+            dehumanization: null,
+            violence: null,
+            disclosure: null,
+            misinformation: null,
+        },
+    });
+    const create = (uid: string, id: string, data: object) =>
+        projectDoc(uid, `rulestest-created-${id}`).set(data);
+
+    it('its creator can make one, in no gallery or in one they belong to', async () => {
+        await assertSucceeds(
+            create(Users.Stranger, 'own', fresh(Users.Stranger)),
+        );
+        await assertSucceeds(
+            create(Users.Classmate, 'own-gallery', {
+                ...fresh(Users.Classmate),
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('nobody can make one in someone else’s name', async () => {
+        await assertFails(create(Users.Stranger, 'forged', fresh(Users.Owner)));
+    });
+
+    it('nor put one in a gallery they do not belong to', async () => {
+        await assertFails(
+            create(Users.Stranger, 'injected', {
+                ...fresh(Users.Stranger),
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('nor move one of their own into such a gallery later', async () => {
+        await assertSucceeds(
+            create(Users.Stranger, 'moved', fresh(Users.Stranger)),
+        );
+        await assertFails(
+            projectDoc(Users.Stranger, 'rulestest-created-moved').update({
+                gallery: Galleries.Unrestricted,
+            }),
+        );
+    });
+
+    it('someone since removed from a gallery can still save what they left in it', async () => {
+        // The Other gallery lists no creators, and Stranger owns a project in it.
+        await assertSucceeds(
+            projectDoc(Users.Stranger, Projects.OtherGallery).update({
+                updated: 2,
+            }),
+        );
+        await assertSucceeds(
+            projectDoc(Users.Stranger, Projects.OtherGallery).update({
+                gallery: null,
+            }),
+        );
+    });
+
+    it('nor can one arrive already cleared by a moderator', async () => {
+        await assertFails(
+            create(Users.Stranger, 'cleared', {
+                ...fresh(Users.Stranger),
+                flags: { ...fresh(Users.Stranger).flags, violence: false },
+            }),
+        );
+    });
+});
+
+describe('a character arrives as its creator’s own', () => {
+    const fresh = (owner: string, isPublic = false) => ({
+        owner,
+        collaborators: [],
+        public: isPublic,
+        gallery: null,
+    });
+
+    it('its creator can make one', async () => {
+        await assertSucceeds(
+            characterDoc(Users.Stranger, 'rulestest-created-character').set(
+                fresh(Users.Stranger),
+            ),
+        );
+    });
+
+    it('nobody can make one in someone else’s name', async () => {
+        await assertFails(
+            characterDoc(Users.Stranger, 'rulestest-forged-character').set(
+                fresh(Users.Owner),
+            ),
+        );
+    });
+
+    it('a creator who has lost public sharing cannot make a public one', async () => {
+        await assertFails(
+            as(Users.BannedAdmin)
+                .doc('characters/rulestest-banned-character')
+                .set(fresh(Users.BannedAdmin, true)),
+        );
+        await assertSucceeds(
+            as(Users.BannedAdmin)
+                .doc('characters/rulestest-banned-character')
+                .set(fresh(Users.BannedAdmin, false)),
+        );
+    });
+});
+
+describe('feedback is its author’s, and a vote is one vote', () => {
+    const Feedback = 'rulestest-feedback';
+    const feedback = (creator: string) => ({ creator, votes: 1, title: 't' });
+
+    it('is created as oneself, with one vote', async () => {
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`feedback/${Feedback}-forged`)
+                .set(feedback(Users.Owner)),
+        );
+        await assertFails(
+            as(Users.Stranger)
+                .doc(`feedback/${Feedback}-stuffed`)
+                .set({ ...feedback(Users.Stranger), votes: 1000 }),
+        );
+        await assertSucceeds(
+            as(Users.Owner)
+                .doc(`feedback/${Feedback}`)
+                .set(feedback(Users.Owner)),
+        );
+    });
+
+    it('anyone signed in can add a vote, and only one', async () => {
+        const theirs = as(Users.Stranger).doc(`feedback/${Feedback}`);
+        await assertSucceeds(theirs.update({ votes: 2 }));
+        await assertFails(theirs.update({ votes: 1000 }));
+        await assertFails(theirs.update({ votes: 0 }));
+        await assertFails(theirs.delete());
     });
 });

@@ -11,14 +11,14 @@ import { loginNewContext, uidForUsername } from '../helpers/loginNewContext';
  *   - produce NO permission-denied console errors (the `updates` and
  *     `presence` subcollection rules grant read via canReadProject, exactly
  *     like the parent project doc);
- *   - appear present (curators may write their own presence doc — they can
- *     already update the project doc itself);
- *   - see the student's edits live (curators can read the CRDT updates
- *     stream);
- *   - NOT rewrite the student's doc: the older-schema backfill is gated on
- *     contributors, so a curator merely viewing a v8 doc leaves it at v8
- *     (before the fix, a teacher's client enqueued rewrites of every
- *     older-schema student project in every curated gallery).
+ *   - read it without editing it: the editor is read-only, and the teacher
+ *     does not appear present, which would take one of its editors' slots;
+ *   - see the student's edits as they are saved;
+ *   - comment on it, and take it out of the gallery;
+ *   - NOT rewrite the student's doc, opened or not: a curator's device holds
+ *     no copy of it that is its own to save (before, a teacher's client
+ *     enqueued rewrites of every older-schema student project in every
+ *     curated gallery, and wrote any project it opened).
  */
 
 /** Console signatures of the incident; none may appear for the curator. */
@@ -123,7 +123,7 @@ async function waitForPresence(
     return false;
 }
 
-test('a curator opens a student project with live access and no permission errors', async ({
+test('a curator reads a student project live, comments on it and removes it, without editing it', async ({
     page,
     loggedInUsername,
     browser,
@@ -145,7 +145,7 @@ test('a curator opens a student project with live access and no permission error
         'password',
     );
     try {
-        const { projectId } = await seedCuratedStudentProject(
+        const { projectId, galleryId } = await seedCuratedStudentProject(
             teacherUid,
             student.uid,
         );
@@ -162,11 +162,13 @@ test('a curator opens a student project with live access and no permission error
         await page.goto(`/en-US/project/${projectId}`);
         await page.getByTestId('editor').first().waitFor();
 
-        // The teacher's presence write is allowed and lands.
-        expect(await waitForPresence(projectId, teacherUid)).toBe(true);
+        // The project is the student's to change.
+        await expect(page.getByTestId('editor').first()).toHaveClass(
+            /readonly/,
+        );
 
-        // The student edits in their own session; the curator sees it live
-        // through the updates stream.
+        // The student edits in their own session; the curator sees it once
+        // it is saved.
         const marker = `curatorsees${Date.now().toString(36)}`;
         await student.page.goto(`/en-US/project/${projectId}`);
         await student.page
@@ -178,6 +180,131 @@ test('a curator opens a student project with live access and no permission error
         await expect(page.getByTestId('editor').first()).toContainText(marker, {
             timeout: PROPAGATION_TIMEOUT,
         });
+
+        // The student's save brought the project's card with it: this
+        // project was stored before cards existed, and a list of the gallery
+        // reads cards. It says who may see it exactly as the project does.
+        const card = () =>
+            getTestFirestore().collection('projectcards').doc(projectId).get();
+        await expect
+            .poll(async () => (await card()).data(), {
+                timeout: PROPAGATION_TIMEOUT,
+            })
+            .toMatchObject({
+                id: projectId,
+                name: 'Student project',
+                owner: student.uid,
+                gallery: galleryId,
+                public: false,
+            });
+
+        // Reading is not being present: the teacher takes no editor's slot.
+        expect(await waitForPresence(projectId, teacherUid, 1)).toBe(false);
+
+        // A curator may comment, which is how a teacher gives feedback.
+        await page.getByTestId('collaborate-toggle').click();
+        const composer = page.locator('#new-message');
+        await composer.waitFor();
+        await composer.click();
+        await page.keyboard.type('Nice work');
+        await page
+            .locator(
+                'button[aria-label^="send a message to your collaborators"]',
+            )
+            .click();
+        await expect
+            .poll(
+                async () => {
+                    const messages = await getTestFirestore()
+                        .collection('chats')
+                        .doc(projectId)
+                        .collection('messages')
+                        .get();
+                    return messages.docs.map(
+                        (message) => message.data().creator,
+                    );
+                },
+                { timeout: PROPAGATION_TIMEOUT },
+            )
+            .toContain(teacherUid);
+
+        // A gallery that gains a curator puts them in the conversation about
+        // each of its projects, with no session asking: a curator's device
+        // holds cards, not projects, so the server derives the list.
+        const participants = async () => {
+            const list: unknown = (
+                await getTestFirestore()
+                    .collection('chats')
+                    .doc(projectId)
+                    .get()
+            ).data()?.participants;
+            return Array.isArray(list) ? list : [];
+        };
+        const coTeacher = `co-teacher-${galleryId}`;
+        await getTestFirestore()
+            .collection('galleries')
+            .doc(galleryId)
+            .update({ curators: [teacherUid, coTeacher] });
+        await expect
+            .poll(participants, { timeout: PROPAGATION_TIMEOUT })
+            .toContain(coTeacher);
+
+        // And may take the project out of the gallery, changing nothing else
+        // about it: the student's marker is still in its code afterwards.
+        await page.goto(`/en-US/gallery/${galleryId}`);
+        // The gallery lists the project from its card: the teacher's session
+        // no longer holds every project in the gallery, only the one opened.
+        await expect(
+            page.locator(`a[href*="/project/${projectId}"]`).first(),
+        ).toBeVisible({ timeout: PROPAGATION_TIMEOUT });
+        await page
+            .getByRole('button', { name: 'remove project from gallery' })
+            .first()
+            .click();
+        await page.getByText('remove', { exact: true }).click();
+        await expect
+            .poll(
+                async () =>
+                    (
+                        await getTestFirestore()
+                            .collection('projects')
+                            .doc(projectId)
+                            .get()
+                    ).data()?.gallery,
+                { timeout: PROPAGATION_TIMEOUT },
+            )
+            .toBeNull();
+
+        // The card left the gallery in the same write, so no list of the
+        // gallery goes on showing it. Nothing else of it is the curator's.
+        expect((await card()).data()).toMatchObject({
+            gallery: null,
+            name: 'Student project',
+            owner: student.uid,
+        });
+
+        // Out of the gallery, the teacher is no longer in the conversation.
+        // No client may write that list, so this is the server deriving it
+        // from the project when a session notices the two disagree.
+        await expect
+            .poll(
+                async () => {
+                    const participants: unknown = (
+                        await getTestFirestore()
+                            .collection('chats')
+                            .doc(projectId)
+                            .get()
+                    ).data()?.participants;
+                    return Array.isArray(participants) ? participants : [];
+                },
+                { timeout: PROPAGATION_TIMEOUT },
+            )
+            .toEqual([student.uid]);
+        const after = (
+            await getTestFirestore().collection('projects').doc(projectId).get()
+        ).data();
+        expect(JSON.stringify(after?.sources)).toContain(marker);
+        expect(after?.owner).toBe(student.uid);
 
         // The curator never produced a permissions error, a presence failure,
         // or a Yjs subscription failure. (The curator-only schema test below
@@ -210,18 +337,17 @@ test('a curator session does not mass-rewrite older-schema student projects it h
     // only the first; the second reaches their client purely through the
     // curator gallery listener. Before the fix, the listener enqueued a
     // schema-upgrade rewrite of EVERY older-schema doc it streamed — the
-    // teacher-scale mass-write storm. (The opened project may legitimately
-    // be written: ProjectView persists an auto preview for any editable
-    // viewer, curators included, and that write serializes at the latest
-    // schema — so the unopened doc is the discriminating observation.)
+    // teacher-scale mass-write storm — and opening one wrote it too, since
+    // ProjectView persists an auto preview for whoever may edit. A curator
+    // may not, so neither document is touched.
     const opened = await seedCuratedStudentProject(teacherUid, student.uid);
     const unopened = await seedCuratedStudentProject(teacherUid, student.uid);
 
     await page.goto(`/en-US/project/${opened.projectId}`);
     await page.getByTestId('editor').first().waitFor();
-    // Give the gallery listener, the tracked-project sweep, and the save
-    // debounce (1s) ample time to have fired if the backfill were (wrongly)
-    // enqueued for a curator.
+    // Give the open project's listener, the tracked-project sweep, and the
+    // save debounce (1s) ample time to have fired if the backfill were
+    // (wrongly) enqueued for a curator.
     await page.waitForTimeout(6_000);
 
     const doc = await getTestFirestore()
@@ -229,4 +355,9 @@ test('a curator session does not mass-rewrite older-schema student projects it h
         .doc(unopened.projectId)
         .get();
     expect(doc.data()?.v).toBe(8);
+    const openedDoc = await getTestFirestore()
+        .collection('projects')
+        .doc(opened.projectId)
+        .get();
+    expect(openedDoc.data()?.v).toBe(8);
 });

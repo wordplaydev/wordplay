@@ -1,4 +1,5 @@
 import type { Firestore } from 'firebase-admin/firestore';
+import { ChatMessages } from './chatMessages.js';
 import type { ReportSubjectKind, Visibility } from 'shared-types';
 
 const Projects = 'projects';
@@ -61,9 +62,19 @@ export default async function describeSubject(
                 visibleTo: (who) => participants.includes(who),
                 title: parent.title,
             };
-        const said = (chat.messages ?? []).find(
-            (m: { id?: string }) => m.id === messageID,
-        );
+        // In the chat's array, or a document of its own.
+        const said =
+            (chat.messages ?? []).find(
+                (m: { id?: string }) => m.id === messageID,
+            ) ??
+            (
+                await db
+                    .collection(Chats)
+                    .doc(id)
+                    .collection(ChatMessages)
+                    .doc(messageID)
+                    .get()
+            ).data();
         if (said === undefined) return undefined;
         return {
             visibility: parent.visibility,

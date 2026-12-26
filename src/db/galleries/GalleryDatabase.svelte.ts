@@ -1,3 +1,4 @@
+import { isPermanentSaveError } from '#db/firebaseErrorDetail.ts';
 import type { ProjectID } from '#db/projects/ProjectSchemas.ts';
 import {
     and,
@@ -30,6 +31,8 @@ import {
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
 import { unknownFlags } from '#db/projects/Moderation.ts';
+import { ProjectCardsCollection } from '#db/projects/projectCard.ts';
+import { MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import { Domain } from '#db/Domains.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
@@ -508,12 +511,9 @@ export default class GalleryDatabase {
                         }
                     });
 
-                    // Re-subscribe the projects query only when the SET of accessible
-                    // galleries changed — its `gallery in [...]` filter depends on
-                    // that set. Re-subscribing on every gallery content/metadata
-                    // change churned the whole projects query for nothing; project
-                    // updates *within* already-watched galleries keep streaming on
-                    // the live listeners regardless.
+                    // Only when the SET of accessible galleries changed, since
+                    // the listeners below filter on it; a gallery's content or
+                    // metadata changing asks for nothing new.
                     const watchedKey = Array.from(
                         this.accessibleGalleries.keys(),
                     )
@@ -521,7 +521,6 @@ export default class GalleryDatabase {
                         .join(',');
                     if (watchedKey !== this.watchedGalleryKey) {
                         this.watchedGalleryKey = watchedKey;
-                        this.database.MaybeProjects?.syncUser(false);
                         // Characters are filtered by gallery too (#822), so their
                         // chunk listeners depend on the same set.
                         this.database.Characters.galleriesChanged();
@@ -1168,6 +1167,11 @@ export default class GalleryDatabase {
             doc(firestore, Domain.Projects, projectID),
             updated.asPersisted().serialize(),
         );
+        // Its card says which gallery it is in, so it changes with it.
+        batch.set(
+            doc(firestore, ProjectCardsCollection, projectID),
+            updated.getCard(),
+        );
         batch.update(doc(firestore, GalleriesCollection, galleryID), {
             projects: arrayUnion(projectID),
         });
@@ -1211,12 +1215,75 @@ export default class GalleryDatabase {
         );
     }
 
+    /** Whether the project is this account's to save, not only to curate. */
+    private contributesTo(project: Project): boolean {
+        const uid = this.database.getUserID();
+        return (
+            project.getOwner() === null ||
+            (uid !== null && project.hasContributor(uid))
+        );
+    }
+
+    /** Take someone else's project out of a gallery this account curates. A
+     *  curator may not save the project, so this sends only the fields the
+     *  rules let one change; the stamps and timestamp make the owner's device
+     *  take the removal instead of saving the old gallery back. */
+    private async removeAsCurator(project: Project, galleryID: string) {
+        if (firestore === undefined) return;
+        const id = project.getID();
+        const { stamps, timestamp } = project
+            .withGallery(null)
+            .bumpStampsFrom(project, this.database.getWriterID())
+            .withNewTime()
+            .serialize();
+        const store = firestore;
+        const removal = (withCard: boolean) => {
+            const batch = writeBatch(store);
+            batch.update(doc(store, Domain.Projects, id), {
+                gallery: null,
+                stamps,
+                timestamp,
+            });
+            // Merged, so a project that has no card yet is still removed; a
+            // card holding only this is treated as missing until its owner's
+            // next visit.
+            if (withCard)
+                batch.set(
+                    doc(store, ProjectCardsCollection, id),
+                    { gallery: null },
+                    { merge: true },
+                );
+            batch.update(doc(store, GalleriesCollection, galleryID), {
+                projects: arrayRemove(id),
+            });
+            return batch.commit();
+        };
+        this.applyLocalProjectMembership(id, null, galleryID);
+        // A card already behind its project refuses the batch it is in, so
+        // the removal goes again without it; its owner's next visit mends it.
+        await this.trackSave(
+            galleryID,
+            undefined,
+            removal(true).catch((error: unknown) => {
+                if (!isPermanentSaveError(error)) throw error;
+                return removal(false);
+            }),
+        );
+        // Its curators are no longer in the conversation about it, and this
+        // session, which holds no copy of the project, is the one that knows.
+        void this.database.Chats.resync(id);
+    }
+
     // Remove the project from the gallery that it's in.
     async removeProject(project: Project, galleryID: string | null) {
         if (firestore === undefined) return;
 
         const projectID = project.getID();
         const targetGalleryID = galleryID ?? project.getGallery();
+
+        // Someone who only curates the gallery sends the one change they may.
+        if (targetGalleryID !== null && !this.contributesTo(project))
+            return this.removeAsCurator(project, targetGalleryID);
 
         // Update the in-memory project to clear its gallery field (no persist; batched below).
         const editResult = await (
@@ -1244,6 +1311,11 @@ export default class GalleryDatabase {
         batch.set(
             doc(firestore, Domain.Projects, projectID),
             updated.asPersisted().serialize(),
+        );
+        // Its card says which gallery it is in, so it changes with it.
+        batch.set(
+            doc(firestore, ProjectCardsCollection, projectID),
+            updated.getCard(),
         );
         if (targetGalleryID !== null) {
             batch.update(doc(firestore, GalleriesCollection, targetGalleryID), {
@@ -1279,6 +1351,9 @@ export default class GalleryDatabase {
     // Remove the project from whatever gallery it is in, but only the project side
     // (used by gallery deletion, where the gallery doc itself is about to be deleted).
     async removeProjectFromGallery(project: Project) {
+        const galleryID = project.getGallery();
+        if (galleryID !== null && !this.contributesTo(project))
+            return this.removeAsCurator(project, galleryID);
         await (
             await this.database.loadProjects()
         ).edit(
@@ -1481,13 +1556,16 @@ export default class GalleryDatabase {
         // have their `gallery` field cleared. Projects owned by anyone else
         // stay where they are.
         const projectsToRemove: string[] = [];
+        const removed = new Map<string, Project>();
         for (const projectID of gallery.getProjects()) {
             try {
                 const project = await (
                     await this.database.loadProjects()
                 ).get(projectID);
-                if (project !== undefined && project.getOwner() === uid)
+                if (project !== undefined && project.getOwner() === uid) {
                     projectsToRemove.push(projectID);
+                    removed.set(projectID, project);
+                }
             } catch (err) {
                 console.error(err);
             }
@@ -1507,17 +1585,49 @@ export default class GalleryDatabase {
             }
         }
 
-        const batch = writeBatch(firestore);
-        for (const projectID of projectsToRemove) {
-            batch.update(doc(firestore, Domain.Projects, projectID), {
-                gallery: null,
-            });
-        }
-        for (const characterID of charactersToRemove) {
-            batch.update(doc(firestore, Domain.Characters, characterID), {
-                gallery: null,
-            });
-        }
+        const store = firestore;
+        const removal = (withCards: boolean) => {
+            const batch = writeBatch(store);
+            for (const [index, projectID] of projectsToRemove.entries()) {
+                const project = removed.get(projectID);
+                // Stamped, like a curator's removal of one project, so the
+                // owner's device takes it and does not save the gallery back.
+                const { stamps, timestamp } =
+                    project === undefined
+                        ? { stamps: undefined, timestamp: undefined }
+                        : project
+                              .withGallery(null)
+                              .bumpStampsFrom(
+                                  project,
+                                  this.database.getWriterID(),
+                              )
+                              .withNewTime()
+                              .serialize();
+                batch.update(doc(store, Domain.Projects, projectID), {
+                    gallery: null,
+                    ...(stamps === undefined ? {} : { stamps, timestamp }),
+                });
+                // Each card costs the rules a read of its project, so only as
+                // many as one batch may carry; the owner's next visit repairs
+                // the rest.
+                if (withCards && index < MAX_BATCH_LOOKUPS)
+                    batch.set(
+                        doc(store, ProjectCardsCollection, projectID),
+                        { gallery: null },
+                        { merge: true },
+                    );
+            }
+            for (const characterID of charactersToRemove) {
+                batch.update(doc(store, Domain.Characters, characterID), {
+                    gallery: null,
+                });
+            }
+            batch.update(
+                doc(store, GalleriesCollection, gallery.getID()),
+                galleryUpdate,
+            );
+            return batch.commit();
+        };
         const galleryUpdate: Record<string, unknown> = {
             [role]: arrayRemove(uid),
         };
@@ -1527,11 +1637,14 @@ export default class GalleryDatabase {
         if (charactersToRemove.length > 0) {
             galleryUpdate.characters = arrayRemove(...charactersToRemove);
         }
-        batch.update(
-            doc(firestore, GalleriesCollection, gallery.getID()),
-            galleryUpdate,
+        // A card already behind its project refuses the batch it is in, so
+        // the removal goes again without them.
+        await this.database.track(
+            removal(true).catch((error: unknown) => {
+                if (!isPermanentSaveError(error)) throw error;
+                return removal(false);
+            }),
         );
-        await this.database.track(batch.commit());
 
         // Mirror the gallery change in the local cache so the UI updates
         // immediately. Project history caches will refresh via the realtime

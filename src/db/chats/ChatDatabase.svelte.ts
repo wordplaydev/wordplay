@@ -5,14 +5,22 @@ import {
     type SaveCounts,
     type SaveError,
 } from '#db/Database.ts';
+import { arrivals } from '#db/changed.ts';
+import {
+    ChatReadsCollection,
+    isUnread,
+    latestMessageID,
+    readMarkersOf,
+} from '#db/chats/chatReads.ts';
 import { Domain } from '#db/Domains.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';
 import { firestore } from '#db/firebase.ts';
+import { isProxySession } from '#db/proxySession.ts';
 import type Gallery from '#db/galleries/Gallery.ts';
 import { howToChatParticipants } from '#db/howtos/howToAccess.ts';
 import HowTo from '#db/howtos/HowToDatabase.svelte.ts';
 import isQuotaError from '#db/isQuotaError.ts';
-import { ChatWritableFields, HowToFields } from '#db/rulesFields.ts';
+import { HowToFields } from '#db/rulesFields.ts';
 import type Project from '#db/projects/Project.ts';
 import supportsIndexedDB from '#db/supportsIndexedDB.ts';
 import deferToIdle from '#util/deferToIdle.ts';
@@ -25,14 +33,18 @@ import {
     deleteDoc,
     deleteField,
     doc,
+    FieldPath,
     getDoc,
     getDocs,
+    limit,
     onSnapshot,
+    orderBy,
     query,
     runTransaction,
     setDoc,
     updateDoc,
     where,
+    writeBatch,
     type Firestore,
 } from 'firebase/firestore';
 import { SvelteMap } from 'svelte/reactivity';
@@ -195,6 +207,13 @@ const ChatSchemaV3 = ChatSchemaV2.omit({ v: true }).extend(
          *  translating *into*. Optional, and unversioned, for the reason
          *  above. */
         language: z.string().exactOptional(),
+        /** The newest message kept as a document of its own, written with it.
+         *  A badge and the digest read this and no messages. Optional and
+         *  unversioned: a chat whose messages are all still in `messages` has
+         *  none. */
+        latest: z
+            .object({ id: z.string(), time: z.number(), creator: z.string() })
+            .exactOptional(),
     }).shape,
 );
 
@@ -213,23 +232,68 @@ export type SerializedChatUnknownVersion = z.infer<
     typeof SerializedChatUnknownVersionSchema
 >;
 
+/** The longest text one message may hold, which the rules also refuse. */
+export const MaxMessageLength = 16384;
+
+/** How many of a conversation's newest messages an open view of it listens
+ *  to. About what the 128KB a chat used to hold came to. */
+export const MessagePageSize = 100;
+
 /**
- * The messages to send when a conversation's save is tried again later.
- *
- * The retry used to send this device's whole list, which was right only if
- * nobody else had written in the meantime. Someone who sent a message offline
- * and reloaded would, on reconnecting, replace whatever had been said since
- * with the list as they last saw it. So the retry starts from what the cloud
- * holds and adds only the messages it has never seen. A message both sides
- * have is left as the cloud has it: this device's copy may predate an edit, a
- * deletion or a moderator's decision.
+ * Reactions regrouped: a message's own document keeps each person's emoji,
+ * since a rule can confine a write to the writer's own key of a map, and the
+ * app holds each emoji's people. The regrouping is its own inverse.
  */
-export function replayedMessages<Message extends { id: string }>(
-    stored: readonly Message[],
-    local: readonly Message[],
-): Message[] {
-    const known = new Set(stored.map((message) => message.id));
-    return [...stored, ...local.filter((message) => !known.has(message.id))];
+function regrouped(
+    reactions: Record<string, string[]> | undefined,
+): Record<string, string[]> {
+    const other: Record<string, string[]> = {};
+    for (const [key, values] of Object.entries(reactions ?? {}))
+        for (const value of values) (other[value] ??= []).push(key);
+    return other;
+}
+
+/** A message read from a document of its own, or undefined if it is not one. */
+export function messageFromDocument(
+    data: unknown,
+): SerializedMessage | undefined {
+    const parsed = MessageSchema.safeParse(data);
+    if (!parsed.success) return undefined;
+    const { reactions, ...rest } = parsed.data;
+    const byEmoji = regrouped(reactions);
+    return Object.keys(byEmoji).length === 0
+        ? rest
+        : { ...rest, reactions: byEmoji };
+}
+
+/**
+ * The messages this account wrote that the cloud has never seen, which is what
+ * a conversation's retried save sends, each as a document of its own. Never
+ * this device's whole list: sent blind, that replaced whatever had been said
+ * since, and put back words that had been withdrawn or held for review.
+ *
+ * `page` is the conversation's newest message documents, and `whole` whether
+ * that is all of them. One of ours older than a page that is not the whole is
+ * taken as sent, since it cannot be told from one that was.
+ */
+export function unsentMessages(
+    local: readonly SerializedMessage[],
+    author: string,
+    stored: readonly { id: string }[],
+    page: readonly { id: string; time: number }[],
+    whole: boolean,
+): SerializedMessage[] {
+    const known = new Set([...stored, ...page].map((message) => message.id));
+    const oldest = whole
+        ? -Infinity
+        : Math.min(...page.map((message) => message.time));
+    return local.filter(
+        (message) =>
+            message.creator === author &&
+            message.text !== null &&
+            !known.has(message.id) &&
+            message.time > oldest,
+    );
 }
 
 /** A stored chat of any known version, or undefined if the data is not one. */
@@ -461,6 +525,24 @@ export default class Chat {
         return this.data.messages;
     }
 
+    /** The id of the newest message, whether or not this session holds it:
+     *  one kept as a document is held only while its conversation is open. */
+    getLatestID(): string | undefined {
+        return latestMessageID(this.data.messages, this.data.latest);
+    }
+
+    /** When the newest message was sent, or undefined if there is none. */
+    getLatestTime(): number | undefined {
+        const times = this.data.messages.map((message) => message.time);
+        if (this.data.latest) times.push(this.data.latest.time);
+        return times.length === 0 ? undefined : Math.max(...times);
+    }
+
+    /** The chat's own named latest message, if it has one. */
+    getLatest() {
+        return this.data.latest;
+    }
+
     /** Returns a new chat with the new message and updated unread status. */
     withMessage(message: SerializedMessage) {
         return new Chat({
@@ -469,6 +551,11 @@ export default class Chat {
             messages: [...this.data.messages, message],
             // All participants except the author should be marked as unread.
             unread: this.data.participants.filter((p) => p !== message.creator),
+            latest: {
+                id: message.id,
+                time: message.time,
+                creator: message.creator,
+            },
         });
     }
 
@@ -512,6 +599,17 @@ export default class Chat {
         );
 
         return new Chat({ ...this.data, messages: mergedMessages });
+    }
+
+    /** With these messages as their own documents have them, which is how
+     *  they are whatever this chat's list or this device last held. */
+    withDocuments(documents: Iterable<SerializedMessage>) {
+        const byID = new Map(this.data.messages.map((m) => [m.id, m]));
+        for (const message of documents) byID.set(message.id, message);
+        return new Chat({
+            ...this.data,
+            messages: [...byID.values()].sort((a, b) => a.time - b.time),
+        });
     }
 
     /** Keep the message, but replace it's text with nothing. */
@@ -561,14 +659,6 @@ export default class Chat {
         id: string,
     ): 'pending' | 'removed' | 'approved' | undefined {
         return this.data.moderation[id];
-    }
-
-    /** With the unread user unread */
-    asRead(creator: string) {
-        return new Chat({
-            ...this.data,
-            unread: this.data.unread.filter((u) => u !== creator),
-        });
     }
 
     getType() {
@@ -621,8 +711,42 @@ function chatTranslations(store: Firestore, chatID: string) {
     );
 }
 
+/** The subcollection of a chat that holds a document per message. */
+const ChatMessagesCollection = 'messages';
+
+function chatMessages(store: Firestore, chatID: string) {
+    return collection(store, ChatsCollection, chatID, ChatMessagesCollection);
+}
+
+/** A conversation's newest messages, newest first. */
+function newestMessages(store: Firestore, chatID: string) {
+    return query(
+        chatMessages(store, chatID),
+        orderBy('time', 'desc'),
+        limit(MessagePageSize),
+    );
+}
+
 export class ChatDatabase {
     private readonly db: Database;
+
+    /**
+     * The messages known to be documents of their own, by chat. A message is
+     * either in its chat's list or a document, until every chat has been
+     * moved; this is how a change to one is sent to the right place, and what
+     * a chat's list is overlaid with, since a document is the newer of two
+     * copies. Not reactive: `chats` holds what is shown.
+     */
+    private readonly documents = new Map<
+        string,
+        Map<string, SerializedMessage>
+    >();
+
+    /** Listeners on conversations' newest messages, counted by who asked. */
+    private readonly watchers = new Map<
+        string,
+        { count: number; stop: Unsubscribe; dead: boolean }
+    >();
 
     /** This is a global reactive map that stores chats obtained from Firestore */
     readonly chats = $state(new SvelteMap<string, Chat>());
@@ -635,11 +759,21 @@ export class ChatDatabase {
 
     private unsubscribe: Unsubscribe | undefined = undefined;
 
+    /** The last message this account has read in each conversation, from its
+     *  own `chatReads` document; see chatReads.ts. */
+    private readonly readUpTo = $state(new SvelteMap<string, string>());
+
+    /** Whether that document has been read. Until it has, nothing is called
+     *  unread: every conversation would otherwise show a badge on each page
+     *  load and lose it a moment later. */
+    private readsKnown = $state(false);
+
+    private unsubscribeReads: Unsubscribe | undefined = undefined;
+
     /** Cancels a pending idle-deferred `listen()` (see `listen`/`ignore`). */
     private listenDefer: (() => void) | undefined = undefined;
 
     private projectsListener: (project: Project) => void;
-    private galleryListener: (gallery: Gallery) => void;
     private howToListener: (howto: HowTo) => void;
 
     /** Whether this is a browser with IndexedDB support. */
@@ -683,7 +817,6 @@ export class ChatDatabase {
     constructor(db: Database) {
         this.db = db;
         this.projectsListener = this.handleRevisedProject.bind(this);
-        this.galleryListener = this.handleRevisedGallery.bind(this);
         this.howToListener = this.handleRevisedHowTo.bind(this);
 
         // Warm `chats` from the local cache before any cloud sync.
@@ -719,8 +852,89 @@ export class ChatDatabase {
         const existingMessages = this.chats.get(projectID)?.getMessages() ?? [];
         this.chats.set(
             projectID,
-            new Chat(serialized).withMergedMessages(existingMessages),
+            this.overlaid(
+                new Chat(serialized).withMergedMessages(existingMessages),
+            ),
         );
+    }
+
+    /** A chat with the message documents this session has read laid over it. */
+    private overlaid(chat: Chat): Chat {
+        const documents = this.documents.get(chat.getProjectID());
+        return documents === undefined || documents.size === 0
+            ? chat
+            : chat.withDocuments(documents.values());
+    }
+
+    /** Note that a message is a document of its own, as it now is. */
+    private noteDocument(chatID: string, message: SerializedMessage) {
+        let documents = this.documents.get(chatID);
+        if (documents === undefined) {
+            documents = new Map();
+            this.documents.set(chatID, documents);
+        }
+        documents.set(message.id, message);
+    }
+
+    /**
+     * Listen to a conversation's newest messages for as long as something
+     * shows them. A message is a document of its own, so that sending one is
+     * delivered to the people reading the conversation and not, with every
+     * other message, to everyone in it. Returns what stops listening.
+     */
+    watchMessages(chatID: string): () => void {
+        if (firestore === undefined) return () => undefined;
+        let watcher = this.watchers.get(chatID);
+        if (watcher === undefined || watcher.dead) {
+            watcher = this.listenToMessages(firestore, chatID, watcher?.count);
+            this.watchers.set(chatID, watcher);
+        }
+        watcher.count++;
+        let stopped = false;
+        return () => {
+            if (stopped) return;
+            stopped = true;
+            // By id: a refused listener may have been replaced since.
+            const watching = this.watchers.get(chatID);
+            if (watching === undefined || --watching.count > 0) return;
+            watching.stop();
+            this.watchers.delete(chatID);
+        };
+    }
+
+    private listenToMessages(store: Firestore, chatID: string, count = 0) {
+        const watcher = {
+            count,
+            dead: false,
+            stop: onSnapshot(
+                newestMessages(store, chatID),
+                (snapshot) => {
+                    const read = arrivals(snapshot)
+                        .map((document) => messageFromDocument(document.data()))
+                        .filter((message) => message !== undefined);
+                    if (read.length > 0) this.showDocuments(chatID, read);
+                },
+                (error) => {
+                    // Refused, as for a chat not yet in the cloud. Its next
+                    // arrival from the cloud starts another.
+                    console.error(error);
+                    watcher.dead = true;
+                },
+            ),
+        };
+        return watcher;
+    }
+
+    /** Take message documents that arrived, and show the chat with them. */
+    private showDocuments(chatID: string, messages: SerializedMessage[]) {
+        for (const message of messages) this.noteDocument(chatID, message);
+        const chat = this.chats.get(chatID);
+        // Not held yet: they are laid over the chat when it arrives.
+        if (chat === undefined) return;
+        const shown = this.overlaid(chat);
+        this.chats.set(chatID, shown);
+        this.chatListeners.get(chatID)?.forEach((cb) => cb(shown));
+        void this.cacheChatsLocally([chatID]);
     }
 
     /** Mirror authoritative chats into the local cache for cold-start
@@ -748,6 +962,13 @@ export class ChatDatabase {
      *  explicit sign-out, mirroring Projects' local wipe. */
     async clearLocal() {
         this.chats.clear();
+        this.documents.clear();
+        for (const watcher of this.watchers.values()) watcher.stop();
+        this.watchers.clear();
+        this.participantRequests.clear();
+        this.participantRetries.clear();
+        this.readUpTo.clear();
+        this.readsKnown = false;
         await this.saves.clearTracking();
         if (this.IndexedDBSupported) await this.db.localDB.deleteAllChats();
     }
@@ -771,24 +992,18 @@ export class ChatDatabase {
     }
 
     /**
-     * Update the chat's state locally and optionally write it remotely. The
-     * remote write is vulnerable to lost updates when multiple participants act
-     * concurrently — prefer the granular methods below (addMessage,
-     * markChatRead, reportMessage, moderateMessage, deleteMessage,
-     * setChatParticipants) for any operation that races with other writers.
-     * Persisting here is reserved for hydration and bootstrap paths, and
-     * nothing currently passes `persist`.
-     *
-     * It sends only {@link ChatWritableFields}, not the whole document: the
-     * rule is an allowlist, so a whole-document write is refused the moment any
-     * field the client doesn't own has fallen behind the server's copy.
+     * Take a chat as the cloud or a creation here has it: merge in the
+     * messages this session holds, lay the message documents it has read over
+     * them, show it, and listen to its subject. Nothing is written. A change
+     * goes through the granular methods below (addMessage, toggleReaction,
+     * deleteMessage), which send only what changed.
      */
-    async updateChat(chat: Chat, persist: boolean) {
+    updateChat(chat: Chat) {
         const projectID = chat.getProjectID();
 
         // Get the existing chat, if it exists, so we can merge it's existing texts.
         const existingMessages = this.chats.get(projectID)?.getMessages() ?? [];
-        chat = chat.withMergedMessages(existingMessages);
+        chat = this.overlaid(chat.withMergedMessages(existingMessages));
 
         // Set the revised chat for the project in the local state, propogating updates.
         this.chats.set(projectID, chat);
@@ -802,39 +1017,16 @@ export class ChatDatabase {
         } else {
             this.db.HowTos.addListener(projectID, this.howToListener);
         }
-
-        // Make sure we're listening to the gallery of the project.
-        this.db.Galleries.listen(projectID, this.galleryListener);
-
-        // If asked to persist, mirror to the local cache and update remotely.
-        if (persist && firestore) {
-            this.cacheChatsLocally([projectID]);
-            await this.trackSave(
-                projectID,
-                updateDoc(
-                    doc(firestore, ChatsCollection, chat.getProjectID()),
-                    ChatDatabase.writableChatFields(chat),
-                ),
-            );
-        }
-    }
-
-    /** Just the fields {@link ChatWritableFields} names, for an update.
-     *  Not for a create: a chat has to be born with `v`, `project`, `type` and
-     *  `moderation`, or the next client to read it cannot parse it — and the
-     *  listener uses the raw document rather than what `ChatSchema.parse`
-     *  returns, so zod's `moderation` default never lands. */
-    private static writableChatFields(chat: Chat): Record<string, unknown> {
-        const data: SerializedChat = chat.getData();
-        return Object.fromEntries(
-            ChatWritableFields.map((field) => [field, data[field]]),
-        );
     }
 
     /** Whether a message could be sent at all: someone is signed in and there
      *  is a cloud to send it to. Asked before a composer clears itself. */
-    canSend(): boolean {
-        return firestore !== undefined && this.db.getUser() !== null;
+    canSend(text = ''): boolean {
+        return (
+            firestore !== undefined &&
+            this.db.getUser() !== null &&
+            text.length <= MaxMessageLength
+        );
     }
 
     /** Wrap a cloud write so the save-status dialog reflects it; see
@@ -854,128 +1046,213 @@ export class ChatDatabase {
     /**
      * Build a fresh cloud write for one conversation; see {@link SaveTrackerHost}.
      *
-     * An update carries only what the rule admits (see {@link ChatWritableFields});
-     * `this.chats` already holds the locally-merged messages, so this pushes the
-     * same merged view a whole-document write would, minus the fields that would
-     * get it refused.
+     * What a conversation's save can have failed to send is messages this
+     * account wrote, so the retry sends those the cloud has never seen (see
+     * {@link unsentMessages}), each as a document of its own, and never this
+     * device's list of messages: sent blind, that erased what had been said
+     * meanwhile and put back what had been withdrawn or held for review.
      *
-     * A chat created offline may never have reached the server at all, though —
-     * Firestore keeps an in-memory cache only, so a queued write doesn't survive
-     * a reload and this replay is its durability — and an update needs a
-     * document to update. That case is **not** distinguishable from the error
-     * code: the rule's own `resource.data != null` test fails before anything
-     * else, so updating a chat that isn't there is refused as
-     * `permission-denied` rather than `not-found`. Only a read can tell the two
-     * apart, so on a refusal this asks, and creates only when the document
-     * genuinely isn't there — with the whole document, since a chat has to be
-     * born complete enough for the next reader to parse. A read that itself
+     * A chat created offline may never have reached the server at all, since
+     * Firestore keeps an in-memory cache only and a queued write does not
+     * survive a reload. So the chat is read first, and created in the same
+     * batch as its messages only when it genuinely is not there. A read that
      * fails means we don't know, and not knowing must never create.
-     *
-     * The replayed `messages` are what the cloud holds plus the ones it has
-     * never seen (see {@link replayedMessages}), so a client that was offline
-     * neither erases what was said meanwhile nor puts back a message that was
-     * edited, deleted or hidden.
      */
     private rePush(id: string): RePush {
         if (firestore === undefined) return undefined;
+        const store = firestore;
         const chat = this.chats.get(id);
         if (chat === undefined) return undefined;
-        const reference = doc(firestore, ChatsCollection, id);
+        const author = this.db.getUser()?.uid;
+        // Nobody to send as. Answering "nothing to send" would forget the
+        // message for good, so the retry fails and is tried again.
+        if (author === undefined)
+            return { write: Promise.reject(new Error('not signed in')) };
+        const reference = doc(store, ChatsCollection, id);
         const replay = async () => {
-            const fields = ChatDatabase.writableChatFields(chat);
-            // Start from the messages the cloud holds and add ours to them
-            // (see replayedMessages). If that cannot be read, nothing is sent:
-            // sending our list blind is what erased other people's messages.
             const stored = await getDoc(reference);
-            if (stored.exists()) {
-                const parsed = parseUnknownChat(stored.data());
-                if (parsed !== undefined)
-                    fields.messages = replayedMessages(
-                        parsed.messages,
-                        chat.getMessages(),
-                    );
-            }
-            return updateDoc(reference, fields);
-        };
-        return {
-            write: replay().catch(async (error: unknown) => {
-                let exists = true;
-                try {
-                    exists = (await getDoc(reference)).exists();
-                } catch {
-                    // Couldn't ask, so assume it's there and report the refusal.
+            const cloud = stored.exists()
+                ? parseUnknownChat(stored.data())
+                : undefined;
+            // There, but not something this release can read: leave it be.
+            if (stored.exists() && cloud === undefined) return;
+
+            const page: SerializedMessage[] = [];
+            if (stored.exists())
+                for (const document of (
+                    await getDocs(newestMessages(store, id))
+                ).docs) {
+                    const message = messageFromDocument(document.data());
+                    if (message) page.push(message);
                 }
-                if (exists) throw error;
-                return setDoc(reference, chat.getData());
-            }),
+            const unsent = unsentMessages(
+                chat.getMessages(),
+                author,
+                cloud?.messages ?? [],
+                page,
+                page.length < MessagePageSize,
+            );
+
+            const batch = writeBatch(store);
+            if (!stored.exists()) {
+                const { latest: _, ...born } = chat.getData();
+                batch.set(reference, { ...born, messages: [] });
+            }
+            for (const { reactions: _, ...message } of unsent)
+                batch.set(doc(chatMessages(store, id), message.id), message);
+            // Name the newest of them on the chat, unless the cloud already
+            // holds something as new.
+            const newest = unsent.reduce<SerializedMessage | undefined>(
+                (latest, message) =>
+                    latest === undefined || message.time >= latest.time
+                        ? message
+                        : latest,
+                undefined,
+            );
+            const times = [
+                ...(cloud?.messages ?? []).map((message) => message.time),
+                ...page.map((message) => message.time),
+            ];
+            if (newest !== undefined && times.every((t) => t < newest.time))
+                batch.update(reference, {
+                    latest: {
+                        id: newest.id,
+                        time: newest.time,
+                        creator: newest.creator,
+                    },
+                    unread: chat
+                        .getEligibleParticipants()
+                        .filter((p) => p !== author),
+                });
+            await batch.commit();
+            for (const message of unsent) this.noteDocument(id, message);
         };
+        return { write: replay() };
     }
 
     /**
-     * Atomically append a message to a chat and refresh the unread list.
-     * arrayUnion on `messages` lets concurrent senders accumulate rather than
-     * overwrite each other; `unread` is computed from the chat's known
-     * participants and will be re-corrected by the next syncParticipants pass
-     * if the list was briefly stale.
+     * Change one message where the cloud keeps it: its document if this
+     * session read one, else the chat's list in a transaction, else a
+     * document this session never read (older than the newest page).
      */
-    private async writeAtomicChat(
-        chatID: string,
-        updates: Record<string, unknown>,
-    ) {
-        if (firestore === undefined) return;
-        await this.trackSave(
-            chatID,
-            updateDoc(doc(firestore, ChatsCollection, chatID), updates),
-        );
-    }
-
-    /**
-     * Atomically replace a specific message in the messages array, using a
-     * transaction so concurrent message additions aren't clobbered. The
-     * `transform` returns the new message body to substitute for the matching
-     * message id; if no message matches, the transaction is a no-op.
-     */
-    private async modifyChatMessage(
+    private async changeMessage(
         chatID: string,
         messageID: string,
-        transform: (m: SerializedMessage) => SerializedMessage,
+        inList: (m: SerializedMessage) => SerializedMessage,
+        inDocument: (reference: ReturnType<typeof doc>) => Promise<unknown>,
     ) {
         if (firestore === undefined) return;
-        const chatRef = doc(firestore, ChatsCollection, chatID);
-        await this.trackSave(
-            chatID,
-            runTransaction(firestore, async (tx) => {
+        const store = firestore;
+        const own = doc(chatMessages(store, chatID), messageID);
+        if (this.documents.get(chatID)?.has(messageID)) {
+            await this.trackSave(chatID, inDocument(own));
+            return;
+        }
+        const chatRef = doc(store, ChatsCollection, chatID);
+        const change = async () => {
+            const listed = await runTransaction(store, async (tx) => {
                 const snap = await tx.get(chatRef);
-                if (!snap.exists()) return;
+                if (!snap.exists()) return false;
                 const stored = parseUnknownChat(snap.data());
-                if (stored === undefined) return;
+                if (stored === undefined) return false;
                 const current = upgradeChat(stored);
-                const messages = current.messages.map((m) =>
-                    m.id === messageID ? transform(m) : m,
-                );
-                tx.update(chatRef, { messages });
-            }),
+                if (!current.messages.some((m) => m.id === messageID))
+                    return false;
+                tx.update(chatRef, {
+                    messages: current.messages.map((m) =>
+                        m.id === messageID ? inList(m) : m,
+                    ),
+                });
+                return true;
+            });
+            if (!listed) await inDocument(own);
+        };
+        await this.trackSave(chatID, change());
+    }
+
+    /** Whether a conversation holds something this account has not seen. */
+    isUnread(chat: Chat, uid: string): boolean {
+        return (
+            this.readsKnown &&
+            isUnread(
+                chat.hasUnread(uid),
+                chat.getMessages(),
+                this.readUpTo.get(chat.getProjectID()),
+                chat.getLatest(),
+            )
         );
     }
 
-    /** Atomically remove a UID from the unread list. */
+    /** Record that this account has read a conversation as it now stands. In
+     *  a document of the reader's own, so that reading sends the conversation
+     *  to nobody: written onto the chat, each reader's mark was delivered,
+     *  with every message, to every participant. */
     async markChatRead(chat: Chat, uid: string) {
-        // Optimistic local update.
-        this.chats.set(chat.getProjectID(), chat.asRead(uid));
-        await this.writeAtomicChat(chat.getProjectID(), {
-            unread: arrayRemove(uid),
-        });
+        const chatID = chat.getProjectID();
+        const latest = chat.getLatestID();
+        if (latest === undefined || this.readUpTo.get(chatID) === latest)
+            return;
+        this.readUpTo.set(chatID, latest);
+        if (firestore === undefined) return;
+        try {
+            await setDoc(
+                doc(firestore, ChatReadsCollection, uid),
+                { read: { [chatID]: latest } },
+                { merge: true },
+            );
+        } catch (error) {
+            // Kept for this session regardless; the next read tries again.
+            console.error(error);
+        }
+    }
+
+    /** Requests already made this session, as chat id and the list it should
+     *  have, so a list that stays behind is asked about once and not on every
+     *  change to its project. */
+    private readonly participantRequests = new Set<string>();
+
+    /** Requests asked again because the server had yet to see the change. */
+    private readonly participantRetries = new Set<string>();
+
+    /**
+     * Ask the server to bring a chat's participants up to date. A client sees
+     * that the list has fallen behind its project or how-to, but the list
+     * decides who may read the conversation, so only the server writes it, from
+     * its own reading of who belongs. What it becomes arrives by the listener.
+     */
+    async requestParticipants(chat: Chat, intended: string[]) {
+        if (isProxySession()) return;
+        const request = `${chat.getProjectID()}:${intended.join()}`;
+        if (this.participantRequests.has(request)) return;
+        this.participantRequests.add(request);
+        const { default: sync } =
+            await import('#db/chats/syncChatParticipants.ts');
+        const settled = await sync(chat.getProjectID());
+        // Refused or unreachable: let the next change to the subject ask again.
+        if (settled === undefined) this.participantRequests.delete(request);
+        // The server read a subject that does not say this yet: an edit made
+        // here is asked about before its save lands. Ask once more, when the
+        // saved copy comes back; a list that still differs then is the
+        // server's to say, and asking at every save would not change it.
+        else if (
+            [...settled].sort().join() !== [...intended].sort().join() &&
+            !this.participantRetries.has(request)
+        ) {
+            this.participantRetries.add(request);
+            this.participantRequests.delete(request);
+        }
     }
 
     /**
-     * Atomically replace the chat's participants list. Used by the participant
-     * sync paths; only writes the participants field so messages/unread are
-     * unaffected.
+     * Ask for a conversation's list to be derived again after this session
+     * changed who its subject belongs to in a way no listener here will see:
+     * a curator who takes a project out of a gallery holds no copy of it.
      */
-    async setChatParticipants(chat: Chat, participants: string[]) {
-        const updated = new Chat({ ...chat.getData(), participants });
-        this.chats.set(chat.getProjectID(), updated);
-        await this.writeAtomicChat(chat.getProjectID(), { participants });
+    async resync(id: string) {
+        if (isProxySession() || !this.chats.has(id)) return;
+        const { default: sync } =
+            await import('#db/chats/syncChatParticipants.ts');
+        await sync(id);
     }
 
     /**
@@ -1071,19 +1348,43 @@ export class ChatDatabase {
             chat.getProjectID(),
             chat.withReaction(message.id, emoji, user, on),
         );
-        this.modifyChatMessage(chat.getProjectID(), message.id, (m) =>
-            withReactionToggled(m, emoji, user, on),
+        const chatID = chat.getProjectID();
+        const document = this.documents.get(chatID)?.get(message.id);
+        if (document !== undefined)
+            this.noteDocument(
+                chatID,
+                withReactionToggled(document, emoji, user, on),
+            );
+        void this.changeMessage(
+            chatID,
+            message.id,
+            (m) => withReactionToggled(m, emoji, user, on),
+            // A document of its own keeps reactions by person, so this
+            // changes only this account's key and the rule can hold it to
+            // that. A FieldPath, since the key is not ours to choose.
+            (own) =>
+                updateDoc(
+                    own,
+                    new FieldPath('reactions', user),
+                    on ? arrayUnion(emoji) : arrayRemove(emoji),
+                ),
         );
         return true;
     }
 
     /** Clear a message's text (soft delete that preserves the message slot). */
     async deleteMessage(chat: Chat, message: SerializedMessage) {
-        this.chats.set(chat.getProjectID(), chat.withoutMessage(message));
-        await this.modifyChatMessage(chat.getProjectID(), message.id, (m) => ({
-            ...m,
-            text: null,
-        }));
+        const chatID = chat.getProjectID();
+        this.chats.set(chatID, chat.withoutMessage(message));
+        const document = this.documents.get(chatID)?.get(message.id);
+        if (document !== undefined)
+            this.noteDocument(chatID, { ...document, text: null });
+        await this.changeMessage(
+            chatID,
+            message.id,
+            (m) => ({ ...m, text: null }),
+            (own) => updateDoc(own, { text: null }),
+        );
         // The text is gone from the chat, but a cached translation of it is a
         // separate document and would outlive it. Moderator takedowns are
         // evicted server-side, where the decision is made; this is the one
@@ -1204,6 +1505,7 @@ export class ChatDatabase {
      *  handler. */
     private forgetChat(projectID: string) {
         this.chats.delete(projectID);
+        this.documents.delete(projectID);
         this.saves.forget(projectID);
     }
 
@@ -1288,7 +1590,7 @@ export class ChatDatabase {
                 ),
             );
             // Mirror the chat in the cache, but not remotely; we just created it.
-            this.updateChat(new Chat(newChat), false);
+            this.updateChat(new Chat(newChat));
             // Attach it to its parent now that it's in the database.
             link();
             return newChat.project;
@@ -1321,11 +1623,11 @@ export class ChatDatabase {
             language,
         };
 
-        return this.createChat(newChat, async () =>
-            (await this.db.loadProjects()).reviseProject(
-                project.withChat(newChat.project),
-            ),
-        );
+        // Nothing to attach: a project's chat has the project's own id, and
+        // nothing reads the id a project used to be given here. Writing it was
+        // a save of the whole project by whoever spoke first, which a curator
+        // commenting on a student's project is not allowed to make.
+        return this.createChat(newChat, () => undefined);
     }
 
     async addChatToHowTo(
@@ -1386,21 +1688,6 @@ export class ChatDatabase {
         this.syncParticipants(project, gallery);
     }
 
-    /** Should be called when a gallery updates, to synchronize chat participants */
-    async handleRevisedGallery(gallery: Gallery) {
-        // Synchronize the participants of all the projects in the gallery if this person is a curator of the gallery.
-        // The user doesn't have permissions otherwise.
-        const uid = this.db.getUser()?.uid;
-        if (uid !== undefined && gallery.getCurators().includes(uid)) {
-            for (const projectID of gallery.getProjects()) {
-                const project = await (
-                    await this.db.loadProjects()
-                ).get(projectID);
-                if (project) this.syncParticipants(project, gallery);
-            }
-        }
-    }
-
     /** Should be called when a how-to updates, to synchronize chat participants */
     async handleRevisedHowTo(howTo: HowTo) {
         // ensure that the chat has the correct eligible participants based on the how-to
@@ -1435,7 +1722,7 @@ export class ChatDatabase {
 
         // If they're not updated, update them.
         if (currentChatParticipantsString !== intendedChatParticipants.join()) {
-            this.setChatParticipants(chat, intendedChatParticipants);
+            void this.requestParticipants(chat, intendedChatParticipants);
         }
     }
 
@@ -1473,7 +1760,7 @@ export class ChatDatabase {
 
         // If they're not updated, update them.
         if (currentChatParticipantsString !== intendedChatParticipants.join()) {
-            this.setChatParticipants(chat, intendedChatParticipants);
+            void this.requestParticipants(chat, intendedChatParticipants);
         }
     }
 
@@ -1513,7 +1800,7 @@ export class ChatDatabase {
                 // The chat may be of any version, so upgrade it.
                 const newChat = new Chat(upgradeChat(remoteChat));
                 // Update the chat locally, but do not persist, we already know it's in the database..
-                this.updateChat(newChat, false);
+                this.updateChat(newChat);
                 return newChat;
             } else return undefined;
         } catch (err) {
@@ -1544,6 +1831,7 @@ export class ChatDatabase {
         const user = this.db.getUser()?.uid;
         if (user === undefined) return;
         if (firestore === undefined) return;
+        if (message.length > MaxMessageLength) return;
         const newMessage: SerializedMessage = {
             id: uuidv4(),
             text: message,
@@ -1557,17 +1845,25 @@ export class ChatDatabase {
         };
 
         // Optimistic local update so the sender sees their message immediately.
-        this.chats.set(chat.getProjectID(), chat.withMessage(newMessage));
+        const chatID = chat.getProjectID();
+        this.noteDocument(chatID, newMessage);
+        this.chats.set(chatID, chat.withMessage(newMessage));
 
-        // Atomic field operations on the server: arrayUnion lets concurrent
-        // senders accumulate messages, and unread is recomputed from the
-        // currently-known participants minus the sender. If the participants
-        // list shifts concurrently with the message add, the next sync pass
-        // will re-derive unread correctly.
-        this.writeAtomicChat(chat.getProjectID(), {
-            messages: arrayUnion(newMessage),
+        // The message is a document of its own, and the chat names it as the
+        // latest, in one batch: the rule holds `latest` to a message its
+        // writer sent. Unread is everyone known to be in the conversation but
+        // the sender; if that list shifts meanwhile, the server's next sync of
+        // it stands.
+        const batch = writeBatch(firestore);
+        batch.set(
+            doc(chatMessages(firestore, chatID), newMessage.id),
+            newMessage,
+        );
+        batch.update(doc(firestore, ChatsCollection, chatID), {
+            latest: { id: newMessage.id, time: newMessage.time, creator: user },
             unread: chat.getEligibleParticipants().filter((p) => p !== user),
         });
+        void this.trackSave(chatID, batch.commit());
 
         return newMessage;
     }
@@ -1580,6 +1876,10 @@ export class ChatDatabase {
         if (this.unsubscribe) {
             this.unsubscribe();
             this.unsubscribe = undefined;
+        }
+        if (this.unsubscribeReads) {
+            this.unsubscribeReads();
+            this.unsubscribeReads = undefined;
         }
     }
 
@@ -1599,16 +1899,32 @@ export class ChatDatabase {
     private startListening(firestore: Firestore, user: User) {
         this.db.markSyncing(Domain.Chats);
 
+        // What this account has read, which another of its devices may change.
+        // A mark made here is in what arrives, since a pending write is part
+        // of what a listener is shown.
+        this.unsubscribeReads = onSnapshot(
+            doc(firestore, ChatReadsCollection, user.uid),
+            (snapshot) => {
+                for (const [chat, message] of readMarkersOf(snapshot.data()))
+                    this.readUpTo.set(chat, message);
+                this.readsKnown = true;
+            },
+            // Not this account's to read, as when acting for another creator:
+            // nothing is shown as unread, which is what that session wants.
+            (error) => console.error(error),
+        );
+
         this.unsubscribe = onSnapshot(
             query(
                 collection(firestore, ChatsCollection),
                 where('participants', 'array-contains', user.uid),
             ),
             async (snapshot) => {
-                // First, go through the entire set, gathering the latest versions and remembering what project IDs we know
-                // so we can delete ones that are gone from the server.
+                // Take the chats this snapshot added or changed. It holds
+                // every chat the account is in, and parsing them all meant one
+                // message had everyone in a class's chats parse all of theirs.
                 const synced: string[] = [];
-                snapshot.forEach((doc) => {
+                arrivals(snapshot).forEach((doc) => {
                     const chat = parseUnknownChat(doc.data());
                     if (chat === undefined) {
                         console.error(
@@ -1623,8 +1939,19 @@ export class ChatDatabase {
                         ChatSchema.parse(upgraded);
                         // Update the chat in the local cache, but do not persist; we just got it from the DB.
                         // assume it's a chat of unknown version and upgrade it
-                        this.updateChat(new Chat(upgraded), false);
+                        this.updateChat(new Chat(upgraded));
                         synced.push(upgraded.project);
+                        // Readable now, so a refused listener starts again.
+                        const watcher = this.watchers.get(upgraded.project);
+                        if (watcher?.dead)
+                            this.watchers.set(
+                                upgraded.project,
+                                this.listenToMessages(
+                                    firestore,
+                                    upgraded.project,
+                                    watcher.count,
+                                ),
+                            );
                     } catch (error) {
                         // If the chat doesn't succeed, then we don't save it.
                         console.error(error);

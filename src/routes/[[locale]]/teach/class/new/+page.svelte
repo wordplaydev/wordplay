@@ -654,11 +654,14 @@
                 />
             </Centered>
 
-            {#if createError}
+            {#if createError?.kind === 'daily'}
+                <!-- Said as itself: `limit` is a class that is too large, and waiting fixes this one. -->
+                <Notice text={(l) => l.ui.page.login.error.dailyLimit} />
+            {:else if createError}
+                {@const kind = createError.kind}
                 <Notice
                     ><LocalizedText
-                        path={(l) =>
-                            l.ui.page.newclass.error[createError!.kind]}
+                        path={(l) => l.ui.page.newclass.error[kind]}
                     />: {createError.info}</Notice
                 >
             {/if}

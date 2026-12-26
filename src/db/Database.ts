@@ -42,6 +42,7 @@ import { HowToDatabase } from '#db/howtos/HowToDatabase.svelte.ts';
 import type KitDatabase from '#db/kits/KitDatabase.svelte.ts';
 import LocalesDatabase from '#db/locales/LocalesDatabase.ts';
 import type ProjectsDatabase from '#db/projects/ProjectsDatabase.svelte.ts';
+import { ProjectCardsCollection } from '#db/projects/projectCard.ts';
 import { Domain, SyncDomains, type SyncDomain } from '#db/Domains.ts';
 import { ProjectSchema } from '#db/projects/ProjectSchemas.ts';
 import { WordplayDexie } from '#db/WordplayDexie.ts';
@@ -714,6 +715,23 @@ export class Database {
             // Fall through to the cloud copy below.
         }
         if (firestore === undefined) return undefined;
+        // Its card says both, in a few hundred bytes. A curator holds no copy
+        // of the projects in their galleries, and the whole document, code
+        // and history included, was read for every conversation in the bell.
+        try {
+            const card = await getDoc(
+                doc(firestore, ProjectCardsCollection, id),
+            );
+            const name: unknown = card.get('name');
+            const gallery: unknown = card.get('gallery');
+            if (
+                typeof name === 'string' &&
+                (gallery === null || typeof gallery === 'string')
+            )
+                return { name, gallery };
+        } catch {
+            // A card that cannot be read falls through to its project.
+        }
         try {
             const remote = await getDoc(doc(firestore, Domain.Projects, id));
             const data = remote.data();

@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Ekran okuyucular artık daha fazlasını gösteren okları açıp kapatabiliyor. Bir oka ya da anahtara Boşluk tuşuyla basmak da artık sayfayı kaydırmıyor. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Animasyonları kapattığında yükleme animasyonları artık hareketsiz kalıyor. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Kelimelerin etrafında fazladan eğik çizgi bulunan bazı çevirileri düzelttik. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Bir <karakter@https://wordplay.dev/characters>, düzenledikten kısa süre sonra yeniden yüklediğinde ya da açtığında artık ismini ve son değişikliklerini kaybetmiyor."
+        "e114201f7ea61": "$~Bir <karakter@https://wordplay.dev/characters>, düzenledikten kısa süre sonra yeniden yüklediğinde ya da açtığında artık ismini ve son değişikliklerini kaybetmiyor.",
+        "ed0240694b4cf": "$~Bir galerinin düzenleyicileri, örneğin bir sınıfın öğretmeni, galerideki projeleri okuyabilir, onlara yorum yapabilir ve onları galeriden kaldırabilir. Ama bir projeyi sadece sahibi ve işbirlikçileri değiştirebilir.",
+        "e09333c9b0a12": "$~İnsanlar bir projeyi birlikte düzenlerken, birbirlerinin yazdıkları artık hemen değil, yaklaşık saniyede bir kez ulaşıyor.",
+        "e3f18a45b6081": "$~Bir galerinin proje listesi artık sen bakarken güncelleniyor. Bir projenin yeni resminin veya açıklamasının görünmesi ise yaklaşık bir dakika sürebilir.",
+        "e4ed301baa324": "$~Gönderilemeyecek kadar uzun bir sohbet mesajı artık bunu söylüyor. Mesaj kısaltılabilir veya birkaç mesaj olarak gönderilebilir.",
+        "e36260a2e839e": "$~Bir günde izin verilen kadar çok kullanıcı adı değiştirdiğinde, sınıf oluşturduğunda, öğrenci hesabı eklediğinde veya çeviri gönderdiğinde, artık bunu söylüyoruz ve senden yarın tekrar denemeni istiyoruz.",
+        "e49209028097f": "$~Yeniden düzenlenmiş bir projenin ismini düzelttik. Bu isim bazen sadece Band yerine tırnak işaretleri ve bir dil koduyla, örneğin \"Band\"//en gibi, görünebiliyordu.",
+        "e252fe34bf196": "$~Bir nasıl yapılır kılavuzundaki tepkileri ve yer imlerini düzelttik. Başka biri aynı anda tepki verdiğinde veya yer imi eklediğinde bunlar kaybolabiliyordu. Bazen sayılmayan görüntülemeleri de düzelttik.",
+        "e8e256ec00de8": "$~Yazdıklarının, projeyi seninle birlikte düzenleyen kişilere bazen sayfayı yenileyene kadar ulaşmaması sorununu düzelttik."
     }
 }

@@ -10,10 +10,10 @@ import Project from '#db/projects/Project.ts';
 import Source from '#nodes/Source.ts';
 import {
     getLocalizedProjectName,
-    getProjectNameCount,
     parseAsMultilingualName,
     validateProjectName,
     withNameSuffix,
+    withoutLoneLanguage,
 } from './getLocalizedProjectName';
 
 const en = DefaultLocale;
@@ -125,25 +125,16 @@ describe('parseAsMultilingualName', () => {
     });
 });
 
-describe('getProjectNameCount', () => {
-    test('empty name → 0', () => {
-        expect(getProjectNameCount('')).toBe(0);
-    });
-
-    test('plain or single-quoted name → 1', () => {
-        expect(getProjectNameCount('Adventure')).toBe(1);
-        expect(getProjectNameCount('"hello"')).toBe(1);
-        // A single language-tagged translation is one name.
-        expect(getProjectNameCount('"hi"/en')).toBe(1);
-    });
-
-    test('multilingual literal → translation count', () => {
-        expect(getProjectNameCount('"hi"/en"hola"/es')).toBe(2);
-        expect(getProjectNameCount('"hi"/en"hola"/es"bonjour"/fr')).toBe(3);
-    });
-
-    test('malformed multilingual input counts as a single raw name', () => {
-        expect(getProjectNameCount('"hi/en"hola"/es')).toBe(1);
+describe('withoutLoneLanguage', () => {
+    test.each([
+        ['"Band"/en', 'Band'],
+        ['Band', 'Band'],
+        ['', ''],
+        ['"Band"', '"Band"'],
+        ['"Band"/en"Banda"/es', '"Band"/en"Banda"/es'],
+        ['"Band"/en and more', '"Band"/en and more'],
+    ])('%s becomes %s', (raw, expected) => {
+        expect(withoutLoneLanguage(raw)).toBe(expected);
     });
 });
 

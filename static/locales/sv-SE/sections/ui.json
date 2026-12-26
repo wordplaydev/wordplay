@@ -1963,7 +1963,8 @@
                 "message": {
                     "description": "$~Chattmeddelandet att skicka",
                     "placeholder": "$~Skriv ett meddelande"
-                }
+                },
+                "tooLong": "$~Det här meddelandet är för långt för att skickas. Gör det kortare, eller skicka det som flera meddelanden."
             },
             "button": {
                 "submit": {

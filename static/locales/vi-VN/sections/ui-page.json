@@ -920,7 +920,8 @@
                     "mismatched": "$~Mật khẩu không khớp.",
                     "tooMany": "$~Bạn đã đăng nhập không thành công quá nhiều lần. Bạn phải đợi để thử lại.",
                     "unsaved": "$~Bạn có những thay đổi chưa được lưu trực tuyến. Nếu bạn đăng xuất ngay bây giờ, các thay đổi đó sẽ bị mất khỏi thiết bị này.",
-                    "deletePartial": "$~Chúng tôi đã xóa dữ liệu tài khoản của bạn, nhưng không thể hoàn tất việc xóa tài khoản. Vui lòng thử lại hoặc liên hệ với chúng tôi nếu sự việc vẫn tiếp diễn."
+                    "deletePartial": "$~Chúng tôi đã xóa dữ liệu tài khoản của bạn, nhưng không thể hoàn tất việc xóa tài khoản. Vui lòng thử lại hoặc liên hệ với chúng tôi nếu sự việc vẫn tiếp diễn.",
+                    "dailyLimit": "$~Hôm nay bạn đã làm việc này nhiều lần nhất có thể rồi. Hãy thử lại vào ngày mai."
                 },
                 "feedback": {
                     "changing": "$~Đang gửi email mới...",

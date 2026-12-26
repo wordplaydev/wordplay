@@ -4,6 +4,7 @@ import {
     type SaveCounts,
     type SaveError,
 } from '#db/Database.ts';
+import { arrivals } from '#db/changed.ts';
 import { Domain } from '#db/Domains.ts';
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
@@ -41,6 +42,7 @@ import {
     collection,
     doc,
     FieldPath,
+    increment,
     getDoc,
     getDocs,
     limit,
@@ -88,6 +90,114 @@ const HowToSocialSchemaV1 = z.object({
 const HowToSocialSchema = HowToSocialSchemaV1;
 
 export type HowToSocialDocument = z.infer<typeof HowToSocialSchema>;
+
+/**
+ * One thing one person does to a how-to's social fields. Named as the change
+ * it is, because it used to be sent as the whole `social` map from that
+ * person's copy: two views at once counted one, and a reaction saved from a
+ * copy a moment old took off everyone's since.
+ */
+export type SocialChange =
+    | { kind: 'view'; viewer: string | null }
+    | { kind: 'bookmark'; uid: string; on: boolean }
+    | { kind: 'reaction'; label: string; uid: string; on: boolean }
+    | { kind: 'usedBy'; project: string; on: boolean };
+
+function withMember(list: readonly string[], member: string, on: boolean) {
+    const without = list.filter((item) => item !== member);
+    return on ? [...without, member] : without;
+}
+
+/** What a change does to this device's copy, to show before the cloud answers. */
+export function withSocialChange(
+    social: HowToSocialDocument,
+    change: SocialChange,
+): HowToSocialDocument {
+    switch (change.kind) {
+        case 'view':
+            return {
+                ...social,
+                viewCount: social.viewCount + 1,
+                seenByUsers:
+                    change.viewer === null
+                        ? social.seenByUsers
+                        : withMember(social.seenByUsers, change.viewer, true),
+            };
+        case 'bookmark':
+            return {
+                ...social,
+                bookmarkers: withMember(
+                    social.bookmarkers,
+                    change.uid,
+                    change.on,
+                ),
+            };
+        case 'reaction':
+            return {
+                ...social,
+                reactions: {
+                    ...social.reactions,
+                    [change.label]: withMember(
+                        social.reactions[change.label] ?? [],
+                        change.uid,
+                        change.on,
+                    ),
+                },
+            };
+        case 'usedBy':
+            return {
+                ...social,
+                usedByProjects: withMember(
+                    social.usedByProjects,
+                    change.project,
+                    change.on,
+                ),
+            };
+    }
+}
+
+/** The same change as field operations the server applies to whatever it
+ *  holds, as the `[path, value]` pairs of an update. By path, because a
+ *  reaction's label may hold a dot. */
+function socialChangeFields(change: SocialChange): [FieldPath, unknown][] {
+    const member = (on: boolean, value: string) =>
+        on ? arrayUnion(value) : arrayRemove(value);
+    switch (change.kind) {
+        case 'view':
+            return [
+                [new FieldPath('social', 'viewCount'), increment(1)],
+                ...(change.viewer === null
+                    ? []
+                    : [
+                          [
+                              new FieldPath('social', 'seenByUsers'),
+                              arrayUnion(change.viewer),
+                          ] satisfies [FieldPath, unknown],
+                      ]),
+            ];
+        case 'bookmark':
+            return [
+                [
+                    new FieldPath('social', 'bookmarkers'),
+                    member(change.on, change.uid),
+                ],
+            ];
+        case 'reaction':
+            return [
+                [
+                    new FieldPath('social', 'reactions', change.label),
+                    member(change.on, change.uid),
+                ],
+            ];
+        case 'usedBy':
+            return [
+                [
+                    new FieldPath('social', 'usedByProjects'),
+                    member(change.on, change.project),
+                ],
+            ];
+    }
+}
 
 const HowToSchemaV1 = z.object({
     /** Metadata */
@@ -1034,6 +1144,35 @@ export class HowToDatabase {
     }
 
     /**
+     * Apply one person's change to a how-to's social fields: here at once, and
+     * in the cloud as a change to whatever it holds, never as this device's
+     * copy of the map. Still only `social`, which is the one opening a viewer
+     * has. Returns the how-to as it now is here.
+     */
+    async changeSocial(howTo: HowTo, change: SocialChange): Promise<HowTo> {
+        const changed = new HowTo({
+            ...howTo.getData(),
+            social: withSocialChange(howTo.getSocial(), change),
+        });
+        await this.updateHowTo(changed, false);
+        if (firestore === undefined) return changed;
+        this.cacheHowTosLocally([changed]);
+        const [first, ...rest] = socialChangeFields(change);
+        if (first === undefined) return changed;
+        void this.trackSave(
+            changed.getHowToId(),
+            changed.getTitle(),
+            updateDoc(
+                doc(firestore, HowTosCollection, changed.getHowToId()),
+                first[0],
+                first[1],
+                ...rest.flat(),
+            ),
+        );
+        return changed;
+    }
+
+    /**
      * Move a repost on the canvas of a gallery it was reposted into (#1065).
      * One key of `repostPlacements`, by path, since the rules admit a member of
      * that gallery writing exactly that and nothing else. Not tracked as an
@@ -1838,24 +1977,37 @@ export class HowToDatabase {
             .join(',');
     }
 
+    /** Cloud copies passed over while this device's own was the one to keep,
+     *  looked at again on the next snapshot though they have not changed. */
+    private readonly deferred = new Set<string>();
+
     private handleSnapshot(key: string, snapshot: QuerySnapshot<DocumentData>) {
-        // (a) Parse, upgrade, and cache every doc this listener saw.
-        //     Track the IDs so we can garbage-collect later.
+        // (a) Track every ID this listener saw, so we can garbage-collect
+        //     later. A listener owns each now, so none needs the one-shot
+        //     read's exemption from collection.
         const seen = new Set<string>();
-        const synced: HowTo[] = [];
         snapshot.forEach((doc) => {
-            const howto = doc.data();
             seen.add(doc.id);
-            // A listener owns it now, so it no longer needs the one-shot read's
-            // exemption from collection.
             this.directReadIDs.delete(doc.id);
+        });
+
+        // Parse, upgrade, and cache what this snapshot added or changed, and
+        // what was held back earlier. It holds every how-to the listener
+        // matches, and one view of one how-to re-parsed all of them.
+        const synced: HowTo[] = [];
+        arrivals(snapshot, this.deferred).forEach((doc) => {
+            const howto = doc.data();
             // Keep it in `seen` (so GC doesn't prune our own how-to), but skip
             // applying/caching it while it has unsaved local edits not yet
             // pushed — our local copy is authoritative until flushUnsaved
             // replays it. Not once the write has been refused permanently,
             // though — there is then nothing to replay, and holding authority
             // would blind the how-to to every later snapshot.
-            if (this.isLocallyAuthoritative(doc.id)) return;
+            if (this.isLocallyAuthoritative(doc.id)) {
+                this.deferred.add(doc.id);
+                return;
+            }
+            this.deferred.delete(doc.id);
             const stored = parseUnknownHowTo(howto);
             if (stored === undefined) {
                 console.error(`How-to ${doc.id} matched no known version`);

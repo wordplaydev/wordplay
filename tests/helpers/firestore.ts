@@ -49,6 +49,65 @@ export async function getTestDocument(
 }
 
 /**
+ * A chat with every message it holds: those still in its `messages` list and
+ * those that are documents of their own, whose reactions are regrouped by
+ * emoji so that both read alike. Null if there is no such chat.
+ */
+export async function getTestChat(
+    chatId: string,
+): Promise<FirebaseFirestore.DocumentData | null> {
+    const chat = getTestFirestore().collection('chats').doc(chatId);
+    const [stored, documents] = await Promise.all([
+        chat.get(),
+        chat.collection('messages').get(),
+    ]);
+    const data = stored.data();
+    if (data === undefined) return null;
+    const messages: FirebaseFirestore.DocumentData[] = Array.isArray(
+        data.messages,
+    )
+        ? [...data.messages]
+        : [];
+    for (const document of documents.docs) {
+        const { reactions, ...message } = document.data();
+        const byEmoji: Record<string, string[]> = {};
+        for (const [person, emoji] of Object.entries(reactions ?? {}))
+            if (Array.isArray(emoji))
+                for (const one of emoji) (byEmoji[one] ??= []).push(person);
+        messages.push(
+            Object.keys(byEmoji).length === 0
+                ? message
+                : { ...message, reactions: byEmoji },
+        );
+    }
+    messages.sort((a, b) => a.time - b.time);
+    return { ...data, messages };
+}
+
+/** Polls a chat, with all of its messages, until `predicate` holds. */
+export async function waitForChat(
+    page: Page,
+    chatId: string,
+    predicate: (
+        data: FirebaseFirestore.DocumentData | null | undefined,
+    ) => boolean,
+    timeout = 15000,
+) {
+    let chat;
+    const startTime = Date.now();
+    while (Date.now() - startTime < timeout) {
+        chat = await getTestChat(chatId);
+        if (chat && predicate(chat)) return chat;
+        await page.waitForTimeout(100);
+    }
+    throw new Error(
+        `chats/${chatId} never satisfied the predicate within ${timeout}ms. Last read: ${
+            chat ? JSON.stringify(chat).slice(0, 400) : 'no such chat'
+        }`,
+    );
+}
+
+/**
  * Updates a project's source code in Firestore directly.
  * Useful for setting up test scenarios without going through the UI.
  */

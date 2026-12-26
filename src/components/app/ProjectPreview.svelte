@@ -12,17 +12,23 @@
     import { getUser, isAuthenticated } from '#components/project/Contexts.ts';
     import Note from '#components/widgets/Note.svelte';
     import { Chats, DB, LoadedProjects, locales } from '#db/Database.ts';
-    import { getLocalizedProjectName } from '#db/projects/getLocalizedProjectName.ts';
+    import { getLocalizedName } from '#db/projects/getLocalizedProjectName.ts';
     import { isFlagged } from '#db/projects/Moderation.ts';
-    import { isAudience } from '#db/projects/ModerationUtils.ts';
     import { enqueuePreviewCompute } from '#db/projects/previewQueue.ts';
     import type Project from '#db/projects/Project.ts';
+    import type { ProjectCard } from '#db/projects/projectCard.ts';
+    import { getProjectLink } from '../../routes/[[locale]]/project/constants';
+    import Markup from '#nodes/Markup.ts';
     import type { SerializedPreview } from '#db/projects/ProjectSchemas.ts';
     import Logo from '#components/app/Logo.svelte';
     import { REMIX_SYMBOL } from '#parser/Symbols.ts';
 
     interface Props {
-        project: Project;
+        /** The project, where the list already holds it whole: one's own. */
+        project?: Project | undefined;
+        /** What a list of other people's projects holds in place of one. A
+         *  tile is given one or the other. */
+        card?: ProjectCard | undefined;
         action?: (() => void) | undefined;
         /** Whether to show the project's name. */
         name?: boolean;
@@ -57,7 +63,8 @@
     }
 
     let {
-        project,
+        project = undefined,
+        card: given = undefined,
         action = undefined,
         name = true,
         size = 6,
@@ -74,6 +81,16 @@
         key = undefined,
         grab = undefined,
     }: Props = $props();
+
+    /** Everything the tile shows comes from a card, the project's own when
+     *  the list holds the project. Undefined only if a caller gave neither. */
+    let card = $derived(given ?? project?.getCard());
+
+    /** The project behind the card, for the few things only code can answer:
+     *  a preview nobody has saved yet. Read once, on demand, and never saved. */
+    async function whole(id: string): Promise<Project | undefined> {
+        return project ?? (await DB.loadProjects()).get(id);
+    }
 
     /** Whether this tile can be chosen and moved. */
     let interactive = $derived(select !== undefined);
@@ -96,7 +113,9 @@
     let displayed = $state<SerializedPreview | null>(null);
 
     $effect(() => {
-        const cached = project.getPreview();
+        if (card === undefined) return;
+        const id = card.id;
+        const cached = card.preview;
         if (cached) {
             displayed = cached;
 
@@ -113,9 +132,14 @@
                 cached.face === null;
             if (glyphOnly) {
                 let cancelled = false;
-                enqueuePreviewCompute(project, $locales, DB)
+                whole(id)
+                    .then((source) =>
+                        source === undefined
+                            ? undefined
+                            : enqueuePreviewCompute(source, $locales, DB),
+                    )
                     .then((extracted) => {
-                        if (cancelled) return;
+                        if (cancelled || extracted === undefined) return;
                         // Overlay only the computed colors/face; keep the
                         // authored glyph and characterName from the .wp file.
                         displayed = {
@@ -136,24 +160,33 @@
         }
 
         // Cache miss — show the placeholder square while a worker computes
-        // the preview in the background.
+        // the preview in the background. For someone else's project that
+        // means reading it, once: a project nobody has opened since previews
+        // were saved has none, and its tile should not stay blank until its
+        // owner comes back.
         displayed = null;
         let cancelled = false;
-        enqueuePreviewCompute(project, $locales, DB)
-            .then((extracted) => {
-                if (cancelled) return;
-                const full: SerializedPreview = {
-                    mode: 'auto',
-                    ...extracted,
-                };
-                displayed = full;
-                // Reading what's loaded rather than importing it: a tile is
-                // only ever handed a Project once the database exists, and a
-                // static import would put the runtime in every page that
-                // lists projects.
-                const projects = DB.MaybeProjects;
-                if (projects?.isEditable(project))
-                    projects.setAutoPreview(project.getID(), extracted);
+        whole(id)
+            .then((source) => {
+                if (source === undefined) throw new Error('unreadable');
+                return enqueuePreviewCompute(source, $locales, DB).then(
+                    (extracted) => {
+                        if (cancelled) return;
+                        const full: SerializedPreview = {
+                            mode: 'auto',
+                            ...extracted,
+                        };
+                        displayed = full;
+                        // Reading what's loaded rather than importing it: a
+                        // tile only computes once the database exists, and a
+                        // static import would put the runtime in every page
+                        // that lists projects. Saved only by someone who may
+                        // edit the project; shown, and nothing more, otherwise.
+                        const projects = DB.MaybeProjects;
+                        if (projects?.isEditable(source))
+                            projects.setAutoPreview(id, extracted);
+                    },
+                );
             })
             .catch(() => {
                 if (cancelled) return;
@@ -170,32 +203,50 @@
     const user = getUser();
 
     // ——— Descriptions ———————————————————————————————————————————————
-    // A project's description comes from the parsed AST on the main source's
-    // Program node. Documentation is Wordplay markup; show only the smallest
-    // leading fragment (first sentence) as a short hint of the project's purpose.
+    // A project's description is the opening prose of its main source's
+    // documentation, which its card carries; show only its first sentence,
+    // as a short hint of the project's purpose.
 
     let description = $derived(
-        project
-            .getMain()
-            .expression.docs.docs[0]?.markup.getFirstSentence($locales) ?? null,
+        card === undefined || card.description === null
+            ? null
+            : (Markup.firstSentence(card.description, $locales) ?? null),
     );
 
-    let path = $derived(link ?? project.getLink(true));
+    let path = $derived(
+        link ?? (card === undefined ? '/' : getProjectLink(card.id, true)),
+    );
 
     /** See if this is a public project being viewed by someone who isn't a creator or collaborator */
-    let audience = $derived(isAudience($user, project));
+    let audience = $derived(
+        card !== undefined &&
+            card.public &&
+            (!isAuthenticated($user) ||
+                (card.owner !== $user.uid &&
+                    !card.collaborators.includes($user.uid))),
+    );
 
     // Mirrors the adornment ProjectFooter puts after the name in the project
     // view, so a remix reads the same in a list as it does when open. Rendered
     // from the stored ID alone — resolving the source would cost a read per
     // tile, and a dead link lands on the project page's unknown-project notice.
     const remixOf = $derived(
-        project.getRemixOf() === project.getID() ? null : project.getRemixOf(),
+        card === undefined || card.remixOf === card.id ? null : card.remixOf,
     );
 
-    const owner = $derived(project.getOwner());
-    const collaborators = $derived(project.getCollaborators());
-    const editable = $derived($LoadedProjects?.isEditable(project) ?? false);
+    const owner = $derived(card?.owner ?? null);
+    const collaborators = $derived(card?.collaborators ?? []);
+    // Whether the viewer may edit it. A list of one's own projects holds the
+    // project; a gallery's list holds only the card, which names the same
+    // people, so one's own tile there still shows who works on it.
+    const editable = $derived(
+        project !== undefined
+            ? ($LoadedProjects?.isEditable(project) ?? false)
+            : card !== undefined &&
+                  isAuthenticated($user) &&
+                  (card.owner === $user.uid ||
+                      card.collaborators.includes($user.uid)),
+    );
 
     // Read the chat from the global chats cache (kept current by the single
     // `participants array-contains` listener) rather than fetching it per tile.
@@ -203,15 +254,14 @@
     // GalleryPreview — which under long-polling became a storm of transient chat
     // listen targets. The unread badge only matters for chats the user takes part
     // in, which the global listener already streams into this reactive cache.
-    let projectID = $derived(project.getID());
     let chat = $derived(
-        projectID !== null ? Chats.chats.get(projectID) : undefined,
+        card === undefined ? undefined : Chats.chats.get(card.id),
     );
 
     let unread = $derived(
         chat !== undefined &&
             isAuthenticated($user) &&
-            chat.hasUnread($user.uid),
+            Chats.isUnread(chat, $user.uid),
     );
 </script>
 
@@ -228,7 +278,7 @@
     class:named={name}
     class:selected
     class:interactive
-    data-project={project.getID()}
+    data-project={card?.id}
     aria-current={selected ? 'true' : undefined}
     tabindex={interactive ? 0 : undefined}
     onclick={(event) => (isOwnClick(event) ? select?.() : undefined)}
@@ -256,7 +306,7 @@
     >
         <GlyphTile
             preview={displayed}
-            blurred={audience && isFlagged(project.getFlags())}
+            blurred={audience && card !== undefined && isFlagged(card.flags)}
         />
     </a>
     {#snippet highlighted(text: string)}
@@ -288,7 +338,7 @@
     {/snippet}
 
     {#if name}
-        {@const localizedName = getLocalizedProjectName(project, $locales)}
+        {@const localizedName = getLocalizedName(card?.name ?? '', $locales)}
         <div class="stack name">
             {#if action}
                 <div class="title">

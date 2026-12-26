@@ -1961,7 +1961,8 @@
                 "message": {
                     "description": "$~Gönderilecek sohbet mesajı",
                     "placeholder": "$~Bir mesaj yazın"
-                }
+                },
+                "tooLong": "$~Bu mesaj göndermek için çok uzun. Mesajı kısalt ya da birkaç mesaj olarak gönder."
             },
             "button": {
                 "submit": {

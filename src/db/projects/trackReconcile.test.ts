@@ -1,4 +1,4 @@
-import { Locales } from '#db/Database.ts';
+import { DB, Locales } from '#db/Database.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import Source from '#nodes/Source.ts';
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest';
@@ -200,5 +200,135 @@ describe('starting', () => {
             new Promise((resolve) => setTimeout(() => resolve('hung'), 2000)),
         ]);
         expect(outcome).toBe('started');
+    });
+});
+
+describe('a project this account only reads', () => {
+    // A curator's device used to keep an editable copy of every project in
+    // their galleries. Those copies outlive the change that made curators
+    // readers, and one left in place is offered to every save.
+    test('an editable copy left on the device is dropped when the cloud says it is someone else’s', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('teacher');
+        const theirs = cloudProject('1').withOwner('student');
+        Projects.track(theirs, true, PersistenceType.Online, true, false, {
+            initial: true,
+            dirty: false,
+        });
+        expect(Projects.getHistory(theirs.getID())).toBeDefined();
+
+        const saved = laterVersion(theirs, '2', 1);
+        Projects.track(saved, false, PersistenceType.Online, true);
+
+        expect(Projects.getHistory(theirs.getID())).toBeUndefined();
+        expect(
+            Projects.readonlyProjects
+                .get(theirs.getID())
+                ?.getMain()
+                .code.toString(),
+        ).toBe('2');
+        vi.restoreAllMocks();
+    });
+
+    test('a copy holding code typed here and never confirmed is kept', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('teacher');
+        const theirs = cloudProject('1').withOwner('student');
+        Projects.track(
+            laterVersion(theirs, '1 + 1', 1),
+            true,
+            PersistenceType.Online,
+            false,
+            false,
+            UnconfirmedRow,
+        );
+        Projects.track(theirs, false, PersistenceType.Online, true);
+
+        expect(codeOf(theirs.getID())).toBe('1 + 1');
+        vi.restoreAllMocks();
+    });
+
+    test('a contributor’s own history is never dropped', () => {
+        vi.spyOn(DB, 'getUserID').mockReturnValue('student');
+        const mine = cloudProject('1').withOwner('student');
+        Projects.track(mine, true, PersistenceType.Online, true);
+        Projects.track(mine, false, PersistenceType.Online, true);
+
+        expect(Projects.getHistory(mine.getID())).toBeDefined();
+        vi.restoreAllMocks();
+    });
+});
+
+describe('a removal from a gallery', () => {
+    test('is taken though the copy that says so is no later than ours', () => {
+        // Removed by a curator on an earlier release, which stamped nothing
+        // and left the timestamp alone. The merge was computed and dropped,
+        // so the next save put the gallery back, which the rules refuse.
+        const shared = cloudProject('1').withGallery('class');
+        Projects.track(shared, true, PersistenceType.Online, true);
+        Projects.track(
+            shared.withGallery(null),
+            true,
+            PersistenceType.Online,
+            true,
+        );
+
+        const history = Projects.getHistory(shared.getID());
+        expect(history?.getCurrent().getGallery()).toBeNull();
+        // It is what the cloud holds, so there is nothing to send back.
+        expect(history?.isUnsaved()).toBe(false);
+    });
+
+    test('with a stamp is taken while this device holds later typing', async () => {
+        const base = cloudProject('1');
+        const shared = base
+            .withGallery('class')
+            .bumpStampsFrom(base, 'student');
+        Projects.track(shared, true, PersistenceType.Online, true);
+        const removed = shared
+            .withGallery(null)
+            .bumpStampsFrom(shared, 'teacher')
+            .withNewTime();
+        await Projects.edit(laterVersion(shared, '1 + 1', 1), true, false);
+        Projects.track(removed, true, PersistenceType.Online, true);
+
+        const history = Projects.getHistory(shared.getID());
+        expect(history?.getCurrent().getGallery()).toBeNull();
+        expect(codeOf(shared.getID())).toBe('1 + 1');
+        expect(history?.isUnsaved()).toBe(true);
+    });
+
+    test('is not read into a row this device kept from before the share', () => {
+        const base = cloudProject('1');
+        Projects.track(
+            base.withGallery('class'),
+            true,
+            PersistenceType.Online,
+            true,
+        );
+        Projects.track(base, true, PersistenceType.Online, false, false);
+
+        expect(
+            Projects.getHistory(base.getID())?.getCurrent().getGallery(),
+        ).toBe('class');
+    });
+});
+
+describe('rows read from this device', () => {
+    test('only the rows that changed since the last read are parsed', async () => {
+        // The device cache hands over every row whenever any one is written.
+        const parse = vi.spyOn(Projects, 'deserializeAll');
+        const rows = [cloudProject('1'), cloudProject('2')].map((project) =>
+            project.serialize(),
+        );
+        await Projects.trackLocal(rows, true);
+        expect(parse.mock.lastCall?.[0]).toHaveLength(2);
+
+        await Projects.trackLocal(rows);
+        expect(parse.mock.lastCall?.[0]).toHaveLength(0);
+
+        const [first, second] = rows;
+        const renamed = { ...second!, name: 'another name' };
+        await Projects.trackLocal([first!, renamed]);
+        expect(parse.mock.lastCall?.[0]).toEqual([renamed]);
+        vi.restoreAllMocks();
     });
 });

@@ -14,14 +14,15 @@ import type {
     SerializedNotice,
     Strikes as StrikesRecord,
 } from 'shared-types';
+import { ChatMessages } from './chatMessages.js';
 import { forgetMessageTranslations } from './chatTranslations.js';
 import { hasClaim } from './claims.js';
+import { ProjectsCollection, updateProjectAndCard } from './projectCard.js';
 import getResponsibility from './responsibility.js';
 import { noStrikes, withFinding, withStrike } from './strikes.js';
 import deliver, { emailNotice } from './notices.js';
 import describeSubject, { curatorsOf } from './subject.js';
 
-const ProjectsCollection = 'projects';
 const GalleriesCollection = 'galleries';
 const HowTosCollection = 'howtos';
 const ChatsCollection = 'chats';
@@ -399,10 +400,11 @@ async function applyRemedy(
     if (kind === 'project')
         // Something that broke the rules also stops being public: leaving it up
         // while warning its creator would be a warning with nothing behind it.
-        await db
-            .collection(ProjectsCollection)
-            .doc(subject)
-            .update(violation ? { flags, public: false } : { flags });
+        await updateProjectAndCard(
+            db,
+            subject,
+            violation ? { flags, public: false } : { flags },
+        );
     else if (kind === 'gallery')
         await db
             .collection(GalleriesCollection)
@@ -496,18 +498,24 @@ async function applyRemedy(
                 ...(violation ? { published: false, isPublic: false } : {}),
             });
     else if (kind === 'chat' && message !== undefined) {
-        await db
-            .collection(ChatsCollection)
-            .doc(subject)
-            .update({
-                [`moderation.${message}`]: violation ? 'removed' : 'approved',
-                // Keeping a message puts its words back. Removing one leaves
-                // them only on the report, where whoever is responsible can
-                // still read what they decided about.
-                ...(violation || held === undefined
-                    ? {}
-                    : { messages: await restored(db, subject, message, held) }),
-            });
+        const chat = db.collection(ChatsCollection).doc(subject);
+        // Keeping a message puts its words back. Removing one leaves them
+        // only on the report, where whoever is responsible can still read
+        // what they decided about.
+        const messages =
+            violation || held === undefined
+                ? undefined
+                : await restored(db, subject, message, held);
+        await chat.update({
+            [`moderation.${message}`]: violation ? 'removed' : 'approved',
+            ...(messages === undefined ? {} : { messages }),
+        });
+        // A document of its own too, if it has one: a message can be in both
+        // places, and the document is the copy a client shows.
+        if (!violation && held !== undefined) {
+            const own = chat.collection(ChatMessages).doc(message);
+            if ((await own.get()).exists) await own.update({ text: held });
+        }
         // Removing a message means its words survive only on the report.
         // Reporting it already emptied the cache, but a translation pass in
         // flight when the message was hidden can land afterwards, so this is
@@ -519,16 +527,19 @@ async function applyRemedy(
     }
 }
 
-/** The chat's messages with one message's text put back. */
+/** The chat's messages with one message's text put back, or nothing if the
+ *  message is not among them. */
 async function restored(
     db: Firestore,
     chatID: string,
     messageID: string,
     text: string,
-): Promise<unknown[]> {
+): Promise<unknown[] | undefined> {
     const chat = await db.collection(ChatsCollection).doc(chatID).get();
     const messages: { id?: string }[] = chat.get('messages') ?? [];
-    return messages.map((m) => (m.id === messageID ? { ...m, text } : m));
+    return messages.some((m) => m.id === messageID)
+        ? messages.map((m) => (m.id === messageID ? { ...m, text } : m))
+        : undefined;
 }
 
 /** Note a curator's decision on the author's record, without counting it. */
@@ -566,8 +577,9 @@ async function ban(db: Firestore, owner: string): Promise<void> {
     let batch = db.batch();
     let pending = 0;
     for (const doc of published.docs) {
-        batch.update(doc.ref, { public: false });
-        if (++pending >= BatchLimit) {
+        await updateProjectAndCard(db, doc.id, { public: false }, batch);
+        // Two writes a project: itself and its card.
+        if ((pending += 2) >= BatchLimit) {
             await batch.commit();
             batch = db.batch();
             pending = 0;

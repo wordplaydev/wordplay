@@ -2166,7 +2166,8 @@
                 "message": {
                     "description": "$~要送出的聊天訊息",
                     "placeholder": "$~輸入訊息"
-                }
+                },
+                "tooLong": "$~這則訊息太長，無法送出。請縮短內容，或分成幾則訊息送出。"
             },
             "button": {
                 "submit": {

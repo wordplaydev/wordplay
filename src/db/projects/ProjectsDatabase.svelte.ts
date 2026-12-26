@@ -1,7 +1,6 @@
 import { PossiblePII } from '#conflicts/PossiblePII.ts';
 import { localeToString } from '#locale/Locale.ts';
 import {
-    Galleries,
     Locales,
     SaveFailureReason,
     SaveStatus,
@@ -13,13 +12,28 @@ import { Domain } from '#db/Domains.ts';
 import { ensureAuth, firestore } from '#db/firebase.ts';
 import { isProxySession } from '#db/proxySession.ts';
 import firebaseErrorDetail from '#db/firebaseErrorDetail.ts';
-import { GALLERY_CHUNK_SIZE } from '#db/firestoreLimits.ts';
+import { arrivals, Seen } from '#db/changed.ts';
+import { MAX_BATCH_LOOKUPS } from '#db/firestoreLimits.ts';
 import isQuotaError from '#db/isQuotaError.ts';
 import { chunkWrites, serializedByteSize } from '#db/projects/chunkWrites.ts';
-import nextSaveRetryDelay from '#db/projects/saveRetry.ts';
+import {
+    ProjectCardsCollection,
+    type ProjectCard,
+} from '#db/projects/projectCard.ts';
+import {
+    cardWrite,
+    planCardRepairs,
+    PreviewCardHoldMs,
+    sentCard,
+    type SentCard,
+} from '#db/projects/cardLedger.ts';
+import nextSaveRetryDelay, { nextSaveDelay } from '#db/projects/saveRetry.ts';
 import { shouldReplayRemotePlainCode } from '#db/projects/crdtFold.ts';
 import { EditFailure } from '#db/projects/EditFailure.ts';
-import { withNameSuffix } from '#db/projects/getLocalizedProjectName.ts';
+import {
+    withNameSuffix,
+    withoutLoneLanguage,
+} from '#db/projects/getLocalizedProjectName.ts';
 import isSweepable from '#db/projects/isSweepable.ts';
 import { reconcileSources } from '#db/projects/reconcileSources.ts';
 import { planWipe } from '#db/projects/setAside.ts';
@@ -57,8 +71,8 @@ import { type Observable } from 'dexie';
 import { FirebaseError } from 'firebase/app';
 import type { User } from 'firebase/auth';
 import {
-    collection,
     deleteDoc,
+    collection,
     doc,
     getDoc,
     getDocs,
@@ -121,6 +135,10 @@ type WriteEntry = {
     sentVersion: Project;
     serialized: SerializedProject;
     bytes: number;
+    /** The project's card, when this save has to carry it. */
+    card: ProjectCard | undefined;
+    /** Documents the rules read to allow this entry: a card's rule reads its project. */
+    lookups: number;
 };
 
 /** `sessionStorage` key under which the per-tab session id is persisted so
@@ -239,23 +257,37 @@ export default class ProjectsDatabase {
     private readonly remixQueries: Map<ProjectID, Promise<Project[]>> =
         new Map();
 
-    /** Unsubscribers for the user's realtime project listeners. The query is
-     *  split across listeners — one "base" listener for owned/shared projects,
-     *  plus one per 30-gallery chunk — because Firestore caps both `in` (≤ 30
-     *  values) and `or` (≤ 30 disjunctions), so a single `or(... gallery in
-     *  [all galleries])` query is rejected once a user belongs to ~27+
-     *  galleries. (HowToDatabase chunks the same way.) */
-    private projectsQueryUnsubscribes: Unsubscribe[] = [];
+    /** The live project listeners, by what each one asks for: one per way of
+     *  being a project's owner or added to it. Keyed so that one already
+     *  running is left alone when the account is synced again. */
+    private projectListeners: Map<string, Unsubscribe> = new Map();
+
+    /** What the cloud holds for each project's card, as far as this session
+     *  knows, so a save that changes nothing a card says writes no card. */
+    private sentCards = new Map<string, SentCard>();
+
+    /** Projects whose card is behind by an automatic preview alone. */
+    private heldCards = new Set<string>();
+    private cardTimer: ReturnType<typeof setTimeout> | undefined = undefined;
+
+    /** The account whose cards were checked against its projects this session. */
+    private reconciledAs: string | null = null;
+
+    /** Whose listeners those are. */
+    private listeningAs: string | null = null;
+
+    /** Device rows already tracked as they now are. The cache re-emits every
+     *  row when any is written, and every row was parsed again each time. */
+    private readonly trackedRows = new Seen<SerializedProject>((row) => row.id);
 
     /** The set of project IDs each project listener currently matches, keyed by
-     *  listener id ('base' + one per gallery chunk). Because no single listener
+     *  listener key (one per way of holding a project). Because no single listener
      *  sees the full set, the not-in-snapshot deletion sweep unions these. */
     private listenerProjectIDs: Map<string, Set<string>> = new Map();
 
-    /** How many project listeners we expect to hear from (1 base + one per
-     *  gallery chunk). The deletion sweep waits until all have reported, so an
-     *  early-firing chunk listener can't delete the user's owned projects
-     *  before the base listener has loaded them. */
+    /** How many project listeners we expect to hear from. The deletion sweep
+     *  waits until all have reported, so one that fires early can't delete
+     *  projects another has yet to load. */
     private expectedProjectListeners = 0;
 
     /** Pending "Firestore is serving from cache" disconnect timer. Cleared if
@@ -271,6 +303,22 @@ export default class ProjectsDatabase {
      *  that ends without one, so a connection that comes back is not still
      *  waiting out an old outage's interval. */
     private saveAttempts = 0;
+
+    /** When the oldest save still waiting was asked for, so continuous typing
+     *  cannot put a save off forever. Cleared when a round starts. */
+    private saveRequestedAt: number | undefined = undefined;
+
+    /** Each open project's live-editing snapshot as the cloud last confirmed
+     *  it, to tell a close or a hidden tab that changed nothing from one that
+     *  owes a save. */
+    private confirmedSnapshots: Map<string, string> = new Map();
+
+    /** Snapshot handlers that are still reading the projects they were sent. */
+    private trackingSnapshots = 0;
+
+    /** Sessions that were the last to leave a project, waiting for its save to
+     *  be confirmed before deleting the update documents that save replaces. */
+    private pendingLogCleanups: Map<string, YjsFirestoreProvider> = new Map();
 
     /** A list of listeners that are notified of a project change. */
     private listeners: Map<string, Set<(project: Project) => void>> = new Map();
@@ -495,8 +543,12 @@ export default class ProjectsDatabase {
     }
 
     async trackLocal(serialized: SerializedProject[], initial = false) {
-        // Get all the projects from disk, deserialize them.
-        const projects = await this.deserializeAll(serialized);
+        // Deserialize the rows that are new or different since the last read:
+        // every row arrives each time any one is written, this device's own
+        // writes included.
+        const projects = await this.deserializeAll(
+            this.trackedRows.changed(serialized),
+        );
 
         // Drop tutorial rows saved under the old position-only id scheme. Tutorial step ids now
         // end in a hash of the step's program (`tutorial-6-6-3-a1f2`), so that a saved edit can
@@ -557,11 +609,40 @@ export default class ProjectsDatabase {
         if (current) current.delete(listener);
     }
 
+    /**
+     * Keep the copy of a project this account only reads current while it is
+     * open, so a teacher watching a student's project sees each save. One
+     * document, for as long as the caller holds it; returns how to stop.
+     */
+    follow(id: string): () => void {
+        const fs = firestore;
+        if (fs === undefined || id.startsWith(ExamplePrefix)) return () => {};
+        return onSnapshot(
+            doc(fs, ProjectsCollection, id),
+            async (snapshot) => {
+                // One of this account's own is kept current by its listeners.
+                if (!snapshot.exists() || this.projectHistories.has(id)) return;
+                const project = await this.parseProject(snapshot.data());
+                if (project !== undefined && !this.projectHistories.has(id))
+                    this.readonlyProjects.set(id, project);
+            },
+            // Losing the right to read it ends the listener; the page keeps
+            // showing what it last had.
+            () => undefined,
+        );
+    }
+
     /** Tear down all realtime project listeners and reset their bookkeeping.
      *  Safe to call when none are active. */
     private stopProjectsQuery() {
-        for (const unsubscribe of this.projectsQueryUnsubscribes) unsubscribe();
-        this.projectsQueryUnsubscribes = [];
+        for (const unsubscribe of this.projectListeners.values()) unsubscribe();
+        this.projectListeners.clear();
+        this.listeningAs = null;
+        this.sentCards.clear();
+        this.heldCards.clear();
+        clearTimeout(this.cardTimer);
+        this.cardTimer = undefined;
+        this.reconciledAs = null;
         this.listenerProjectIDs.clear();
         this.expectedProjectListeners = 0;
         if (this.fromCacheTimer !== undefined) {
@@ -638,63 +719,24 @@ export default class ProjectsDatabase {
         // If there's no firestore access, do nothing.
         if (firestore === undefined) return;
 
-        // Tear down any previous listeners before re-subscribing.
-        this.stopProjectsQuery();
+        // A different account, or none: nothing of the last one's stays.
+        if (user === null || user.uid !== this.listeningAs)
+            this.stopProjectsQuery();
 
         // If there's no more user, do nothing.
         if (user === null) return;
-
-        // Report sync status for the save-status dialog.
-        this.database.markSyncing(Domain.Projects);
+        this.listeningAs = user.uid;
 
         // Capture firestore so the narrowing survives into the listener closures.
         const fs = firestore;
 
-        // Galleries the user curates/creates — their projects are visible too.
-        // Partition by role: curators may read restricted projects, but creators
-        // (e.g. students) may not. Firestore denies an entire query if it matches
-        // any unreadable doc, so a creator's gallery query must exclude restricted
-        // projects — otherwise one classmate restricting a project denies the whole
-        // gallery's projects to the creator. Curators query unfiltered. (This
-        // mirrors HowToDatabase, which filters its gallery query to published.)
-        const curatorGalleryIDs: string[] = [];
-        const creatorGalleryIDs: string[] = [];
-        for (const [id, gallery] of Galleries.accessibleGalleries)
-            if (gallery.hasCurator(user.uid)) curatorGalleryIDs.push(id);
-            // Unknown/absent gallery falls here too — the safer, filtered path.
-            else creatorGalleryIDs.push(id);
-
-        // Chunk gallery membership across listeners: the read rule get()s each
-        // matched project's gallery doc, and the rules document-access budget
-        // denies a whole query that needs too many distinct get()s — see
-        // GALLERY_CHUNK_SIZE. A base listener covers owned/shared projects;
-        // one listener per gallery chunk covers gallery projects, split into
-        // curator (unfiltered) and creator (restricted excluded) sets.
-        const chunk = (ids: string[]) => {
-            const chunks: string[][] = [];
-            for (let i = 0; i < ids.length; i += GALLERY_CHUNK_SIZE)
-                chunks.push(ids.slice(i, i + GALLERY_CHUNK_SIZE));
-            return chunks;
-        };
-        const curatorChunks = chunk(curatorGalleryIDs);
-        const creatorChunks = chunk(creatorGalleryIDs);
-        // Four base listeners, not one: see the `BaseClauses` comment below.
-        this.expectedProjectListeners =
-            BaseClauses.length + curatorChunks.length + creatorChunks.length;
-
+        // Only projects this account owns or was added to are listened to. The
+        // rest of a gallery is read as cards, by the page that lists them, and
+        // as one document while one is open (`follow`): listening to all of
+        // them sent every member of a class each classmate's code at each save.
         // `includeMetadataChanges: true` lets us observe Firestore's connection
         // state passively via snapshot.metadata.fromCache.
         const options = { includeMetadataChanges: true };
-        // A permission or index error is terminal for the listener but is NOT
-        // a disconnection: with several chunked listeners, one denied chunk
-        // alternating with healthy ones (which mark Firebase reachable) made
-        // the connection banner and save status flap.
-        const onError = (error: unknown) =>
-            this.database.reportListenerError(
-                Domain.Projects,
-                error,
-                (l) => l.ui.project.save.projectsNotLoadingOnline,
-            );
 
         // Base listeners: projects owned by or shared with the user — one per
         // way of being shared with, because Firestore permits exactly one
@@ -704,73 +746,61 @@ export default class ProjectsDatabase {
         // user's own projects listener never delivered a snapshot. It went
         // unnoticed because projects still appear — from the Dexie cache and
         // from explicit reads — so what was lost was every *live* update, which
-        // reads as flaky sync rather than as a broken query. The gallery-chunk
-        // listeners below were always fine; they carry one clause each.
+        // reads as flaky sync rather than as a broken query.
         //
-        // The deletion sweep already unions each listener's matched IDs by key
-        // (see handleProjectsSnapshot), so four keys need no other change.
-        BaseClauses.forEach(({ key, constraint }) => {
-            this.projectsQueryUnsubscribes.push(
+        // The deletion sweep unions each listener's matched IDs by key (see
+        // handleProjectsSnapshot), so any number of keys needs no other change.
+        const wanted = new Map<string, QueryFieldFilterConstraint[]>();
+        for (const { key, constraint } of BaseClauses)
+            wanted.set(key, [constraint(user)]);
+        // Stop the listeners nobody wants any more, start the ones that are
+        // missing, and leave the rest running with what they already hold.
+        for (const [key, unsubscribe] of [...this.projectListeners])
+            if (!wanted.has(key)) {
+                unsubscribe();
+                this.projectListeners.delete(key);
+                this.listenerProjectIDs.delete(key);
+            }
+        this.expectedProjectListeners = wanted.size;
+        // Report sync status for the save-status dialog, but only when a
+        // listener is starting: one left running has no snapshot coming to
+        // say it is synced, and the status would spin for good.
+        if ([...wanted.keys()].some((key) => !this.projectListeners.has(key)))
+            this.database.markSyncing(Domain.Projects);
+        for (const [key, constraints] of wanted) {
+            if (this.projectListeners.has(key)) continue;
+            this.projectListeners.set(
+                key,
                 onSnapshot(
-                    query(collection(fs, ProjectsCollection), constraint(user)),
+                    query(collection(fs, ProjectsCollection), ...constraints),
                     options,
                     (snapshot) =>
                         this.handleProjectsSnapshot(key, user, snapshot),
-                    onError,
+                    // A permission or index error is terminal for the listener
+                    // but is NOT a disconnection: with several
+                    // listeners, one denied alternating with healthy ones
+                    // (which mark Firebase reachable) made the connection
+                    // banner and save status flap. Forgotten, so that the next
+                    // sync of the account starts it again.
+                    (error: unknown) => {
+                        this.projectListeners.delete(key);
+                        this.database.reportListenerError(
+                            Domain.Projects,
+                            error,
+                            (l) => l.ui.project.save.projectsNotLoadingOnline,
+                        );
+                    },
                 ),
             );
-        });
-
-        // Curator galleries: every project (curators may read restricted ones).
-        curatorChunks.forEach((galleryIDs, index) => {
-            this.projectsQueryUnsubscribes.push(
-                onSnapshot(
-                    query(
-                        collection(fs, ProjectsCollection),
-                        where('gallery', 'in', galleryIDs),
-                    ),
-                    options,
-                    (snapshot) =>
-                        this.handleProjectsSnapshot(
-                            `gallery-curator:${index}`,
-                            user,
-                            snapshot,
-                        ),
-                    onError,
-                ),
-            );
-        });
-
-        // Creator-only galleries: exclude restricted projects, which the security
-        // rules forbid creators from reading (and which would otherwise deny the
-        // whole query). Needs the (restrictedGallery, gallery) composite index.
-        creatorChunks.forEach((galleryIDs, index) => {
-            this.projectsQueryUnsubscribes.push(
-                onSnapshot(
-                    query(
-                        collection(fs, ProjectsCollection),
-                        where('gallery', 'in', galleryIDs),
-                        where('restrictedGallery', '==', false),
-                    ),
-                    options,
-                    (snapshot) =>
-                        this.handleProjectsSnapshot(
-                            `gallery-creator:${index}`,
-                            user,
-                            snapshot,
-                        ),
-                    onError,
-                ),
-            );
-        });
+        }
 
         // If we have a user, save the current database to the cloud, in case there
         // were any local edits.
         this.saveSoon();
     }
 
-    /** Shared handler for every project listener set up by `syncUser` (the base
-     *  owned/shared listener plus one per gallery chunk). `key` identifies the
+    /** Shared handler for every project listener set up by `syncUser` (one per way
+     *  of holding a project). `key` identifies the
      *  listener so the deletion sweep can union each listener's matched IDs. */
     private async handleProjectsSnapshot(
         key: string,
@@ -805,67 +835,90 @@ export default class ProjectsDatabase {
         // Record the full set this listener currently matches, for the
         // cross-listener deletion sweep below.
         const seen = new Set<string>();
-        snapshot.forEach((doc) => seen.add(doc.data().id));
+        // By document name, which is the project's id: reading each one's
+        // data just to learn its id materialized every project on every delivery.
+        snapshot.forEach((doc) => seen.add(doc.id));
         this.listenerProjectIDs.set(key, seen);
 
-        // Metadata-only updates carry no doc changes; nothing else to do.
-        if (snapshot.docChanges().length === 0) return;
+        // A snapshot with no changes is not skipped: the last listener to
+        // report is usually an empty one, and returning here left the sweep
+        // and the check of cards below unrun until some project changed.
 
-        // Gather the latest versions of every project this listener matched.
-        const serialized: unknown[] = [];
-        snapshot.forEach((doc) => serialized.push(doc.data()));
+        // Only the projects this snapshot added or changed. The snapshot holds
+        // every project the listener matches, and parsing all of them on each
+        // delivery meant one student's save had every classmate and the
+        // teacher parse the whole gallery.
+        const serialized: unknown[] = arrivals(snapshot).map((doc) =>
+            doc.data(),
+        );
 
-        // Deserialize and track them. A project is editable if the user owns it,
-        // collaborates on it, or curates a gallery it belongs to.
-        for (const { project, upgraded } of await this.deserializeAll(
-            serialized,
-        )) {
-            const gallery = project.getGallery();
-            const editable =
-                project.isOwner(user.uid) ||
-                project.hasCollaborator(user.uid) ||
-                (gallery !== null &&
-                    Galleries.accessibleGalleries
-                        .get(gallery)
-                        ?.hasCurator(user.uid) === true);
+        // Deserialize and track them. A project is editable if the user owns it
+        // or collaborates on it. A gallery's curator reads it: a teacher's
+        // device holding thirty students' projects as its own to save is how a
+        // project it had only opened was written back over newer work.
+        // Counted while its projects are being read: another listener's
+        // empty snapshot finishes first, and the sweep and card check below
+        // must not run on what this one has yet to track.
+        this.trackingSnapshots++;
+        try {
+            for (const { project, upgraded } of await this.deserializeAll(
+                serialized,
+            )) {
+                const editable = project.hasContributor(user.uid);
 
-            // If the Firestore doc was at an older schema version, mark the
-            // history as unsaved so persist() backfills the upgraded shape on
-            // the next saveSoon tick. Only contributors (owner/collaborators)
-            // backfill — a curator's browser tracking a whole gallery would
-            // otherwise enqueue rewrites of every student's older-schema doc
-            // on every snapshot round (a mass-write storm at teacher scale);
-            // each student's own client backfills their doc on next open, and
-            // upgrade-on-read serves everyone meanwhile.
-            const contributor = project.hasContributor(user.uid);
-            const history = this.track(
-                project,
-                editable,
-                PersistenceType.Online,
-                contributor ? !upgraded : true,
-            );
-            if (contributor && upgraded) {
-                // track() may have merged into a pre-existing history whose
-                // `saved=true` wasn't touched by the `saved` arg above (that
-                // only seeds the new-history path). Force the bit so persist()
-                // rewrites the doc at the latest schema.
-                history?.markUnsaved();
-                this.saveSoon();
+                // If the Firestore doc was at an older schema version, mark the
+                // history as unsaved so persist() backfills the upgraded shape on
+                // the next saveSoon tick. Only contributors (owner/collaborators)
+                // backfill — a curator's browser tracking a whole gallery would
+                // otherwise enqueue rewrites of every student's older-schema doc
+                // on every snapshot round (a mass-write storm at teacher scale);
+                // each student's own client backfills their doc on next open, and
+                // upgrade-on-read serves everyone meanwhile.
+                const contributor = project.hasContributor(user.uid);
+                const history = this.track(
+                    project,
+                    editable,
+                    PersistenceType.Online,
+                    contributor ? !upgraded : true,
+                );
+                if (contributor && upgraded) {
+                    // track() may have merged into a pre-existing history whose
+                    // `saved=true` wasn't touched by the `saved` arg above (that
+                    // only seeds the new-history path). Force the bit so persist()
+                    // rewrites the doc at the latest schema.
+                    history?.markUnsaved();
+                    this.saveSoon();
+                }
+
+                // Tell whoever follows this project what it is now. Only a local
+                // edit used to, so a chat never learned its project had left a
+                // gallery or lost a collaborator on another device.
+                const arrived = history?.getCurrent() ?? project;
+                this.listeners
+                    .get(project.getID())
+                    ?.forEach((listener) => listener(arrived));
             }
+        } finally {
+            this.trackingSnapshots--;
         }
 
         // Cross-listener cleanup: a locally-known, cloud-persisted project that
         // NO listener still matches has been removed server-side. Only sweep
         // against server-fresh data, and only once every listener has reported —
-        // otherwise an early-firing chunk listener would delete the user's owned
-        // projects before the base listener has loaded them.
+        // otherwise one that fires early would delete projects another has yet
+        // to load.
         if (
             !snapshot.metadata.fromCache &&
+            this.trackingSnapshots === 0 &&
             this.listenerProjectIDs.size === this.expectedProjectListeners
         ) {
             const union = new Set<string>();
             for (const ids of this.listenerProjectIDs.values())
                 for (const id of ids) union.add(id);
+
+            // Every listener has now heard from the server, so what this
+            // device holds is what the account's cards should say.
+            void this.reconcileCards();
 
             // Absence from every listener is only evidence of a server-side
             // delete when the local copy holds nothing the cloud doesn't — see
@@ -889,15 +942,16 @@ export default class ProjectsDatabase {
      * the source project so the remix can credit and link back to it.
      */
     remix(project: Project): Project {
+        const name = withoutLoneLanguage(project.getName());
         const nameExists = this.allEditableProjects.some(
-            (p) => p.getName() === project.getName(),
+            (p) => withoutLoneLanguage(p.getName()) === name,
         );
         const remixed = project.remix(this.database.getUserID()).withName(
             nameExists
                 ? // Inside each translation when multilingual, so the name
                   // stays parseable rather than rendering as raw source.
-                  withNameSuffix(project.getName(), REMIX_SYMBOL)
-                : project.getName(),
+                  withNameSuffix(name, REMIX_SYMBOL)
+                : name,
         );
         this.track(remixed, true, PersistenceType.Online, false);
         return remixed;
@@ -1000,7 +1054,7 @@ export default class ProjectsDatabase {
                 // otherwise roll back the Y.Doc to the snapshot's older
                 // code).
                 const localTimestampBeforeMerge = current.getTimestamp();
-                let merged = current.mergeWith(project);
+                let merged = current.mergeWith(project, fromCloud);
 
                 // mergeWith keeps our sources, because for an open project
                 // the live session merges code. For one that is not open, one
@@ -1039,10 +1093,14 @@ export default class ProjectsDatabase {
                 // Edit if anything changed, or if the arriving copy raised
                 // our timestamp: Project.equals compares only id, name and
                 // sources, and a merged project saved with the older
-                // timestamp would look older than the document it merged.
+                // timestamp would look older than the document it merged. It
+                // says nothing of the other fields either, so a removal from a
+                // gallery that was no later than our copy was dropped here,
+                // and our next save put the gallery back or was refused.
                 if (
                     decision.checkpoint ||
                     !merged.equals(current) ||
+                    !merged.sameMetadataAs(current) ||
                     merged.getTimestamp() > current.getTimestamp()
                 ) {
                     const wasSaved = !history.isUnsaved();
@@ -1109,7 +1167,60 @@ export default class ProjectsDatabase {
             // Return the history
             return history;
         } else {
+            if (fromCloud) this.demote(project);
             this.readonlyProjects.set(project.getID(), project);
+        }
+    }
+
+    /**
+     * Stop treating a project as this account's to save, when the cloud says
+     * it is someone else's and this account does not contribute to it.
+     *
+     * A curator's device used to keep every project in their galleries as an
+     * editable copy, and those copies are still in its storage. Left there,
+     * each is read back as editable on every page load and offered to the next
+     * save, which the rules now refuse. A copy holding code the cloud never
+     * confirmed is left alone: that is work, and its failed save says so.
+     */
+    private demote(project: Project) {
+        const id = project.getID();
+        const history = this.projectHistories.get(id);
+        const userID = this.database.getUserID();
+        if (
+            history === undefined ||
+            userID === null ||
+            project.getOwner() === null ||
+            project.hasContributor(userID) ||
+            history.getCodeState() !== 'saved'
+        )
+            return;
+        this.projectHistories.delete(id);
+        this.stopSession(id);
+        if (this.IndexedDBSupported) {
+            void this.localDB.deleteProject(id).catch(() => undefined);
+            void this.localDB
+                .markClean(Domain.Projects, id)
+                .catch(() => undefined);
+        }
+    }
+
+    /** Tear down a project's live-editing session without saving from it. */
+    private stopSession(id: string) {
+        const provider = this.crdtProviders.get(id);
+        if (provider !== undefined) {
+            void provider.stop();
+            this.crdtProviders.delete(id);
+        }
+        const tracker = this.presenceTrackers.get(id);
+        if (tracker !== undefined) {
+            void tracker.stop();
+            this.presenceTrackers.delete(id);
+        }
+        const crdt = this.projectCRDTs.get(id);
+        if (crdt !== undefined) {
+            crdt.destroy();
+            this.projectCRDTs.delete(id);
+            this.lastCRDTCodes.delete(id);
         }
     }
 
@@ -1140,6 +1251,14 @@ export default class ProjectsDatabase {
      *    when our local user is waiting for a slot, the tracker calls
      *    `provider.setPaused(true)` so their local edits don't escape
      *    into the shared document until a slot opens.
+     *
+     * # What a session writes, and when
+     *
+     * Opening a project costs listeners, not writes. Updates and caret
+     * moves are published only while another editor is present, and the
+     * first to arrive is sent the whole document once if anything was
+     * typed alone. Alone, an editor's work leaves the device by saving the
+     * project, which already carries the merged document.
      *
      * # Why we activate for every viewed project, even solo ones
      *
@@ -1182,6 +1301,13 @@ export default class ProjectsDatabase {
                 ? ProjectCRDT.fromSnapshot(snapshot)
                 : ProjectCRDT.fromSources(codes);
         this.projectCRDTs.set(projectID, crdt);
+        // What the cloud holds, when this copy came from it unchanged.
+        if (
+            snapshot !== null &&
+            this.projectHistories.get(projectID)?.isUnsaved() === false
+        )
+            this.confirmedSnapshots.set(projectID, snapshot);
+        else this.confirmedSnapshots.delete(projectID);
 
         // Defensive: derive lastCRDTCodes from the CRDT's actual
         // content, NOT from project.sources[].code. Under well-behaved
@@ -1286,7 +1412,12 @@ export default class ProjectsDatabase {
             // does — paste, programmatic source rewrites in shared
             // helpers, eventual auth lag) would have addDoc rejected
             // by the rule and log a permission-denied error.
-            const writable = this.isEditable(project);
+            const writable = () => {
+                const current = this.projectHistories
+                    .get(projectID)
+                    ?.getCurrent();
+                return current !== undefined && this.isEditable(current);
+            };
             const provider = new YjsFirestoreProvider(
                 firestore,
                 projectID,
@@ -1348,9 +1479,31 @@ export default class ProjectsDatabase {
                 // ProjectView mounts; capturing userID once here
                 // would silently leave the tracker unable to publish
                 // for the rest of the session.
-                () => this.database.getUserID(),
+                // Nobody for a project this account only reads: appearing
+                // present would take one of its editors' slots.
+                () => {
+                    const userID = this.database.getUserID();
+                    const current = this.projectHistories
+                        .get(projectID)
+                        ?.getCurrent();
+                    return userID !== null &&
+                        current !== undefined &&
+                        (current.getOwner() === null ||
+                            current.hasContributor(userID))
+                        ? userID
+                        : null;
+                },
             );
             tracker.onCapChange = (atCap) => provider.setPaused(atCap);
+            // Edits go to the update log only while someone else is here to
+            // read them; alone, the save is what carries them. When someone
+            // arrives, a save already waiting goes now, since it holds what
+            // they have not seen.
+            tracker.onAudienceChange = (present) => {
+                provider.setAudience(present);
+                if (present && this.saveRequestedAt !== undefined)
+                    this.saveLater(0);
+            };
             this.presenceTrackers.set(projectID, tracker);
         }
     }
@@ -1369,8 +1522,8 @@ export default class ProjectsDatabase {
      * Local typing applies edits to the in-memory Y.Doc immediately,
      * but two layers of debouncing sit between that and durable
      * Firestore storage:
-     *   - The realtime subcollection update (~200ms debounce inside
-     *     YjsFirestoreProvider — connected peers see edits this fast).
+     *   - The realtime subcollection update (a second's gathering inside
+     *     YjsFirestoreProvider, and only while another editor is present).
      *   - The project-doc snapshot (~1s debounce inside saveSoon —
      *     reloaders see edits this fast).
      *
@@ -1455,14 +1608,8 @@ export default class ProjectsDatabase {
             // existing withCRDTSnapshot path. history.edit also marks
             // the history unsaved, which is what persist() filters on.
             for (const [id, crdt] of this.projectCRDTs) {
-                const history = this.projectHistories.get(id);
-                if (history === undefined) continue;
                 try {
-                    history.edit(
-                        history.getCurrent().withCRDTSnapshot(crdt.encode()),
-                        false,
-                        false,
-                    );
+                    this.captureSnapshot(id, crdt);
                 } catch (err) {
                     console.error(
                         'save-on-unload: snapshot capture failed',
@@ -1470,6 +1617,9 @@ export default class ProjectsDatabase {
                     );
                 }
             }
+            // A card held back for its preview goes now, with the save below
+            // or on its own.
+            this.flushHeldCards();
             // Fire-and-forget. We can't await — the page is going away.
             // Firestore's transport uses fetch keepalive, which the
             // browser will best-effort flush after unload.
@@ -1501,16 +1651,20 @@ export default class ProjectsDatabase {
         // Step 1: synchronously hand the final snapshot to the
         // in-memory project so subsequent reads (and re-activates)
         // see it.
-        if (crdt !== undefined) {
-            const history = this.projectHistories.get(projectID);
-            if (history !== undefined) {
-                history.edit(
-                    history.getCurrent().withCRDTSnapshot(crdt.encode()),
-                    false,
-                    false,
-                );
-            }
-        }
+        const captured =
+            crdt !== undefined && this.captureSnapshot(projectID, crdt);
+
+        // The last editor to leave deletes the update documents it saw: its
+        // copy holds them all, so once that copy is saved nothing needs them,
+        // and left behind they are read in full by everyone who opens the
+        // project. Only a contributor may, and only with nobody else here.
+        const leaving = this.projectHistories.get(projectID)?.getCurrent();
+        const lastOut =
+            provider !== undefined &&
+            provider.hasSeen() &&
+            (tracker === undefined || tracker.peers.size === 0) &&
+            leaving !== undefined &&
+            this.isEditable(leaving);
 
         // Step 2: remove from activation maps synchronously so a
         // rapid re-activate doesn't see stale instances.
@@ -1518,6 +1672,7 @@ export default class ProjectsDatabase {
         this.crdtProviders.delete(projectID);
         this.presenceTrackers.delete(projectID);
         this.lastCRDTCodes.delete(projectID);
+        this.confirmedSnapshots.delete(projectID);
 
         // Step 3: flush any queued realtime updates to peers.
         if (provider !== undefined) {
@@ -1540,8 +1695,20 @@ export default class ProjectsDatabase {
         // Destroy the Y.Doc — its state has already been captured.
         if (crdt !== undefined) crdt.destroy();
 
-        // Step 5: kick off a save so the snapshot lands in Firestore.
-        this.saveSoon();
+        // Step 5: kick off a save so the snapshot lands in Firestore, when
+        // there is one to land.
+        if (provider !== undefined && lastOut) {
+            this.pendingLogCleanups.set(projectID, provider);
+            // Nothing to save means the cloud already holds it all.
+            if (
+                !captured &&
+                this.projectHistories.get(projectID)?.isUnsaved() === false
+            )
+                this.cleanUpdateLog(projectID);
+        }
+        // Leaving a project is when its list preview should catch up.
+        this.flushHeldCards();
+        if (captured) this.saveSoon();
     }
 
     /** Return the active presence tracker for this project, if any. The
@@ -1776,11 +1943,29 @@ export default class ProjectsDatabase {
         }
 
         // First, check memory. If it's in the local DB, it should be in memory.
-        const project = this.projectHistories.get(id)?.getCurrent();
-        if (project !== undefined) return project;
+        const held = this.projectHistories.get(id);
+        const project = held?.getCurrent();
+        // A copy left on a curator's device from when it held their galleries'
+        // projects as its own. Nothing listens for it now, so it is as old as
+        // that session: the cloud is asked, which also sets it aside as a
+        // read-only copy the open project page keeps current.
+        const reader = this.database.getUserID();
+        const leftover =
+            held !== undefined &&
+            project !== undefined &&
+            firestore !== undefined &&
+            reader !== null &&
+            project.getOwner() !== null &&
+            !project.hasContributor(reader) &&
+            held.getCodeState() === 'saved';
+        // Offline there is nothing to ask, and waiting out the read's budget
+        // would hold the page for that long.
+        const offline =
+            typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (project !== undefined && (!leftover || offline)) return project;
 
         // Not there? Check the local database. We may not have finished hydrating yet.
-        if (this.IndexedDBSupported) {
+        if (this.IndexedDBSupported && !leftover) {
             const localProject = await this.localDB.getProject(id);
             if (localProject !== undefined) {
                 const proj = await this.deserialize(localProject);
@@ -1820,22 +2005,12 @@ export default class ProjectsDatabase {
                     const upgraded = needsSchemaUpgrade(raw);
                     const project = await this.parseProject(raw);
                     if (project !== undefined) {
-                        const galleryID = project.getGallery();
                         const isOwnerOrCollaborator =
-                            user !== null &&
-                            (project.isOwner(user.uid) ||
-                                project.hasCollaborator(user.uid));
-                        const gallery =
-                            galleryID && !isOwnerOrCollaborator
-                                ? await this.database.Galleries.get(galleryID)
-                                : undefined;
+                            user !== null && project.hasContributor(user.uid);
 
                         this.track(
                             project,
-                            isOwnerOrCollaborator ||
-                                (user !== null &&
-                                    gallery !== undefined &&
-                                    gallery.hasCurator(user.uid)),
+                            isOwnerOrCollaborator,
                             PersistenceType.Online,
                             // Just read from the cloud, so it's saved — unless
                             // it needs the schema-upgrade backfill, which only
@@ -1848,7 +2023,8 @@ export default class ProjectsDatabase {
                     return project;
                 }
             } catch (err) {
-                return undefined;
+                // Unreachable: the copy this device holds is better than none.
+                return leftover ? project : undefined;
             }
         }
 
@@ -2007,23 +2183,26 @@ export default class ProjectsDatabase {
             // fire-and-forget (a setDoc resolves only on server ack and would
             // otherwise hang the action offline) and surface a SaveFailure on
             // rejection instead of dropping the edit silently with no feedback.
-            void this.database
-                .track(
-                    setDoc(
-                        doc(firestore, ProjectsCollection, project.getID()),
-                        project.serialize(),
-                    ),
-                )
-                .catch((error) =>
-                    this.database.setSaveFailures([
-                        {
-                            projectId: project.getID(),
-                            projectName: project.getName(),
-                            reason: SaveFailureReason.FirestoreBatchFailed,
-                            detail: firebaseErrorDetail(error),
-                        },
-                    ]),
-                );
+            const serialized = project.serialize();
+            const batch = writeBatch(firestore);
+            batch.set(
+                doc(firestore, ProjectsCollection, serialized.id),
+                serialized,
+            );
+            batch.set(
+                doc(firestore, ProjectCardsCollection, serialized.id),
+                project.getCard(),
+            );
+            void this.database.track(batch.commit()).catch((error) =>
+                this.database.setSaveFailures([
+                    {
+                        projectId: project.getID(),
+                        projectName: project.getName(),
+                        reason: SaveFailureReason.FirestoreBatchFailed,
+                        detail: firebaseErrorDetail(error),
+                    },
+                ]),
+            );
             return undefined;
         }
         // Not editable? Return false.
@@ -2181,10 +2360,14 @@ export default class ProjectsDatabase {
         // participants read access to a conversation whose project is gone.
         await this.database.Chats.deleteChat(id);
 
-        // Delete the project doc
-        await this.database.track(
-            deleteDoc(doc(firestore, ProjectsCollection, id)),
-        );
+        // Delete the project and its card together, so no list shows a tile
+        // for a project that is gone.
+        const batch = writeBatch(firestore);
+        batch.delete(doc(firestore, ProjectsCollection, id));
+        batch.delete(doc(firestore, ProjectCardsCollection, id));
+        await this.database.track(batch.commit());
+        this.sentCards.delete(id);
+        this.heldCards.delete(id);
 
         // Delete from the local cache.
         this.deleteLocalProject(id);
@@ -2234,22 +2417,7 @@ export default class ProjectsDatabase {
         // compactor cleans up orphan updates and the security rules
         // would reject the write anyway after the parent doc deletion
         // propagates.
-        const provider = this.crdtProviders.get(id);
-        if (provider !== undefined) {
-            void provider.stop();
-            this.crdtProviders.delete(id);
-        }
-        const tracker = this.presenceTrackers.get(id);
-        if (tracker !== undefined) {
-            void tracker.stop();
-            this.presenceTrackers.delete(id);
-        }
-        const crdt = this.projectCRDTs.get(id);
-        if (crdt !== undefined) {
-            crdt.destroy();
-            this.projectCRDTs.delete(id);
-            this.lastCRDTCodes.delete(id);
-        }
+        this.stopSession(id);
     }
 
     /** Record that these projects reached the cloud: mark each history saved and
@@ -2263,7 +2431,9 @@ export default class ProjectsDatabase {
      *  scheduled one, which would otherwise leave the edit sitting unsaved. */
     private confirmSaved(entries: WriteEntry[], trace: PersistTrace) {
         let skipped = false;
-        for (const { history, sentVersion } of entries) {
+        for (const { history, sentVersion, serialized, card } of entries) {
+            // Sent is sent, whether or not the project has moved on since.
+            if (card !== undefined) this.noteCardSent(card);
             if (history.getCurrent() !== sentVersion) {
                 trace.skippedByIdentityGuard++;
                 skipped = true;
@@ -2276,8 +2446,205 @@ export default class ProjectsDatabase {
                     Domain.Projects,
                     sentVersion.getID(),
                 );
+            if (serialized.crdt !== null)
+                this.confirmedSnapshots.set(serialized.id, serialized.crdt);
+            this.cleanUpdateLog(serialized.id);
         }
         if (skipped) this.saveSoon();
+    }
+
+    private noteCardSent(card: ProjectCard) {
+        this.sentCards.set(card.id, sentCard(card, Date.now()));
+        this.heldCards.delete(card.id);
+    }
+
+    /** Send a card by itself: one held for its preview, or one a batch could
+     *  not carry. Best effort, since the next session's check repairs a miss. */
+    private async sendCard(card: ProjectCard) {
+        if (firestore === undefined) return;
+        try {
+            await this.database.write(
+                setDoc(doc(firestore, ProjectCardsCollection, card.id), card),
+            );
+            this.noteCardSent(card);
+        } catch (error) {
+            console.error('project card not written', card.id, error);
+        }
+    }
+
+    /** Remember that a project's card is behind by a preview, and come back
+     *  for it within a minute. */
+    private holdCard(projectID: string) {
+        this.heldCards.add(projectID);
+        this.cardTimer ??= setTimeout(
+            () => this.flushHeldCards(),
+            PreviewCardHoldMs,
+        );
+    }
+
+    /** Send every card held back for its preview. */
+    private flushHeldCards() {
+        clearTimeout(this.cardTimer);
+        this.cardTimer = undefined;
+        const held = [...this.heldCards];
+        this.heldCards.clear();
+        for (const id of held) {
+            const history = this.projectHistories.get(id);
+            if (history === undefined) continue;
+            // An unsaved project's next save carries its card, so only stop
+            // that save from holding the preview back again. Sent alone, the
+            // card could say what the cloud's project does not yet.
+            if (history.isUnsaved()) {
+                const sent = this.sentCards.get(id);
+                if (sent !== undefined)
+                    this.sentCards.set(id, { ...sent, previewAt: 0 });
+                this.saveSoon();
+            } else void this.sendCard(history.getCurrent().getCard());
+        }
+    }
+
+    /**
+     * Once a session, hold this account's cards to its projects: write the
+     * ones that are missing or say something else, and delete the ones whose
+     * project is gone. This is what repairs a save from a tab still running
+     * code that wrote no card, and anything the backfill missed.
+     */
+    private async reconcileCards() {
+        const uid = this.database.getUserID();
+        const db = firestore;
+        if (db === undefined || uid === null || this.reconciledAs === uid)
+            return;
+        this.reconciledAs = uid;
+        try {
+            const cards = collection(db, ProjectCardsCollection);
+            const [owned, shared] = await Promise.all([
+                getDocs(query(cards, where('owner', '==', uid))),
+                getDocs(
+                    query(cards, where('collaborators', 'array-contains', uid)),
+                ),
+            ]);
+            // Signed out or switched while reading: these are not ours to fix.
+            if (this.reconciledAs !== uid) return;
+            const stored = new Map<string, unknown>();
+            for (const snapshot of [owned, shared])
+                for (const card of snapshot.docs)
+                    stored.set(card.id, card.data());
+
+            // Only what the cloud holds as this device does: an unsaved
+            // project's card goes with its save.
+            const projects: ProjectCard[] = [];
+            const unsettled = new Set<string>();
+            for (const [id, history] of this.projectHistories) {
+                const project = history.getCurrent();
+                if (!project.isPersisted() || !project.hasContributor(uid))
+                    continue;
+                if (history.isUnsaved()) unsettled.add(id);
+                else projects.push(project.getCard());
+            }
+            const plan = planCardRepairs(projects, stored, uid, unsettled);
+            const now = Date.now();
+            for (const [id, card] of plan.settled)
+                if (!this.sentCards.has(id))
+                    this.sentCards.set(id, sentCard(card, 0));
+
+            type Repair =
+                | { kind: 'set'; card: ProjectCard }
+                | { kind: 'delete'; id: string };
+            const writes: Repair[] = [];
+            for (const card of plan.write) writes.push({ kind: 'set', card });
+            for (const id of plan.remove) writes.push({ kind: 'delete', id });
+            for (
+                let start = 0;
+                start < writes.length;
+                start += MAX_BATCH_LOOKUPS
+            ) {
+                const chunk = writes.slice(start, start + MAX_BATCH_LOOKUPS);
+                const batch = writeBatch(db);
+                for (const write of chunk)
+                    if (write.kind === 'set')
+                        batch.set(
+                            doc(db, ProjectCardsCollection, write.card.id),
+                            write.card,
+                        );
+                    else
+                        batch.delete(doc(db, ProjectCardsCollection, write.id));
+                try {
+                    await this.database.write(batch.commit());
+                    for (const write of chunk)
+                        if (write.kind === 'set')
+                            this.sentCards.set(
+                                write.card.id,
+                                sentCard(write.card, now),
+                            );
+                } catch (refused) {
+                    // One card the rules refuse refuses the batch it is in,
+                    // every session, so the rest go one at a time. A batch
+                    // that never arrived is left for the next session.
+                    if (this.database.isConnectivityError(refused)) continue;
+                    for (const write of chunk) {
+                        const ref = doc(
+                            db,
+                            ProjectCardsCollection,
+                            write.kind === 'set' ? write.card.id : write.id,
+                        );
+                        try {
+                            await this.database.write(
+                                write.kind === 'set'
+                                    ? setDoc(ref, write.card)
+                                    : deleteDoc(ref),
+                            );
+                            if (write.kind === 'set')
+                                this.sentCards.set(
+                                    write.card.id,
+                                    sentCard(write.card, now),
+                                );
+                        } catch (error) {
+                            console.error('project card not repaired', error);
+                        }
+                    }
+                }
+            }
+        } catch (error) {
+            // Asked again next session; a card that is behind shows an old
+            // tile, never code or access the project would not.
+            console.error('project cards not checked', error);
+        }
+    }
+
+    /**
+     * Fold an open project's live-editing state into its history so the next
+     * save carries it. Returns false, and changes nothing, when the cloud
+     * already holds exactly this: closing a project or hiding its tab used to
+     * rewrite the whole document every time, edited or not, and each rewrite
+     * is delivered to everyone listening to the gallery it is in.
+     */
+    private captureSnapshot(projectID: string, crdt: ProjectCRDT): boolean {
+        const history = this.projectHistories.get(projectID);
+        if (history === undefined) return false;
+        const encoded = crdt.encode();
+        if (
+            !history.isUnsaved() &&
+            this.confirmedSnapshots.get(projectID) === encoded
+        )
+            return false;
+        history.edit(
+            history.getCurrent().withCRDTSnapshot(encoded),
+            false,
+            false,
+        );
+        return true;
+    }
+
+    /** Delete the update documents a departed session saw, now that the
+     *  project's saved copy holds everything in them. Best effort: the
+     *  scheduled sweep collects whatever this leaves. */
+    private cleanUpdateLog(projectID: string) {
+        const provider = this.pendingLogCleanups.get(projectID);
+        if (provider === undefined) return;
+        this.pendingLogCleanups.delete(projectID);
+        // Reopened since: the new session will clean up when it leaves.
+        if (this.crdtProviders.has(projectID)) return;
+        void provider.deleteSeen().catch(() => undefined);
     }
 
     /** Write a project the cloud just sent to this device's storage, so a
@@ -2288,11 +2655,9 @@ export default class ProjectsDatabase {
             history.getPersisted() === PersistenceType.None
         )
             return;
-        void this.localDB
-            .saveProjects([
-                this.withCRDTSnapshot(history.getCurrent()).serialize(),
-            ])
-            .catch(() => undefined);
+        const row = this.withCRDTSnapshot(history.getCurrent()).serialize();
+        this.trackedRows.note(row);
+        void this.localDB.saveProjects([row]).catch(() => undefined);
     }
 
     /** Note that a write made outside {@link persist} reached the cloud. Only
@@ -2314,6 +2679,9 @@ export default class ProjectsDatabase {
         // before the owner backfill below, which would otherwise stamp an
         // ownerless project with the uid of the creator being looked at.
         if (isProxySession()) return;
+
+        // Whatever asks for a save from here on starts a new wait.
+        this.saveRequestedAt = undefined;
 
         // Note that we're saving.
         this.database.setStatus(SaveStatus.Saving, undefined);
@@ -2379,11 +2747,12 @@ export default class ProjectsDatabase {
                 // device is full) is actually caught here — saveProjects used to
                 // be fire-and-forget, so the catch never ran and we'd report
                 // "Saved" despite the local write failing.
-                await this.localDB.saveProjects(
-                    local.map((history) =>
-                        this.withCRDTSnapshot(history.getCurrent()).serialize(),
-                    ),
+                const rows = local.map((history) =>
+                    this.withCRDTSnapshot(history.getCurrent()).serialize(),
                 );
+                // What this writes is what this already holds.
+                for (const row of rows) this.trackedRows.note(row);
+                await this.localDB.saveProjects(rows);
             } catch (err) {
                 console.error(err);
                 const detail = isQuotaError(err)
@@ -2440,7 +2809,21 @@ export default class ProjectsDatabase {
 
         // Then, try to save them in Firebase if we have a user ID.
         if (firestore && userID) {
-            const unsaved = online.filter((history) => history.isUnsaved());
+            // Only what this account may save. A project it merely reads can
+            // be here from when curators kept editable copies; it owes the
+            // cloud nothing unless it holds code the cloud never confirmed.
+            const unsaved = online.filter((history) => {
+                if (!history.isUnsaved()) return false;
+                const current = history.getCurrent();
+                if (
+                    current.getOwner() === null ||
+                    current.hasContributor(userID) ||
+                    history.getCodeState() !== 'saved'
+                )
+                    return true;
+                history.markSaved();
+                return false;
+            });
 
             // Separate PII-flagged histories (never sent) from sendable ones.
             // PII projects always fail online regardless of network state, so
@@ -2530,13 +2913,26 @@ export default class ProjectsDatabase {
                                 `${bytes} bytes`,
                             ),
                         );
-                    else
+                    else {
+                        // The card rides in the project's batch when it says
+                        // something the cloud's doesn't. Typing changes
+                        // nothing a card holds, so most saves carry none.
+                        const card = sentVersion.getCard();
+                        const decision = cardWrite(
+                            this.sentCards.get(serialized.id),
+                            card,
+                            Date.now(),
+                        );
+                        if (decision === 'hold') this.holdCard(serialized.id);
                         entries.push({
                             history,
                             sentVersion,
                             serialized,
                             bytes,
+                            card: decision === 'send' ? card : undefined,
+                            lookups: decision === 'send' ? 1 : 0,
                         });
+                    }
                 }
 
                 // Bounded by operation count AND payload size — see chunkWrites.
@@ -2549,11 +2945,17 @@ export default class ProjectsDatabase {
                     // permission-denied retry below has to rebuild it.
                     const buildBatch = () => {
                         const batch = writeBatch(db);
-                        for (const { serialized } of chunk)
+                        for (const { serialized, card } of chunk) {
                             batch.set(
                                 doc(db, ProjectsCollection, serialized.id),
                                 serialized,
                             );
+                            if (card !== undefined)
+                                batch.set(
+                                    doc(db, ProjectCardsCollection, card.id),
+                                    card,
+                                );
+                        }
                         return batch;
                     };
 
@@ -2646,7 +3048,14 @@ export default class ProjectsDatabase {
                                     entry.serialized,
                                 ),
                             );
-                            this.confirmSaved([entry], trace);
+                            // The project alone, so a refused card can never
+                            // hold a save back; then its card, on its own.
+                            this.confirmSaved(
+                                [{ ...entry, card: undefined }],
+                                trace,
+                            );
+                            if (entry.card !== undefined)
+                                await this.sendCard(entry.card);
                         } catch (error) {
                             failures.push(
                                 projectFailure(
@@ -2821,7 +3230,9 @@ export default class ProjectsDatabase {
      * Should be called any time this.projects is modified.
      */
     saveSoon() {
-        this.saveLater(1000);
+        const now = Date.now();
+        this.saveRequestedAt ??= now;
+        this.saveLater(nextSaveDelay(now, this.saveRequestedAt));
     }
 
     /**

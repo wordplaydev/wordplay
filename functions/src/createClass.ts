@@ -1,3 +1,4 @@
+import { withinDailyLimit } from './dailyLimit.js';
 import { getAuth, type UserRecord } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import type { CallableRequest } from 'firebase-functions/v2/https';
@@ -29,7 +30,7 @@ type Placed = {
 };
 
 function fail(
-    kind: 'account' | 'limit' | 'affirmation' | 'inflight' | 'generic',
+    kind: NonNullable<CreateClassOutput['error']>['kind'],
     info: string,
 ): CreateClassOutput {
     return { classid: undefined, error: { kind, info } };
@@ -169,6 +170,18 @@ export default async function createClass(
             .catch((error) =>
                 console.error('Could not undo a class attempt', error),
             );
+
+    // A class mints up to fifty accounts, so a teacher gets a day's worth of
+    // them. Counted only for an attempt that is about to run, never a retry.
+    if (!(await withinDailyLimit(teacher, 'classes'))) {
+        await forgetAttempt();
+        // A tab on an earlier release shows only this sentence for a kind it
+        // does not know.
+        return fail(
+            'daily',
+            'You have made as many classes as one day allows. Try again tomorrow.',
+        );
+    }
 
     // Okay, we're ready to create the user accounts!
     const minted = await mintAccounts(mint, signin);

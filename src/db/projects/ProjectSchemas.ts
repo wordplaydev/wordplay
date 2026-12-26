@@ -132,7 +132,7 @@ export type SerializedPreviewContent = z.infer<typeof PreviewContentSchema>;
 /** Preview metadata used by ProjectPreview / HowToPreview / GalleryPreview tiles.
  *  Either auto-populated by ProjectView's live evaluator or by the on-demand
  *  fallback queue, or pinned by the user via the share dialog. */
-const PreviewSchema = PreviewContentSchema.extend({
+export const PreviewSchema = PreviewContentSchema.extend({
     /** 'auto' = written by ProjectView's live evaluator or the on-demand
      *           fallback queue. Overwritten by either source.
      *  'manual' = pinned by the user in the share dialog. Never overwritten. */

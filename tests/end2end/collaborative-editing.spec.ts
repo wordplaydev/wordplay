@@ -1,6 +1,7 @@
 import { expect, test } from '../../playwright/fixtures';
 import { v4 as uuidv4 } from 'uuid';
 import { seedCollaborativeProject } from '../helpers/createCollaborativeProject';
+import { getTestFirestore } from '../helpers/firestore';
 import { loginNewContext, uidForUsername } from '../helpers/loginNewContext';
 
 /**
@@ -78,6 +79,33 @@ async function typeInEditor(
     await page.keyboard.type(text);
 }
 
+/** An update that changes nothing: an empty document's state, as base64. */
+const EmptyUpdate = 'AAAAAAAAAQAAAAAAAA==';
+
+function updatesOf(projectId: string) {
+    return getTestFirestore()
+        .collection('projects')
+        .doc(projectId)
+        .collection('updates');
+}
+
+async function countUpdates(projectId: string): Promise<number> {
+    return (await updatesOf(projectId).get()).size;
+}
+
+/** The first source's code, as the cloud holds it. */
+async function savedCode(projectId: string): Promise<string> {
+    const saved = await getTestFirestore()
+        .collection('projects')
+        .doc(projectId)
+        .get();
+    const sources: unknown = saved.data()?.sources;
+    const first: unknown = Array.isArray(sources) ? sources[0] : undefined;
+    return typeof first === 'object' && first !== null && 'code' in first
+        ? String(first.code)
+        : '';
+}
+
 test('same browser context, two tabs, same user — edits propagate both ways', async ({
     page,
     loggedInUsername,
@@ -87,7 +115,7 @@ test('same browser context, two tabs, same user — edits propagate both ways', 
     // well under a second, but the per-test timeout has to be able to absorb
     // two near-ceiling waits plus setup so the widened headroom is actually
     // usable instead of being cut short by the default 30s.
-    test.setTimeout(75_000);
+    test.setTimeout(120_000);
 
     // Two pages inside one context = shared localStorage / IndexedDB / auth.
     // This is the path where the per-session sessionID matters: without it,
@@ -102,10 +130,41 @@ test('same browser context, two tabs, same user — edits propagate both ways', 
     const ownerUid = await uidForUsername(loggedInUsername);
     const projectId = await seedCollaborativeProject(ownerUid);
 
+    // An update left behind by an earlier session, as every project edited
+    // before updates were published only to peers has.
+    await updatesOf(projectId).doc('leftover').set({
+        bytes: EmptyUpdate,
+        writer: 'gone',
+        seq: 0,
+        sentAt: 0,
+    });
+
     const tabA = page;
+    await openProject(tabA, projectId);
+
+    // Alone, an editor's work reaches the cloud by saving the project, and
+    // writes nothing to the update log: that log is for someone present.
+    const alone = `so${uuidv4().slice(0, 6)}`;
+    await typeInEditor(tabA, alone);
+    await expect
+        .poll(() => savedCode(projectId), { timeout: PROPAGATION_TIMEOUT })
+        .toContain(alone);
+    expect(await countUpdates(projectId)).toBe(1);
+
+    // The last editor out deletes the log once its save holds everything.
+    // Left by a link, since a page load would not run the code that leaves a
+    // project.
+    await tabA.getByRole('link', { name: 'Projects' }).click();
+    await tabA.waitForURL(/\/projects$/);
+    await expect
+        .poll(() => countUpdates(projectId), { timeout: PROPAGATION_TIMEOUT })
+        .toBe(0);
+
     const tabB = await context.newPage();
     await openProject(tabA, projectId);
     await openProject(tabB, projectId);
+    // What was typed alone arrived with the project, not through the log.
+    await expect(tabB.getByTestId('editor').first()).toContainText(alone);
 
     // A → B
     const fromA = `aa${uuidv4().slice(0, 6)}`;
@@ -120,6 +179,12 @@ test('same browser context, two tabs, same user — edits propagate both ways', 
     await expect(tabA.getByTestId('editor').first()).toContainText(fromB, {
         timeout: PROPAGATION_TIMEOUT,
     });
+
+    // With each other present, the two tabs do use the log. Polled, because
+    // the save can deliver an edit before the log's own write has landed.
+    await expect
+        .poll(() => countUpdates(projectId), { timeout: PROPAGATION_TIMEOUT })
+        .toBeGreaterThan(0);
 
     await tabB.close();
 });

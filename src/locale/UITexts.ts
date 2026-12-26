@@ -1640,6 +1640,8 @@ type UITexts = {
         field: {
             /** The chat message input field */
             message: FieldText;
+            /** [plain] Shown under the message field, and announced, when the message being written is too long to send */
+            tooLong: string;
         };
         /** Replying to one message, instead of to the room */
         thread: {

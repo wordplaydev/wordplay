@@ -97,10 +97,38 @@
         project = history?.getCurrent();
     });
 
+    // A project this account only reads has no history, so listen to its one
+    // document while it is open: a teacher watching a student's project sees
+    // each save. Keyed on whether there is something to follow, not on the
+    // project, which is a new object at each save.
+    let following = $derived(
+        browser && history === undefined && project !== undefined
+            ? projectID
+            : undefined,
+    );
+    $effect(() => {
+        if (following !== undefined) return Projects.follow(following);
+    });
+
+    // Take a copy that arrived only when its code or name changed, since a
+    // new project restarts the program on stage.
+    let reading = $derived(
+        projectID && history === undefined
+            ? Projects.readonlyProjects.get(projectID)
+            : undefined,
+    );
+    $effect(() => {
+        const arrived = reading;
+        if (arrived === undefined) return;
+        untrack(() => {
+            if (project !== undefined && !arrived.equals(project))
+                project = arrived;
+        });
+    });
+
     // Check if the project is editable by the current user.
     let editable = $derived.by(() => {
         if (project === undefined) return false;
-        const gallery = project.getGallery();
         return (
             // Locally editing
             (!isAuthenticated($user) && history !== undefined) ||
@@ -110,15 +138,11 @@
             // read-only the moment it does, silently dropping keystrokes until
             // the next save claims it.
             (history !== undefined && !project.hasOwner()) ||
-            // Logged in and a contributor or curator
+            // Logged in and a contributor. A curator of its gallery reads it
+            // and may comment, but the project is its makers' to change.
             (isAuthenticated($user) &&
                 history !== undefined &&
-                (project.hasContributor($user.uid) ||
-                    (gallery !== null &&
-                        (Galleries.accessibleGalleries
-                            .get(gallery)
-                            ?.hasCurator($user.uid) ??
-                            false))))
+                project.hasContributor($user.uid))
         );
     });
 
@@ -137,7 +161,18 @@
     // determine if the user is a commenter
     let isCommenter = $derived.by(() => {
         if (project === undefined) return false;
-        else return isAuthenticated($user) && project.hasCommenter($user.uid);
+        if (!isAuthenticated($user)) return false;
+        if (project.hasCommenter($user.uid)) return true;
+        // A curator of the project's gallery may comment on what is in it,
+        // which is how a teacher gives feedback without being able to edit.
+        const gallery = project.getGallery();
+        return (
+            gallery !== null &&
+            (Galleries.accessibleGalleries
+                .get(gallery)
+                ?.hasCurator($user.uid) ??
+                false)
+        );
     });
 
     // This page reads projects straight away, so ask for them rather than

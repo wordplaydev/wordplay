@@ -1108,16 +1108,48 @@ test('resolving a color needs no basis', () => {
 // a hundredth: `expectedUnits.ts` and `numeralGroup.ts`, beside the menu code in the
 // same graph, and the rules in `Menu.ts` that order by them. Playing a changed note is
 // imported when one changes, so it isn't here.
+//
+// Making a gallery's curator a reader of its projects is **+0 files** and moves Page and
+// projects by a hundredth: a curator may no longer save a student's project, so taking one
+// out of a gallery is a three-field update that `GalleryDatabase`, which every page carries,
+// has to build itself instead of handing the whole document to the projects database.
+//
+// Handling only what a snapshot changed is **+1 file on every graph**: `changed.ts`, a
+// leaf that imports nothing, which the chat, character and how-to databases every page
+// carries use to stop parsing every document they hold each time one of them is saved.
+//
+// Keeping what someone has read apart from the conversation is **+1 file on every
+// graph**: `chatReads.ts`, a leaf that imports nothing, which holds the rule the chat
+// database and the digest function both answer "is this unread" by.
+//
+// Giving every project a card is **+1 file on every graph**: `projectCard.ts`, a leaf
+// that imports nothing, which the gallery database every page carries needs because it
+// writes a project's gallery and so has to write the same on its card. It moves Page
+// and the galleries page by a hundredth.
+//
+// Listing a gallery's projects from their cards is **+0 files** and moves the projects
+// page by a hundredth: a tile renders from a card, so the tile and `Project.getCard`
+// carry what a card's description and link are derived from. The reader of other
+// people's cards is imported by the pages that list them, so it isn't here.
+//
+// Keeping a chat's messages as documents of their own is **+0 files** and moves every
+// graph by a hundredth: the chat database every page carries now sends a message as
+// its own document, listens to an open conversation's newest ones, and reads a message
+// from either place while chats are moved. It goes back down when the list is retired.
+//
+// The fixes from the audit of that release are **+0 files** and move the layout, the
+// home page and the galleries page by a hundredth: a member's removal from a gallery is
+// stamped and retried without cards, a curator's leftover copy of a project is read
+// from the cloud, the card check repairs one card at a time when a batch is refused,
+// and the bell reads a project's name from its card.
 test.each([
-    // Raised from 4.34 for the two strings that name what a "+" or "▾" in blocks adds, in en-US.json.
-    ['src/routes/+layout.svelte', 545, 4.35],
-    // Raised from 4.58 for the Localize submit strings (#1586), in en-US.json, which every page carries.
-    ['src/components/app/Page.svelte', 568, 4.6],
-    ['src/routes/[[locale]]/+page.svelte', 583, 4.7],
-    // Raised from 4.7 for the rules in Reference.ts for what a dot's left side and an import's name may be.
-    ['src/routes/[[locale]]/galleries/+page.svelte', 588, 4.71],
-    // Raised from 4.61 for the yue and nan entries in LanguageCode.ts, which every page carries.
-    ['src/routes/[[locale]]/projects/+page.svelte', 597, 4.74],
+    // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
+    // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
+    ['src/routes/+layout.svelte', 548, 4.39],
+    ['src/components/app/Page.svelte', 571, 4.64],
+    ['src/routes/[[locale]]/+page.svelte', 586, 4.74],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.75],
+    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.78],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

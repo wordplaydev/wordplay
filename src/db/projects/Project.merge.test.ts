@@ -32,6 +32,25 @@ describe('Project.mergeWith — issue #135 fix', () => {
         expect(merged.isPublic()).toBe(true);
     });
 
+    test('a removal from a gallery that carries no stamp is still taken', () => {
+        // A curator removing a member clears their projects' gallery without
+        // stamping it. Kept on the tie, the old gallery was saved back, and
+        // the rules refuse that from someone no longer in the gallery.
+        const base = makeBase();
+        const shared = base.withGallery('class').bumpStampsFrom(base, 'device');
+        const removed = shared.withGallery(null);
+        expect(shared.mergeWith(removed, true).getGallery()).toBeNull();
+        // A row on this device from before the project was shared ties the
+        // same way, and must not take the project out of its gallery.
+        expect(shared.mergeWith(removed).getGallery()).toBe('class');
+        // A gallery chosen with a later stamp still wins over an older null.
+        const again = removed
+            .withGallery('other')
+            .bumpStampsFrom(removed, 'device');
+        expect(again.mergeWith(removed, true).getGallery()).toBe('other');
+        expect(removed.mergeWith(again, true).getGallery()).toBe('other');
+    });
+
     test('v10 folder and research consent merge per field like their siblings', () => {
         // Both are in StampedMetadataFields, so filing a project on one device
         // and consenting on another must not cost either edit. A field left out
@@ -163,7 +182,10 @@ describe('Project.mergeWith — every stamped field is actually merged', () => {
             path.join(__dirname, 'Project.ts'),
             'utf-8',
         );
-        const merge = source.slice(source.indexOf('mergeWith(other: Project)'));
+        const start = source.indexOf('mergeWith(other: Project');
+        // A signature this no longer finds would check one character.
+        expect(start).toBeGreaterThan(-1);
+        const merge = source.slice(start);
         const unmerged = StampedMetadataFields.filter(
             (field) => !merge.includes(`pick('${field}')`),
         );

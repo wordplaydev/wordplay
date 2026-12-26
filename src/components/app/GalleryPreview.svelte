@@ -1,8 +1,9 @@
 <script lang="ts">
     import { browser } from '$app/env';
     import { goto } from '$app/navigation';
-    import { DB, locales } from '#db/Database.ts';
-    import type Project from '#db/projects/Project.ts';
+    import { DB, Galleries, locales } from '#db/Database.ts';
+    import { getUser } from '#components/project/Contexts.ts';
+    import { accessTo, type ProjectCard } from '#db/projects/projectCard.ts';
     import { onMount } from 'svelte';
     import type Gallery from '#db/galleries/Gallery.ts';
     import MarkupHTMLView from '#components/concepts/MarkupHTMLView.svelte';
@@ -17,10 +18,12 @@
 
     let { gallery }: Props = $props();
 
-    /** The project currently shown in the tile. `null` while we're awaiting
-     *  the first `Projects.get(...)`; `undefined` after a fetch that
-     *  couldn't resolve a project. */
-    let project: Project | null | undefined = $state(null);
+    /** The card of the project currently shown in the tile. `null` while
+     *  we're awaiting the first read; `undefined` after one that found
+     *  nothing to show. */
+    let card: ProjectCard | null | undefined = $state(null);
+
+    const user = getUser();
 
     let description = $derived(
         gallery.getDescription($locales).split('\n').join('\n\n'),
@@ -54,23 +57,51 @@
         let timeoutID: NodeJS.Timeout | undefined;
         let index = 0;
 
+        // A built-in gallery's projects are files, read as projects; anyone
+        // else's are read once as cards, which is all a tile shows.
+        const example = Galleries.getExampleGalleries().some(
+            (known) => known.getID() === gallery.getID(),
+        );
+        // Asked again once sign-in settles: asked while signed out, the
+        // answer was the public projects only, kept for the tile's lifetime.
+        let cards: Promise<ProjectCard[]> | undefined = undefined;
+        let askedAs: string | null | undefined = undefined;
+        function galleryCards(): Promise<ProjectCard[]> {
+            const uid = $user?.uid ?? null;
+            if (cards !== undefined && askedAs === uid) return cards;
+            askedAs = uid;
+            cards = import('#db/projects/ProjectCards.svelte.ts').then(
+                ({ ProjectCards }) => {
+                    return ProjectCards.forGallery(
+                        gallery.getID(),
+                        accessTo(gallery.getCurators(), uid),
+                        uid,
+                    );
+                },
+            );
+            return cards;
+        }
+
         async function show(i: number) {
-            const projects = gallery.getProjects();
-            if (projects.length === 0) return;
-            // Swallow a failed runtime load or project read: rotate() awaits
-            // this, so an escaping rejection would stop this tile rotating for
-            // good. Keep showing the last project and try again next tick.
-            const id = projects[i];
-            if (id === undefined) return;
-            let next;
+            // Swallow a failed runtime load or read: rotate() awaits this, so
+            // an escaping rejection would stop this tile rotating for good.
+            // Keep showing the last project and try again next tick.
+            let next: ProjectCard | undefined;
             try {
-                next = await (await DB.loadProjects()).get(id);
+                if (example) {
+                    const id = gallery.getProjects()[i];
+                    if (id === undefined) return;
+                    next = (await (await DB.loadProjects()).get(id))?.getCard();
+                } else {
+                    const all = await galleryCards();
+                    next = all.length === 0 ? undefined : all[i % all.length];
+                }
             } catch (error) {
                 console.error(error);
                 return;
             }
             if (unmounted) return;
-            project = next;
+            card = next;
         }
 
         async function rotate() {
@@ -96,7 +127,7 @@
 
 <div class="gallery">
     <div class="previews">
-        {#if gallery.getProjects().length === 0 || project === undefined}
+        {#if gallery.getProjects().length === 0 || card === undefined}
             <!-- No project to show: hold the tile's space with a dashed
                  outline, so cards with and without projects line up. -->
             <PreviewPlaceholder size={PREVIEW_SIZE} loading={false} />
@@ -104,13 +135,13 @@
                  haven't structured the project database to run server side fetches
                  and SvelteKit builds fail. The placeholder holds the tile's space
                  there instead, so the card doesn't shift when the tile mounts. -->
-        {:else if !browser || project === null}
+        {:else if !browser || card === null}
             <PreviewPlaceholder size={PREVIEW_SIZE} />
         {:else}
             <ProjectPreview
-                {project}
+                {card}
                 name={false}
-                action={() => (project ? goto(gallery.getLink()) : undefined)}
+                action={() => goto(gallery.getLink())}
                 size={PREVIEW_SIZE}
                 link={gallery.getLink()}
             />

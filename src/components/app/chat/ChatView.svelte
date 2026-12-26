@@ -76,6 +76,7 @@
         projectVisibility,
     } from '#db/moderation/visibility.ts';
     import type Chat from '#db/chats/ChatDatabase.svelte.ts';
+    import { MaxMessageLength } from '#db/chats/ChatDatabase.svelte.ts';
     import {
         type SerializedCodeReference,
         type SerializedMessage,
@@ -695,12 +696,26 @@
         }
     });
 
+    // A message is a document of its own, listened to while its conversation
+    // is shown. Keyed on the id, so a new message doesn't restart it.
+    const watched = $derived(chat ? chat.getProjectID() : undefined);
+    $effect(() => {
+        const id = watched;
+        if (id === undefined) return;
+        return untrack(() => Chats.watchMessages(id));
+    });
+
     // When the project changes, mark read if it was unread and scroll.
     $effect(() => {
         // Never in a proxy session (#1313): reading somebody's conversation to
         // work out what went wrong for them should not clear the unread badge
         // they were going to come back to.
-        if (chat && $user && !isProxySession() && chat.hasUnread($user.uid)) {
+        if (
+            chat &&
+            $user &&
+            !isProxySession() &&
+            Chats.isUnread(chat, $user.uid)
+        ) {
             untrack(() => {
                 Chats.markChatRead(chat, $user.uid);
             });
@@ -724,6 +739,8 @@
      *  before the first lands would replace the conversation with an empty one.
      */
     let pending = $state<string | undefined>(undefined);
+    /** Whether what is written is more than one message may hold. */
+    const tooLong = $derived(newMessage.length > MaxMessageLength);
     let pendingLanguage: string | undefined = undefined;
     /** The code the very first message is about. A conversation is made by
      *  talking, so the first thing anyone says may well be about a line of
@@ -757,8 +774,22 @@
      *  tile look broken. */
     function submitMessage() {
         if (newMessage.trim() === '' && pendingReference === undefined) return;
+        // Longer than a message may be: say so, and keep what was written.
+        // The notice under the field already shows it; this is for a reader
+        // who pressed Enter and cannot see that.
+        if (tooLong) {
+            if (announce && $announce)
+                $announce(
+                    'ignored',
+                    $locales.getLanguages()[0],
+                    $locales.getPrimaryPlainText(
+                        (l) => l.ui.collaborate.field.tooLong,
+                    ),
+                );
+            return;
+        }
         // Nothing can be sent right now, so keep what was written.
-        if (!Chats.canSend()) return;
+        if (!Chats.canSend(newMessage)) return;
         if (chat)
             Chats.addMessage(
                 chat,
@@ -1563,6 +1594,9 @@
                     bind:text={newMessage}
                 />
             </div>
+            {#if tooLong}
+                <Notice text={(l) => l.ui.collaborate.field.tooLong} />
+            {/if}
             <div class="send">
                 {#if canReference}
                     <!-- What this message is about, following the caret. No ✕
@@ -1586,6 +1620,7 @@
                 <Button
                     submit
                     active={pending === undefined &&
+                        !tooLong &&
                         (newMessage.trim() !== '' ||
                             pendingReference !== undefined)}
                     tip={(l) => l.ui.collaborate.button.submit.tip}

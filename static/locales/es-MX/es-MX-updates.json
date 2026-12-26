@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Los lectores de pantalla ahora pueden abrir y cerrar las flechas que muestran más, y al presionar la barra espaciadora sobre una flecha o un interruptor ya no se desplaza la página. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Las animaciones de carga ahora se quedan quietas cuando desactivas las animaciones. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Corregimos algunas traducciones que tenían diagonales de más alrededor de las palabras. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Un <personaje@https://wordplay.dev/characters> ya no pierde su nombre ni tus últimos cambios cuando lo recargas o lo abres de nuevo poco después de editarlo."
+        "e114201f7ea61": "$~Un <personaje@https://wordplay.dev/characters> ya no pierde su nombre ni tus últimos cambios cuando lo recargas o lo abres de nuevo poco después de editarlo.",
+        "ed0240694b4cf": "$~Las curadoras de una galería, como la maestra de una clase, pueden leer y comentar los proyectos que hay en ella y quitarlos de la galería, pero solo la dueña de un proyecto y sus colaboradoras pueden cambiarlo.",
+        "e09333c9b0a12": "$~Cuando varias personas editan un proyecto juntas, lo que escribe cada una ahora llega a las demás como una vez por segundo, en lugar de llegar de inmediato.",
+        "e3f18a45b6081": "$~La lista de proyectos de una galería ahora se actualiza mientras la miras, y la imagen o la descripción nueva de un proyecto puede tardar como un minuto en mostrarse.",
+        "e4ed301baa324": "$~Si un mensaje de chat es demasiado largo para enviarse, ahora te lo avisamos, y puedes hacerlo más corto o enviarlo como varios mensajes.",
+        "e36260a2e839e": "$~Cuando ya cambiaste tu nombre de usuaria, creaste clases, agregaste cuentas de estudiantes o enviaste traducciones tantas veces como permite un día, ahora te lo avisamos y te pedimos que lo intentes de nuevo mañana.",
+        "e49209028097f": "$~Corregimos el nombre de un proyecto remezclado, que podía mostrar comillas y un código de idioma, como \"Banda\"//es, en lugar de solo Banda.",
+        "e252fe34bf196": "$~Corregimos las reacciones y los marcadores de una guía práctica, que podían desaparecer cuando otra persona reaccionaba o marcaba al mismo tiempo, y las vistas que a veces no se contaban.",
+        "e8e256ec00de8": "$~Corregimos un problema por el que lo que escribías a veces no llegaba a las personas que editaban un proyecto contigo hasta que recargabas la página."
     }
 }

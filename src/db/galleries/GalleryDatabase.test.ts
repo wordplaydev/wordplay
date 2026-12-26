@@ -142,7 +142,8 @@ vi.mock('#db/projects/ProjectsDatabase.svelte.ts', () => ({
 
 import GalleryDatabase, { toMergeUpdate } from './GalleryDatabase.svelte';
 import type { SerializedGallery } from './Gallery';
-import { getDoc, setDoc } from 'firebase/firestore';
+import { FirebaseError } from 'firebase/app';
+import { getDoc, setDoc, writeBatch } from 'firebase/firestore';
 
 function makeGallery(
     id: string,
@@ -164,12 +165,18 @@ type ProjectStub = {
     getGallery: () => string | null;
     getOwner: () => string | null;
     hasCollaborator: () => boolean;
+    hasContributor: (uid: string) => boolean;
     withGallery: (gallery: string | null) => Project;
+    bumpStampsFrom: () => ProjectStub;
+    withNewTime: () => ProjectStub;
     asPersisted: () => ProjectStub;
+    getCard: () => { id: string; gallery: string | null };
     serialize: () => {
         id: string;
         gallery: string | null;
         owner: string | null;
+        stamps: string;
+        timestamp: number;
     };
 };
 
@@ -178,16 +185,20 @@ function makeStubProject(
     gallery: string | null = null,
     owner: string | null = 'user-1',
 ): Project {
-    const data = { id, gallery, owner };
+    const data = { id, gallery, owner, stamps: 'bumped', timestamp: 7 };
     const project: ProjectStub = {
         getID: () => id,
         getGallery: () => gallery,
         getOwner: () => owner,
         hasCollaborator: () => false,
+        hasContributor: (uid: string) => uid === owner,
         withGallery: (newGallery: string | null) =>
             makeStubProject(id, newGallery, owner),
+        bumpStampsFrom: () => project,
+        withNewTime: () => project,
         asPersisted: () => project,
         serialize: () => data,
+        getCard: () => ({ id, gallery }),
     };
     // @ts-expect-error `Project` is a class with private state, so a stub of
     // what the gallery database calls can never be assignable to it.
@@ -199,6 +210,8 @@ function makeStubProject(
  *  so the one suppression lives in the factory below. */
 type DatabaseFake = {
     getUser: () => unknown;
+    getUserID: () => string | null;
+    getWriterID: () => string;
     /** Pass-through wrappers; each test supplies a generic `vi.fn`, whose type
      *  the database never sees through this fake. */
     track?: unknown;
@@ -234,12 +247,16 @@ type DatabaseFakeWithDomains = DatabaseFake & {
         saveSoon: ReturnType<typeof vi.fn>;
         syncUser: ReturnType<typeof vi.fn>;
     };
+    Chats: { resync: ReturnType<typeof vi.fn> };
     Characters: {
         byID: Map<string, unknown>;
         updateCharacter: ReturnType<typeof vi.fn>;
         getByID: ReturnType<typeof vi.fn>;
     };
 };
+
+/** Stands in for the chat database's request to derive a list again. */
+const resyncMock = vi.fn(async () => undefined);
 
 function fakeGalleryDatabase(fake: DatabaseFake): GalleryDatabase {
     // @ts-expect-error The fake implements only what this database calls.
@@ -273,6 +290,8 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
         mockDatabase = {
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             track: vi.fn(<T>(p: Promise<T>) => p),
             Locales: {
                 // getLocaleSet() returns a Locales with getMultilingualText,
@@ -296,6 +315,7 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             // Characters are held in memory rather than lazily loaded, so
             // the fake mirrors that: updateCharacter writes into byID, which
             // is what the membership writers read back.
+            Chats: { resync: resyncMock },
             Characters: {
                 byID: new Map<string, unknown>(),
                 updateCharacter: vi.fn(async (character: { id: string }) => {
@@ -572,8 +592,15 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.addProject(project, 'g-new');
 
-            // 1 project set + 1 new-gallery update + 1 old-gallery update = 3
-            expect(lastBatchOps).toHaveLength(3);
+            // 1 project set + its card + 1 new-gallery update + 1 old-gallery
+            // update. The card says which gallery a project is in, so it is
+            // never left behind by the write that moves it.
+            expect(lastBatchOps).toHaveLength(4);
+            expect(
+                lastBatchOps.find(
+                    (o) => refCollection(o.ref) === 'projectcards',
+                )!.data,
+            ).toMatchObject({ id: 'p1', gallery: 'g-new' });
 
             const projectSet = lastBatchOps.find((o) => o.kind === 'set');
             expect(projectSet!.ref).toMatchObject({
@@ -610,8 +637,9 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.addProject(project, 'g-new');
 
-            // No old gallery, so only project set + new gallery update.
-            expect(lastBatchOps).toHaveLength(2);
+            // No old gallery, so only project set, its card and the new
+            // gallery's update.
+            expect(lastBatchOps).toHaveLength(3);
             expect(
                 lastBatchOps.find(
                     (o) => o.kind === 'update' && refID(o.ref) === 'g-new',
@@ -650,7 +678,13 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.removeProject(project, 'g1');
 
-            expect(lastBatchOps).toHaveLength(2);
+            // The project, its card and the gallery.
+            expect(lastBatchOps).toHaveLength(3);
+            expect(
+                lastBatchOps.find(
+                    (o) => refCollection(o.ref) === 'projectcards',
+                )!.data,
+            ).toMatchObject({ id: 'p1', gallery: null });
 
             const projectSet = lastBatchOps.find((o) => o.kind === 'set');
             expect(projectSet!.ref).toMatchObject({
@@ -664,6 +698,74 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
             expect(galleryUpdate!.data).toEqual({
                 projects: { _op: 'arrayRemove', elements: ['p1'] },
             });
+        });
+
+        // A curator reads the projects in their gallery and may not save
+        // them, so removal sends the fields the rules admit and nothing else.
+        it('a curator removing someone else’s project sends only the gallery, stamps and timestamp', async () => {
+            db.accessibleGalleries.set('g1', makeGallery('g1'));
+
+            await db.removeProject(
+                makeStubProject('p1', 'g1', 'student'),
+                'g1',
+            );
+
+            expect(projectsEditMock).not.toHaveBeenCalled();
+            expect(lastBatchOps.map((o) => o.kind)).toEqual([
+                'update',
+                'set',
+                'update',
+            ]);
+            // The card is told the one thing a curator may say, and merged so
+            // a project that has no card yet can still be removed.
+            expect(lastBatchOps[1]!.ref).toMatchObject({
+                _ref: { collection: 'projectcards', id: 'p1' },
+            });
+            expect(lastBatchOps[1]!.data).toEqual({ gallery: null });
+            expect(lastBatchOps[0]!.ref).toMatchObject({
+                _ref: { collection: 'projects', id: 'p1' },
+            });
+            expect(lastBatchOps[0]!.data).toEqual({
+                gallery: null,
+                stamps: 'bumped',
+                timestamp: 7,
+            });
+            expect(lastBatchOps[2]!.data).toEqual({
+                projects: { _op: 'arrayRemove', elements: ['p1'] },
+            });
+            // The curator's session holds no copy of the project, so it is the
+            // one to say the conversation's list is now behind.
+            expect(resyncMock).toHaveBeenCalledWith('p1');
+        });
+
+        // The rules hold a card to its project, so a card that had fallen
+        // behind refuses the batch it is in; the removal must not wait on it.
+        it('a curator’s removal goes again without the card when the card is refused', async () => {
+            db.accessibleGalleries.set('g1', makeGallery('g1'));
+            vi.mocked(writeBatch).mockImplementationOnce(() => {
+                const batch = {
+                    set: vi.fn(),
+                    update: vi.fn(),
+                    delete: vi.fn(),
+                    commit: vi.fn(async () => {
+                        throw new FirebaseError('permission-denied', 'refused');
+                    }),
+                };
+                return batch;
+            });
+
+            await db.removeProject(
+                makeStubProject('p1', 'g1', 'student'),
+                'g1',
+            );
+
+            expect(
+                lastBatchOps.map((o) =>
+                    isRecord(o.ref) && isRecord(o.ref._ref)
+                        ? o.ref._ref.collection
+                        : undefined,
+                ),
+            ).toEqual(['projects', 'galleries']);
         });
 
         it('bails before committing if history.current was overridden by a concurrent share', async () => {
@@ -700,17 +802,29 @@ describe('GalleryDatabase atomic project + gallery updates', () => {
 
             await db.removeCreator(gallery, ownerToRemove);
 
-            // 2 project clears (p1, p3) + 1 gallery update with arrayRemove on
-            // both projects and the role array.
-            expect(lastBatchOps).toHaveLength(3);
+            // 2 project clears (p1, p3), each with its card, + 1 gallery update
+            // with arrayRemove on both projects and the role array.
+            expect(lastBatchOps).toHaveLength(5);
+            expect(
+                lastBatchOps
+                    .filter((o) => refCollection(o.ref) === 'projectcards')
+                    .map((o) => o.data),
+            ).toEqual([{ gallery: null }, { gallery: null }]);
 
             const projectUpdates = lastBatchOps.filter(
                 (o) =>
                     o.kind === 'update' && refCollection(o.ref) === 'projects',
             );
             expect(projectUpdates).toHaveLength(2);
+            // Stamped, so the owner's device takes the removal and does not
+            // save the old gallery back.
             for (const u of projectUpdates) {
-                expect(u.data).toEqual({ gallery: null });
+                expect(u.data).toMatchObject({ gallery: null });
+                expect(Object.keys(u.data ?? {}).sort()).toEqual([
+                    'gallery',
+                    'stamps',
+                    'timestamp',
+                ]);
             }
             expect(projectUpdates.map((u) => refID(u.ref)).sort()).toEqual([
                 'p1',
@@ -762,6 +876,8 @@ describe('find distinguishes a gallery we cannot reach from one that is not ther
         isConnectivityError = vi.fn(() => false);
         mockDatabase = {
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             track: vi.fn(<T>(p: Promise<T>) => p),
             read: vi.fn(<T>(p: Promise<T>) => p),
             isConnectivityError,
@@ -835,6 +951,8 @@ describe('watching a public gallery (#1375)', () => {
         syncMarks = [];
         db = fakeGalleryDatabase({
             getUser: vi.fn(() => null),
+            getUserID: () => 'user-1',
+            getWriterID: () => 'writer',
             read: vi.fn(<T>(p: Promise<T>) => p),
             isConnectivityError: vi.fn(() => false),
             markSyncFailed: vi.fn((d: string) => syncMarks.push(d)),

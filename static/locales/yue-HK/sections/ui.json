@@ -2404,7 +2404,8 @@
                 "message": {
                     "description": "$~要送出嘅聊天訊息",
                     "placeholder": "$~輸入訊息"
-                }
+                },
+                "tooLong": "$~呢個訊息太長，發送唔到。請改短啲，或者分開幾個訊息發送。"
             },
             "thread": {
                 "reply": "$~回覆",

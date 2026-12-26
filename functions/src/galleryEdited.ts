@@ -3,6 +3,7 @@ import { foldWords, sameWords } from './searchWords.js';
 import { fieldOf, isRecord, isStringArray } from './shared/guards.js';
 import { nextModeration } from './moderationRequest.js';
 import { refreshRepostsInto } from './repostHowTo.js';
+import { galleryChatCorrections } from './syncChatParticipants.js';
 import type {
     DocumentReference,
     DocumentSnapshot,
@@ -185,6 +186,20 @@ export function galleryContentChanged(
     );
 }
 
+/**
+ * Whether to rebuild a gallery's word index, which costs a read of every
+ * project and character in it. Only the public galleries are ever searched, so
+ * a class's private gallery, which gains a project each time a student makes
+ * one, is not indexed until it is made public.
+ */
+export function needsIndex(
+    before: Record<string, unknown> | undefined,
+    after: Record<string, unknown>,
+    contentChanged: boolean,
+): boolean {
+    return after.public === true && (contentChanged || before?.public !== true);
+}
+
 export default async function galleryEdited(
     event: FirestoreEvent<Change<DocumentSnapshot> | undefined, { id: string }>,
 ): Promise<unknown> {
@@ -202,6 +217,7 @@ export default async function galleryEdited(
     // referencing-gallery query below is unbounded.
     const updates: { ref: DocumentReference; data: Record<string, unknown> }[] =
         [];
+    const corrections: Promise<unknown>[] = [];
     const flush = async () => {
         const promises: Promise<unknown>[] = [];
         for (let i = 0; i < updates.length; i += BATCH_LIMIT) {
@@ -379,7 +395,7 @@ export default async function galleryEdited(
         // A project renamed inside the gallery doesn't touch the gallery
         // document, so its words stay as they were until the next gallery
         // write. Accepted: this is a search prefilter, not an authority.
-        if (contentChanged) {
+        if (needsIndex(before, after, contentChanged)) {
             const projectIDs: string[] = (after.projects ?? []).slice(
                 0,
                 MAX_INDEXED_PROJECTS,
@@ -460,7 +476,49 @@ export default async function galleryEdited(
             .get();
         for (const report of open.docs)
             updates.push({ ref: report.ref, data: { moderators: curators } });
+
+        // Who is in the conversation about each of its projects, too. A
+        // curator's session reads cards, not projects, so nobody's device is
+        // sure to notice; a digest reaches a new curator only once they are
+        // on the list. Not in a transaction with the project: a project
+        // changed in the same moment is corrected by its makers' sessions
+        // through the callable, which is.
+        const projectIDs = isStringArray(after.projects) ? after.projects : [];
+        const chats =
+            projectIDs.length === 0
+                ? []
+                : (
+                      await db.getAll(
+                          ...projectIDs.map((id) =>
+                              db.collection('chats').doc(id),
+                          ),
+                      )
+                  ).filter((chat) => chat.exists);
+        if (chats.length > 0) {
+            const projects = await db.getAll(
+                ...chats.map((chat) => db.collection('projects').doc(chat.id)),
+            );
+            for (const { id, participants } of galleryChatCorrections(
+                galleryId,
+                curators,
+                chats.map((chat) => ({ id: chat.id, data: chat.data() })),
+                new Map(
+                    projects.map((project) => [project.id, project.data()]),
+                ),
+            ))
+                corrections.push(
+                    db
+                        .collection('chats')
+                        .doc(id)
+                        .update({ participants })
+                        // A chat deleted since it was read has no list to
+                        // correct, and must not cost the others theirs.
+                        .catch((error: unknown) => console.error(error)),
+                );
+        }
     }
 
-    return flush();
+    // Each conversation on its own, and apart from the updates above: in one
+    // batch, a chat deleted meanwhile would refuse every write beside it.
+    return Promise.all([flush(), ...corrections]);
 }

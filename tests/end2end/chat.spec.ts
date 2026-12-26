@@ -2,12 +2,18 @@ import type { Page } from '../../playwright/pageErrors';
 import { expect, test } from '../../playwright/fixtures';
 import addBlankSource from '../helpers/addBlankSource';
 import { createTestProject } from '../helpers/createProject';
-import { getTestDocument, waitForDocumentUpdate } from '../helpers/firestore';
+import {
+    getTestDocument,
+    getTestFirestore,
+    waitForChat,
+} from '../helpers/firestore';
 
 /**
  * E2E coverage for the granular chat operations that replaced the full-doc
- * updateDoc on Chat: addMessage uses arrayUnion so concurrent senders'
- * messages accumulate, and markChatRead uses arrayRemove on the unread list.
+ * updateDoc on Chat: addMessage writes a document per message, so concurrent
+ * senders' messages accumulate and nobody is sent the whole conversation, and
+ * markChatRead writes the reader's own `chatReads` document instead of the
+ * chat.
  *
  * Plus the three things a message can now carry (#821, #820) — a reply's
  * parent, everyone's reactions, and the code it is about. Each is asserted on
@@ -24,9 +30,8 @@ async function send(page: Page, projectId: string, text: string) {
     await page
         .locator('button[aria-label^="send a message to your collaborators"]')
         .click();
-    return waitForDocumentUpdate(
+    return waitForChat(
         page,
-        'chats',
         projectId,
         (data) =>
             Array.isArray(data?.messages) &&
@@ -34,7 +39,7 @@ async function send(page: Page, projectId: string, text: string) {
     );
 }
 
-test('the first message creates the chat and arrayUnions onto its messages array', async ({
+test('the first message creates the chat and is a document of its own', async ({
     page,
 }) => {
     const projectId = await createTestProject(page);
@@ -131,9 +136,8 @@ test('the first message creates the chat and arrayUnions onto its messages array
         .locator('button[aria-label^="send a message to your collaborators"]')
         .click();
 
-    const updatedChat = await waitForDocumentUpdate(
+    const updatedChat = await waitForChat(
         page,
-        'chats',
         projectId,
         (data) =>
             Array.isArray(data?.messages) &&
@@ -141,10 +145,73 @@ test('the first message creates the chat and arrayUnions onto its messages array
                 (m: { text?: string }) => m?.text === 'Hello chat',
             ),
     );
-    const matching = (updatedChat?.messages as { text: string }[]).find(
-        (m) => m.text === 'Hello chat',
-    );
+    const matching = (
+        updatedChat?.messages as { id: string; text: string }[]
+    ).find((m) => m.text === 'Hello chat');
     expect(matching).toBeDefined();
+    // The message is a document of its own, which the chat names as its
+    // latest; kept in the chat's list, each one sent every other to everyone.
+    await expect
+        .poll(async () => (await getTestDocument('chats', projectId))?.latest)
+        .toMatchObject({ id: matching?.id });
+    expect((await getTestDocument('chats', projectId))?.messages).toEqual([]);
+
+    // Someone else speaks while the conversation is open. Reading it is
+    // recorded in the reader's own document and leaves the chat alone: marked
+    // on the chat, each reader's mark sent every message of the conversation
+    // to every participant again. Rides along here because the conversation
+    // is already open, which is the whole of the state it needs.
+    const reader = String(updatedChat?.participants?.[0]);
+    const theirs = {
+        id: 'from-someone-else',
+        text: 'Hello back',
+        time: Date.now() + 1000,
+        creator: 'someone-else',
+    };
+    // A first message is two writes, the chat's creation and then the message
+    // with the chat's note of it, and the second lists everyone but its sender
+    // as unread. It can land after this one and leave nobody listed, so the
+    // reply is put back until the reader is.
+    const speak = async () => {
+        const chat = getTestFirestore().collection('chats').doc(projectId);
+        await chat.collection('messages').doc(theirs.id).set(theirs);
+        await chat.update({
+            latest: {
+                id: theirs.id,
+                time: theirs.time,
+                creator: theirs.creator,
+            },
+            unread: [reader],
+        });
+    };
+    await speak();
+    await expect
+        .poll(async () => {
+            const unread: unknown = (await getTestDocument('chats', projectId))
+                ?.unread;
+            if (!Array.isArray(unread) || !unread.includes(reader))
+                await speak();
+            return (await getTestDocument('chatReads', reader))?.read?.[
+                projectId
+            ];
+        })
+        .toBe(theirs.id);
+    expect((await getTestDocument('chats', projectId))?.unread).toEqual([
+        reader,
+    ]);
+
+    // A message longer than one may be says so and cannot be sent, where it
+    // used to be refused by the rules with nothing shown. Words rather than
+    // one long run, which is what someone pasting an essay would have.
+    await messageEditor.click();
+    await page.keyboard.insertText('too long '.repeat(1900));
+    const send = page.locator(
+        'button[aria-label^="send a message to your collaborators"]',
+    );
+    await expect(
+        page.getByText('This message is too long to send'),
+    ).toBeVisible();
+    await expect(send).toBeDisabled();
 });
 
 /**
@@ -457,7 +524,7 @@ test('the caret sits at the end of a paragraph, not past it', async ({
     expect(Math.abs(caret.x - lineEnd)).toBeLessThan(8);
 });
 
-test('a reply names the message it answers, and reacting keeps the array the same length', async ({
+test('a reply names the message it answers, and a reaction is kept under whoever made it', async ({
     page,
 }) => {
     const projectId = await createTestProject(page);
@@ -499,9 +566,8 @@ test('a reply names the message it answers, and reacting keeps the array the sam
     // reader's language, which depends on emoji data that loads asynchronously.
     await page.getByTestId('reaction-👍').click();
 
-    const reacted = await waitForDocumentUpdate(
+    const reacted = await waitForChat(
         page,
-        'chats',
         projectId,
         (data) =>
             Array.isArray(data?.messages) &&
@@ -510,10 +576,9 @@ test('a reply names the message it answers, and reacting keeps the array the sam
                     m?.reactions?.['👍'] !== undefined,
             ),
     );
-    // Assert the reaction itself, not just the message count. `waitForDocumentUpdate`
-    // returns the last document it read rather than throwing when its predicate
-    // never comes true, so a count-only assertion passes happily against a
-    // feature that never wrote anything — which is exactly what it did.
+    // Assert the reaction itself, not just the message count: a count-only
+    // assertion passes happily against a feature that never wrote anything,
+    // which is exactly what it once did.
     const root2 = (
         reacted?.messages as {
             id: string;
@@ -522,8 +587,17 @@ test('a reply names the message it answers, and reacting keeps the array the sam
     ).find((m) => m.id === root?.id);
     expect(root2?.reactions?.['👍']).toHaveLength(1);
     // And reacting edits a message in place, so the conversation is still two
-    // messages long — which is what the rules' size guard requires.
+    // messages long.
     expect((reacted?.messages as unknown[]).length).toBe(2);
+    // Stored under the person who reacted, which is what lets the rule hold a
+    // reaction to its own maker.
+    const document = await getTestFirestore()
+        .collection('chats')
+        .doc(projectId)
+        .collection('messages')
+        .doc(String(root?.id))
+        .get();
+    expect(Object.values(document.data()?.reactions ?? {})).toEqual([['👍']]);
 });
 
 /** The messages of a stored chat, as records to read fields from. */
@@ -604,9 +678,8 @@ test('a message can be only a link to some code', async ({ page }) => {
     await page
         .locator('button[aria-label^="send a message to your collaborators"]')
         .click();
-    const stored = await waitForDocumentUpdate(
+    const stored = await waitForChat(
         page,
-        'chats',
         projectId,
         (data) =>
             Array.isArray(data?.messages) &&
@@ -614,9 +687,7 @@ test('a message can be only a link to some code', async ({ page }) => {
                 (m: { reference?: unknown }) => m?.reference !== undefined,
             ),
     );
-    // Name the reference, not the document: `waitForDocumentUpdate` hands back
-    // whatever it last read on timeout, so `not.toBeNull()` is true of a
-    // conversation that never changed.
+    // Name the reference, not the document, which is there either way.
     const linked = messagesIn(stored).find((m) => m.reference !== undefined);
     expect(linked).toBeDefined();
     expect(linked?.text).toBe('');

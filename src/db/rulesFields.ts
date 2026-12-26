@@ -16,12 +16,28 @@
  * out from under every participant, and `v`, which a pre-v3 document has not
  * reached. The refusal is silent: the message is not sent, and keeps not being
  * sent.
+ *
+ * `participants` is not among them: it decides who may read the conversation,
+ * so the `syncChatParticipants` callable derives and writes it.
  */
-export const ChatWritableFields = [
-    'messages',
-    'unread',
-    'participants',
-] as const;
+export const ChatWritableFields = ['messages', 'unread'] as const;
+
+/** Everything the chat update rule admits: the above, and `latest`, which is
+ *  sent with a message kept as its own document and never with a whole chat. */
+export const ChatUpdateFields = [...ChatWritableFields, 'latest'] as const;
+
+/** What `latest` on a chat holds: the newest message's id, time and sender. */
+export const ChatLatestFields = ['id', 'time', 'creator'] as const;
+
+/**
+ * The two changes a client may make to a message of its own document
+ * (`chats/{id}/messages/{message}`): its author takes its words away, or
+ * someone in the conversation changes their own reactions.
+ */
+export const ChatMessageFields = {
+    Withdraw: ['text'],
+    React: ['reactions'],
+} as const;
 
 /**
  * The gallery fields the server owns, which a client write must never carry

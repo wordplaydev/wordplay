@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Trình đọc màn hình giờ có thể mở và đóng các mũi tên hiện thêm nội dung, và nhấn phím Space trên một mũi tên hoặc một công tắc không còn làm trang cuộn nữa. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Các hoạt ảnh đang tải giờ đứng yên khi bạn tắt hoạt ảnh. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Chúng tôi đã sửa một số bản dịch có thêm dấu gạch chéo thừa quanh các từ. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Một <nhân vật@https://wordplay.dev/characters> không còn mất tên hoặc các thay đổi mới nhất của bạn khi bạn tải lại hoặc mở lại ngay sau khi chỉnh sửa."
+        "e114201f7ea61": "$~Một <nhân vật@https://wordplay.dev/characters> không còn mất tên hoặc các thay đổi mới nhất của bạn khi bạn tải lại hoặc mở lại ngay sau khi chỉnh sửa.",
+        "ed0240694b4cf": "$~Người phụ trách của một phòng trưng bày, chẳng hạn giáo viên của một lớp, có thể đọc và bình luận về các dự án trong đó và gỡ chúng khỏi phòng trưng bày. Nhưng chỉ chủ sở hữu và người hợp tác của một dự án mới có thể thay đổi nó.",
+        "e09333c9b0a12": "$~Khi nhiều người cùng chỉnh sửa một dự án, nội dung mà người khác gõ giờ đây đến sau khoảng một giây thay vì đến ngay lập tức.",
+        "e3f18a45b6081": "$~Danh sách dự án của một phòng trưng bày giờ đây tự cập nhật khi bạn đang xem. Hình ảnh hoặc mô tả mới của một dự án có thể mất khoảng một phút để hiện ra.",
+        "e4ed301baa324": "$~Khi một tin nhắn trò chuyện quá dài để gửi, giờ đây chúng tôi sẽ báo cho bạn biết. Bạn có thể rút ngắn tin nhắn hoặc gửi thành vài tin nhắn.",
+        "e36260a2e839e": "$~Khi bạn đã đổi tên người dùng, tạo lớp, thêm tài khoản học sinh hoặc gửi bản dịch đủ số lần mà một ngày cho phép, giờ đây chúng tôi sẽ báo cho bạn biết và nhờ bạn thử lại vào ngày mai.",
+        "e49209028097f": "$~Chúng tôi đã sửa tên của một dự án được phối lại. Trước đây tên có thể hiện dấu ngoặc kép và mã ngôn ngữ, như \"Band\"//en, thay vì chỉ hiện Band.",
+        "e252fe34bf196": "$~Chúng tôi đã sửa lỗi phản ứng và dấu trang trên một bài làm cách nào để, vốn có thể biến mất khi người khác cùng lúc bày tỏ phản ứng hoặc đánh dấu trang. Chúng tôi cũng sửa lỗi lượt xem đôi khi không được đếm.",
+        "e8e256ec00de8": "$~Chúng tôi đã sửa một lỗi khiến nội dung bạn gõ đôi khi không đến được với những người cùng chỉnh sửa dự án với bạn cho đến khi bạn tải lại trang."
     }
 }

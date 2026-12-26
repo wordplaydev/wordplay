@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Skärmläsare kan nu öppna och stänga pilarna som visar mer, och när du trycker på mellanslag på en pil eller en växlare rullar sidan inte längre. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Laddningsanimationer står nu stilla när du stänger av animationer. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Vi har rättat några översättningar som hade extra snedstreck runt orden. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Ett <tecken@https://wordplay.dev/characters> tappar inte längre sitt namn eller dina senaste ändringar när du laddar om eller öppnar det igen strax efter att du har redigerat det."
+        "e114201f7ea61": "$~Ett <tecken@https://wordplay.dev/characters> tappar inte längre sitt namn eller dina senaste ändringar när du laddar om eller öppnar det igen strax efter att du har redigerat det.",
+        "ed0240694b4cf": "$~Ett gallens kuratorer, till exempel en klasss lärare, kan läsa och kommentera projekten i det och ta bort dem från galleriet, men bara ett projekts ägare och medarbetare kan ändra det.",
+        "e09333c9b0a12": "$~När flera personer redigerar ett projekt tillsammans kommer allas skrivande nu fram ungefär en gång i sekunden i stället för direkt.",
+        "e3f18a45b6081": "$~Ett gallens lista med projekt uppdateras nu medan du tittar på den, och ett projekts nya bild eller beskrivning kan ta ungefär en minut att visas.",
+        "e4ed301baa324": "$~Ett chattmeddelande som är för långt för att skickas säger nu det, och kan göras kortare eller skickas som några meddelanden.",
+        "e36260a2e839e": "$~När du har ändrat ditt användarnamn, skapat klasser, lagt till elevkonton eller skickat översättningar så många gånger som en dag tillåter, säger vi nu det och ber dig försöka igen i morgon.",
+        "e49209028097f": "$~Vi har rättat namnet på ett remixat projekt, som kunde visa citattecken och en språkkod, som \"Band\"//en, i stället för bara Band.",
+        "e252fe34bf196": "$~Vi har rättat reaktioner och bokmärken på en instruktion, som kunde försvinna när någon annan reagerade eller bokmärkte samtidigt, och visningar som ibland inte räknades.",
+        "e8e256ec00de8": "$~Vi har rättat ett problem där det du skrev ibland inte nådde de som redigerade ett projekt med dig förrän du laddade om sidan."
     }
 }

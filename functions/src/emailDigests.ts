@@ -5,6 +5,7 @@ import { getFirestore, type Firestore } from 'firebase-admin/firestore';
 import { chatDigest, reviewDigest } from './email/messages/digest.js';
 import { notifyByEmail } from './email/notify.js';
 import { hasClaim } from './claims.js';
+import { unreadCount } from './chatUnread.js';
 
 /**
  * The two summaries that nothing else could send.
@@ -12,9 +13,10 @@ import { hasClaim } from './claims.js';
  * Scheduled rather than triggered, for two different reasons.
  *
  * Chat has no server event at all: there is deliberately no trigger on
- * `chats/{id}`, because the same document is written by *readers* clearing
- * their unread flag and by participant sync from unrelated project edits, so a
- * trigger would fire on far more than messages.
+ * `chats/{id}`, because the same document is written by reactions, by
+ * participant sync from unrelated project edits and, from a tab on an older
+ * deploy, by readers clearing their unread flag, so a trigger would fire on
+ * far more than messages.
  *
  * Review work has the opposite problem — it has several sources and no single
  * moment. A gallery, kit, or how-to entering the queue is written by a trigger
@@ -170,13 +172,24 @@ export async function sendChatDigests(dry = false): Promise<number> {
                 .limit(CountLimit)
                 .get();
             if (unread.empty) return;
+            // `unread` only says someone else spoke last. Whether this person
+            // has read it since is in their own document.
+            const count = unreadCount(
+                unread.docs.map((chat) => ({
+                    id: chat.id,
+                    messages: fieldOf(chat, 'messages'),
+                    latest: fieldOf(chat, 'latest'),
+                })),
+                (await db.collection('chatReads').doc(uid).get()).data(),
+            );
+            if (count === 0) return;
             if (!(await offCooldown(db, uid, 'chat', now, dry))) return;
             if (dry) {
                 sent += 1;
                 return;
             }
             sent += await notifyByEmail([uid], 'activity', (who) =>
-                chatDigest(unread.size, who.locale),
+                chatDigest(count, who.locale),
             );
         });
     return sent;

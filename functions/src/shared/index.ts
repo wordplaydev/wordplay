@@ -135,7 +135,10 @@ export type CreateClassInputs = {
 
 // FUNCTION createClass
 export type CreateClassError = {
-    kind: 'account' | 'limit' | 'affirmation' | 'inflight' | 'generic';
+    /** `limit` is a class too large; `daily` is as many classes as one day
+     *  allows, which waiting fixes. */
+    kind:
+        'account' | 'limit' | 'daily' | 'affirmation' | 'inflight' | 'generic';
     info: string;
 };
 export type CreateClassOutput = {
@@ -705,6 +708,8 @@ export type AddClassStudentError =
     | 'not-teacher'
     | 'not-password-class'
     | 'limit'
+    /** The teacher has added as many accounts as a day allows. */
+    | 'daily'
     | 'invalid'
     | 'taken'
     | 'failed'
@@ -816,6 +821,16 @@ export type UnrepostHowToOutput = {
         | 'failed';
 };
 
+// FUNCTION syncChatParticipants
+/** Bring a conversation's participants in step with its project or how-to. A
+ *  client notices they have fallen behind; only the server may write them. */
+export type SyncChatParticipantsInputs = { chat: string };
+export type SyncChatParticipantsOutput = {
+    /** Who is in the conversation now. */
+    participants?: string[];
+    error?: 'unauthenticated' | 'missing' | 'failed';
+};
+
 // FUNCTION usernameAvailable
 /** Whether each name could be claimed. An invalid or retired name is false. */
 export type UsernameAvailableInputs = { usernames: string[] };
@@ -864,7 +879,8 @@ export type SwitchToPasswordOutput = {
 export type ChangeUsernameInputs = { username: string };
 export type ChangeUsernameOutput = {
     changed?: true;
-    error?: 'unauthenticated' | 'invalid' | 'taken' | 'failed';
+    /** `limit`: the account has changed its name as often as a day allows. */
+    error?: 'unauthenticated' | 'invalid' | 'taken' | 'limit' | 'failed';
 };
 
 // FUNCTION getClaimHolders, setClaims

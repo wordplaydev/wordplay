@@ -1,10 +1,11 @@
 <!-- The projects a gallery holds, which is what a listing decision is about (#938). -->
 <script lang="ts">
-    import ProjectPreviewSet from '#components/app/ProjectPreviewSet.svelte';
+    import ProjectCardSet from '#components/app/ProjectCardSet.svelte';
     import Spinning from '#components/app/Spinning.svelte';
-    import { DB } from '#db/Database.ts';
+    import { getUser } from '#components/project/Contexts.ts';
     import type Gallery from '#db/galleries/Gallery.ts';
-    import type Project from '#db/projects/Project.ts';
+    import type { ProjectCard } from '#db/projects/projectCard.ts';
+    import { getProjectLink } from '../project/constants';
     import { localeGoto } from '#util/localeGoto.ts';
 
     interface Props {
@@ -13,33 +14,37 @@
 
     let { gallery }: Props = $props();
 
-    let projects = $state<Project[] | undefined>(undefined);
+    const user = getUser();
+
+    // By id, so a new copy of the same gallery doesn't read its cards again.
+    let galleryID = $derived(gallery.getID());
+
+    let cards = $state<ProjectCard[] | undefined>(undefined);
     $effect(() => {
-        const showing = gallery;
-        projects = undefined;
-        DB.loadProjects()
-            .then((db) =>
-                Promise.all(showing.getProjects().map((id) => db.get(id))),
+        const showing = galleryID;
+        const uid = $user?.uid ?? null;
+        cards = undefined;
+        // A moderator reads every card, as a curator does, so asks as one.
+        import('#db/projects/ProjectCards.svelte.ts')
+            .then(({ ProjectCards }) =>
+                ProjectCards.forGallery(showing, 'curator', uid),
             )
             .then((loaded) => {
                 // Another gallery may have come up while these were loading.
-                if (gallery.getID() === showing.getID())
-                    projects = loaded.filter(
-                        (p): p is Project => p !== undefined,
-                    );
+                if (galleryID === showing) cards = loaded;
             });
     });
 </script>
 
-{#if projects === undefined}
+{#if cards === undefined}
     <Spinning />
 {:else}
-    <ProjectPreviewSet
-        set={projects}
+    <ProjectCardSet
+        set={cards}
         anonymize={false}
         edit={{
             description: (l) => l.ui.page.projects.button.viewproject,
-            action: (project) => localeGoto(project.getLink(false)),
+            action: (card) => localeGoto(getProjectLink(card.id, false)),
             label: '👁️',
         }}
         remove={() => false}
