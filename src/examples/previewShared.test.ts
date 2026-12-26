@@ -3,6 +3,8 @@ import path from 'path';
 import { expect, test } from 'vitest';
 import {
     buildSitemapXml,
+    everyPage,
+    MaxSitemapURLs,
     injectPreviewHead,
     parsePreviewPath,
     parseWpProjectName,
@@ -149,4 +151,40 @@ test('buildSitemapXml escapes URLs', () => {
     const xml = buildSitemapXml(['https://wordplay.dev/project/a&b']);
     expect(xml).toContain('<loc>https://wordplay.dev/project/a&amp;b</loc>');
     expect(xml).toContain('<urlset');
+});
+
+test('everyPage reads until a short page, handing each page the last item before it', async () => {
+    const asked: (number | undefined)[] = [];
+    const pages = [[1, 2], [3, 4], [5]];
+    const all = await everyPage(
+        async (after: number | undefined) => {
+            asked.push(after);
+            return pages[asked.length - 1];
+        },
+        2,
+        100,
+    );
+    expect(all).toEqual([1, 2, 3, 4, 5]);
+    expect(asked).toEqual([undefined, 2, 4]);
+});
+
+test('everyPage stops at the most it may return, and keeps what it has when a later page fails', async () => {
+    expect(await everyPage(async () => [1, 2], 2, 3)).toEqual([1, 2, 1]);
+    let calls = 0;
+    expect(
+        await everyPage(
+            async () => (++calls === 1 ? [1, 2] : undefined),
+            2,
+            100,
+        ),
+    ).toEqual([1, 2]);
+    expect(await everyPage(async () => undefined, 2, 100)).toBeUndefined();
+});
+
+test('buildSitemapXml lists no more than one file may hold', () => {
+    const urls = Array.from(
+        { length: MaxSitemapURLs + 5 },
+        (_, index) => `https://wordplay.dev/project/${index}`,
+    );
+    expect(buildSitemapXml(urls).match(/<url>/g)?.length).toBe(MaxSitemapURLs);
 });
