@@ -1,9 +1,5 @@
 /** This file encapsulates all Firebase how-to functionality and relies on Svelte state to cache how-to documents. */
-import {
-    type Database,
-    type SaveCounts,
-    type SaveError,
-} from '#db/Database.ts';
+import type { Database, SaveCounts, SaveError } from '#db/Database.ts';
 import { arrivals } from '#db/changed.ts';
 import { Domain } from '#db/Domains.ts';
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';

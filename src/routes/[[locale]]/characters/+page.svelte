@@ -10,7 +10,7 @@
     import Button from '#components/widgets/Button.svelte';
     import ConfirmButton from '#components/widgets/ConfirmButton.svelte';
     import Title from '#components/widgets/Title.svelte';
-    import { type Character } from '#db/characters/Character.ts';
+    import type { Character } from '#db/characters/Character.ts';
     import { CharactersDB, disconnected } from '#db/Database.ts';
     import { firestore } from '#db/firebase.ts';
     import { CANCEL_SYMBOL, REMIX_SYMBOL } from '#parser/Symbols.ts';

@@ -1,4 +1,4 @@
-import { type ExtractedPreview } from '#components/app/previewTypes.ts';
+import type { ExtractedPreview } from '#components/app/previewTypes.ts';
 export {
     UncomputablePreview,
     type ExtractedPreview,

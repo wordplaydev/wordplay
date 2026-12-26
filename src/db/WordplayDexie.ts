@@ -1,6 +1,6 @@
-import {
-    type SerializedProject,
-    type SerializedProjectUnknownVersion,
+import type {
+    SerializedProject,
+    SerializedProjectUnknownVersion,
 } from '#db/projects/ProjectSchemas.ts';
 import type { SerializedGallery } from '#db/galleries/Gallery.ts';
 import type { Character } from '#db/characters/Character.ts';

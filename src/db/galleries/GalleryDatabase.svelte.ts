@@ -23,11 +23,7 @@ import { v4 as uuidv4 } from 'uuid';
 import { getExampleGalleries } from '../../examples/examples';
 import { localeToString } from '#locale/Locale.ts';
 import type Locales from '#locale/Locales.ts';
-import {
-    type Database,
-    type SaveCounts,
-    type SaveError,
-} from '#db/Database.ts';
+import type { Database, SaveCounts, SaveError } from '#db/Database.ts';
 import exceedsDocLimit from '#db/exceedsDocLimit.ts';
 import { firestore } from '#db/firebase.ts';
 import { unknownFlags } from '#db/projects/Moderation.ts';

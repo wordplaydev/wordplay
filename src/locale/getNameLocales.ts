@@ -4,7 +4,7 @@ import { Unwritten } from '#locale/Annotations.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import type Locales from '#locale/Locales.ts';
 import type LocaleText from '#locale/LocaleText.ts';
-import { type NameText } from '#locale/LocaleText.ts';
+import type { NameText } from '#locale/LocaleText.ts';
 import { localeToLanguage } from '#locale/localeToLanguage.ts';
 import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
 import selectTranslation from '#locale/selectTranslation.ts';

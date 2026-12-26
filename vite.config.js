@@ -2,6 +2,7 @@ import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import watchLocales from './scripts/locales/watchLocales.ts';
+import chunkReport from './scripts/chunks/chunkReport.ts';
 
 const kit = sveltekit({
     preprocess: [vitePreprocess({ script: true })],
@@ -72,6 +73,9 @@ function vendorChunk(id) {
     //   @mediapipe        — src/input/Hand/HandLandmarker.ts (Hand())
     //   highlight.js      — highlightExternal.ts (tutorial code)
     //   fontkit (+ deps)  — Fonts.ts (Contour() glyph parsing)
+    //   colorjs.io        — output colors, which only a running program needs
+    //   earcut            — glyph outlines for physics
+    //   pitchy, fft.js    — the Pitch() input stream
     // Without these excludes, the blanket 'vendor' below overrides the dynamic
     // import and force-loads them eagerly on every route.
     if (
@@ -87,11 +91,16 @@ function vendorChunk(id) {
             'node_modules/unicode-trie/',
             'node_modules/fflate/',
             'node_modules/dfa/',
+            'node_modules/colorjs.io/',
+            'node_modules/earcut/',
+            'node_modules/pitchy/',
+            'node_modules/fft.js/',
         ].some((lazy) => id.includes(lazy))
     )
         return null;
-    // Analytics, Auth, and Functions are all loaded lazily off the critical path
-    // (see src/db/firebase.ts — initAnalytics / ensureAuth / getFunctionsInstance).
+    // Analytics, Auth, Functions and App Check are all loaded lazily off the
+    // critical path (see src/db/firebase.ts — initAnalytics / ensureAuth /
+    // getFunctionsInstance / ensureAppCheck).
     // Exclude them from the firebase chunk below so their dynamic imports stay
     // separate lazy chunks instead of being pulled back in eagerly. Matches both
     // `@firebase/x` and the `firebase/x` entry wrappers; firestore + app are
@@ -99,7 +108,8 @@ function vendorChunk(id) {
     if (
         id.includes('firebase/analytics') ||
         id.includes('firebase/auth') ||
-        id.includes('firebase/functions')
+        id.includes('firebase/functions') ||
+        id.includes('firebase/app-check')
     )
         return null;
     // Firestore + firebase/app are large and cache-stable; give them their own
@@ -109,13 +119,15 @@ function vendorChunk(id) {
         return 'firebase';
     // Yjs (CRDT) is only used by the project editor; its own chunk keeps it
     // independently cacheable.
-    if (id.includes('node_modules/yjs/')) return 'yjs';
+    // lib0 is Yjs's own utility library and nothing else's.
+    if (id.includes('node_modules/yjs/') || id.includes('node_modules/lib0/'))
+        return 'yjs';
     return 'vendor';
 }
 
 /** @type {import('vite').UserConfig} */
 const config = {
-    plugins: [kit, watchLocales()],
+    plugins: [kit, watchLocales(), chunkReport()],
     build: {
         // Kit 3 turns sourcemaps on by default. They cost readers nothing, but
         // roughly double what every deploy uploads to Hosting.
