@@ -1,6 +1,10 @@
-import { fieldOf, isStringArray } from './shared/guards.js';
+import { fieldOf } from './shared/guards.js';
 import { PromisePool } from '@supercharge/promise-pool';
-import { getFirestore, type Firestore } from 'firebase-admin/firestore';
+import {
+    FieldPath,
+    getFirestore,
+    type Firestore,
+} from 'firebase-admin/firestore';
 import { chatDigest, reviewDigest } from './email/messages/digest.js';
 import { notifyByEmail } from './email/notify.js';
 import { FeedbackTo } from './email/addresses.js';
@@ -10,6 +14,7 @@ import { sendEmails } from './email/send.js';
 import { TeacherRequestsCollection } from './teacherRequest.js';
 import { platformReviewers } from './claimIndex.js';
 import { unreadCount } from './chatUnread.js';
+import { namedOn, turn } from './digestRotation.js';
 
 /**
  * The two summaries that nothing else could send.
@@ -32,9 +37,32 @@ import { unreadCount } from './chatUnread.js';
 /** How long before someone can be summarized again. */
 const CooldownMs = 20 * 60 * 60 * 1000;
 
-/** Cap each run so a large backlog doesn't land in one invocation; successive
- *  ticks drain the rest, as `purgeArchivedProjects` does. */
+/** Cap each run so a large backlog doesn't land in one invocation. A run
+ *  starts after the last person the one before reached, so everyone is. */
 const PerRun = 200;
+
+/** The most open reports one run reads to learn who is named on them. */
+const ReportScan = 1000;
+
+/** Where each summary's run left off. */
+const Places = 'meta/digests';
+
+async function placeOf(
+    db: Firestore,
+    kind: 'review' | 'chat',
+): Promise<string | undefined> {
+    const place = (await db.doc(Places).get()).get(kind);
+    return typeof place === 'string' ? place : undefined;
+}
+
+/** Remember where a run stopped; `undefined` starts the next from the top. */
+async function leaveOff(
+    db: Firestore,
+    kind: 'review' | 'chat',
+    place: string | undefined,
+): Promise<void> {
+    await db.doc(Places).set({ [kind]: place ?? null }, { merge: true });
+}
 
 /** Stop counting once there is plainly work; the number is a nudge, not a
  *  report, and a full count would read every pending document. */
@@ -64,28 +92,17 @@ async function offCooldown(
     return true;
 }
 
-/** How many things are waiting for this reviewer, up to `CountLimit`. */
-async function reviewCount(
-    db: Firestore,
-    uid: string,
-    platform: boolean,
-): Promise<number> {
-    // A platform moderator is told about listing decisions, everyone else
-    // about the reports they were named on, so the two differ in one clause.
-    const scope = db.collection('reports');
-    const reports = await (
-        platform
-            ? scope.where('platform', '==', true)
-            : scope.where('moderators', 'array-contains', uid)
-    )
+/** How many things are waiting for a platform moderator, up to `CountLimit`. */
+async function platformCount(db: Firestore): Promise<number> {
+    const reports = await db
+        .collection('reports')
+        .where('platform', '==', true)
         .where('resolved', '==', false)
         .limit(CountLimit)
         .get();
 
     // Only a platform moderator can decide a listing, so only they are told
     // about one waiting.
-    if (!platform) return reports.size;
-
     let count = reports.size;
     for (const collection of ['galleries', 'kits', 'howtos']) {
         if (count >= CountLimit) break;
@@ -99,24 +116,37 @@ async function reviewCount(
     return count;
 }
 
-/** Curators of any gallery, who review what their gallery holds. */
-async function curators(db: Firestore): Promise<string[]> {
-    const galleries = await db.collection('galleries').get();
-    const uids = new Set<string>();
-    for (const gallery of galleries.docs) {
-        // A gallery whose curators field is missing or malformed contributes
-        // nobody, rather than throwing on a value that is not iterable.
-        const curating = fieldOf(gallery, 'curators');
-        if (isStringArray(curating)) for (const uid of curating) uids.add(uid);
-    }
-    return [...uids];
+/** How many open reports name each of the people asked to look at one. */
+async function reportsNaming(db: Firestore): Promise<Map<string, number>> {
+    const open = await db
+        .collection('reports')
+        .where('resolved', '==', false)
+        .orderBy('time')
+        .limit(ReportScan)
+        .select('moderators')
+        .get();
+    return namedOn(open.docs.map((report) => fieldOf(report, 'moderators')));
 }
 
 export async function sendReviewDigests(dry = false): Promise<number> {
     const db = getFirestore();
     const now = Date.now();
-    const moderators = new Set(await platformReviewers());
-    const reviewers = [...new Set([...moderators, ...(await curators(db))])];
+    // Everyone else is told about the reports they were named on, so the
+    // reports say who they are: nobody is asked about who has nothing waiting.
+    const named = await reportsNaming(db);
+    const listings = await platformCount(db);
+    const moderators = listings > 0 ? await platformReviewers() : [];
+    const waiting = (uid: string) =>
+        Math.min(
+            CountLimit,
+            (named.get(uid) ?? 0) + (moderators.includes(uid) ? listings : 0),
+        );
+    const { now: reviewers, next } = turn(
+        [...named.keys(), ...moderators],
+        await placeOf(db, 'review'),
+        PerRun,
+    );
+    if (!dry) await leaveOff(db, 'review', next);
 
     // A reminder that fails must not cost the reviewers their summaries.
     await remindOfTeacherRequests(dry).catch((error) =>
@@ -124,10 +154,10 @@ export async function sendReviewDigests(dry = false): Promise<number> {
     );
 
     let sent = 0;
-    await PromisePool.for(reviewers.slice(0, PerRun))
+    await PromisePool.for(reviewers)
         .withConcurrency(3)
         .process(async (uid) => {
-            const count = await reviewCount(db, uid, moderators.has(uid));
+            const count = waiting(uid);
             if (count === 0) return;
             if (!(await offCooldown(db, uid, 'review', now, dry))) return;
             if (dry) {
@@ -169,11 +199,24 @@ export async function sendChatDigests(dry = false): Promise<number> {
     // Iterate the people who asked, not the conversations: there is no index
     // for "any chat with anything unread", but `unread array-contains <uid>` is
     // one — and this group is off unless chosen, so the set is small.
-    const asked = await db
+    // By id from where the last run stopped, so a run is not always the same
+    // first few; a short page means the end, and the next run starts over.
+    const place = await placeOf(db, 'chat');
+    const everyone = db
         .collection('creators')
         .where('emailNotifications.activity', '==', true)
+        .orderBy(FieldPath.documentId());
+    const asked = await (
+        place === undefined ? everyone : everyone.startAfter(place)
+    )
         .limit(PerRun)
         .get();
+    if (!dry)
+        await leaveOff(
+            db,
+            'chat',
+            asked.size < PerRun ? undefined : asked.docs[asked.size - 1]?.id,
+        );
 
     let sent = 0;
     await PromisePool.for(asked.docs)
