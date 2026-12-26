@@ -1582,10 +1582,15 @@ export class HowToDatabase {
             ),
         );
         this.unsubscribes.push(
-            onSnapshot(
-                ownQuery,
-                (snapshot) => this.handleSnapshot('own', snapshot),
-                (error) => this.logFirebaseError(error),
+            this.db.listen((ended) =>
+                onSnapshot(
+                    ownQuery,
+                    (snapshot) => this.handleSnapshot('own', snapshot),
+                    (error) => {
+                        this.logFirebaseError(error);
+                        ended(error);
+                    },
+                ),
             ),
         );
 
@@ -1611,10 +1616,15 @@ export class HowToDatabase {
                 where('published', '==', true),
             );
             this.unsubscribes.push(
-                onSnapshot(
-                    galleryQuery,
-                    (snapshot) => this.handleSnapshot(key, snapshot),
-                    (error) => this.logFirebaseError(error),
+                this.db.listen((ended) =>
+                    onSnapshot(
+                        galleryQuery,
+                        (snapshot) => this.handleSnapshot(key, snapshot),
+                        (error) => {
+                            this.logFirebaseError(error);
+                            ended(error);
+                        },
+                    ),
                 ),
             );
         }
@@ -1643,10 +1653,15 @@ export class HowToDatabase {
                 ),
             );
             this.unsubscribes.push(
-                onSnapshot(
-                    scopeQuery,
-                    (snapshot) => this.handleSnapshot(key, snapshot),
-                    (error) => this.logFirebaseError(error),
+                this.db.listen((ended) =>
+                    onSnapshot(
+                        scopeQuery,
+                        (snapshot) => this.handleSnapshot(key, snapshot),
+                        (error) => {
+                            this.logFirebaseError(error);
+                            ended(error);
+                        },
+                    ),
                 ),
             );
         }
@@ -1657,14 +1672,19 @@ export class HowToDatabase {
         // rule tests that list before any get() — so this query costs the rules
         // nothing however many home galleries its results come from.
         this.unsubscribes.push(
-            onSnapshot(
-                query(
-                    collection(firestore, HowTosCollection),
-                    where('repostReaders', 'array-contains', userId),
-                    where('published', '==', true),
+            this.db.listen((ended) =>
+                onSnapshot(
+                    query(
+                        collection(firestore, HowTosCollection),
+                        where('repostReaders', 'array-contains', userId),
+                        where('published', '==', true),
+                    ),
+                    (snapshot) => this.handleSnapshot('reposts', snapshot),
+                    (error) => {
+                        this.logFirebaseError(error);
+                        ended(error);
+                    },
                 ),
-                (snapshot) => this.handleSnapshot('reposts', snapshot),
-                (error) => this.logFirebaseError(error),
             ),
         );
 

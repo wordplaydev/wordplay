@@ -434,121 +434,131 @@ export default class GalleryDatabase {
         // Captured because the guard above doesn't narrow inside the callback.
         const db = firestore;
         this.galleriesQueryUnsubscribes = clauses.map(([key, clause]) =>
-            onSnapshot(
-                query(collection(db, GalleriesCollection), clause),
-                async (snapshot) => {
-                    this.galleryQueryIDs.set(
-                        key,
-                        new Set(snapshot.docs.map((each) => each.id)),
-                    );
-                    // Go through all of the galleries and update them.
-                    const synced: Gallery[] = [];
-                    snapshot.forEach((galleryDoc) => {
-                        // Wrap it in a gallery. Defend against a malformed or
-                        // unknown-version doc: skip it rather than letting one bad
-                        // gallery throw and abort the whole snapshot.
-                        let gallery: Gallery;
-                        try {
-                            gallery = deserializeGallery(galleryDoc.data());
-                        } catch (error) {
-                            console.error(error);
-                            return;
-                        }
-
-                        // Skip galleries with unsaved local edits not yet pushed:
-                        // our local copy is authoritative until flushUnsaved replays
-                        // it, so don't let an older cloud version overwrite it in
-                        // memory or the cache. Not once the write has been refused
-                        // permanently, though — there is then nothing to replay, and
-                        // holding authority would blind the gallery to every later
-                        // snapshot.
-                        if (this.isLocallyAuthoritative(gallery.getID()))
-                            return;
-
-                        synced.push(gallery);
-
-                        if (
-                            gallery.getCreators().includes(user.uid) ||
-                            gallery.getCurators().includes(user.uid)
-                        ) {
-                            // Get the store for the gallery, or make one if we don't have one yet, and update the map.
-                            // Also check the public galleries, in case we loaded it there first, so we reuse the same store.
-                            this.accessibleGalleries.set(
-                                gallery.getID(),
-                                gallery,
-                            );
-
-                            // A project is never dropped from this device
-                            // because this list omits it: the list is an index
-                            // that can lag or lose entries, and doing so deleted
-                            // creators' own open projects. A real removal clears
-                            // the project's `gallery`, which its listener sees.
-                        } else {
-                            // user is only a how-to viewer, which means they have expanded scope access only
-                            this.expandedScopeGalleries.set(
-                                gallery.getID(),
-                                gallery,
-                            );
-                        }
-                    });
-
-                    // Mirror the cloud truth into the local cache for next cold start.
-                    this.cacheGalleriesLocally(synced);
-
-                    // Remove the galleries that were removed from this query.
-                    snapshot.docChanges().forEach((change) => {
-                        // Removed? Delete the local cache of the gallery — but only
-                        // if no other listener still matches it. See galleryQueryIDs.
-                        if (change.type === 'removed') {
-                            if (this.matchedByAnyGalleryQuery(change.doc.id))
+            this.database.listen((ended) =>
+                onSnapshot(
+                    query(collection(db, GalleriesCollection), clause),
+                    async (snapshot) => {
+                        this.galleryQueryIDs.set(
+                            key,
+                            new Set(snapshot.docs.map((each) => each.id)),
+                        );
+                        // Go through all of the galleries and update them.
+                        const synced: Gallery[] = [];
+                        snapshot.forEach((galleryDoc) => {
+                            // Wrap it in a gallery. Defend against a malformed or
+                            // unknown-version doc: skip it rather than letting one bad
+                            // gallery throw and abort the whole snapshot.
+                            let gallery: Gallery;
+                            try {
+                                gallery = deserializeGallery(galleryDoc.data());
+                            } catch (error) {
+                                console.error(error);
                                 return;
-                            this.accessibleGalleries.delete(change.doc.id);
-                            this.expandedScopeGalleries.delete(change.doc.id);
-                            if (this.IndexedDBSupported)
-                                void this.database.localDB.deleteGallery(
+                            }
+
+                            // Skip galleries with unsaved local edits not yet pushed:
+                            // our local copy is authoritative until flushUnsaved replays
+                            // it, so don't let an older cloud version overwrite it in
+                            // memory or the cache. Not once the write has been refused
+                            // permanently, though — there is then nothing to replay, and
+                            // holding authority would blind the gallery to every later
+                            // snapshot.
+                            if (this.isLocallyAuthoritative(gallery.getID()))
+                                return;
+
+                            synced.push(gallery);
+
+                            if (
+                                gallery.getCreators().includes(user.uid) ||
+                                gallery.getCurators().includes(user.uid)
+                            ) {
+                                // Get the store for the gallery, or make one if we don't have one yet, and update the map.
+                                // Also check the public galleries, in case we loaded it there first, so we reuse the same store.
+                                this.accessibleGalleries.set(
+                                    gallery.getID(),
+                                    gallery,
+                                );
+
+                                // A project is never dropped from this device
+                                // because this list omits it: the list is an index
+                                // that can lag or lose entries, and doing so deleted
+                                // creators' own open projects. A real removal clears
+                                // the project's `gallery`, which its listener sees.
+                            } else {
+                                // user is only a how-to viewer, which means they have expanded scope access only
+                                this.expandedScopeGalleries.set(
+                                    gallery.getID(),
+                                    gallery,
+                                );
+                            }
+                        });
+
+                        // Mirror the cloud truth into the local cache for next cold start.
+                        this.cacheGalleriesLocally(synced);
+
+                        // Remove the galleries that were removed from this query.
+                        snapshot.docChanges().forEach((change) => {
+                            // Removed? Delete the local cache of the gallery — but only
+                            // if no other listener still matches it. See galleryQueryIDs.
+                            if (change.type === 'removed') {
+                                if (
+                                    this.matchedByAnyGalleryQuery(change.doc.id)
+                                )
+                                    return;
+                                this.accessibleGalleries.delete(change.doc.id);
+                                this.expandedScopeGalleries.delete(
                                     change.doc.id,
                                 );
+                                if (this.IndexedDBSupported)
+                                    void this.database.localDB.deleteGallery(
+                                        change.doc.id,
+                                    );
+                            }
+                        });
+
+                        // Only when the SET of accessible galleries changed, since
+                        // the listeners below filter on it; a gallery's content or
+                        // metadata changing asks for nothing new.
+                        const watchedKey = Array.from(
+                            this.accessibleGalleries.keys(),
+                        )
+                            .sort()
+                            .join(',');
+                        if (watchedKey !== this.watchedGalleryKey) {
+                            this.watchedGalleryKey = watchedKey;
+                            // Characters are filtered by gallery too (#822), so their
+                            // chunk listeners depend on the same set.
+                            this.database.Characters.galleriesChanged();
                         }
-                    });
 
-                    // Only when the SET of accessible galleries changed, since
-                    // the listeners below filter on it; a gallery's content or
-                    // metadata changing asks for nothing new.
-                    const watchedKey = Array.from(
-                        this.accessibleGalleries.keys(),
-                    )
-                        .sort()
-                        .join(',');
-                    if (watchedKey !== this.watchedGalleryKey) {
-                        this.watchedGalleryKey = watchedKey;
-                        // Characters are filtered by gallery too (#822), so their
-                        // chunk listeners depend on the same set.
-                        this.database.Characters.galleriesChanged();
-                    }
+                        // How-tos are filtered by gallery too, and unlike projects and
+                        // characters they also follow `expandedScopeGalleries` — a
+                        // viewer's read access is a grant on the gallery (#907). That
+                        // set is deliberately outside the guard above: widening
+                        // `watchedKey` to cover it would churn every project and
+                        // character listener whenever a curator changes who a gallery
+                        // is open to. `galleriesChanged` keeps its own gate over both
+                        // maps, so this is a no-op unless the set it watches moved.
+                        this.database.HowTos.galleriesChanged();
+                        this.reevaluatePublicWatches();
+                        this.database.HowTos.reevaluateWatches();
 
-                    // How-tos are filtered by gallery too, and unlike projects and
-                    // characters they also follow `expandedScopeGalleries` — a
-                    // viewer's read access is a grant on the gallery (#907). That
-                    // set is deliberately outside the guard above: widening
-                    // `watchedKey` to cover it would churn every project and
-                    // character listener whenever a curator changes who a gallery
-                    // is open to. `galleriesChanged` keeps its own gate over both
-                    // maps, so this is a no-op unless the set it watches moved.
-                    this.database.HowTos.galleriesChanged();
-                    this.reevaluatePublicWatches();
-                    this.database.HowTos.reevaluateWatches();
-
-                    // Mark the database loaded.
-                    this.status = 'loaded';
-                    this.database.markSynced(
-                        'galleries',
-                        this.accessibleGalleries.size,
-                    );
-                },
-                (error) => {
-                    this.status = 'noaccess';
-                    this.database.reportListenerError(Domain.Galleries, error);
-                },
+                        // Mark the database loaded.
+                        this.status = 'loaded';
+                        this.database.markSynced(
+                            'galleries',
+                            this.accessibleGalleries.size,
+                        );
+                    },
+                    (error) => {
+                        // Left as it was when the listener will start again.
+                        if (!ended(error)) this.status = 'noaccess';
+                        this.database.reportListenerError(
+                            Domain.Galleries,
+                            error,
+                        );
+                    },
+                ),
             ),
         );
     }
