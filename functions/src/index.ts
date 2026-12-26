@@ -99,6 +99,7 @@ import getLLMTranslationsHandler from './getLLMTranslations.js';
 import analyzeLocalizationHandler from './analyzeLocalization.js';
 import getPagePreviewHandler from './getPagePreview.js';
 import getSitemapHandler from './getSitemap.js';
+import getPublicGalleriesHandler from './getPublicGalleries.js';
 import getWebpageHandler from './getWebpage.js';
 import { sendChatDigests, sendReviewDigests } from './emailDigests.js';
 import postFeedbackHandler from './postFeedback.js';
@@ -348,6 +349,13 @@ export const getPagePreview = onRequest(
 
 /** Serves /sitemap.xml (hosting rewrite): static routes, examples, and public Firestore projects/galleries (#1133). */
 export const getSitemap = onRequest(cors, getSitemapHandler);
+
+/** Serves /galleries.json (hosting rewrite): the approved public galleries, kept
+ *  by the CDN so a visit to the galleries page reads none of them. */
+export const getPublicGalleries = onRequest(
+    { ...cors, maxInstances: 5 },
+    getPublicGalleriesHandler,
+);
 
 /** Every day, delete projects that were archived more than 30 days ago. */
 export const purgeArchivedProjects = onSchedule(

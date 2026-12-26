@@ -1163,13 +1163,17 @@ test('resolving a color needs no basis', () => {
 // Versioning the other static folders is **+0 files** and moves the projects page by
 // a hundredth: four hashes in the generated table `versioned()` already reads, one a
 // folder and not one a file, which is what keeps it to a few hundred bytes.
+//
+// Asking the CDN for the public galleries is **+1 file** on the galleries page alone:
+// `publicGalleries.ts`, a leaf that imports nothing, in place of two hundred document
+// reads a visit.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
     ['src/routes/+layout.svelte', 549, 4.4],
     ['src/components/app/Page.svelte', 572, 4.65],
     ['src/routes/[[locale]]/+page.svelte', 587, 4.75],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 592, 4.76],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.76],
     ['src/routes/[[locale]]/projects/+page.svelte', 601, 4.8],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
