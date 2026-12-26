@@ -1,6 +1,7 @@
 import { getFirestore } from 'firebase-admin/firestore';
 import { isRecord, must } from './shared/guards.js';
 import { foldUsername, isValidUsername } from './username.js';
+import { namedAs, PublicNamesCollection } from './publicName.js';
 
 /**
  * A creator's username, and the index that makes it unique.
@@ -160,6 +161,11 @@ export async function assignUsername(
             : { emailEligibleOn: extra.emailEligibleOn }),
         ...(extra.madeBy === undefined ? {} : { madeBy: extra.madeBy }),
     } satisfies Handle);
+    batch.set(
+        db.collection(PublicNamesCollection).doc(uid),
+        namedAs(username),
+        { merge: true },
+    );
     await batch.commit();
 }
 
@@ -223,6 +229,7 @@ export async function unassignUsername(
             )
                 transaction.delete(reservation);
             transaction.delete(db.collection(HandleCollection).doc(uid));
+            transaction.delete(db.collection(PublicNamesCollection).doc(uid));
         })
         .catch((error) => {
             console.error('Could not undo a username assignment', error);
@@ -256,6 +263,7 @@ export async function releaseAbandoned(
             )
                 transaction.delete(reservation);
             transaction.delete(db.collection(HandleCollection).doc(uid));
+            transaction.delete(db.collection(PublicNamesCollection).doc(uid));
         })
         .catch((error) => {
             console.error('Could not release an abandoned username', error);
@@ -308,6 +316,11 @@ export async function claimUsername(
                 ? {}
                 : { emailEligibleOn: extra.emailEligibleOn }),
         } satisfies Handle);
+        transaction.set(
+            db.collection(PublicNamesCollection).doc(uid),
+            namedAs(username),
+            { merge: true },
+        );
         return 'claimed';
     });
 }
@@ -397,6 +410,7 @@ export async function retireUsername(uid: string): Promise<void> {
     if (handle === undefined) return;
     const batch = db.batch();
     batch.delete(db.collection(HandleCollection).doc(uid));
+    batch.delete(db.collection(PublicNamesCollection).doc(uid));
     batch.update(db.collection(UsernameCollection).doc(handle.folded), {
         uid: null,
         retiredAt: Date.now(),

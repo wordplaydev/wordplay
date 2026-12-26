@@ -2,6 +2,8 @@ import { getAuth, type UserIdentifier } from 'firebase-admin/auth';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import { getHandles } from './handles.js';
 import { usernameFromEmail } from './username.js';
+import { getFirestore } from 'firebase-admin/firestore';
+import { PublicNamesCollection, publicNameOf } from './publicName.js';
 
 export type UserMatch = {
     uid: string;
@@ -67,5 +69,31 @@ export default async function getCreators(
                 usernameFromEmail(user.email ?? '') ??
                 null,
         });
+    await publish(matches);
     return matches;
+}
+
+/**
+ * Leave each account found a document a client can read for itself next time.
+ *
+ * A client asks here only about accounts that have none, which is every account
+ * made before these documents existed, so this is what fills them in: once an
+ * account, the first time anyone needs its name. A failure costs only that.
+ */
+async function publish(matches: UserMatch[]): Promise<void> {
+    const db = getFirestore();
+    const batch = db.batch();
+    let writes = 0;
+    for (const match of matches) {
+        const name = publicNameOf(match);
+        if (name === undefined) continue;
+        batch.set(db.collection(PublicNamesCollection).doc(match.uid), name);
+        writes += 1;
+    }
+    if (writes === 0) return;
+    await batch
+        .commit()
+        .catch((error: unknown) =>
+            console.error('Could not publish names', error),
+        );
 }

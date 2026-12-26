@@ -12,6 +12,7 @@ import {
     type Reservation,
     isReservation,
 } from './handles.js';
+import { PublicNamesCollection } from './publicName.js';
 
 /**
  * Tidy username reservations whose accounts are gone, and holds that were never
@@ -187,6 +188,11 @@ export default async function sweepReservations(): Promise<SweepReport> {
                 // tombstone is what keeps the name from being re-issued.
                 await db
                     .collection(HandleCollection)
+                    .doc(uid)
+                    .delete()
+                    .catch(() => undefined);
+                await db
+                    .collection(PublicNamesCollection)
                     .doc(uid)
                     .delete()
                     .catch(() => undefined);

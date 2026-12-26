@@ -1167,13 +1167,17 @@ test('resolving a color needs no basis', () => {
 // Asking the CDN for the public galleries is **+1 file** on the galleries page alone:
 // `publicGalleries.ts`, a leaf that imports nothing, in place of two hundred document
 // reads a visit.
+//
+// Reading an account's public name document is **+0 files** and moves `Page` and the
+// galleries page by a hundredth: about a kilobyte in `CreatorDatabase`, which every
+// page carries, in place of a function call and an App Check token for each name.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
     ['src/routes/+layout.svelte', 549, 4.4],
-    ['src/components/app/Page.svelte', 572, 4.65],
+    ['src/components/app/Page.svelte', 572, 4.66],
     ['src/routes/[[locale]]/+page.svelte', 587, 4.75],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.76],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.77],
     ['src/routes/[[locale]]/projects/+page.svelte', 601, 4.8],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
