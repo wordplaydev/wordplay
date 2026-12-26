@@ -7,7 +7,11 @@ import {
     isSupportedLocale,
 } from '#locale/SupportedLocales.ts';
 import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
-import { LocaleAssetHashes } from '#db/locales/localeAssets.generated.ts';
+import {
+    LocaleAssetHashes,
+    LocaleAssetsVersion,
+    StaticVersions,
+} from '#db/locales/localeAssets.generated.ts';
 import { FontsVersion } from '#basis/faces/faces.generated.ts';
 import { toSeasonsCSS } from '#seasons/seasonsCSS.ts';
 import { stringToLocale, toBCP47 } from '#locale/Locale.ts';
@@ -191,6 +195,10 @@ export const handle: Handle = async ({ event, resolve }) => {
                 )
                 .replaceAll('%wordplay.localeassets%', localeAssetHashes())
                 .replaceAll('%wordplay.fontsversion%', FontsVersion)
+                .replaceAll(
+                    '%wordplay.scriptsversion%',
+                    StaticVersions.scripts ?? LocaleAssetsVersion,
+                )
                 .replaceAll('%wordplay.seasons%', SeasonsCSS)
                 .replaceAll('%wordplay.system.manifest%', manifest)
                 .replaceAll('%wordplay.lang%', lang)

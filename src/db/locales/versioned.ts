@@ -1,6 +1,7 @@
 import {
     LocaleAssetHashes,
     LocaleAssetsVersion,
+    StaticVersions,
 } from '#db/locales/localeAssets.generated.ts';
 
 /**
@@ -18,8 +19,12 @@ import {
  * `/locales/**` is served `immutable` (see firebase.json), which is only safe
  * because every fetch of one goes through here — `localeFetchConvention.test.ts`
  * is what keeps that true.
+ *
+ * `/examples`, `/unicode`, `/wasm` and `/scripts` are served the same way, each
+ * versioned by one hash of its whole folder.
  */
 export default function versioned(path: string): string {
-    const hash = LocaleAssetHashes[path];
+    const hash =
+        LocaleAssetHashes[path] ?? StaticVersions[path.split('/')[1] ?? ''];
     return `${path}?v=${encodeURIComponent(hash ?? LocaleAssetsVersion)}`;
 }

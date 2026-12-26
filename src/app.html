@@ -1478,13 +1478,13 @@
             </h1>
             <p>%wordplay.system.noscript%</p>
         </noscript>
-        <script src="/scripts/season-preload.js"></script>
-        <script src="/scripts/locale-preload.js"></script>
+        <script src="/scripts/season-preload.js?v=%wordplay.scriptsversion%"></script>
+        <script src="/scripts/locale-preload.js?v=%wordplay.scriptsversion%"></script>
         <div id="wordplay-app">%sveltekit.body%</div>
         <div id="unsupported" style="display: none; margin: 1em">
             <h1>%wordplay.system.unsupportedHeading%</h1>
             <p>%wordplay.system.unsupportedBody%</p>
         </div>
-        <script src="/scripts/unsupported.js"></script>
+        <script src="/scripts/unsupported.js?v=%wordplay.scriptsversion%"></script>
     </body>
 </html>

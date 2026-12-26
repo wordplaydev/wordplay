@@ -1154,10 +1154,14 @@ test('resolving a color needs no basis', () => {
 // Asking to teach in the app is **+0 files** and moves the home page by a hundredth:
 // the strings for the request form, the queue and the approval email in the en-US
 // text every page carries. The form and the queue are imported only by their pages.
+//
+// Versioning the other static folders is **+0 files** and moves the layout by a
+// hundredth: four hashes in the generated table `versioned()` already reads, one a
+// folder and not one a file, which is what keeps it to a few hundred bytes.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 548, 4.39],
+    ['src/routes/+layout.svelte', 548, 4.4],
     ['src/components/app/Page.svelte', 571, 4.65],
     ['src/routes/[[locale]]/+page.svelte', 586, 4.75],
     ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.76],

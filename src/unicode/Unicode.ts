@@ -1,3 +1,4 @@
+import versioned from '#db/locales/versioned.ts';
 export type Codepoint = {
     hex: number[];
     category: string;
@@ -17,8 +18,8 @@ export async function getCodepoints(): Promise<Codepoint[]> {
     // "<hex>;<category>;<script>;<emoji-group>;<emoji-subgroup>".
     // <script> may be empty for codepoints with no real script
     // (Common/Inherited/Unknown).
-    const codesTxt: string = await fetch('/unicode/codes.txt').then((r) =>
-        r.text(),
+    const codesTxt: string = await fetch(versioned('/unicode/codes.txt')).then(
+        (r) => r.text(),
     );
 
     codepoints = [];
@@ -81,9 +82,9 @@ let glyphNames: Map<string, string[]> | undefined = undefined;
 export async function getGlyphNames(): Promise<Map<string, string[]>> {
     if (glyphNames !== undefined) return glyphNames;
 
-    const text: string = await fetch('/unicode/glyph-names.txt').then((r) =>
-        r.text(),
-    );
+    const text: string = await fetch(
+        versioned('/unicode/glyph-names.txt'),
+    ).then((r) => r.text());
 
     glyphNames = new Map();
     for (const line of text.split('\n')) {
