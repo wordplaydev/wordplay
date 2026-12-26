@@ -18,6 +18,9 @@ const Exclude = [
     // `test.use`.
     'tests/contactsheet/*',
     'functions/lib/**',
+    // A worktree under .claude is another whole copy of the repository, and its
+    // tests, browser specs included, were collected as this one's.
+    '.claude/**',
 ];
 
 // Populate the conflict-resolution registry before any test runs.

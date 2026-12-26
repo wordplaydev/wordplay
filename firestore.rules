@@ -505,6 +505,13 @@ service cloud.firestore {
     match /gallerypaths/{folded} {
       allow read, write: if false;
     }
+    // The server's copy of who holds a privilege, since a custom claim is not
+    // a field any query reaches. Unreadable as well as unwritable: it names
+    // every moderator, teacher and banned creator. A superuser sees it through
+    // the getClaimHolders callable.
+    match /claimHolders/{uid} {
+      allow read, write: if false;
+    }
     // Claims on localization submissions (#1586), keyed by a hash of who sent
     // which edits, so one batch opens one pull request. Only the
     // submitLocalizationBundle callable touches them; a client that could write

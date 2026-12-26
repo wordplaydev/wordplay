@@ -107,6 +107,7 @@ import refreshContributorsHandler from './refreshContributors.js';
 import { isNonProdDeployment } from './prodOnly.js';
 import { isAdminRequest } from './adminRequest.js';
 import sweepReservationsHandler from './sweepReservations.js';
+import { rebuildClaimIndex } from './claimIndex.js';
 import reviewAgesOfConsentHandler from './reviewAgesOfConsent.js';
 import tidyStaleAssignmentsHandler, {
     tidyStaleAssignmentsRequest,
@@ -261,10 +262,8 @@ export const findCreator = onCall<
 /**
  * Everyone who holds a privilege, for the /admin page.
  *
- * A custom claim is not a field any query reaches, so this pages all of Auth —
- * the same sweep emailDigests runs daily, affordable per page load only because
- * an administrator is the only caller and there are very few of them. The
- * raised timeout is that sweep; see the handler for the ceiling on it.
+ * Read from the index of holders. The raised timeout and memory are for the
+ * one call that builds that index, on a project that has never had it.
  */
 export const getClaimHolders = onCall<void, Promise<GetClaimHoldersOutput>>(
     { ...cors, ...appcheck, timeoutSeconds: 120, memory: '512MiB' },
@@ -492,6 +491,24 @@ export const sweepReservations = onSchedule(
     { schedule: 'every day 01:00', timeZone: 'UTC' },
     async () => {
         await sweepReservationsHandler();
+    },
+);
+
+/**
+ * Every week, bring the index of privilege holders back in step with Auth,
+ * which stays the truth. It repairs a claim set outside the app, a copy that
+ * failed to write, and a holder whose account is gone.
+ */
+export const repairClaimIndex = onSchedule(
+    {
+        schedule: 'every monday 02:00',
+        timeZone: 'UTC',
+        timeoutSeconds: 540,
+        memory: '512MiB',
+    },
+    async () => {
+        const { written, removed } = await rebuildClaimIndex();
+        console.log(`Claim index: ${written} written, ${removed} removed`);
     },
 );
 

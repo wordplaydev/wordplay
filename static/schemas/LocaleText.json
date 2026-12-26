@@ -23676,6 +23676,10 @@
                                             "description": "[plain] The header for the privileges page, and the label of the link to it",
                                             "type": "string"
                                         },
+                                        "moreTeachers": {
+                                            "$ref": "#/definitions/FormattedText",
+                                            "description": "[formatted] Shown under the list when more teachers hold the privilege than it shows"
+                                        },
                                         "nobody": {
                                             "$ref": "#/definitions/FormattedText",
                                             "description": "[formatted] Shown when nobody holds any privilege at all"
@@ -23777,6 +23781,7 @@
                                         "confirm",
                                         "ownAdmin",
                                         "nobody",
+                                        "moreTeachers",
                                         "proxy",
                                         "requests",
                                         "error"
@@ -27870,7 +27875,7 @@
                                                 },
                                                 "denied": {
                                                     "$ref": "#/definitions/FormattedText",
-                                                    "description": "[formatted] Shown when a request was turned down, above the form to ask again"
+                                                    "description": "[formatted] Shown when a request was turned down, with an address to write to"
                                                 },
                                                 "failed": {
                                                     "$ref": "#/definitions/FormattedText",
@@ -27878,7 +27883,7 @@
                                                 },
                                                 "ineligible": {
                                                     "$ref": "#/definitions/FormattedText",
-                                                    "description": "[formatted] When the account has no email address, which a teacher must have"
+                                                    "description": "[formatted] Shown above the form, which stays inactive, when the account has no email address, which a teacher must have"
                                                 },
                                                 "pending": {
                                                     "$ref": "#/definitions/FormattedText",

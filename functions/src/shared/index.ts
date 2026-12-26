@@ -978,7 +978,12 @@ export type ClaimHolder = {
     claims: ClaimSet;
 };
 
-export type GetClaimHoldersOutput = { holders: ClaimHolder[] };
+export type GetClaimHoldersOutput = {
+    holders: ClaimHolder[];
+    /** Whether more teachers hold the claim than this list shows. Absent from
+     *  a server on an earlier release. */
+    moreTeachers?: boolean;
+};
 
 export type SetClaimsInputs = {
     uid: string;

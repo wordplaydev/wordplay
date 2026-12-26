@@ -1436,6 +1436,7 @@
                 "confirm": "Their warning count goes back to zero and they can share publicly again. The record of what happened stays, so a moderator looking at them later can still see it.",
                 "ownAdmin": "You can't take away your own privileges. Ask another admin.",
                 "nobody": "Nobody has any privileges yet.",
+                "moreTeachers": "There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked.",
                 "proxy": {
                     "header": "Look as someone",
                     "prompt": "Open Wordplay as another creator, to see what they see when something isn't working for them. It's read only: nothing you do is saved, and they won't see that you were there. It opens in a new tab, and closing that tab ends it.\n\nEvery time anyone does this, it's recorded.",

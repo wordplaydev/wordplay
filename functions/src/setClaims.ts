@@ -4,6 +4,7 @@ import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import type { SetClaimsInputs, SetClaimsOutput } from 'shared-types';
 import { hasClaim } from './claims.js';
 import { nextClaims, storedClaims } from './claimChanges.js';
+import { writeClaims } from './claimIndex.js';
 
 const StrikesCollection = 'strikes';
 
@@ -43,7 +44,7 @@ export default async function setClaims(
     if (refusal === 'unknown-claim')
         throw new HttpsError('invalid-argument', 'No such privilege.');
 
-    await auth.setCustomUserClaims(uid, claims);
+    await writeClaims(uid, claims);
 
     // Lifting a ban has to clear the record as well as the claim. The claim is
     // what firestore.rules enforces, but strikes/{uid} is what the client reads
