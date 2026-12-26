@@ -1914,98 +1914,107 @@ export class ChatDatabase {
             (error) => console.error(error),
         );
 
-        this.unsubscribe = onSnapshot(
-            query(
-                collection(firestore, ChatsCollection),
-                where('participants', 'array-contains', user.uid),
-            ),
-            async (snapshot) => {
-                // Take the chats this snapshot added or changed. It holds
-                // every chat the account is in, and parsing them all meant one
-                // message had everyone in a class's chats parse all of theirs.
-                const synced: string[] = [];
-                arrivals(snapshot).forEach((doc) => {
-                    const chat = parseUnknownChat(doc.data());
-                    if (chat === undefined) {
-                        console.error(
-                            `Chat ${doc.id} matched no known version`,
-                        );
-                        return;
-                    }
+        this.unsubscribe = this.db.listen((ended) =>
+            onSnapshot(
+                query(
+                    collection(firestore, ChatsCollection),
+                    where('participants', 'array-contains', user.uid),
+                ),
+                async (snapshot) => {
+                    // Take the chats this snapshot added or changed. It holds
+                    // every chat the account is in, and parsing them all meant one
+                    // message had everyone in a class's chats parse all of theirs.
+                    const synced: string[] = [];
+                    arrivals(snapshot).forEach((doc) => {
+                        const chat = parseUnknownChat(doc.data());
+                        if (chat === undefined) {
+                            console.error(
+                                `Chat ${doc.id} matched no known version`,
+                            );
+                            return;
+                        }
 
-                    // Try to parse the chat and save on success.
-                    try {
-                        const upgraded = upgradeChat(chat);
-                        ChatSchema.parse(upgraded);
-                        // Update the chat in the local cache, but do not persist; we just got it from the DB.
-                        // assume it's a chat of unknown version and upgrade it
-                        this.updateChat(new Chat(upgraded));
-                        synced.push(upgraded.project);
-                        // Readable now, so a refused listener starts again.
-                        const watcher = this.watchers.get(upgraded.project);
-                        if (watcher?.dead)
-                            this.watchers.set(
-                                upgraded.project,
-                                this.listenToMessages(
-                                    firestore,
+                        // Try to parse the chat and save on success.
+                        try {
+                            const upgraded = upgradeChat(chat);
+                            ChatSchema.parse(upgraded);
+                            // Update the chat in the local cache, but do not persist; we just got it from the DB.
+                            // assume it's a chat of unknown version and upgrade it
+                            this.updateChat(new Chat(upgraded));
+                            synced.push(upgraded.project);
+                            // Readable now, so a refused listener starts again.
+                            const watcher = this.watchers.get(upgraded.project);
+                            if (watcher?.dead)
+                                this.watchers.set(
                                     upgraded.project,
-                                    watcher.count,
-                                ),
-                            );
-                    } catch (error) {
-                        // If the chat doesn't succeed, then we don't save it.
-                        console.error(error);
+                                    this.listenToMessages(
+                                        firestore,
+                                        upgraded.project,
+                                        watcher.count,
+                                    ),
+                                );
+                        } catch (error) {
+                            // If the chat doesn't succeed, then we don't save it.
+                            console.error(error);
+                        }
+                    });
+
+                    // Mirror the cloud truth into the local cache for next cold start.
+                    this.cacheChatsLocally(synced);
+
+                    // Next, go through the changes and see if any were explicitly removed, and if so, delete them.
+                    snapshot.docChanges().forEach(async (change) => {
+                        // Removed? Delete the local cache of the project.
+                        // Stop listening to the project's changes.
+                        if (change.type === 'removed') {
+                            const projectID = change.doc.id;
+                            this.forgetChat(projectID);
+                            // Evict the cached row too — the listener owns cache
+                            // eviction (the explicit delete leaves it to us).
+                            if (this.IndexedDBSupported)
+                                void this.db.localDB.deleteChat(projectID);
+                            const removedKind: unknown = change.doc.data().type;
+                            if (
+                                removedKind === 'project' &&
+                                this.projectsListener
+                            )
+                                this.db.MaybeProjects?.ignore(
+                                    projectID,
+                                    this.projectsListener,
+                                );
+                            else if (
+                                removedKind === 'howto' &&
+                                this.howToListener
+                            )
+                                this.db.HowTos.ignoreListener(
+                                    projectID,
+                                    this.howToListener,
+                                );
+                        }
+                        // An unread conversation used to be pushed to the bell from
+                        // here, gated on the message arriving after the page opened
+                        // — so a message that landed while the tab was closed was
+                        // never mentioned, and one that was mentioned vanished on
+                        // reload. The bell now derives it from `unread` on the chat
+                        // itself, which is durable and already synced.
+                    });
+
+                    this.db.markSynced(Domain.Chats, this.chats.size);
+                },
+                (error) => {
+                    // Always terminal so the save-status button stops spinning and
+                    // the dialog shows "failed" (incl. permission/index errors);
+                    // only connectivity errors flip the offline/unreachable state.
+                    this.db.markSyncFailed(Domain.Chats);
+                    if (this.db.isConnectivityError(error))
+                        this.db.markFirebaseFailed();
+                    if (error instanceof FirebaseError) {
+                        console.error(error.code);
+                        console.error(error.message);
                     }
-                });
-
-                // Mirror the cloud truth into the local cache for next cold start.
-                this.cacheChatsLocally(synced);
-
-                // Next, go through the changes and see if any were explicitly removed, and if so, delete them.
-                snapshot.docChanges().forEach(async (change) => {
-                    // Removed? Delete the local cache of the project.
-                    // Stop listening to the project's changes.
-                    if (change.type === 'removed') {
-                        const projectID = change.doc.id;
-                        this.forgetChat(projectID);
-                        // Evict the cached row too — the listener owns cache
-                        // eviction (the explicit delete leaves it to us).
-                        if (this.IndexedDBSupported)
-                            void this.db.localDB.deleteChat(projectID);
-                        const removedKind: unknown = change.doc.data().type;
-                        if (removedKind === 'project' && this.projectsListener)
-                            this.db.MaybeProjects?.ignore(
-                                projectID,
-                                this.projectsListener,
-                            );
-                        else if (removedKind === 'howto' && this.howToListener)
-                            this.db.HowTos.ignoreListener(
-                                projectID,
-                                this.howToListener,
-                            );
-                    }
-                    // An unread conversation used to be pushed to the bell from
-                    // here, gated on the message arriving after the page opened
-                    // — so a message that landed while the tab was closed was
-                    // never mentioned, and one that was mentioned vanished on
-                    // reload. The bell now derives it from `unread` on the chat
-                    // itself, which is durable and already synced.
-                });
-
-                this.db.markSynced(Domain.Chats, this.chats.size);
-            },
-            (error) => {
-                // Always terminal so the save-status button stops spinning and
-                // the dialog shows "failed" (incl. permission/index errors);
-                // only connectivity errors flip the offline/unreachable state.
-                this.db.markSyncFailed(Domain.Chats);
-                if (this.db.isConnectivityError(error))
-                    this.db.markFirebaseFailed();
-                if (error instanceof FirebaseError) {
-                    console.error(error.code);
-                    console.error(error.message);
-                }
-            },
+                    ended(error);
+                },
+            ),
         );
     }
 }

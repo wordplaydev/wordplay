@@ -27,7 +27,11 @@ import {
     sentCard,
     type SentCard,
 } from '#db/projects/cardLedger.ts';
-import nextSaveRetryDelay, { nextSaveDelay } from '#db/projects/saveRetry.ts';
+import oneAtATime from '#db/projects/oneAtATime.ts';
+import nextSaveRetryDelay, {
+    nextSaveDelay,
+    reconnectDelay,
+} from '#db/projects/saveRetry.ts';
 import { shouldReplayRemotePlainCode } from '#db/projects/crdtFold.ts';
 import { EditFailure } from '#db/projects/EditFailure.ts';
 import {
@@ -297,6 +301,9 @@ export default class ProjectsDatabase {
 
     /** Debounce timer, used to clear pending requests. */
     private timer: NodeJS.Timeout | undefined = undefined;
+
+    /** Save rounds, kept to one at a time. */
+    private readonly rounds = oneAtATime(() => this.persistRound());
 
     /** How many save rounds in a row have lost work to an unreachable backend,
      *  which is what {@link nextSaveRetryDelay} backs off on. Reset by any round
@@ -771,25 +778,33 @@ export default class ProjectsDatabase {
             if (this.projectListeners.has(key)) continue;
             this.projectListeners.set(
                 key,
-                onSnapshot(
-                    query(collection(fs, ProjectsCollection), ...constraints),
-                    options,
-                    (snapshot) =>
-                        this.handleProjectsSnapshot(key, user, snapshot),
-                    // A permission or index error is terminal for the listener
-                    // but is NOT a disconnection: with several
-                    // listeners, one denied alternating with healthy ones
-                    // (which mark Firebase reachable) made the connection
-                    // banner and save status flap. Forgotten, so that the next
-                    // sync of the account starts it again.
-                    (error: unknown) => {
-                        this.projectListeners.delete(key);
-                        this.database.reportListenerError(
-                            Domain.Projects,
-                            error,
-                            (l) => l.ui.project.save.projectsNotLoadingOnline,
-                        );
-                    },
+                this.database.listen((ended) =>
+                    onSnapshot(
+                        query(
+                            collection(fs, ProjectsCollection),
+                            ...constraints,
+                        ),
+                        options,
+                        (snapshot) =>
+                            this.handleProjectsSnapshot(key, user, snapshot),
+                        // A permission or index error is terminal for the listener
+                        // but is NOT a disconnection: with several
+                        // listeners, one denied alternating with healthy ones
+                        // (which mark Firebase reachable) made the connection
+                        // banner and save status flap. Forgotten, so that the next
+                        // sync of the account starts it again, unless it is one
+                        // that will be started again by itself.
+                        (error: unknown) => {
+                            if (!ended(error))
+                                this.projectListeners.delete(key);
+                            this.database.reportListenerError(
+                                Domain.Projects,
+                                error,
+                                (l) =>
+                                    l.ui.project.save.projectsNotLoadingOnline,
+                            );
+                        },
+                    ),
                 ),
             );
         }
@@ -2674,7 +2689,18 @@ export default class ProjectsDatabase {
     }
 
     /** Persist in storage */
-    async persist() {
+    /**
+     * Save what is unsaved, one round at a time. A round that outlasted the
+     * pause between saves (a commit waiting out its budget) was joined by the
+     * next, and the two sent the same projects twice and marked each other's
+     * saved. A call made during a round gets the one round that follows it,
+     * which starts after the call and so holds whatever it was asked to save.
+     */
+    persist(): Promise<void> {
+        return this.rounds();
+    }
+
+    private async persistRound(): Promise<void> {
         // Nothing a proxy session holds is theirs to save (#1313). Returned
         // before the owner backfill below, which would otherwise stamp an
         // ownerless project with the uid of the creator being looked at.
@@ -3233,6 +3259,14 @@ export default class ProjectsDatabase {
         const now = Date.now();
         this.saveRequestedAt ??= now;
         this.saveLater(nextSaveDelay(now, this.saveRequestedAt));
+    }
+
+    /** Save what waited on a connection that is back. Every device hears that
+     *  at once, so each waits a little longer by a roll of its own; an edit
+     *  made meanwhile still saves at the usual pause. */
+    saveOnceReconnected() {
+        this.saveRequestedAt ??= Date.now();
+        this.saveLater(reconnectDelay());
     }
 
     /**
