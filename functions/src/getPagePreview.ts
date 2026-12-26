@@ -257,16 +257,14 @@ export default async function getPagePreview(
         target === undefined ? undefined : await resolveMeta(target, origin);
 
     response.set('Content-Type', 'text/html; charset=utf-8');
-    // Successful previews cache longer at the CDN; misses (private, missing,
-    // or Firestore trouble) cache briefly so a newly-published doc appears
-    // promptly. Tradeoff: a project made private can keep its cached *title*
-    // (nothing more) at the CDN for up to five minutes.
-    response.set(
-        'Cache-Control',
-        meta !== undefined
-            ? 'public, max-age=0, s-maxage=300'
-            : 'public, max-age=0, s-maxage=60',
-    );
+    // Five minutes at the CDN, so a link many people open costs one run.
+    // Tradeoffs: a project made private can keep its cached *title* (nothing
+    // more) for that long, and one just made public can go that long without
+    // one. Misses used to be kept for one minute, but Hosting's own header for
+    // this route replaces whatever is set here (firebase.json states the same
+    // value; hostingCacheConvention.test.ts holds the two together), so there
+    // is one value.
+    response.set('Cache-Control', 'public, max-age=0, s-maxage=300');
     response
         .status(200)
         .send(meta === undefined ? shell : injectPreviewHead(shell, meta));

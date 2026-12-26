@@ -34,6 +34,42 @@
         "ignore": ["firebase.json", "**/.*", "**/node_modules/**"],
         "headers": [
             {
+                "regex": "^[^.]*$",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "no-cache"
+                    }
+                ]
+            },
+            {
+                "source": "**/*.html",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "no-cache"
+                    }
+                ]
+            },
+            {
+                "regex": "^(?:/[A-Za-z0-9_+-]+)?/(?:project|gallery)/[^/]+/?$",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "public, max-age=0, s-maxage=300"
+                    }
+                ]
+            },
+            {
+                "source": "/function/getWebpage",
+                "headers": [
+                    {
+                        "key": "Cache-Control",
+                        "value": "public, max-age=600, s-maxage=600"
+                    }
+                ]
+            },
+            {
                 "source": "/_app/immutable/**",
                 "headers": [
                     {
