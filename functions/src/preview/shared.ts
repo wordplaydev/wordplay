@@ -262,10 +262,15 @@ export function resolveMultilingualName(
         position = end + 1;
         if (raw[position] !== '/') return raw;
         position++;
-        const language = /^[a-zA-Z]+/.exec(raw.substring(position))?.[0];
-        if (language === undefined || language.length === 0) return raw;
-        position += language.length;
-        translations.push({ text, language });
+        // A tag may name a region or script (`/zh-CN`). Read to the letters
+        // alone, the rest of the tag stopped the parse and the whole literal,
+        // quotes and all, became the page's title.
+        const tag = /^[a-zA-Z]+(?:-[a-zA-Z0-9]+)*/.exec(
+            raw.substring(position),
+        )?.[0];
+        if (tag === undefined || tag.length === 0) return raw;
+        position += tag.length;
+        translations.push({ text, language: tag.split('-')[0] ?? tag });
     }
     if (translations.length === 0) return raw;
     const preferred = translations.find((translation) =>
