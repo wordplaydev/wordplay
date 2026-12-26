@@ -6,6 +6,15 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Changed
+
+- 💾 A private project that looks like it has personal information in it is now saved online, and only a public one waits until you check it.
+
+### Fixed
+
+- 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
+- 🔒 We fixed a problem where marking text as not personal information did nothing until you changed the project's code.
+
 ## 0.46.1 - 2026-12-25
 
 ### Changed
@@ -21,7 +30,6 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 🐛 We fixed the name of a remixed project, which could show quotes and a language code, like "Band"/en, instead of just Band.
 - 📖 We fixed reactions and bookmarks on a how-to, which could disappear when someone else reacted or bookmarked at the same time, and views that were sometimes not counted.
 - 🤝 We fixed a problem where your typing sometimes did not reach the people editing a project with you until you reloaded the page.
-- 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
 
 ## 0.46.0 - 2026-12-19
 

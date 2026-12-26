@@ -1,4 +1,4 @@
-import { PossiblePII } from '#conflicts/PossiblePII.ts';
+import { heldForPII } from '#db/projects/heldForPII.ts';
 import { localeToString } from '#locale/Locale.ts';
 import {
     Locales,
@@ -2851,19 +2851,13 @@ export default class ProjectsDatabase {
                 return false;
             });
 
-            // Separate PII-flagged histories (never sent) from sendable ones.
-            // PII projects always fail online regardless of network state, so
-            // record them up front; the rest are batched.
+            // Separate public projects that may hold personal information
+            // (never sent) from sendable ones. They fail online regardless
+            // of network state, so record them up front; the rest are batched.
             const sendable: typeof unsaved = [];
             for (const history of unsaved) {
                 const current = history.getCurrent();
-                if (
-                    current
-                        .analyze()
-                        .conflicts.some(
-                            (conflict) => conflict instanceof PossiblePII,
-                        )
-                )
+                if (heldForPII(current))
                     failures.push(
                         projectFailure(
                             current,
