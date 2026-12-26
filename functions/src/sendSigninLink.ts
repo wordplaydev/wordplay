@@ -58,12 +58,16 @@ export default async function sendSigninLink(
                 email,
                 signinLinkSettings(),
             );
-            await sendSigninEmail(email, link, locale);
+            // Said, not hidden: told "sent", someone watches an inbox for a
+            // link that is not coming. Only an account's mail can fail, so
+            // while mail is down this answer does tell an account from none;
+            // that is the price, and it is paid only after the retries.
+            if (!(await sendSigninEmail(email, link, locale)))
+                return settle({ error: 'failed' });
         }
     } catch (error) {
-        // Logged, not returned: a failure that only happens for real accounts
-        // would be an oracle of its own.
         console.error('Could not send a sign-in link', error);
+        return settle({ error: 'failed' });
     }
     return settle({ sent: true });
 }
