@@ -81,6 +81,17 @@ test('parsePreviewPath handles locale prefixes and rejects other routes', () => 
     expect(parsePreviewPath('/project/%E0%A4%A')).toBeUndefined();
 });
 
+test('parsePreviewPath accepts only locale codes as a prefix', () => {
+    expect(parsePreviewPath('/ur-Latn-PK/project/abc')?.locales).toEqual([
+        'ur-Latn-PK',
+    ]);
+    expect(parsePreviewPath('/yue/gallery/Games')?.locales).toEqual(['yue']);
+    // The hosting rewrite sends any word in that place to the function.
+    expect(parsePreviewPath('/anything/project/abc')).toBeUndefined();
+    expect(parsePreviewPath('/en-US+x/project/abc')).toBeUndefined();
+    expect(parsePreviewPath('/_/gallery/Games')).toBeUndefined();
+});
+
 test('resolveMultilingualName picks the preferred translation', () => {
     expect(resolveMultilingualName('"Heart Attack"/en', ['en'])).toBe(
         'Heart Attack',
