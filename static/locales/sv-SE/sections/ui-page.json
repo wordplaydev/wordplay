@@ -319,14 +319,17 @@
                     "students": "$~Studenter",
                     "galleries": "$~Gallerier",
                     "existing": "$~Lägg till ett befintligt konto",
-                    "new": "$~Skapa ett nytt konto"
+                    "new": "$~Skapa ett nytt konto",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Skapa ett galleri för din klass för att organisera en uppgift eller ett projekt. Alla lärare i projektet kommer att vara gallerikuratorer och alla studenter galleriskapare.",
                     "delete": "$~Om du tar bort den här klassen raderas information om klassen permanent, men dess projekt, gallerier eller studentkonton.",
                     "newstudent": "$~Inget konto än? Välj ett användarnamn och ett lösenord åt eleven och ge båda till eleven. Användarnamn ska inte innehålla elevens namn eller annan information som visar vem eleven är.",
                     "created": "$~*$username* är klar och finns i den här klassen. Skriv ner användarnamnet och lösenordet nu och ge dem till eleven: det går inte att se eller få tillbaka det här lösenordet senare.",
-                    "existing": "$~En elev som redan har ett Wordplay-konto kan läggas till med det användarnamn som eleven loggar in med, eller med sin e-postadress om eleven loggar in med en sådan."
+                    "existing": "$~En elev som redan har ett Wordplay-konto kan läggas till med det användarnamn som eleven loggar in med, eller med sin e-postadress om eleven loggar in med en sådan.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~skapa ett nytt elevkonto i den här klassen",
                         "label": "$~skapa konto"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Vi kunde inte hitta den här klassen eller så har du inte behörighet att se den.",
                     "gallery": "$~Vi kunde inte skapa ett galleri för den här klassen.",
                     "limit": "$~Den här klassen har redan 50 elever, det är så många som en klass kan ha.",
-                    "create": "$~Vi kunde inte skapa det kontot. Försök igen om en stund."
+                    "create": "$~Vi kunde inte skapa det kontot. Försök igen om en stund.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

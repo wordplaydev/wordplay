@@ -439,14 +439,17 @@
                     "students": "$~Talib-ilm",
                     "galleries": "$~Numaish gahein",
                     "existing": "$~Pehle se maujood account shamil karein",
-                    "new": "$~Naya account banayein"
+                    "new": "$~Naya account banayein",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Apni jamaat ke liye ek numaish gah banayein taake koi kaam ya mansooba tarteeb se rakha ja sake. Mansoobe ke tamam ustaad numaish gah ke nigehbaan honge aur tamam talib-ilm numaish gah ke banane wale.",
                     "delete": "$~Is class ko mitaane se class ki maloomaat hamesha ke liye mit jaayengi, lekin us ki mansoobay, numaish gahein, ya talib-e-ilm ke account nahin mitenge.",
                     "newstudent": "$~Abhi tak account nahin hai? Un ke liye ek sarf-kaar ka naam aur password chunein, phir dono talib-e-ilm ko de dein. Sarf-kaar ke naam mein talib-e-ilm ka naam ya pehchaan ki doosri maloomat nahin honi chahiye.",
                     "created": "$~*$username* tayyar hai aur is jamaat mein hai. Sarf-kaar ka naam aur password abhi likh lein aur talib-e-ilm ko de dein: baad mein yeh password dekhne ya wapas hasil karne ka koi tareeqa nahin hai.",
-                    "existing": "$~Jis talib-e-ilm ka Wordplay account pehle se hai, usay us sarf-kaar ke naam se shamil kiya ja sakta hai jis se woh sign in karta hai, ya us ke email address se agar woh email se sign in karta hai."
+                    "existing": "$~Jis talib-e-ilm ka Wordplay account pehle se hai, usay us sarf-kaar ke naam se shamil kiya ja sakta hai jis se woh sign in karta hai, ya us ke email address se agar woh email se sign in karta hai.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -464,13 +467,20 @@
                     "create": {
                         "tip": "$~is jamaat mein talib-e-ilm ka naya account banayein",
                         "label": "$~account banayein"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Hum yeh class nahin dhoond sake, ya aap ko ise dekhne ki ijaazat nahin hai.",
                     "gallery": "$~Hum is class ke liye numaish gah nahin bana sake.",
                     "limit": "$~Is jamaat mein pehle hi 50 talib-e-ilm hain, aur ek jamaat mein is se zyada nahin ho sakte.",
-                    "create": "$~Hum woh account nahin bana sake. Thori der baad dobara koshish karein."
+                    "create": "$~Hum woh account nahin bana sake. Thori der baad dobara koshish karein.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

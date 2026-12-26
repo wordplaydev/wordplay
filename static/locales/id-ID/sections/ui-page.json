@@ -435,14 +435,17 @@
                     "students": "$~Siswa",
                     "galleries": "$~Galeri",
                     "existing": "$~Tambahkan akun yang sudah ada",
-                    "new": "$~Buat akun baru"
+                    "new": "$~Buat akun baru",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Buatlah galeri untuk kelas Anda guna mengorganisir tugas atau proyek. Semua guru yang terlibat dalam proyek ini akan menjadi kurator galeri dan semua siswa akan menjadi pembuat galeri.",
                     "delete": "$~Menghapus kelas ini akan menghapus informasi tentang kelas tersebut secara permanen, tetapi tidak akan menghapus proyek, galeri, atau akun siswa.",
                     "newstudent": "$~Belum punya akun? Pilih nama pengguna dan kata sandi untuk siswa, lalu berikan keduanya kepada siswa. Nama pengguna sebaiknya tidak berisi nama siswa atau informasi pribadi lainnya.",
                     "created": "$~*$username* sudah siap dan ada di kelas ini. Tulis nama pengguna dan kata sandinya sekarang, lalu berikan kepada siswa: kata sandi ini tidak bisa dilihat atau dipulihkan nanti.",
-                    "existing": "$~Siswa yang sudah punya akun Wordplay bisa ditambahkan dengan nama pengguna yang dipakai untuk masuk, atau dengan alamat email jika siswa masuk memakai email."
+                    "existing": "$~Siswa yang sudah punya akun Wordplay bisa ditambahkan dengan nama pengguna yang dipakai untuk masuk, atau dengan alamat email jika siswa masuk memakai email.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -460,13 +463,20 @@
                     "create": {
                         "tip": "$~buat akun siswa baru di kelas ini",
                         "label": "$~buat akun"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Kami tidak dapat menemukan kelas ini atau Anda tidak memiliki izin untuk melihatnya.",
                     "gallery": "$~Kami tidak dapat membuat galeri untuk kelas ini.",
                     "limit": "$~Kelas ini sudah punya 50 siswa, jumlah paling banyak untuk satu kelas.",
-                    "create": "$~Kami tidak bisa membuat akun itu. Coba lagi sebentar lagi."
+                    "create": "$~Kami tidak bisa membuat akun itu. Coba lagi sebentar lagi.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

@@ -433,14 +433,17 @@
                     "students": "$~學生",
                     "galleries": "$~作品展覽館",
                     "existing": "$~新增現有帳戶",
-                    "new": "$~建立新帳戶"
+                    "new": "$~建立新帳戶",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~為你嘅班別建立一個作品展覽館，用嚟整理功課或者專案。專案入面所有老師都會係展覽館嘅策展人，所有學生都會係展覽館嘅創作者。",
                     "delete": "$~刪除呢個班之後，班嘅資料會永久刪除，但係班入面嘅專案、作品展覽館或者學生戶口就會保留。",
                     "newstudent": "$~仲未有帳戶？幫佢哋揀一個使用者名稱同密碼，然後將兩樣都畀學生。使用者名稱唔好包含學生嘅名或者其他可以認出佢嘅資料。",
                     "created": "$~*$username* 已經準備好，而且喺呢個班入面。而家就寫低使用者名稱同密碼，再畀學生：之後冇辦法再睇到或者救返呢個密碼㗎。",
-                    "existing": "$~已經有 Wordplay 帳戶嘅學生，可以用佢登入嘅使用者名稱加入；如果佢用電郵登入，就可以用佢嘅電郵地址加入。"
+                    "existing": "$~已經有 Wordplay 帳戶嘅學生，可以用佢登入嘅使用者名稱加入；如果佢用電郵登入，就可以用佢嘅電郵地址加入。",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -458,13 +461,20 @@
                     "create": {
                         "tip": "$~喺呢個班建立新嘅學生帳戶",
                         "label": "$~建立帳戶"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~我哋搵唔到呢個班，或者你冇權限睇佢。",
                     "gallery": "$~我哋喺呢個班建立唔到作品展覽館。",
                     "limit": "$~呢個班已經有 50 個學生，一個班最多就係咁多。",
-                    "create": "$~我哋未能建立嗰個帳戶。等一陣再試吓啦。"
+                    "create": "$~我哋未能建立嗰個帳戶。等一陣再試吓啦。",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

@@ -826,14 +826,17 @@
                     "students": "$~재학생",
                     "galleries": "$~갤러리",
                     "existing": "$~기존 계정 추가",
-                    "new": "$~새 계정 만들기"
+                    "new": "$~새 계정 만들기",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~과제나 프로젝트를 정리하기 위해 학급을 위한 갤러리를 만드세요. 프로젝트에 참여하는 모든 교사는 갤러리 큐레이터가 되고 모든 학생은 갤러리 크리에이터가 됩니다.",
                     "delete": "$~이 수업을 삭제하면 수업 정보는 영구적으로 삭제되지만, 프로젝트, 갤러리, 학생 계정도 삭제됩니다.",
                     "newstudent": "$~아직 계정이 없나요? 학생의 사용자 이름과 비밀번호를 정한 다음 두 가지를 모두 학생에게 알려 주세요. 사용자 이름에는 학생의 이름이나 다른 개인 정보를 넣지 마세요.",
                     "created": "$~*$username* 계정이 만들어졌고 이 반에 들어와 있습니다. 지금 사용자 이름과 비밀번호를 적어서 학생에게 알려 주세요. 나중에는 이 비밀번호를 볼 수도, 되찾을 수도 없습니다.",
-                    "existing": "$~이미 Wordplay 계정이 있는 학생은 로그인에 쓰는 사용자 이름으로 추가할 수 있습니다. 이메일로 로그인한다면 이메일 주소로 추가할 수 있습니다."
+                    "existing": "$~이미 Wordplay 계정이 있는 학생은 로그인에 쓰는 사용자 이름으로 추가할 수 있습니다. 이메일로 로그인한다면 이메일 주소로 추가할 수 있습니다.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -851,13 +854,20 @@
                     "create": {
                         "tip": "$~이 반에 새 학생 계정 만들기",
                         "label": "$~계정 만들기"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~이 수업을 찾을 수 없거나 이를 볼 수 있는 권한이 없습니다.",
                     "gallery": "$~이 수업에 대한 갤러리를 만들 수 없습니다.",
                     "limit": "$~이 반에는 이미 학생이 50명 있습니다. 한 반에 들어갈 수 있는 최대 인원입니다.",
-                    "create": "$~계정을 만들지 못했습니다. 잠시 후에 다시 시도해 주세요."
+                    "create": "$~계정을 만들지 못했습니다. 잠시 후에 다시 시도해 주세요.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "characters": {

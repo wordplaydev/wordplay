@@ -148,6 +148,10 @@ export default async function changeUsername(
             ...(previous?.emailEligibleOn === undefined
                 ? {}
                 : { emailEligibleOn: previous.emailEligibleOn }),
+            // A renamed student is still the account their teacher made.
+            ...(previous?.madeBy === undefined
+                ? {}
+                : { madeBy: previous.madeBy }),
         } satisfies Handle);
 
         if (previous !== undefined) {

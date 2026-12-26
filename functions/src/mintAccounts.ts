@@ -55,6 +55,8 @@ export async function undoAccounts(made: MintedAccount[]): Promise<void> {
 export async function mintAccounts(
     accounts: AccountToMint[],
     signin: 'password' | 'email',
+    /** The teacher these accounts are made for. */
+    madeBy: string,
 ): Promise<MintResult> {
     const auth = getAuth();
     const held: string[] = [];
@@ -109,7 +111,9 @@ export async function mintAccounts(
         await assignUsername(
             user.uid,
             account.username,
-            signin === 'email' ? { emailEligibleOn: Date.now() } : {},
+            signin === 'email'
+                ? { emailEligibleOn: Date.now(), madeBy }
+                : { madeBy },
         );
         return minted;
     });

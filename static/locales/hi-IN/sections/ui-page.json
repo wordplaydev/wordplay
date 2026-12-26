@@ -825,14 +825,17 @@
                     "students": "$~छात्र",
                     "galleries": "$~गैलरियाँ",
                     "existing": "$~पहले से बना खाता जोड़ें",
-                    "new": "$~नया खाता बनाएँ"
+                    "new": "$~नया खाता बनाएँ",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~किसी काम या कार्यक्रम को व्यवस्थित करने के लिए अपनी कक्षा के लिए एक गैलरी बनाएँ। कार्यक्रम के सभी शिक्षक गैलरी संचालक होंगे और सभी छात्र गैलरी रचनाकार।",
                     "delete": "$~इस कक्षा को हटाने से कक्षा के बारे में जानकारी हमेशा के लिए हट जाएगी, पर इसके कार्यक्रम, गैलरियाँ, या छात्र खाते नहीं।",
                     "newstudent": "$~अभी खाता नहीं है? उनके लिए एक यूज़रनेम और पासवर्ड चुनें, फिर दोनों छात्र को दे दें। यूज़रनेम में छात्र का नाम या कोई और पहचानने वाली जानकारी नहीं होनी चाहिए।",
                     "created": "$~*$username* तैयार है और इस कक्षा में है। यूज़रनेम और पासवर्ड अभी लिख लें और छात्र को दे दें: बाद में यह पासवर्ड देखने या वापस पाने का कोई तरीका नहीं है।",
-                    "existing": "$~जिस छात्र के पास पहले से शब्दकला खाता है, उसे उस यूज़रनेम से जोड़ा जा सकता है जिससे वह साइन इन करता है, या उसके ईमेल पते से, अगर वह ईमेल से साइन इन करता है।"
+                    "existing": "$~जिस छात्र के पास पहले से शब्दकला खाता है, उसे उस यूज़रनेम से जोड़ा जा सकता है जिससे वह साइन इन करता है, या उसके ईमेल पते से, अगर वह ईमेल से साइन इन करता है।",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -850,13 +853,20 @@
                     "create": {
                         "tip": "$~इस कक्षा में नया छात्र खाता बनाएँ",
                         "label": "$~खाता बनाएँ"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~हम यह कक्षा नहीं ढूँढ सके या आपके पास इसे देखने की अनुमति नहीं है।",
                     "gallery": "$~हम इस कक्षा के लिए एक गैलरी नहीं बना सके।",
                     "limit": "$~इस कक्षा में पहले से 50 छात्र हैं, जो एक कक्षा में सबसे ज़्यादा हो सकते हैं।",
-                    "create": "$~हम वह खाता नहीं बना सके। थोड़ी देर बाद फिर कोशिश करें।"
+                    "create": "$~हम वह खाता नहीं बना सके। थोड़ी देर बाद फिर कोशिश करें।",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "characters": {

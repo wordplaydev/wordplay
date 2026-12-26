@@ -248,7 +248,7 @@ export default async function createClass(
     }
 
     // Okay, we're ready to create the user accounts!
-    const minted = await mintAccounts(planned, signin);
+    const minted = await mintAccounts(planned, signin, teacher);
     if ('failure' in minted) {
         await forgetAttempt();
         return minted.failure === 'taken'

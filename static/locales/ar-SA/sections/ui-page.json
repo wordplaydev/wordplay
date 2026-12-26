@@ -319,14 +319,17 @@
                     "students": "$~الطلاب",
                     "galleries": "$~المعارض",
                     "existing": "$~إضافة حساب موجود",
-                    "new": "$~إنشاء حساب جديد"
+                    "new": "$~إنشاء حساب جديد",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~أنشئ معرضاً لفصلك لتنظيم مهمة أو مشروع. سيكون جميع المعلمين في المشروع منسقي المعرض وجميع الطلاب منشئي المعرض.",
                     "delete": "$~حذف هذا الفصل سيحذف نهائياً المعلومات المتعلقة بالفصل، لكن مشاريعه أو معارضه أو حسابات الطلاب.",
                     "newstudent": "$~لا يوجد حساب بعد؟ اختر اسم مستخدم وكلمة مرور للطالب، ثم أعطهما له. يجب ألا يحتوي اسم المستخدم على اسم الطالب أو على معلومات تكشف هويته.",
                     "created": "$~الحساب *$username* جاهز وموجود في هذا الصف. اكتب اسم المستخدم وكلمة المرور الآن وأعطهما للطالب: لا توجد طريقة لرؤية كلمة المرور هذه أو استرجاعها لاحقًا.",
-                    "existing": "$~يمكن إضافة طالب لديه حساب في Wordplay من خلال اسم المستخدم الذي يسجّل به الدخول، أو من خلال بريده الإلكتروني إذا كان يسجّل الدخول به."
+                    "existing": "$~يمكن إضافة طالب لديه حساب في Wordplay من خلال اسم المستخدم الذي يسجّل به الدخول، أو من خلال بريده الإلكتروني إذا كان يسجّل الدخول به.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~إنشاء حساب طالب جديد في هذا الصف",
                         "label": "$~إنشاء الحساب"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~لم نتمكن من إيجاد هذا الفصل أو ليس لديك إذن لعرضه.",
                     "gallery": "$~لم نتمكن من إنشاء معرض لهذا الفصل.",
                     "limit": "$~يضم هذا الصف 50 طالبًا بالفعل، وهذا هو أكبر عدد يمكن أن يضمه الصف.",
-                    "create": "$~لم نتمكن من إنشاء هذا الحساب. حاول مرة أخرى بعد قليل."
+                    "create": "$~لم نتمكن من إنشاء هذا الحساب. حاول مرة أخرى بعد قليل.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

@@ -439,14 +439,17 @@
                     "students": "$~Ha̍k-sing",
                     "galleries": "$~Tián-lám-kuán",
                     "existing": "$~Thiam tsi̍t ê í-king ū ê tsiòng-hōo",
-                    "new": "$~Khui tsi̍t ê sin ê tsiòng-hōo"
+                    "new": "$~Khui tsi̍t ê sin ê tsiòng-hōo",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Ūi lí ê pān-kip tshòng-tshú tsi̍t-ê tián-lám-kuán, lâi tsíng-lí tsok-gia̍p á-sī tsuan-àn. Tsuan-àn lāi-té ê lóng-sī lāu-su ē tsò tián-lám-kuán ê kuán-lí-lâng, lóng-sī ha̍k-sing ē tsò tián-lám-kuán ê tsòe-tsiá.",
                     "delete": "$~Kā tsit-ê pān-kip thâi-tiāu ē éng-oán sái-tiāu pān-kip ê sìn-sik, m̄-koh pān-kip ê tsuan-àn, tián-lám-kuán, ha̍k-sing ê tiāu-hō bē tsiu-tiāu.",
                     "newstudent": "$~Iáu-bē ū tsiòng-hōo? Tuì in kéng tsi̍t ê īng-hōo-miâ kap bi̍t-bé, ánn-ni sòng hō hak-sing. Īng-hōo-miâ m̄-thang ū hak-sing ê miâ iah-sī pa̍t-hāng ē tsāi-tsi̍t-tsūn ta̍k-ê ê tsu-sìn.",
                     "created": "$~*$username* í-king chún-pī hó-sè, mā tī tsit pan lāi-té. Tshiánn tsit-má kā īng-hōo-miâ kap bi̍t-bé siá--lo̍h-lâi, sòng hō hak-sing: liáu-āu bô-hoat-tōo koh khuànn tio̍h iah-sī tshuē tńg-lâi tsit ê bi̍t-bé.",
-                    "existing": "$~Í-king ū Wordplay tsiòng-hōo ê hak-sing, ē-sái iōng in tng-teh tsāi-ji̍p ê īng-hōo-miâ lâi thiam; nā-sī in iōng email tsāi-ji̍p, mā ē-sái iōng in ê email tsū-tsí lâi thiam."
+                    "existing": "$~Í-king ū Wordplay tsiòng-hōo ê hak-sing, ē-sái iōng in tng-teh tsāi-ji̍p ê īng-hōo-miâ lâi thiam; nā-sī in iōng email tsāi-ji̍p, mā ē-sái iōng in ê email tsū-tsí lâi thiam.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -464,13 +467,20 @@
                     "create": {
                         "tip": "$~tī tsit pan khui tsi̍t ê sin ê hak-sing tsiòng-hōo",
                         "label": "$~khui tsiòng-hōo"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Guá tshē bô tsit-ê pān-kip, á-sī lí bô-khuànn--tio̍h ê khuân-hān.",
                     "gallery": "$~Guá bô-hāin ūi tsit-ê pān-kip tshòng-tshú tián-lám-kuán.",
                     "limit": "$~Tsit pan í-king ū 50 ê hak-sing, tsit-sī tsi̍t pan siōng-tsē ē-sái ū ê.",
-                    "create": "$~Guán khui bô tsit ê tsiòng-hōo. Tán tsi̍t-ē koh tshì khuànn-māi."
+                    "create": "$~Guán khui bô tsit ê tsiòng-hōo. Tán tsi̍t-ē koh tshì khuànn-māi.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

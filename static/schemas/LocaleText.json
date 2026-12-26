@@ -24601,13 +24601,23 @@
                                                 "notfound": {
                                                     "description": "[plain] Couldn't find the requested class",
                                                     "type": "string"
+                                                },
+                                                "notyours": {
+                                                    "description": "[plain] This teacher didn't create the student's account, so can't change its password",
+                                                    "type": "string"
+                                                },
+                                                "password": {
+                                                    "description": "[plain] A student's password couldn't be changed",
+                                                    "type": "string"
                                                 }
                                             },
                                             "required": [
                                                 "notfound",
                                                 "gallery",
                                                 "limit",
-                                                "create"
+                                                "create",
+                                                "password",
+                                                "notyours"
                                             ],
                                             "type": "object"
                                         },
@@ -24629,13 +24639,23 @@
                                                 "name": {
                                                     "$ref": "#/definitions/FieldText",
                                                     "description": "The name of the class"
+                                                },
+                                                "password": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "Give the chosen student a new password"
+                                                },
+                                                "student": {
+                                                    "description": "[plain] Names the menu for choosing which student gets a new password",
+                                                    "type": "string"
                                                 }
                                             },
                                             "required": [
                                                 "name",
                                                 "description",
                                                 "delete",
-                                                "create"
+                                                "create",
+                                                "password",
+                                                "student"
                                             ],
                                             "type": "object"
                                         },
@@ -24646,6 +24666,10 @@
                                         "prompt": {
                                             "additionalProperties": false,
                                             "properties": {
+                                                "changed": {
+                                                    "$ref": "#/definitions/Template%3C%5B%22username%22%5D%3E",
+                                                    "description": "[formatted] Confirm a student's new password, and say to write it down now"
+                                                },
                                                 "created": {
                                                     "$ref": "#/definitions/Template%3C%5B%22username%22%5D%3E",
                                                     "description": "[formatted] Confirm a new student account, and say to write its password down now"
@@ -24665,6 +24689,10 @@
                                                 "newstudent": {
                                                     "$ref": "#/definitions/FormattedText",
                                                     "description": "[formatted] Explain creating an account for a student who joins the class late"
+                                                },
+                                                "password": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] Explain giving a new password to a student who forgot theirs, and which students it works for"
                                                 }
                                             },
                                             "required": [
@@ -24672,7 +24700,9 @@
                                                 "delete",
                                                 "existing",
                                                 "newstudent",
-                                                "created"
+                                                "created",
+                                                "password",
+                                                "changed"
                                             ],
                                             "type": "object"
                                         },
@@ -24691,6 +24721,10 @@
                                                     "description": "[plain] Header over creating an account for a student who has none",
                                                     "type": "string"
                                                 },
+                                                "password": {
+                                                    "description": "[plain] Header over giving a student a new password",
+                                                    "type": "string"
+                                                },
                                                 "students": {
                                                     "description": "[plain] The student header",
                                                     "type": "string"
@@ -24705,7 +24739,8 @@
                                                 "students",
                                                 "galleries",
                                                 "existing",
-                                                "new"
+                                                "new",
+                                                "password"
                                             ],
                                             "type": "object"
                                         }

@@ -1146,13 +1146,17 @@ test('resolving a color needs no basis', () => {
 // Restarting a listener that ended in an error that may pass is **+0 files** and moves
 // Page and the projects page by a hundredth: `Database.listen` and its use by the
 // project, gallery, character, how-to and chat listeners, all of which every page carries.
+//
+// A teacher changing a student's password is **+0 files** and moves the galleries page
+// by a hundredth: seven strings for the class page in the en-US text every page
+// carries. The call itself is in its own module, which only the class page imports.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
     ['src/routes/+layout.svelte', 548, 4.39],
     ['src/components/app/Page.svelte', 571, 4.65],
     ['src/routes/[[locale]]/+page.svelte', 586, 4.74],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.75],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.76],
     ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.79],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);

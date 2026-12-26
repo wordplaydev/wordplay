@@ -35,6 +35,10 @@ export type Handle = {
      *  join from a region and birthday that are never stored. Absent means
      *  already eligible — accounts made before this, and class students. */
     emailEligibleOn?: number;
+    /** The teacher who made this account for a class. Only that teacher may
+     *  change its password: being in a class proves nothing, since a teacher
+     *  can add any account to theirs. */
+    madeBy?: string;
 };
 
 /** Whether a stored document is a handle. A field the type lists as optional
@@ -47,7 +51,8 @@ export function isHandle(value: unknown): value is Handle {
         typeof value.folded === 'string' &&
         typeof value.claimed === 'number' &&
         (value.emailEligibleOn === undefined ||
-            typeof value.emailEligibleOn === 'number')
+            typeof value.emailEligibleOn === 'number') &&
+        (value.madeBy === undefined || typeof value.madeBy === 'string')
     );
 }
 
@@ -133,7 +138,7 @@ export async function reserveUsername(
 export async function assignUsername(
     uid: string,
     username: string,
-    extra: { emailEligibleOn?: number } = {},
+    extra: { emailEligibleOn?: number; madeBy?: string } = {},
 ): Promise<void> {
     const db = getFirestore();
     const folded = foldUsername(username);
@@ -153,6 +158,7 @@ export async function assignUsername(
         ...(extra.emailEligibleOn === undefined
             ? {}
             : { emailEligibleOn: extra.emailEligibleOn }),
+        ...(extra.madeBy === undefined ? {} : { madeBy: extra.madeBy }),
     } satisfies Handle);
     await batch.commit();
 }

@@ -319,14 +319,17 @@
                     "students": "$~ਵਿਦਿਆਰਥੀ",
                     "galleries": "$~ਗੈਲਰੀਆਂ",
                     "existing": "$~ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਖਾਤਾ ਜੋੜੋ",
-                    "new": "$~ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ"
+                    "new": "$~ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~ਕਿਸੇ ਅਸਾਈਨਮੈਂਟ ਜਾਂ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਸੰਗਠਿਤ ਕਰਨ ਲਈ ਆਪਣੀ ਕਲਾਸ ਲਈ ਇੱਕ ਗੈਲਰੀ ਬਣਾਓ। ਪ੍ਰੋਜੈਕਟ ਦੇ ਸਾਰੇ ਅਧਿਆਪਕ ਗੈਲਰੀ ਕਿਊਰੇਟਰ ਅਤੇ ਸਾਰੇ ਵਿਦਿਆਰਥੀ ਗੈਲਰੀ ਨਿਰਮਾਤਾ ਹੋਣਗੇ।",
                     "delete": "$~ਇਸ ਕਲਾਸ ਨੂੰ ਮਿਟਾਉਣ ਨਾਲ ਕਲਾਸ, ਪਰ ਇਸਦੇ ਪ੍ਰੋਜੈਕਟਾਂ, ਗੈਲਰੀਆਂ, ਜਾਂ ਵਿਦਿਆਰਥੀ ਖਾਤਿਆਂ ਬਾਰੇ ਜਾਣਕਾਰੀ ਸਥਾਈ ਤੌਰ 'ਤੇ ਮਿਟ ਜਾਵੇਗੀ।",
                     "newstudent": "$~ਅਜੇ ਤੱਕ ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਹੈ? ਉਨ੍ਹਾਂ ਲਈ ਇੱਕ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਚੁਣੋ, ਫਿਰ ਦੋਵੇਂ ਵਿਦਿਆਰਥੀ ਨੂੰ ਦੇ ਦਿਓ। ਵਰਤੋਂਕਾਰ-ਨਾਮ ਵਿੱਚ ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ ਜਾਂ ਹੋਰ ਪਛਾਣ ਵਾਲੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੋਣੀ ਚਾਹੀਦੀ।",
                     "created": "$~*$username* ਤਿਆਰ ਹੈ ਅਤੇ ਇਸ ਜਮਾਤ ਵਿੱਚ ਹੈ। ਵਰਤੋਂਕਾਰ-ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਹੁਣੇ ਲਿਖ ਲਓ ਅਤੇ ਵਿਦਿਆਰਥੀ ਨੂੰ ਦੇ ਦਿਓ: ਇਸ ਪਾਸਵਰਡ ਨੂੰ ਬਾਅਦ ਵਿੱਚ ਦੇਖਣ ਜਾਂ ਵਾਪਸ ਲੈਣ ਦਾ ਕੋਈ ਤਰੀਕਾ ਨਹੀਂ ਹੈ।",
-                    "existing": "$~ਜਿਸ ਵਿਦਿਆਰਥੀ ਕੋਲ ਪਹਿਲਾਂ ਹੀ Wordplay ਖਾਤਾ ਹੈ, ਉਸ ਨੂੰ ਉਸ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਨਾਲ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਿਸ ਨਾਲ ਉਹ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ, ਜਾਂ ਉਸ ਦੇ ਈਮੇਲ ਪਤੇ ਨਾਲ ਜੇ ਉਹ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ।"
+                    "existing": "$~ਜਿਸ ਵਿਦਿਆਰਥੀ ਕੋਲ ਪਹਿਲਾਂ ਹੀ Wordplay ਖਾਤਾ ਹੈ, ਉਸ ਨੂੰ ਉਸ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਨਾਲ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਿਸ ਨਾਲ ਉਹ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ, ਜਾਂ ਉਸ ਦੇ ਈਮੇਲ ਪਤੇ ਨਾਲ ਜੇ ਉਹ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ।",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~ਇਸ ਜਮਾਤ ਵਿੱਚ ਨਵਾਂ ਵਿਦਿਆਰਥੀ ਖਾਤਾ ਬਣਾਓ",
                         "label": "$~ਖਾਤਾ ਬਣਾਓ"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~ਅਸੀਂ ਇਸ ਕਲਾਸ ਨੂੰ ਨਹੀਂ ਲੱਭ ਸਕੇ ਜਾਂ ਤੁਹਾਡੇ ਕੋਲ ਇਸਨੂੰ ਦੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।",
                     "gallery": "$~ਅਸੀਂ ਇਸ ਕਲਾਸ ਲਈ ਗੈਲਰੀ ਨਹੀਂ ਬਣਾ ਸਕੇ।",
                     "limit": "$~ਇਸ ਜਮਾਤ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ 50 ਵਿਦਿਆਰਥੀ ਹਨ, ਜੋ ਕਿ ਇੱਕ ਜਮਾਤ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਹੋ ਸਕਦੇ ਹਨ।",
-                    "create": "$~ਅਸੀਂ ਉਹ ਖਾਤਾ ਨਹੀਂ ਬਣਾ ਸਕੇ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।"
+                    "create": "$~ਅਸੀਂ ਉਹ ਖਾਤਾ ਨਹੀਂ ਬਣਾ ਸਕੇ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

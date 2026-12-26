@@ -36,6 +36,8 @@ import type {
     SwitchToPasswordOutput,
     UsernameAvailableInputs,
     UsernameAvailableOutput,
+    ResetStudentPasswordInputs,
+    ResetStudentPasswordOutput,
     AddClassStudentInputs,
     AddClassStudentOutput,
     CreateClassInputs,
@@ -71,6 +73,7 @@ import usernameAvailableHandler from './usernameAvailable.js';
 import compactProjectUpdatesHandler from './compactProjectUpdates.js';
 import addClassStudentHandler from './addClassStudent.js';
 import createClassHandler from './createClass.js';
+import resetStudentPasswordHandler from './resetStudentPassword.js';
 import { CreateClassTimeoutSeconds } from './classCreation.js';
 import moderateGalleryHandler from './moderateGallery.js';
 import moderateHandler from './moderate.js';
@@ -412,6 +415,13 @@ export const addClassStudent = onCall<
     AddClassStudentInputs,
     Promise<AddClassStudentOutput>
 >({ ...cors, ...appcheck }, noProxy(addClassStudentHandler));
+
+/** A teacher gives a student whose account they made a new password. App
+ *  Check, since it changes who can sign in to an account. */
+export const resetStudentPassword = onCall<
+    ResetStudentPasswordInputs,
+    Promise<ResetStudentPasswordOutput>
+>({ ...cors, ...appcheck }, noProxy(resetStudentPasswordHandler));
 
 /** Fetches all GitHub contributors and opens a PR with the updated JSON every Friday at 2 am PT. */
 export const refreshContributors = onSchedule(
