@@ -71,7 +71,7 @@ import type Node from '#nodes/Node.ts';
 import Source from '#nodes/Source.ts';
 import { REMIX_SYMBOL } from '#parser/Symbols.ts';
 import { must } from '#util/nullable.ts';
-import { type Observable } from 'dexie';
+import type { Observable } from 'dexie';
 import { FirebaseError } from 'firebase/app';
 import type { User } from 'firebase/auth';
 import {

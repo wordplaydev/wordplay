@@ -1,5 +1,5 @@
 import coreDateTimes from '#locale/datetimes-core.json';
-import { type DateTimeData } from '#locale/dateTimeFormats.ts';
+import type { DateTimeData } from '#locale/dateTimeFormats.ts';
 import enUSDateTimes from '#locale/en-US-datetimes.json';
 import type Locale from '#locale/Locale.ts';
 import { getLocaleLanguage } from '#locale/LocaleText.ts';

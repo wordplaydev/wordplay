@@ -1,7 +1,7 @@
 import { ensureAppCheck, ensureAuth, firestore } from '#db/firebase.ts';
 import { FirebaseError } from 'firebase/app';
 import concretize from '#locale/concretize.ts';
-import { type LocaleTextAccessor } from '#locale/Locales.ts';
+import type { LocaleTextAccessor } from '#locale/Locales.ts';
 import { getBestSupportedLocales } from '#locale/getBestSupportedLocales.ts';
 import {
     isSupportedLocale,
@@ -10,7 +10,7 @@ import {
 import { resolveWritingLayout } from '#locale/Scripts.ts';
 // Value symbols from firebase/auth are dynamically imported at use so the auth
 // SDK stays out of the eager chunk; only the erased types are imported here.
-import { type Auth, type Unsubscribe, type User } from 'firebase/auth';
+import type { Auth, Unsubscribe, User } from 'firebase/auth';
 import {
     deleteDoc,
     doc,
@@ -31,7 +31,7 @@ import type { SeasonShown } from '#seasons/Season.ts';
 import { prefersReducedMotion } from '#db/settings/prefersReducedMotion.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import type LocaleText from '#locale/LocaleText.ts';
-import { type FormattedText } from '#locale/LocaleText.ts';
+import type { FormattedText } from '#locale/LocaleText.ts';
 import { CharactersDatabase } from '#db/characters/CharacterDatabase.svelte.ts';
 import { ChatDatabase } from '#db/chats/ChatDatabase.svelte.ts';
 import CreatorDatabase, {

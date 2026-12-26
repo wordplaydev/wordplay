@@ -1,7 +1,7 @@
 <script lang="ts">
     import LocalizedText from '#components/widgets/LocalizedText.svelte';
     import type { LocaleTextAccessor } from '#locale/Locales.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
 
     interface Props {
         /** Whether the header is in a list of blocks of text, and therefore should be offset to the inline start and have a block margin. */
