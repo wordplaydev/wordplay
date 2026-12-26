@@ -3001,6 +3001,12 @@
                 "heading": "$~ਨਵੀਆਂ ਗੱਲਾਂਬਾਤਾਂ",
                 "open": "$~ਇਹਨਾਂ ਨੂੰ ਪੜ੍ਹੋ",
                 "body": "$~$#count[ਇੱਕ ਗੱਲ-ਬਾਤ ਵਿੱਚ ਤੁਹਾਡੇ ਨਾ ਪੜ੍ਹੇ ਸੁਨੇਹੇ ਹਨ।|$count ਗੱਲਾਂ-ਬਾਤਾਂ ਵਿੱਚ ਤੁਹਾਡੇ ਨਾ ਪੜ੍ਹੇ ਸੁਨੇਹੇ ਹਨ।]"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

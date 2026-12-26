@@ -59,6 +59,12 @@ beforeAll(async () => {
             .doc('usernames/handletest-creator')
             .set({ v: 1, uid: Users.Creator, username: Users.Creator });
         await store.doc('signinThrottle/e:abc123').set({ v: 1, sent: [0] });
+        await store.doc(`teacherRequests/${Users.Creator}`).set({
+            uid: Users.Creator,
+            about: 'Grade 6',
+            status: 'pending',
+            requested: 0,
+        });
     });
 });
 
@@ -215,6 +221,51 @@ describe('an administrator', () => {
                 .firestore()
                 .doc(`handles/${Users.Creator}`)
                 .get(),
+        );
+    });
+});
+
+describe('teacherRequests', () => {
+    it('someone can read where their own request stands', async () => {
+        await assertSucceeds(
+            db(Users.Creator).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+    });
+
+    it('nobody else can read it, a moderator included', async () => {
+        await assertFails(
+            db(Users.Other).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+        await assertFails(
+            db(Users.Mod, true).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+        await assertFails(
+            db(null).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+    });
+
+    it('nobody can list the queue', async () => {
+        await assertFails(
+            db(Users.Mod, true)
+                .collection('teacherRequests')
+                .where('status', '==', 'pending')
+                .get(),
+        );
+    });
+
+    it('someone cannot approve themselves, or ask without the callable', async () => {
+        await assertFails(
+            db(Users.Creator)
+                .doc(`teacherRequests/${Users.Creator}`)
+                .update({ status: 'approved' }),
+        );
+        await assertFails(
+            db(Users.Other).doc(`teacherRequests/${Users.Other}`).set({
+                uid: Users.Other,
+                about: 'x',
+                status: 'approved',
+                requested: 0,
+            }),
         );
     });
 });

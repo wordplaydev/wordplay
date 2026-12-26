@@ -51,6 +51,12 @@
                 "body": "$~Sign in karne ke liye neeche diye gaye button ko chunein. Yeh link sirf ek baar chalta hai, aur sirf thodi der ke liye.",
                 "button": "$~Sign in karein",
                 "disclaimer": "$~Agar aapne sign in karne ko nahin kaha tha, to aap is email ko nazarandaaz kar sakte hain. Is link ke baghair koi bhi aapke account mein daakhil nahin ho sakta."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "font": {

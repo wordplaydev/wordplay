@@ -3017,6 +3017,12 @@
                 "heading": "$~Nouvelles discussions",
                 "open": "$~Les lire",
                 "body": "$~Il y a des messages que vous n'avez pas lus dans $#count[une discussion|$#count discussions|$count discussions]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

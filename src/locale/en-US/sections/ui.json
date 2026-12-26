@@ -39,6 +39,12 @@
                 "body": "Reports and listing requests wait in the moderation queue until someone decides about them.",
                 "open": "Start reviewing"
             },
+            "teacher": {
+                "subject": "You can now teach with Wordplay",
+                "heading": "Welcome, teacher",
+                "body": "Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "Create a class"
+            },
             "chat": {
                 "subject": "You have unread chats",
                 "heading": "New chats",

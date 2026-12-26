@@ -1150,12 +1150,16 @@ test('resolving a color needs no basis', () => {
 // A teacher changing a student's password is **+0 files** and moves the galleries page
 // by a hundredth: seven strings for the class page in the en-US text every page
 // carries. The call itself is in its own module, which only the class page imports.
+//
+// Asking to teach in the app is **+0 files** and moves the home page by a hundredth:
+// the strings for the request form, the queue and the approval email in the en-US
+// text every page carries. The form and the queue are imported only by their pages.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
     ['src/routes/+layout.svelte', 548, 4.39],
     ['src/components/app/Page.svelte', 571, 4.65],
-    ['src/routes/[[locale]]/+page.svelte', 586, 4.74],
+    ['src/routes/[[locale]]/+page.svelte', 586, 4.75],
     ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.76],
     ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.79],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {

@@ -51,6 +51,12 @@
                 "body": "$~സൈൻ ഇൻ ചെയ്യാൻ താഴെയുള്ള ബട്ടൺ തിരഞ്ഞെടുക്കുക. ഈ ലിങ്ക് ഒരു തവണ മാത്രമേ പ്രവർത്തിക്കൂ, കുറച്ച് സമയത്തേക്ക് മാത്രം.",
                 "button": "$~സൈൻ ഇൻ ചെയ്യുക",
                 "disclaimer": "$~നിങ്ങൾ സൈൻ ഇൻ ചെയ്യാൻ ആവശ്യപ്പെട്ടിട്ടില്ലെങ്കിൽ ഈ ഇമെയിൽ അവഗണിക്കാം — ഈ ലിങ്ക് ഇല്ലാതെ ആർക്കും നിങ്ങളുടെ അക്കൗണ്ടിൽ കയറാൻ കഴിയില്ല."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "font": {

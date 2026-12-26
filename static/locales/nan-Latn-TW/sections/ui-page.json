@@ -331,11 +331,24 @@
                 "error": {
                     "offline": "$~Guán bô-hoat-tōo khuànn lí sī-m̄-sī lāu-su. Lí ū teng-ji̍p--bô?",
                     "login": "$~Lí tio̍h-ài <teng-ji̍p@://login>, tsiah ē-tàng kuán-lí pan.",
-                    "teacher": "$~Lí tio̍h-ài ū lāu-su ê khuân-lī, tsiah ē-tàng khí pan kap kuán-lí pan. Tshiánn thiâm tsit-tiunn piáu, lán lâi sio-tsiah-sik!"
+                    "teacher": "$!Lí tio̍h-ài ū lāu-su ê khuân-lī, tsiah ē-tàng khí pan kap kuán-lí pan. Tshiánn thiâm tsit-tiunn piáu, lán lâi sio-tsiah-sik!"
                 },
                 "link": {
-                    "request": "$~Sin-tshiánn lāu-su khuân-lī",
                     "new": "$~Khí tsi̍t-ê pan"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1450,6 +1463,25 @@
                     "offline": "$~Bô-hoat-tō kā ū khuân-lī ê lâng tsàu-tio̍h. Lí ū liân-sòa-ing-uân bô?",
                     "save": "$~Bô-hoat-tō kā tsit-ê kái-piàn khǹg-khí-lâi. Koh tshìn-khuànn-māi?",
                     "none": "$~Ti̍h-ài sian-tsú tsi̍t-ê khuân-lī tsiah thang ka-ji̍p lâng."
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

@@ -468,6 +468,14 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+    // A request to teach: written only by the requestTeacher and
+    // decideTeacherRequests callables, and read by its own account so the
+    // Teach page can say where it stands. A superuser reads the queue through
+    // a callable, since deciding needs addresses that only Auth holds.
+    match /teacherRequests/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
     // The uniqueness index for usernames (#628), keyed by the case- and
     // width-folded name so `Alice` and `alice` cannot both exist. Firestore has
     // no unique-column constraint, so the only way to make "check, then claim"

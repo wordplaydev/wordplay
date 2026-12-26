@@ -737,6 +737,50 @@ export type ResetStudentPasswordError =
     | 'unverified';
 export type ResetStudentPasswordOutput = { error?: ResetStudentPasswordError };
 
+// FUNCTION requestTeacher, getTeacherRequests, decideTeacherRequests
+/** Where a request to teach stands. */
+export type TeacherRequestStatus = 'pending' | 'approved' | 'denied';
+/** `teacherRequests/{uid}`: one per account, written only by the server and
+ *  readable only by that account. It holds no address; those stay in Auth. */
+export type TeacherRequest = {
+    uid: string;
+    /** Where and whom they teach, in their own words. */
+    about: string;
+    status: TeacherRequestStatus;
+    /** When it was last asked, in milliseconds. */
+    requested: number;
+};
+export type RequestTeacherInputs = { about: string };
+export type RequestTeacherError =
+    /** No verified mailbox, or not yet old enough to hold one. */
+    | 'ineligible'
+    /** Nothing written, or too much. */
+    | 'invalid'
+    | 'daily'
+    | 'failed'
+    /** The client's own reading of a refused App Check token. */
+    | 'unverified';
+export type RequestTeacherOutput = {
+    status?: TeacherRequestStatus;
+    error?: RequestTeacherError;
+};
+/** One waiting request, as a superuser sees it. */
+export type PendingTeacherRequest = {
+    uid: string;
+    username: string | null;
+    email: string | null;
+    about: string;
+    requested: number;
+};
+export type GetTeacherRequestsOutput = {
+    requests: PendingTeacherRequest[];
+    /** Whether more are waiting than this page holds. */
+    more: boolean;
+};
+export type DecideTeacherRequestsInputs = { uids: string[]; approve: boolean };
+/** Whose requests were decided; one already decided is left out. */
+export type DecideTeacherRequestsOutput = { decided: string[] };
+
 // FUNCTION sendSigninLink
 /** Email a sign-in link to an existing account (#628). */
 export type SendSigninLinkInputs = { email: string; locale?: string };

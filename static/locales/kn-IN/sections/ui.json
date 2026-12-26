@@ -3003,6 +3003,12 @@
                 "heading": "$~ಹೊಸ ಚಾಟ್‌ಗಳು",
                 "open": "$~ಅವುಗಳನ್ನು ಓದಿ",
                 "body": "$~ನೀವು ಓದದ ಸಂದೇಶಗಳು $#count[ಒಂದು ಚಾಟ್‌ನಲ್ಲಿವೆ|$count ಚಾಟ್‌ಗಳಲ್ಲಿವೆ]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

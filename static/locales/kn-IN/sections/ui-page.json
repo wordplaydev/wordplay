@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~ನಿಮ್ಮ ಶಿಕ್ಷಕರ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವು ಲಾಗಿನ್ ಆಗಿದ್ದೀರಾ?",
                     "login": "$~ತರಗತಿಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನೀವು <ಲಾಗಿನ್ ಆಗಿರಬೇಕು@://login>.",
-                    "teacher": "$~ತರಗತಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ನಿಮಗೆ ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳು ಬೇಕಾಗುತ್ತವೆ. ಈ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ ಮತ್ತು ಪರಸ್ಪರ ತಿಳಿದುಕೊಳ್ಳೋಣ!"
+                    "teacher": "$!ತರಗತಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ನಿಮಗೆ ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳು ಬೇಕಾಗುತ್ತವೆ. ಈ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ ಮತ್ತು ಪರಸ್ಪರ ತಿಳಿದುಕೊಳ್ಳೋಣ!"
                 },
                 "link": {
-                    "request": "$~ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳನ್ನು ವಿನಂತಿಸಿ",
                     "new": "$~ತರಗತಿಯನ್ನು ರಚಿಸಿ"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -1443,6 +1456,25 @@
                         "label": "$~ನೋಡಿ",
                         "tip": "$~ಈ ರಚನೆಕಾರರಂತೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಓದಲು-ಮಾತ್ರ ಅವಧಿಯನ್ನು ತೆರೆಯಿರಿ"
                     }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
                 }
             }
         }

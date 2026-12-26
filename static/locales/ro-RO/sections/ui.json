@@ -3014,6 +3014,12 @@
                 "heading": "$~Discuții noi",
                 "open": "$~Citește-le",
                 "body": "$~Ai mesaje necitite în $#count[o discuție|$#count discuții|$count de discuții]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {
