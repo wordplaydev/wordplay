@@ -1,0 +1,103 @@
+# Drives classes of real browsers against test.wordplay.dev, reads what the
+# test project did meanwhile, and removes every account it made. Started by
+# hand only; tests/load/ has the scripts and the reasons.
+name: Load test
+
+on:
+    workflow_dispatch:
+        inputs:
+            run_id:
+                description: 'A short name for this run (3-10 lowercase letters and digits)'
+                required: true
+            classes:
+                description: 'Classes to drive at once (two jobs each; at most 10 on a free plan)'
+                default: '1'
+            students:
+                description: 'Students per class'
+                default: '30'
+            minutes:
+                description: 'Minutes each class works'
+                default: '30'
+            largest:
+                description: 'Also make one undriven class of this many students (0 for none)'
+                default: '50'
+            keep:
+                description: 'Leave the accounts in place afterwards'
+                type: boolean
+                default: false
+
+permissions:
+    contents: read
+
+env:
+    WORDPLAY_LOAD_KEY: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_WORDPLAY_DEV }}
+    WORDPLAY_LOAD_DEBUG_TOKEN: ${{ secrets.WORDPLAY_LOAD_DEBUG_TOKEN }}
+
+jobs:
+    setup:
+        runs-on: ubuntu-latest
+        outputs:
+            matrix: ${{ steps.plan.outputs.matrix }}
+            started: ${{ steps.plan.outputs.started }}
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - run: echo "${{ secrets.ENV_DEV }}" > .env.wordplay-dev
+            - run: npx tsx tests/load/setupRun.ts "${{ inputs.run_id }}" "${{ inputs.classes }}" "${{ inputs.students }}" "${{ inputs.largest }}"
+            - id: plan
+              run: |
+                  node -e '
+                    const classes = Number(process.argv[1]);
+                    const jobs = [];
+                    for (let c = 0; c < classes; c++) for (let p = 0; p < 2; p++) jobs.push({ class: c, part: p });
+                    console.log("matrix=" + JSON.stringify({ include: jobs }));
+                  ' "${{ inputs.classes }}" >> "$GITHUB_OUTPUT"
+                  echo "started=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "$GITHUB_OUTPUT"
+
+    drive:
+        needs: setup
+        runs-on: ubuntu-latest
+        timeout-minutes: 120
+        strategy:
+            fail-fast: false
+            matrix: ${{ fromJSON(needs.setup.outputs.matrix) }}
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - run: npx playwright install --with-deps chromium
+            - run: echo "${{ secrets.ENV_DEV }}" > .env.wordplay-dev
+            - run: npx tsx tests/load/driveClass.ts "${{ inputs.run_id }}" "${{ matrix.class }}" "${{ matrix.part }}" 2 "${{ inputs.minutes }}"
+            - uses: actions/upload-artifact@v6
+              if: always()
+              with:
+                  name: load-${{ inputs.run_id }}-c${{ matrix.class }}p${{ matrix.part }}
+                  path: tests/load/results/
+                  retention-days: 14
+
+    usage:
+        needs: [setup, drive]
+        if: always() && needs.setup.result == 'success'
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - run: echo "${{ secrets.ENV_DEV }}" > .env.wordplay-dev
+            # Monitoring trails by a few minutes.
+            - run: sleep 300
+            - run: npx tsx tests/load/usage.ts "${{ needs.setup.outputs.started }}" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" | tee usage.json
+            - run: |
+                  { echo '## Test project usage during the run'; echo '```json'; cat usage.json; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+            - if: ${{ !inputs.keep }}
+              run: npx tsx tests/load/cleanup.ts "${{ inputs.run_id }}"

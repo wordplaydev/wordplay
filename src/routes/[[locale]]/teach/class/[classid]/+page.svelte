@@ -220,6 +220,7 @@
         <Button
             tip={(l) => l.ui.page.galleries.button.newgallery}
             action={() => createGallery(classData)}
+            testid="class-new-gallery"
             large
             icon="+"
         ></Button>

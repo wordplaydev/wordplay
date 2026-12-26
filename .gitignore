@@ -67,3 +67,6 @@ wiki/
 
 # vitest coverage reports (npm run test:coverage)
 /coverage
+
+# A load run's reports name test accounts; they stay on the machine that ran it.
+tests/load/results/
