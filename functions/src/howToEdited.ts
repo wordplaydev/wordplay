@@ -188,11 +188,28 @@ export default async function howToEdited(
 }
 
 /**
+ * Whether this write is the first time a how-to was published. `publishedAt`
+ * is set by the first publish and kept when one is taken back, so a how-to
+ * published, withdrawn and published again was announced already; without
+ * that test every re-publish mailed the whole class.
+ */
+export function isFirstPublish(
+    before: Record<string, unknown> | undefined,
+    after: Record<string, unknown>,
+): boolean {
+    return (
+        before?.published !== true &&
+        after.published === true &&
+        typeof before?.publishedAt !== 'number'
+    );
+}
+
+/**
  * Tell a gallery that one of its how-tos has been published.
  *
  * The one derived notice with a real transition to hang mail off: `published`
- * going from not-true to true happens exactly once, and this trigger is the
- * only place that can see it. The bell still derives its own copy from the
+ * going from not-true to true for the first time, which this trigger is the
+ * only place that can see. The bell still derives its own copy from the
  * how-to, within a thirty-day window — this only sends.
  *
  * Honors the two gates the bell honors: the writer's own choice not to
@@ -205,7 +222,7 @@ export async function announcePublished(
     before: Record<string, unknown> | undefined,
     after: Record<string, unknown>,
 ): Promise<void> {
-    if (before?.published === true || after.published !== true) return;
+    if (!isFirstPublish(before, after)) return;
     // The author's own choice, which the push this replaced also honored.
     const social = after.social;
     if (!isRecord(social) || social.notifySubscribers !== true) return;
