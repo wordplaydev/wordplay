@@ -257,6 +257,61 @@ describe('a project this account only reads', () => {
     });
 });
 
+describe('a removal from a gallery', () => {
+    test('is taken though the copy that says so is no later than ours', () => {
+        // Removed by a curator on an earlier release, which stamped nothing
+        // and left the timestamp alone. The merge was computed and dropped,
+        // so the next save put the gallery back, which the rules refuse.
+        const shared = cloudProject('1').withGallery('class');
+        Projects.track(shared, true, PersistenceType.Online, true);
+        Projects.track(
+            shared.withGallery(null),
+            true,
+            PersistenceType.Online,
+            true,
+        );
+
+        const history = Projects.getHistory(shared.getID());
+        expect(history?.getCurrent().getGallery()).toBeNull();
+        // It is what the cloud holds, so there is nothing to send back.
+        expect(history?.isUnsaved()).toBe(false);
+    });
+
+    test('with a stamp is taken while this device holds later typing', async () => {
+        const base = cloudProject('1');
+        const shared = base
+            .withGallery('class')
+            .bumpStampsFrom(base, 'student');
+        Projects.track(shared, true, PersistenceType.Online, true);
+        const removed = shared
+            .withGallery(null)
+            .bumpStampsFrom(shared, 'teacher')
+            .withNewTime();
+        await Projects.edit(laterVersion(shared, '1 + 1', 1), true, false);
+        Projects.track(removed, true, PersistenceType.Online, true);
+
+        const history = Projects.getHistory(shared.getID());
+        expect(history?.getCurrent().getGallery()).toBeNull();
+        expect(codeOf(shared.getID())).toBe('1 + 1');
+        expect(history?.isUnsaved()).toBe(true);
+    });
+
+    test('is not read into a row this device kept from before the share', () => {
+        const base = cloudProject('1');
+        Projects.track(
+            base.withGallery('class'),
+            true,
+            PersistenceType.Online,
+            true,
+        );
+        Projects.track(base, true, PersistenceType.Online, false, false);
+
+        expect(
+            Projects.getHistory(base.getID())?.getCurrent().getGallery(),
+        ).toBe('class');
+    });
+});
+
 describe('rows read from this device', () => {
     test('only the rows that changed since the last read are parsed', async () => {
         // The device cache hands over every row whenever any one is written.

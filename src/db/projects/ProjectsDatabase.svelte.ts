@@ -1054,7 +1054,7 @@ export default class ProjectsDatabase {
                 // otherwise roll back the Y.Doc to the snapshot's older
                 // code).
                 const localTimestampBeforeMerge = current.getTimestamp();
-                let merged = current.mergeWith(project);
+                let merged = current.mergeWith(project, fromCloud);
 
                 // mergeWith keeps our sources, because for an open project
                 // the live session merges code. For one that is not open, one
@@ -1093,10 +1093,14 @@ export default class ProjectsDatabase {
                 // Edit if anything changed, or if the arriving copy raised
                 // our timestamp: Project.equals compares only id, name and
                 // sources, and a merged project saved with the older
-                // timestamp would look older than the document it merged.
+                // timestamp would look older than the document it merged. It
+                // says nothing of the other fields either, so a removal from a
+                // gallery that was no later than our copy was dropped here,
+                // and our next save put the gallery back or was refused.
                 if (
                     decision.checkpoint ||
                     !merged.equals(current) ||
+                    !merged.sameMetadataAs(current) ||
                     merged.getTimestamp() > current.getTimestamp()
                 ) {
                     const wasSaved = !history.isUnsaved();
@@ -1954,7 +1958,11 @@ export default class ProjectsDatabase {
             project.getOwner() !== null &&
             !project.hasContributor(reader) &&
             held.getCodeState() === 'saved';
-        if (project !== undefined && !leftover) return project;
+        // Offline there is nothing to ask, and waiting out the read's budget
+        // would hold the page for that long.
+        const offline =
+            typeof navigator !== 'undefined' && navigator.onLine === false;
+        if (project !== undefined && (!leftover || offline)) return project;
 
         // Not there? Check the local database. We may not have finished hydrating yet.
         if (this.IndexedDBSupported && !leftover) {
@@ -2568,9 +2576,11 @@ export default class ProjectsDatabase {
                                 write.card.id,
                                 sentCard(write.card, now),
                             );
-                } catch {
+                } catch (refused) {
                     // One card the rules refuse refuses the batch it is in,
-                    // every session, so the rest go one at a time.
+                    // every session, so the rest go one at a time. A batch
+                    // that never arrived is left for the next session.
+                    if (this.database.isConnectivityError(refused)) continue;
                     for (const write of chunk) {
                         const ref = doc(
                             db,

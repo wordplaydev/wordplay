@@ -2736,7 +2736,7 @@ export default class Project {
      * - **persisted** is sticky-true — once any replica has saved it
      *   to the cloud, it stays persisted.
      */
-    mergeWith(other: Project): Project {
+    mergeWith(other: Project, fromCloud = false): Project {
         const localStamps = this.data.stamps;
         const remoteStamps = other.data.stamps;
         const fallbackPrefersLocal =
@@ -2776,8 +2776,11 @@ export default class Project {
             // it (a curator removing a member, a tab on an earlier release)
             // arrives with the stamp unchanged. Keeping ours on that tie
             // saved the old gallery back, which the rules now refuse for
-            // someone no longer in it, so the project stopped saving.
+            // someone no longer in it, so the project stopped saving. Only
+            // the cloud's copy says so: a row left on this device from before
+            // the project was shared ties the same way and is merely old.
             gallery:
+                fromCloud &&
                 other.data.gallery === null &&
                 compareStamps(
                     getStamp(localStamps, 'gallery'),
