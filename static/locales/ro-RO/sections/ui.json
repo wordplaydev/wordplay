@@ -2228,7 +2228,7 @@
                     "description": "$~Mesajul de chat de trimis",
                     "placeholder": "$~Scrieți un mesaj"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Acest mesaj este prea lung pentru a fi trimis. Fă-l mai scurt sau trimite-l în mai multe mesaje."
             },
             "button": {
                 "submit": {

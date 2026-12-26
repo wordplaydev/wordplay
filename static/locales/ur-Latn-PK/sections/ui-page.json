@@ -1080,7 +1080,7 @@
                     "mismatched": "$~Dono password aapas mein nahin milte.",
                     "tooMany": "$~Aap ne bahut baar login karne ki koshish ki aur nakaam rahe. Dobara koshish ke liye aap ko intezaar karna hoga.",
                     "unsaved": "$~Aap ki kuch tabdeeliyan abhi online mehfooz nahin hui hain. Agar aap abhi log out karte hain, to woh is device se zaya ho jayengi.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Aap aaj is kaam ko jitni baar kar sakte the, kar chuke hain. Kal dobara koshish karein."
                 },
                 "feedback": {
                     "changing": "$~Naya email jama kiya ja raha hai...",

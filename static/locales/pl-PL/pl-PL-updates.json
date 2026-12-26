@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Czytniki ekranu mogą teraz otwierać i zamykać strzałki, które pokazują więcej, a naciśnięcie /Spacji/ na strzałce lub przełączniku nie przewija już strony. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Animacje ładowania stoją teraz w miejscu, gdy wyłączysz animacje. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Poprawiliśmy niektóre tłumaczenia, które miały zbędne ukośniki wokół słów. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~<Postać@https://wordplay.dev/characters> nie traci już swojej nazwy ani twoich ostatnich zmian, gdy wczytasz ją ponownie lub otworzysz zaraz po edycji."
+        "e114201f7ea61": "$~<Postać@https://wordplay.dev/characters> nie traci już swojej nazwy ani twoich ostatnich zmian, gdy wczytasz ją ponownie lub otworzysz zaraz po edycji.",
+        "ed0240694b4cf": "$~Kuratorzy galerii, na przykład nauczyciel klasy, mogą czytać i komentować projekty w galerii oraz usuwać je z galerii. Zmieniać projekt mogą jednak tylko jego właściciel i współpracownicy.",
+        "e09333c9b0a12": "$~Gdy kilka osób edytuje projekt razem, pisanie innych osób dociera teraz mniej więcej raz na sekundę, a nie od razu.",
+        "e3f18a45b6081": "$~Lista projektów w galerii odświeża się teraz, gdy na nią patrzysz. Nowy obrazek lub nowy opis projektu może pokazać się po około minucie.",
+        "e4ed301baa324": "$~Wiadomość na czacie, która jest zbyt długa, aby ją wysłać, teraz o tym informuje. Możesz ją skrócić albo wysłać jako kilka wiadomości.",
+        "e36260a2e839e": "$~Gdy zmienisz nazwę użytkownika, utworzysz klasy, dodasz konta uczniów albo wyślesz tłumaczenia tyle razy, ile pozwala jeden dzień, teraz o tym poinformujemy i poprosimy, abyś spróbował ponownie jutro.",
+        "e49209028097f": "$~Naprawiliśmy nazwę zremiksowanego projektu. Mogła ona pokazywać cudzysłowy i kod języka, na przykład \"Band\"//en, zamiast samego Band.",
+        "e252fe34bf196": "$~Naprawiliśmy reakcje i zakładki w poradniku, które mogły znikać, gdy ktoś inny w tym samym czasie dodał reakcję lub zakładkę. Naprawiliśmy też wyświetlenia, które czasem nie były liczone.",
+        "e8e256ec00de8": "$~Naprawiliśmy błąd, przez który to, co piszesz, czasem nie docierało do osób edytujących z tobą projekt, dopóki nie odświeżyły strony."
     }
 }

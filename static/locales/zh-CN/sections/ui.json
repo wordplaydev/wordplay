@@ -2154,7 +2154,7 @@
                     "description": "$~要提交的聊天信息",
                     "placeholder": "$~键入信息"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~这条消息太长，发不出去。请把它改短一些，或者分成几条消息来发。"
             },
             "button": {
                 "submit": {

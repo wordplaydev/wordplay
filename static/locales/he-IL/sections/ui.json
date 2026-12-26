@@ -2207,7 +2207,7 @@
                     "description": "$~הודעת הצ'אט שיש לשלוח",
                     "placeholder": "$~הקלד הודעה"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~ההודעה הזאת ארוכה מדי לשליחה. קצרו אותה, או שלחו אותה בכמה הודעות."
             },
             "button": {
                 "submit": {

@@ -2432,7 +2432,7 @@
                     "description": "$~Bhejne ke liye chat ka paigham",
                     "placeholder": "$~Paigham likhein"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Yeh paigham bhejne ke liye bohat lamba hai. Ise chhota karein, ya kai chhote paighamaat mein bhej dein."
             },
             "thread": {
                 "reply": "$~jawab",

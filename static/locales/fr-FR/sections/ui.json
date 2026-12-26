@@ -2194,7 +2194,7 @@
                     "description": "$~Le message de discussion à soumettre",
                     "placeholder": "$~Tapez un message"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Ce message est trop long pour être envoyé. Raccourcis-le, ou envoie-le en plusieurs messages."
             },
             "button": {
                 "submit": {

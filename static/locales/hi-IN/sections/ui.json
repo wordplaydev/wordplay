@@ -2181,7 +2181,7 @@
                     "description": "$~सबमिट करने के लिए चैट संदेश",
                     "placeholder": "$~एक संदेश टाइप करो"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~यह संदेश भेजने के लिए बहुत लंबा है। इसे छोटा करें, या कई छोटे संदेशों में भेजें।"
             },
             "button": {
                 "submit": {

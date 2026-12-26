@@ -2205,7 +2205,7 @@
                     "description": "$~Το μήνυμα συνομιλίας προς υποβολή",
                     "placeholder": "$~Πληκτρολογήστε ένα μήνυμα"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Αυτό το μήνυμα είναι πολύ μεγάλο για να σταλεί. Κάν' το πιο σύντομο ή στείλε το ως λίγα μικρότερα μηνύματα."
             },
             "button": {
                 "submit": {

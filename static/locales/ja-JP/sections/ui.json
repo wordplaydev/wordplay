@@ -1957,7 +1957,7 @@
                     "description": "$~送るチャットのメッセージ",
                     "placeholder": "$~メッセージを入力"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~このメッセージは長すぎて送れません。短くするか、いくつかのメッセージに分けて送ってください。"
             },
             "button": {
                 "submit": {

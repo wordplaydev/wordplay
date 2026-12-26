@@ -1030,7 +1030,7 @@
                     "tooMany": "$~Ai încercat să te conectezi de prea multe ori și ai eșuat. Va trebui să aștepți înainte să încerci din nou.",
                     "unsaved": "$~Ai modificări care nu sunt încă salvate online. Dacă te deconectezi acum, se vor pierde de pe acest dispozitiv.",
                     "deletePartial": "$~Am eliminat datele contului dvs., dar nu am putut finaliza eliminarea contului. Vă rugăm să încercați din nou sau să ne contactați dacă problema persistă.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Ai făcut asta de câte ori ai putut astăzi. Încearcă din nou mâine."
                 },
                 "feedback": {
                     "changing": "$~Se trimite un e-mail nou...",

@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Cititoarele de ecran pot acum să deschidă și să închidă săgețile care arată mai mult. În plus, apăsarea tastei Space pe o săgeată sau pe un comutator nu mai derulează pagina. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Animațiile de încărcare rămân acum nemișcate când oprești animațiile. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Am reparat câteva traduceri care aveau bare oblice în plus în jurul cuvintelor. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Un <personaj@https://wordplay.dev/characters> nu își mai pierde numele sau ultimele tale modificări când îl reîncarci sau îl redeschizi la scurt timp după editare."
+        "e114201f7ea61": "$~Un <personaj@https://wordplay.dev/characters> nu își mai pierde numele sau ultimele tale modificări când îl reîncarci sau îl redeschizi la scurt timp după editare.",
+        "ed0240694b4cf": "$~Curatorii unei galerii, cum ar fi profesorul unei clase, pot citi proiectele din ea, pot comenta și le pot scoate din galerie, dar doar proprietarul și colaboratorii unui proiect îl pot modifica.",
+        "e09333c9b0a12": "$~Când mai multe persoane editează un proiect împreună, ce scrie fiecare ajunge acum la ceilalți cam o dată pe secundă, nu imediat.",
+        "e3f18a45b6081": "$~Lista de proiecte a unei galerii se actualizează acum în timp ce o privești, iar poza sau descrierea nouă a unui proiect pot apărea după aproximativ un minut.",
+        "e4ed301baa324": "$~Un mesaj de chat prea lung pentru a fi trimis ne spune acum acest lucru și poate fi scurtat sau trimis în mai multe mesaje.",
+        "e36260a2e839e": "$~Dacă ți-ai schimbat numele de utilizator, ai creat clase, ai adăugat conturi de elevi sau ai trimis traduceri de câte ori permite o zi, acum îți spunem acest lucru și îți cerem să încerci din nou mâine.",
+        "e49209028097f": "$~Am reparat numele unui proiect remixat, care putea arăta ghilimele și un cod de limbă, de exemplu \"Band\"//en, în loc de doar Band.",
+        "e252fe34bf196": "$~Am reparat reacțiile și marcajele de la o instrucțiune, care puteau dispărea când altcineva reacționa sau punea un marcaj în același timp, precum și vizualizările care uneori nu erau numărate.",
+        "e8e256ec00de8": "$~Am reparat o problemă din cauza căreia ce scriai nu ajungea uneori la persoanele care editau proiectul împreună cu tine până când reîncărcai pagina."
     }
 }
