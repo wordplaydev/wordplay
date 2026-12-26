@@ -39,13 +39,16 @@ describe('Project.mergeWith — issue #135 fix', () => {
         const base = makeBase();
         const shared = base.withGallery('class').bumpStampsFrom(base, 'device');
         const removed = shared.withGallery(null);
-        expect(shared.mergeWith(removed).getGallery()).toBeNull();
+        expect(shared.mergeWith(removed, true).getGallery()).toBeNull();
+        // A row on this device from before the project was shared ties the
+        // same way, and must not take the project out of its gallery.
+        expect(shared.mergeWith(removed).getGallery()).toBe('class');
         // A gallery chosen with a later stamp still wins over an older null.
         const again = removed
             .withGallery('other')
             .bumpStampsFrom(removed, 'device');
-        expect(again.mergeWith(removed).getGallery()).toBe('other');
-        expect(removed.mergeWith(again).getGallery()).toBe('other');
+        expect(again.mergeWith(removed, true).getGallery()).toBe('other');
+        expect(removed.mergeWith(again, true).getGallery()).toBe('other');
     });
 
     test('v10 folder and research consent merge per field like their siblings', () => {
@@ -179,7 +182,10 @@ describe('Project.mergeWith — every stamped field is actually merged', () => {
             path.join(__dirname, 'Project.ts'),
             'utf-8',
         );
-        const merge = source.slice(source.indexOf('mergeWith(other: Project)'));
+        const start = source.indexOf('mergeWith(other: Project');
+        // A signature this no longer finds would check one character.
+        expect(start).toBeGreaterThan(-1);
+        const merge = source.slice(start);
         const unmerged = StampedMetadataFields.filter(
             (field) => !merge.includes(`pick('${field}')`),
         );

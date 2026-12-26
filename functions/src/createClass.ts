@@ -175,7 +175,12 @@ export default async function createClass(
     // them. Counted only for an attempt that is about to run, never a retry.
     if (!(await withinDailyLimit(teacher, 'classes'))) {
         await forgetAttempt();
-        return fail('daily', '');
+        // A tab on an earlier release shows only this sentence for a kind it
+        // does not know.
+        return fail(
+            'daily',
+            'You have made as many classes as one day allows. Try again tomorrow.',
+        );
     }
 
     // Okay, we're ready to create the user accounts!
