@@ -577,7 +577,13 @@ async function ban(db: Firestore, owner: string): Promise<void> {
     let batch = db.batch();
     let pending = 0;
     for (const doc of published.docs) {
-        await updateProjectAndCard(db, doc.id, { public: false }, batch);
+        await updateProjectAndCard(
+            db,
+            doc.id,
+            { public: false },
+            batch,
+            doc.data(),
+        );
         // Two writes a project: itself and its card.
         if ((pending += 2) >= BatchLimit) {
             await batch.commit();

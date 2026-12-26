@@ -21,6 +21,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 🐛 We fixed the name of a remixed project, which could show quotes and a language code, like "Band"/en, instead of just Band.
 - 📖 We fixed reactions and bookmarks on a how-to, which could disappear when someone else reacted or bookmarked at the same time, and views that were sometimes not counted.
 - 🤝 We fixed a problem where your typing sometimes did not reach the people editing a project with you until you reloaded the page.
+- 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
 
 ## 0.46.0 - 2026-12-19
 
