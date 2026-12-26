@@ -23,6 +23,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 🔒 We fixed a problem where marking text as not personal information did nothing until you changed the project's code.
 - 🌐 We fixed a problem where a shared link to an example project showed its name in every language at once, with quotation marks and language codes.
 - 🔑 We fixed a problem where trying again after making a class was interrupted said your own students' usernames were taken.
+- 💾 We fixed a problem in Safari where opening another page right after signing in could stop your projects from saving on your device.
 
 ## 0.46.1 - 2026-12-25
 
