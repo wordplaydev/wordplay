@@ -14,6 +14,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 - 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
 - 🔒 We fixed a problem where marking text as not personal information did nothing until you changed the project's code.
+- 🌐 We fixed a problem where a shared link to an example project showed its name in every language at once, with quotation marks and language codes.
 
 ## 0.46.1 - 2026-12-25
 

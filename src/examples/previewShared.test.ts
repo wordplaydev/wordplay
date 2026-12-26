@@ -92,6 +92,13 @@ test('parsePreviewPath accepts only locale codes as a prefix', () => {
     expect(parsePreviewPath('/_/gallery/Games')).toBeUndefined();
 });
 
+test('resolveMultilingualName reads a tag that names a region', () => {
+    const name = '"Adventure"/en"冒险游戏"/zh-CN"冒險遊戲"/zh-TW';
+    expect(resolveMultilingualName(name, ['en'])).toBe('Adventure');
+    expect(resolveMultilingualName(name, ['zh'])).toBe('冒险游戏');
+    expect(resolveMultilingualName(name, ['fr'])).toBe('Adventure');
+});
+
 test('resolveMultilingualName picks the preferred translation', () => {
     expect(resolveMultilingualName('"Heart Attack"/en', ['en'])).toBe(
         'Heart Attack',
