@@ -303,7 +303,17 @@ export default class ProjectsDatabase {
     private timer: NodeJS.Timeout | undefined = undefined;
 
     /** Save rounds, kept to one at a time. */
-    private readonly rounds = oneAtATime(() => this.persistRound());
+    private readonly rounds = oneAtATime(async () => {
+        this.roundUnderway = true;
+        try {
+            await this.persistRound();
+        } finally {
+            this.roundUnderway = false;
+        }
+    });
+
+    /** Whether a save round is running, and perhaps waiting on the cloud. */
+    private roundUnderway = false;
 
     /** How many save rounds in a row have lost work to an unreachable backend,
      *  which is what {@link nextSaveRetryDelay} backs off on. Reset by any round
@@ -1645,12 +1655,20 @@ export default class ProjectsDatabase {
             if (document.visibilityState === 'hidden') flush();
         };
 
+        // Leaving ends any save to this device still underway, so a page brought
+        // back by the Back button makes it again.
+        const handleReturn = (event: PageTransitionEvent): void => {
+            if (event.persisted) void this.persist();
+        };
+
         document.addEventListener('visibilitychange', handleVisibility);
         window.addEventListener('pagehide', flush);
+        window.addEventListener('pageshow', handleReturn);
 
         return () => {
             document.removeEventListener('visibilitychange', handleVisibility);
             window.removeEventListener('pagehide', flush);
+            window.removeEventListener('pageshow', handleReturn);
         };
     }
 
@@ -2688,29 +2706,56 @@ export default class ProjectsDatabase {
         } else this.saveSoon();
     }
 
-    /** Persist in storage */
     /**
      * Save what is unsaved, one round at a time. A round that outlasted the
      * pause between saves (a commit waiting out its budget) was joined by the
      * next, and the two sent the same projects twice and marked each other's
      * saved. A call made during a round gets the one round that follows it,
      * which starts after the call and so holds whatever it was asked to save.
+     *
+     * Only the cloud waits its turn. An edit made while a commit hangs is
+     * written to this device now, since a reload or a closed tab before the
+     * next round would otherwise lose it.
      */
     persist(): Promise<void> {
+        if (this.roundUnderway)
+            void this.saveToDevice().then((failures) => {
+                if (failures.length > 0)
+                    this.database.setSaveFailures(failures);
+            });
         return this.rounds();
     }
 
-    private async persistRound(): Promise<void> {
+    private projectFailure(
+        project: Project,
+        reason: SaveFailure['reason'],
+        detail?: string,
+    ): SaveFailure {
+        return {
+            projectId: project.getID(),
+            projectName: project.getName(),
+            reason,
+            detail,
+        };
+    }
+
+    /** Every tracked project that is kept in the cloud. */
+    private onlineHistories(): ProjectHistory[] {
+        return Array.from(this.projectHistories.values()).filter(
+            (history) => history.getPersisted() === PersistenceType.Online,
+        );
+    }
+
+    /**
+     * Write every unsaved project to this device, and remember which still owe
+     * the cloud a save. Returns what could not be written. Never waits on the
+     * cloud, so it is safe to run beside a round that is.
+     */
+    private async saveToDevice(): Promise<SaveFailure[]> {
         // Nothing a proxy session holds is theirs to save (#1313). Returned
         // before the owner backfill below, which would otherwise stamp an
         // ownerless project with the uid of the creator being looked at.
-        if (isProxySession()) return;
-
-        // Whatever asks for a save from here on starts a new wait.
-        this.saveRequestedAt = undefined;
-
-        // Note that we're saving.
-        this.database.setStatus(SaveStatus.Saving, undefined);
+        if (isProxySession()) return [];
 
         const userID = this.database.getUserID();
 
@@ -2719,54 +2764,15 @@ export default class ProjectsDatabase {
             if (history.getCurrent().getOwner() === null && userID !== null)
                 history.edit(history.getCurrent().withOwner(userID), true);
 
-        // Get all the editable projects, and separate them into local saves and online.
-        const editable = Array.from(this.projectHistories.values());
         // Only save unsaved local projects.
-        const local = editable.filter(
+        const local = Array.from(this.projectHistories.values()).filter(
             (history) =>
                 history.isUnsaved() &&
                 (history.getPersisted() === PersistenceType.Local ||
                     history.getPersisted() === PersistenceType.Online),
         );
-        const online = editable.filter(
-            (history) => history.getPersisted() === PersistenceType.Online,
-        );
 
-        // Dev-only breakdown of this round; filled in as we go and printed at
-        // the end. See {@link tracePersist}.
-        const trace: PersistTrace = {
-            hasFirestore: firestore !== undefined,
-            signedIn: userID !== null,
-            online: online.length,
-            unsaved: online.filter((history) => history.isUnsaved()).length,
-            sendable: 0,
-            chunks: 0,
-            commits: [],
-            marked: 0,
-            skippedByIdentityGuard: 0,
-            failures: 0,
-        };
-
-        // Accumulate per-project failures across both local and online phases;
-        // emitted as a single grouped error at the end of the function.
         const failures: SaveFailure[] = [];
-        // Whether any of those failures could succeed later. Only connectivity
-        // ones can: a project that is too large, holds PII, or was refused will
-        // fail the same way forever, and scheduling another round for it is a
-        // spin rather than a recovery.
-        let retryable = false;
-        const projectFailure = (
-            project: Project,
-            reason: SaveFailure['reason'],
-            detail?: string,
-        ): SaveFailure => ({
-            projectId: project.getID(),
-            projectName: project.getName(),
-            reason,
-            detail,
-        });
-
-        // First, save all projects to the local DB, including the user ID if they don't have it already.
         if (this.IndexedDBSupported) {
             try {
                 // Await so a rejected write (e.g. QuotaExceededError when the
@@ -2788,7 +2794,7 @@ export default class ProjectsDatabase {
                       : String(err);
                 for (const history of local)
                     failures.push(
-                        projectFailure(
+                        this.projectFailure(
                             history.getCurrent(),
                             // A local-only project (no cloud copy) that fails to
                             // write is real data loss → the louder reason that
@@ -2807,7 +2813,7 @@ export default class ProjectsDatabase {
         } else {
             for (const history of local)
                 failures.push(
-                    projectFailure(
+                    this.projectFailure(
                         history.getCurrent(),
                         SaveFailureReason.IndexedDBUnsupported,
                     ),
@@ -2822,7 +2828,7 @@ export default class ProjectsDatabase {
         // it was made signed out, and has no cloud to owe anything to.
         if (this.IndexedDBSupported)
             await Promise.all(
-                online
+                this.onlineHistories()
                     .filter(
                         (history) =>
                             history.isUnsaved() &&
@@ -2832,6 +2838,47 @@ export default class ProjectsDatabase {
                         this.localDB.markDirty(Domain.Projects, history.id),
                     ),
             ).catch(() => undefined);
+
+        return failures;
+    }
+
+    private async persistRound(): Promise<void> {
+        if (isProxySession()) return;
+
+        // Whatever asks for a save from here on starts a new wait.
+        this.saveRequestedAt = undefined;
+
+        // Note that we're saving.
+        this.database.setStatus(SaveStatus.Saving, undefined);
+
+        const userID = this.database.getUserID();
+
+        // The device first. Per-project failures accumulate across both
+        // phases; emitted as a single grouped error at the end of the function.
+        const failures = await this.saveToDevice();
+
+        const online = this.onlineHistories();
+
+        // Dev-only breakdown of this round; filled in as we go and printed at
+        // the end. See {@link tracePersist}.
+        const trace: PersistTrace = {
+            hasFirestore: firestore !== undefined,
+            signedIn: userID !== null,
+            online: online.length,
+            unsaved: online.filter((history) => history.isUnsaved()).length,
+            sendable: 0,
+            chunks: 0,
+            commits: [],
+            marked: 0,
+            skippedByIdentityGuard: 0,
+            failures: 0,
+        };
+
+        // Whether any of those failures could succeed later. Only connectivity
+        // ones can: a project that is too large, holds PII, or was refused will
+        // fail the same way forever, and scheduling another round for it is a
+        // spin rather than a recovery.
+        let retryable = false;
 
         // Then, try to save them in Firebase if we have a user ID.
         if (firestore && userID) {
@@ -2859,7 +2906,7 @@ export default class ProjectsDatabase {
                 const current = history.getCurrent();
                 if (heldForPII(current))
                     failures.push(
-                        projectFailure(
+                        this.projectFailure(
                             current,
                             SaveFailureReason.ProjectContainsPII,
                         ),
@@ -2927,7 +2974,7 @@ export default class ProjectsDatabase {
                     const bytes = serializedByteSize(serialized);
                     if (bytes > MAX_PROJECT_BYTE_SIZE)
                         failures.push(
-                            projectFailure(
+                            this.projectFailure(
                                 sentVersion,
                                 SaveFailureReason.ProjectTooLarge,
                                 `${bytes} bytes`,
@@ -3040,7 +3087,7 @@ export default class ProjectsDatabase {
                         const detail = firebaseErrorDetail(commitError);
                         for (const { sentVersion } of chunk)
                             failures.push(
-                                projectFailure(
+                                this.projectFailure(
                                     sentVersion,
                                     SaveFailureReason.FirestoreBatchFailed,
                                     detail,
@@ -3078,7 +3125,7 @@ export default class ProjectsDatabase {
                                 await this.sendCard(entry.card);
                         } catch (error) {
                             failures.push(
-                                projectFailure(
+                                this.projectFailure(
                                     entry.sentVersion,
                                     SaveFailureReason.FirestoreBatchFailed,
                                     firebaseErrorDetail(error),
@@ -3098,7 +3145,7 @@ export default class ProjectsDatabase {
             // creator who hasn't signed in.)
             for (const history of online.filter((h) => h.isUnsaved()))
                 failures.push(
-                    projectFailure(
+                    this.projectFailure(
                         history.getCurrent(),
                         SaveFailureReason.NoCloudTarget,
                     ),
