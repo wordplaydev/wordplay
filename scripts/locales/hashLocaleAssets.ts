@@ -67,6 +67,33 @@ function collectAssets(): Map<string, string> {
     return assets;
 }
 
+/** Folders of other files served `immutable`, each versioned by one hash of
+ *  everything in it. One a folder and not one a file: they change a few times
+ *  a year, and a table of every example would sit on every page's graph. */
+const VersionedFolders = ['examples', 'scripts', 'unicode', 'wasm'];
+
+/** A hash of every file under `static/<folder>`, by path and contents. A
+ *  folder that is not there yet (wasm before `npm run mediapipe`) hashes as
+ *  empty, which is still a version. */
+function folderVersion(folder: string): string {
+    const entries: string[] = [];
+    const walk = (directory: string): void => {
+        if (!fs.existsSync(directory)) return;
+        for (const entry of fs
+            .readdirSync(directory, { withFileTypes: true })
+            .sort((a, b) => (a.name < b.name ? -1 : a.name > b.name ? 1 : 0))) {
+            const full = path.join(directory, entry.name);
+            if (entry.isDirectory()) walk(full);
+            else
+                entries.push(
+                    `${path.relative(StaticDirectory, full).split(path.sep).join('/')}:${hash(fs.readFileSync(full))}`,
+                );
+        }
+    };
+    walk(path.join(StaticDirectory, folder));
+    return hash(entries.join('\n'));
+}
+
 function render(assets: Map<string, string>): string {
     const sorted = [...assets.entries()].sort(([a], [b]) =>
         a < b ? -1 : a > b ? 1 : 0,
@@ -95,6 +122,11 @@ ${entries}
 
 /** Used when a path is not in the table above. */
 export const LocaleAssetsVersion = '${fallback}';
+
+/** One content hash for each other folder served \`immutable\`, by its name. */
+export const StaticVersions: Record<string, string> = {
+${VersionedFolders.map((folder) => `    ${folder}: '${folderVersion(folder)}',`).join('\n')}
+};
 `;
 }
 

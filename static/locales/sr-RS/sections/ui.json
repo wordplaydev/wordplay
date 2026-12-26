@@ -3003,6 +3003,12 @@
                 "heading": "$~Нови ћаскања",
                 "open": "$~Прочитај их",
                 "body": "$~Постоје поруке које ниси прочитао у $#count[1 разговору|$#count разговора|$count разговора]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

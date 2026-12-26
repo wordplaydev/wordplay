@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~আমি আপোনাৰ শিক্ষকৰ অৱস্থা পৰীক্ষা কৰিব পৰা নাছিলো। আপুনি লগ ইন কৰিছেনে?",
                     "login": "$~ক্লাছবোৰ পৰিচালনা কৰিবলৈ আপুনি <লগ ইন কৰি@://login> থাকিব লাগিব।",
-                    "teacher": "$~শ্ৰেণী সৃষ্টি আৰু পৰিচালনা কৰিবলৈ শিক্ষকৰ বিশেষাধিকাৰৰ প্ৰয়োজন। এই ফৰ্মখন পূৰণ কৰক আৰু ইজনে সিজনক চিনি পাওঁ আহক!"
+                    "teacher": "$!শ্ৰেণী সৃষ্টি আৰু পৰিচালনা কৰিবলৈ শিক্ষকৰ বিশেষাধিকাৰৰ প্ৰয়োজন। এই ফৰ্মখন পূৰণ কৰক আৰু ইজনে সিজনক চিনি পাওঁ আহক!"
                 },
                 "link": {
-                    "request": "$~শিক্ষকৰ বিশেষাধিকাৰৰ বাবে অনুৰোধ কৰক",
                     "new": "$~এটা ক্লাছ সৃষ্টি কৰক"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~ছাত্ৰ-ছাত্ৰী",
                     "galleries": "$~গেলেৰী",
                     "existing": "$~এটা বিদ্যমান একাউণ্ট যোগ কৰক",
-                    "new": "$~এটা নতুন একাউণ্ট সৃষ্টি কৰক"
+                    "new": "$~এটা নতুন একাউণ্ট সৃষ্টি কৰক",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~আপোনাৰ শ্ৰেণীৰ বাবে এটা এচাইনমেণ্ট বা প্ৰজেক্ট সংগঠিত কৰিবলৈ এটা গেলেৰী সৃষ্টি কৰক। প্ৰকল্পটোৰ সকলো শিক্ষক গেলেৰী কিউৰেটৰ আৰু সকলো ছাত্ৰ-ছাত্ৰী গেলেৰী সৃষ্টিকৰ্তা হ’ব।",
                     "delete": "$~এই শ্ৰেণীটো মচি পেলালে শ্ৰেণীটোৰ বিষয়ে তথ্য স্থায়ীভাৱে মচি পেলোৱা হ'ব, কিন্তু ইয়াৰ প্ৰকল্পসমূহ, গেলেৰীসমূহ, বা ছাত্ৰ একাউণ্টসমূহ।",
                     "newstudent": "$~এতিয়াও একাউণ্ট নাই? শিক্ষাৰ্থীজনৰ বাবে এটা ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড বাছনি কৰক, তাৰ পাছত দুয়োটা শিক্ষাৰ্থীজনক দিয়ক। ব্যৱহাৰকাৰীৰ নামত শিক্ষাৰ্থীজনৰ নাম বা আন পৰিচয়মূলক তথ্য নাথাকিব লাগে।",
                     "created": "$~*$username* সাজু আৰু এই শ্ৰেণীত আছে। এতিয়াই ব্যৱহাৰকাৰীৰ নাম আৰু পাছৱৰ্ড লিখি লওক আৰু শিক্ষাৰ্থীজনক দিয়ক: পাছত এই পাছৱৰ্ড চোৱাৰ বা উদ্ধাৰ কৰাৰ কোনো উপায় নাই।",
-                    "existing": "$~যিজন শিক্ষাৰ্থীৰ ইতিমধ্যে এটা Wordplay একাউণ্ট আছে, তেওঁক চাইন ইন কৰা ব্যৱহাৰকাৰীৰ নামেৰে যোগ কৰিব পাৰি, বা তেওঁ ইমেইলেৰে চাইন ইন কৰিলে ইমেইল ঠিকনাৰে যোগ কৰিব পাৰি।"
+                    "existing": "$~যিজন শিক্ষাৰ্থীৰ ইতিমধ্যে এটা Wordplay একাউণ্ট আছে, তেওঁক চাইন ইন কৰা ব্যৱহাৰকাৰীৰ নামেৰে যোগ কৰিব পাৰি, বা তেওঁ ইমেইলেৰে চাইন ইন কৰিলে ইমেইল ঠিকনাৰে যোগ কৰিব পাৰি।",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~এই শ্ৰেণীত এটা নতুন শিক্ষাৰ্থী একাউণ্ট সৃষ্টি কৰক",
                         "label": "$~একাউণ্ট সৃষ্টি কৰক"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~আমি এই ক্লাছটো বিচাৰি নাপালোঁ বা আপোনাৰ ইয়াক চাবলৈ অনুমতি নাই।",
                     "gallery": "$~এই ক্লাছৰ বাবে আমি গেলেৰী বনাব পৰা নাছিলো।",
                     "limit": "$~এই শ্ৰেণীত ইতিমধ্যে ৫০ জন শিক্ষাৰ্থী আছে, এটা শ্ৰেণীত সৰ্বাধিক ইমানেই থাকিব পাৰে।",
-                    "create": "$~আমি সেই একাউণ্ট সৃষ্টি কৰিব নোৱাৰিলোঁ। অলপ পিছত আকৌ চেষ্টা কৰক।"
+                    "create": "$~আমি সেই একাউণ্ট সৃষ্টি কৰিব নোৱাৰিলোঁ। অলপ পিছত আকৌ চেষ্টা কৰক।",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~চাওক",
                         "tip": "$~এই সৃষ্টিকৰ্তা হিচাপে এটা নতুন টেবত এটা কেৱল-পঢ়িব পৰা ছেছন খোলক"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

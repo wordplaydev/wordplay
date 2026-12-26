@@ -3027,6 +3027,12 @@
                 "heading": "$~Νέες συνομιλίες",
                 "open": "$~Διάβασέ τες",
                 "body": "$~Υπάρχουν μηνύματα που δεν έχεις διαβάσει σε $#count[1 συνομιλία|$count συνομιλίες]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

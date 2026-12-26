@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Chúng tôi không thể kiểm tra trạng thái giáo viên của bạn. Bạn đã đăng nhập chưa?",
                     "login": "$~Bạn cần <đăng nhập@://login> để quản lý các lớp học.",
-                    "teacher": "$~Bạn cần có quyền giáo viên để tạo và quản lý lớp học. Hãy điền vào mẫu này và chúng ta cùng làm quen nhé!"
+                    "teacher": "$!Bạn cần có quyền giáo viên để tạo và quản lý lớp học. Hãy điền vào mẫu này và chúng ta cùng làm quen nhé!"
                 },
                 "link": {
-                    "request": "$~Yêu cầu quyền quản trị viên",
                     "new": "$~Tạo một lớp"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~Sinh viên",
                     "galleries": "$~Phòng trưng bày",
                     "existing": "$~Thêm một tài khoản đã có",
-                    "new": "$~Tạo một tài khoản mới"
+                    "new": "$~Tạo một tài khoản mới",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Hãy tạo một thư viện ảnh cho lớp học để sắp xếp bài tập hoặc dự án. Tất cả giáo viên tham gia dự án sẽ là người quản lý thư viện và tất cả học sinh sẽ là người tạo ảnh.",
                     "delete": "$~Việc xóa lớp học này sẽ xóa vĩnh viễn thông tin về lớp học, nhưng sẽ giữ lại các dự án, thư viện ảnh hoặc tài khoản học viên của lớp đó.",
                     "newstudent": "$~Chưa có tài khoản? Hãy chọn một tên người dùng và mật khẩu cho học sinh, rồi đưa cả hai cho học sinh. Tên người dùng không nên chứa tên của học sinh hoặc thông tin nhận dạng khác.",
                     "created": "$~*$username* đã sẵn sàng và đang ở trong lớp này. Hãy viết lại tên người dùng và mật khẩu ngay bây giờ rồi đưa cho học sinh: sau này không có cách nào để xem hoặc lấy lại mật khẩu này.",
-                    "existing": "$~Một học sinh đã có tài khoản Wordplay có thể được thêm bằng tên người dùng mà em ấy dùng để đăng nhập, hoặc bằng địa chỉ email nếu em ấy đăng nhập bằng email."
+                    "existing": "$~Một học sinh đã có tài khoản Wordplay có thể được thêm bằng tên người dùng mà em ấy dùng để đăng nhập, hoặc bằng địa chỉ email nếu em ấy đăng nhập bằng email.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~tạo tài khoản học sinh mới trong lớp này",
                         "label": "$~tạo tài khoản"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Chúng tôi không tìm thấy lớp học này hoặc bạn không có quyền xem.",
                     "gallery": "$~Chúng tôi không thể tạo thư viện ảnh cho lớp học này.",
                     "limit": "$~Lớp này đã có 50 học sinh, là số lượng nhiều nhất mà một lớp có thể có.",
-                    "create": "$~Chúng tôi không tạo được tài khoản đó. Hãy thử lại sau một lát."
+                    "create": "$~Chúng tôi không tạo được tài khoản đó. Hãy thử lại sau một lát.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Nhìn",
                         "tip": "$~Mở một phiên chỉ để xem như người tạo này trong một thẻ mới"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

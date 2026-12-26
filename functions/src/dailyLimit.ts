@@ -25,6 +25,10 @@ export const DailyLimits = {
     classes: 10,
     /** Student accounts added to existing classes. */
     students: 200,
+    /** Student passwords a teacher changed. */
+    passwords: 200,
+    /** Requests to teach, each of which can mail the people who approve them. */
+    teacherRequests: 5,
     /** Localization submissions, each a GitHub pull request and an Opus review. */
     localization: 20,
     /** Requests for a new locale, each a GitHub issue. */

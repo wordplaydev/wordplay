@@ -37,7 +37,6 @@ import { getPullRequestBase, githubHeaders, hasHtmlUrl } from './github.js';
 import { isRecord } from './shared/guards.js';
 import { noProxy } from './proxyGuard.js';
 import { countAgainstDailyLimit } from './dailyLimitError.js';
-import prettier from 'prettier';
 import type { StringAnalysis } from 'shared-types';
 import { analyze } from './analyzeLocalization.js';
 import { getFirestore } from 'firebase-admin/firestore';
@@ -666,6 +665,9 @@ export const submitLocalizationBundle = onCall<
             // every PR. Pre-indenting the input with `JSON.stringify(json, null, 4)`
             // matches the reference layout — verified to round-trip the on-disk
             // files byte-for-byte.
+            // Loaded on use: every function's cold start runs index.ts, and
+            // only this handler formats.
+            const { default: prettier } = await import('prettier');
             const formatJson = (json: Record<string, unknown>) =>
                 prettier.format(JSON.stringify(json, null, 4), {
                     parser: 'json',

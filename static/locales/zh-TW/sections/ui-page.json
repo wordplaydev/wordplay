@@ -715,11 +715,24 @@
                 "error": {
                     "offline": "我們無法驗證您的教師身份",
                     "login": "$~你必須先<登入@://login>才能管理班級。",
-                    "teacher": "您需要教師權限才能創建與管理課程。請填寫此表單，讓我們更了解您！"
+                    "teacher": "$!您需要教師權限才能創建與管理課程。請填寫此表單，讓我們更了解您！"
                 },
                 "link": {
-                    "request": "申請教師權限",
                     "new": "創建"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -823,14 +836,17 @@
                     "students": "學生",
                     "galleries": "畫廊",
                     "existing": "$~加入現有的帳號",
-                    "new": "$~建立新帳號"
+                    "new": "$~建立新帳號",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "為您的班級創建一個畫廊，以組織作業或項目。項目中所有教師都會是畫廊策展人，所有學生都將成為畫廊創建者。",
                     "delete": "身除此類課程將永久刪除課程相關訊息，但其項目、圖庫或學生帳戶除外。",
                     "newstudent": "$~還沒有帳號嗎？請幫學生選一個使用者名稱和密碼，再把兩者交給學生。使用者名稱不要包含學生的姓名或其他可辨識身分的資訊。",
                     "created": "$~*$username* 已經建立好，也已加入這個班級。請現在就寫下使用者名稱和密碼，再交給學生：之後沒有任何方法可以查看或找回這個密碼。",
-                    "existing": "$~已經有 Wordplay 帳號的學生，可以用他們登入時的使用者名稱加入；如果他們是用電子郵件登入，也可以用電子郵件地址加入。"
+                    "existing": "$~已經有 Wordplay 帳號的學生，可以用他們登入時的使用者名稱加入；如果他們是用電子郵件登入，也可以用電子郵件地址加入。",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -848,13 +864,20 @@
                     "create": {
                         "tip": "$~在這個班級建立新的學生帳號",
                         "label": "$~建立帳號"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "我們找不到您所找尋的項目，或者您沒有查看的權限。",
                     "gallery": "我們無法為其創建畫廊。",
                     "limit": "$~這個班級已經有 50 位學生，這是一個班級的人數上限。",
-                    "create": "$~我們無法建立那個帳號。請稍等一下再試一次。"
+                    "create": "$~我們無法建立那個帳號。請稍等一下再試一次。",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "characters": {
@@ -1430,7 +1453,27 @@
                         "label": "$~查看",
                         "tip": "$~在新分頁中以此創作者身分開啟唯讀工作階段"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

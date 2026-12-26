@@ -58,7 +58,7 @@ export default async function addClassStudent(
     if (!(await withinDailyLimit(teacher, 'students')))
         return { error: 'daily' };
 
-    const minted = await mintAccounts([student], 'password');
+    const minted = await mintAccounts([student], 'password', teacher);
     if ('failure' in minted)
         return { error: minted.failure === 'taken' ? 'taken' : 'failed' };
     const made = minted.made[0];

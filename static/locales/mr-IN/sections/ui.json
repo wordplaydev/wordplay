@@ -2999,6 +2999,12 @@
                 "heading": "$~नवीन गप्पा",
                 "open": "$~ते वाचा",
                 "body": "$~$#count[एका गप्पेत|$count गप्पांमध्ये] तुम्ही न वाचलेले संदेश आहेत."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

@@ -322,10 +322,23 @@
                 "error": {
                     "offline": "We weren't able to check your teacher status. Are you logged in?",
                     "login": "You need to be <logged in@://login> to manage classes.",
-                    "teacher": "You need teacher privileges to create and manage classes. Fill out this form and let's get to know each other!"
+                    "teacher": "You need teacher privileges to create and manage classes. Tell us where you teach and who your students are, and we'll email you when you're approved."
+                },
+                "request": {
+                    "about": {
+                        "description": "Where you teach and who your students are",
+                        "placeholder": "your school or program, what you teach, and how old your students are"
+                    },
+                    "submit": {
+                        "label": "Ask to teach",
+                        "tip": "Send your request to become a teacher"
+                    },
+                    "pending": "Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "We didn't approve your request to teach. If you think we got that wrong, write to us at hi@wordplay.dev.",
+                    "ineligible": "A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email first, then come back here to ask.",
+                    "failed": "We weren't able to send your request. Try again?"
                 },
                 "link": {
-                    "request": "Request teacher privileges",
                     "new": "Create a class"
                 }
             },
@@ -430,14 +443,17 @@
                     "students": "Students",
                     "galleries": "Galleries",
                     "existing": "Add an existing account",
-                    "new": "Create a new account"
+                    "new": "Create a new account",
+                    "password": "Change a password"
                 },
                 "prompt": {
                     "gallery": "Create a gallery for your class to organize an assignment or project. All teachers on the project will be gallery curators and all students gallery creators.",
                     "delete": "Deleting this class will permanently delete information about the class, but its projects, galleries, or student accounts.",
                     "newstudent": "No account yet? Choose a username and password for them, then give both to the student. Usernames shouldn't contain the student's name or other identifying information.",
                     "created": "*$username* is ready and in this class. Write down the username and password now and give them to the student: there is no way to see or recover this password later.",
-                    "existing": "A student who already has a Wordplay account can be added by the username they sign in with, or by their email address if they sign in with one."
+                    "existing": "A student who already has a Wordplay account can be added by the username they sign in with, or by their email address if they sign in with one.",
+                    "password": "Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -455,13 +471,20 @@
                     "create": {
                         "tip": "create a new student account in this class",
                         "label": "create account"
-                    }
+                    },
+                    "password": {
+                        "tip": "give this student a new password",
+                        "label": "change password"
+                    },
+                    "student": "student who needs a new password"
                 },
                 "error": {
                     "notfound": "We couldn't find this class or you don't have permission to view it.",
                     "gallery": "We couldn't create a gallery for this class.",
                     "limit": "This class already has 50 students, the most a class can have.",
-                    "create": "We couldn't make that account. Try again in a moment."
+                    "create": "We couldn't make that account. Try again in a moment.",
+                    "password": "We couldn't change that password. Try again in a moment.",
+                    "notyours": "You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1413,6 +1436,7 @@
                 "confirm": "Their warning count goes back to zero and they can share publicly again. The record of what happened stays, so a moderator looking at them later can still see it.",
                 "ownAdmin": "You can't take away your own privileges. Ask another admin.",
                 "nobody": "Nobody has any privileges yet.",
+                "moreTeachers": "There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked.",
                 "proxy": {
                     "header": "Look as someone",
                     "prompt": "Open Wordplay as another creator, to see what they see when something isn't working for them. It's read only: nothing you do is saved, and they won't see that you were there. It opens in a new tab, and closing that tab ends it.\n\nEvery time anyone does this, it's recorded.",
@@ -1420,6 +1444,25 @@
                         "label": "Look",
                         "tip": "Open a read-only session as this creator in a new tab"
                     }
+                },
+                "requests": {
+                    "header": "Teacher requests",
+                    "prompt": "These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one tells them so on their Teach page. Select an address to write to them.",
+                    "none": "Nobody is waiting.",
+                    "about": "Where they teach",
+                    "approve": {
+                        "label": "Approve",
+                        "tip": "Let this person teach"
+                    },
+                    "deny": {
+                        "label": "Deny",
+                        "tip": "Turn down this request"
+                    },
+                    "all": {
+                        "label": "Approve all",
+                        "tip": "Let everyone listed here teach"
+                    },
+                    "more": "More are waiting. Decide these to see the rest."
                 },
                 "error": {
                     "notadmin": "This is a superuser space. There is nothing here for you to change.",

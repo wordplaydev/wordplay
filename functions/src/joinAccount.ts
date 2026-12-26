@@ -156,9 +156,13 @@ export default async function joinAccount(
                 email,
                 signinLinkSettings(),
             );
-            await sendSigninEmail(email, link, locale);
+            // The same answer for a new account and an existing one, so
+            // saying the mail failed tells nobody which this was.
+            if (!(await sendSigninEmail(email, link, locale)))
+                return fail('failed');
         } catch (error) {
             console.error('Could not send a join link', error);
+            return fail('failed');
         }
         return { sent: true };
     }

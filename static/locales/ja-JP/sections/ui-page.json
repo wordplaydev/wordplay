@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~あなたが先生かどうか確認できませんでした。ログインしていますか？",
                     "login": "$~クラスを管理するには<ログイン@://login>する必要があります。",
-                    "teacher": "$~クラスを作って管理するには、先生の権限が必要です。このフォームに記入して、おたがいのことを知りましょう！"
+                    "teacher": "$!クラスを作って管理するには、先生の権限が必要です。このフォームに記入して、おたがいのことを知りましょう！"
                 },
                 "link": {
-                    "request": "$~先生の権限をリクエストする",
                     "new": "$~クラスを作る"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~生徒",
                     "galleries": "$~ギャラリー",
                     "existing": "$~すでにあるアカウントを追加する",
-                    "new": "$~新しいアカウントを作る"
+                    "new": "$~新しいアカウントを作る",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~クラスのためにギャラリーを作って、課題やプロジェクトをまとめましょう。プロジェクトのすべての先生はギャラリーのキュレーターになり、すべての生徒は作成者になります。",
                     "delete": "$~このクラスを削除すると、クラスの情報は完全に削除されますが、そのプロジェクト、ギャラリー、生徒のアカウントは残ります。",
                     "newstudent": "$~まだアカウントがありませんか？生徒のために、ユーザー名とパスワードを決めて、両方を生徒に渡してください。ユーザー名には、生徒の名前や、その人だとわかる情報を入れないでください。",
                     "created": "$~*$username* の準備ができて、このクラスに入りました。今すぐユーザー名とパスワードを書きとめて、生徒に渡してください。このパスワードは、あとから見ることも取り戻すこともできません。",
-                    "existing": "$~すでにWordplayのアカウントを持っている生徒は、ログインに使うユーザー名で追加できます。メールアドレスでログインしている場合は、そのメールアドレスでも追加できます。"
+                    "existing": "$~すでにWordplayのアカウントを持っている生徒は、ログインに使うユーザー名で追加できます。メールアドレスでログインしている場合は、そのメールアドレスでも追加できます。",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~このクラスに新しい生徒アカウントを作る",
                         "label": "$~アカウントを作る"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~このクラスが見つからないか、見る権限がありません。",
                     "gallery": "$~このクラスのギャラリーを作れませんでした。",
                     "limit": "$~このクラスにはすでに50人の生徒がいます。これがクラスに入れる最大の人数です。",
-                    "create": "$~そのアカウントを作れませんでした。少し待ってから、もう一度ためしてください。"
+                    "create": "$~そのアカウントを作れませんでした。少し待ってから、もう一度ためしてください。",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~見る",
                         "tip": "$~この作成者として、新しいタブで読み取り専用のセッションを開く"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

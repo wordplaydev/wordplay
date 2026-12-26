@@ -1142,14 +1142,43 @@ test('resolving a color needs no basis', () => {
 // stamped and retried without cards, a curator's leftover copy of a project is read
 // from the cloud, the card check repairs one card at a time when a batch is refused,
 // and the bell reads a project's name from its card.
+//
+// Restarting a listener that ended in an error that may pass is **+0 files** and moves
+// Page and the projects page by a hundredth: `Database.listen` and its use by the
+// project, gallery, character, how-to and chat listeners, all of which every page carries.
+//
+// A teacher changing a student's password is **+0 files** and moves the galleries page
+// by a hundredth: seven strings for the class page in the en-US text every page
+// carries. The call itself is in its own module, which only the class page imports.
+//
+// Asking to teach in the app is **+0 files** and moves the home page by a hundredth:
+// the strings for the request form, the queue and the approval email in the en-US
+// text every page carries. The form and the queue are imported only by their pages.
+//
+// Ending storage transactions when a page is kept for the Back button is **+1 file on
+// every graph**: `endTransactionsOnLeave.ts`, a leaf that imports only a type, which both
+// of the app's local databases call and every page carries both. It moves the layout by a
+// hundredth, with saving to the device while a cloud save is stalled.
+//
+// Versioning the other static folders is **+0 files** and moves the projects page by
+// a hundredth: four hashes in the generated table `versioned()` already reads, one a
+// folder and not one a file, which is what keeps it to a few hundred bytes.
+//
+// Asking the CDN for the public galleries is **+1 file** on the galleries page alone:
+// `publicGalleries.ts`, a leaf that imports nothing, in place of two hundred document
+// reads a visit.
+//
+// Reading an account's public name document is **+0 files** and moves `Page` and the
+// galleries page by a hundredth: about a kilobyte in `CreatorDatabase`, which every
+// page carries, in place of a function call and an App Check token for each name.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
-    ['src/routes/+layout.svelte', 548, 4.39],
-    ['src/components/app/Page.svelte', 571, 4.64],
-    ['src/routes/[[locale]]/+page.svelte', 586, 4.74],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 591, 4.75],
-    ['src/routes/[[locale]]/projects/+page.svelte', 600, 4.78],
+    ['src/routes/+layout.svelte', 549, 4.4],
+    ['src/components/app/Page.svelte', 572, 4.66],
+    ['src/routes/[[locale]]/+page.svelte', 587, 4.75],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.77],
+    ['src/routes/[[locale]]/projects/+page.svelte', 601, 4.8],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);
     expect(

@@ -21,7 +21,7 @@
  * `requestIdleCallback` is unavailable (Safari < 17).
  */
 
-import { type ExtractedPreview } from '#components/app/extractPreview.ts';
+import type { ExtractedPreview } from '#components/app/extractPreview.ts';
 import type { Database } from '#db/Database.ts';
 import type Project from '#db/projects/Project.ts';
 import type Locales from '#locale/Locales.ts';

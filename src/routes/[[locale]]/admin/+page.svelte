@@ -19,6 +19,7 @@
     import { noClaims } from '#db/creators/getClaim.ts';
     import type { ClaimHolder, ClaimName, ClaimSet } from 'shared-types';
     import AdminsOnly from './AdminsOnly.svelte';
+    import TeacherRequests from './TeacherRequests.svelte';
 
     const user = getUser();
 
@@ -30,6 +31,8 @@
     /** Everyone who holds something, or undefined while we're still asking, or
      *  null if we couldn't. */
     let holders: ClaimHolder[] | undefined | null = $state(undefined);
+    /** Whether more teachers hold the privilege than the list shows. */
+    let moreTeachers = $state(false);
     /** Whose row is mid-write, so their checkboxes can't be double-pressed. */
     let saving: string | undefined = $state(undefined);
     /** Whether the last change failed, said once above the table rather than
@@ -60,7 +63,9 @@
     async function load() {
         holders = undefined;
         try {
-            holders = (await getClaimHolders()).holders;
+            const result = await getClaimHolders();
+            holders = result.holders;
+            moreTeachers = result.moreTeachers === true;
         } catch (error) {
             console.error(error);
             holders = null;
@@ -228,6 +233,9 @@
                     {extraRow}
                 />
             </div>
+            {#if moreTeachers}
+                <MarkupHTMLView markup={(l) => l.ui.page.admin.moreTeachers} />
+            {/if}
             <!-- Below the roster, and a lookup rather than a row action: the
                  table lists only people who hold a privilege, and the creator
                  whose Wordplay is misbehaving almost certainly holds none. -->
@@ -242,6 +250,7 @@
             {/if}
             <AddCreator id="creator-to-look-as" add={(uid) => void look(uid)} />
         {/if}
+        <TeacherRequests />
     </AdminsOnly>
 </Writing>
 

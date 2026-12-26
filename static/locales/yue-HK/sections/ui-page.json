@@ -328,11 +328,24 @@
                 "error": {
                     "offline": "$~我哋查唔到你係唔係老師。你登入咗未呀？",
                     "login": "$~你要先<登入@://login>，先可以管理班別。",
-                    "teacher": "$~你要有老師權限，先可以開同管理班別。填好呢張表格，等我哋認識吓你吖！"
+                    "teacher": "$!你要有老師權限，先可以開同管理班別。填好呢張表格，等我哋認識吓你吖！"
                 },
                 "link": {
-                    "request": "$~申請老師權限",
                     "new": "$~開一個班別"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -433,14 +446,17 @@
                     "students": "$~學生",
                     "galleries": "$~作品展覽館",
                     "existing": "$~新增現有帳戶",
-                    "new": "$~建立新帳戶"
+                    "new": "$~建立新帳戶",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~為你嘅班別建立一個作品展覽館，用嚟整理功課或者專案。專案入面所有老師都會係展覽館嘅策展人，所有學生都會係展覽館嘅創作者。",
                     "delete": "$~刪除呢個班之後，班嘅資料會永久刪除，但係班入面嘅專案、作品展覽館或者學生戶口就會保留。",
                     "newstudent": "$~仲未有帳戶？幫佢哋揀一個使用者名稱同密碼，然後將兩樣都畀學生。使用者名稱唔好包含學生嘅名或者其他可以認出佢嘅資料。",
                     "created": "$~*$username* 已經準備好，而且喺呢個班入面。而家就寫低使用者名稱同密碼，再畀學生：之後冇辦法再睇到或者救返呢個密碼㗎。",
-                    "existing": "$~已經有 Wordplay 帳戶嘅學生，可以用佢登入嘅使用者名稱加入；如果佢用電郵登入，就可以用佢嘅電郵地址加入。"
+                    "existing": "$~已經有 Wordplay 帳戶嘅學生，可以用佢登入嘅使用者名稱加入；如果佢用電郵登入，就可以用佢嘅電郵地址加入。",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -458,13 +474,20 @@
                     "create": {
                         "tip": "$~喺呢個班建立新嘅學生帳戶",
                         "label": "$~建立帳戶"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~我哋搵唔到呢個班，或者你冇權限睇佢。",
                     "gallery": "$~我哋喺呢個班建立唔到作品展覽館。",
                     "limit": "$~呢個班已經有 50 個學生，一個班最多就係咁多。",
-                    "create": "$~我哋未能建立嗰個帳戶。等一陣再試吓啦。"
+                    "create": "$~我哋未能建立嗰個帳戶。等一陣再試吓啦。",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1427,7 +1450,27 @@
                     "offline": "$~我哋載入唔到邊個有權限。你有冇連線上網？",
                     "save": "$~我哋儲存唔到呢個更改。再試一次吖？",
                     "none": "$~加人之前，請至少揀一個權限。"
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

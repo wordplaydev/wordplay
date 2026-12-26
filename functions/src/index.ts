@@ -36,6 +36,13 @@ import type {
     SwitchToPasswordOutput,
     UsernameAvailableInputs,
     UsernameAvailableOutput,
+    ResetStudentPasswordInputs,
+    ResetStudentPasswordOutput,
+    RequestTeacherInputs,
+    RequestTeacherOutput,
+    GetTeacherRequestsOutput,
+    DecideTeacherRequestsInputs,
+    DecideTeacherRequestsOutput,
     AddClassStudentInputs,
     AddClassStudentOutput,
     CreateClassInputs,
@@ -71,6 +78,11 @@ import usernameAvailableHandler from './usernameAvailable.js';
 import compactProjectUpdatesHandler from './compactProjectUpdates.js';
 import addClassStudentHandler from './addClassStudent.js';
 import createClassHandler from './createClass.js';
+import resetStudentPasswordHandler from './resetStudentPassword.js';
+import requestTeacherHandler from './requestTeacher.js';
+import getTeacherRequestsHandler from './getTeacherRequests.js';
+import decideTeacherRequestsHandler from './decideTeacherRequests.js';
+import { CreateClassTimeoutSeconds } from './classCreation.js';
 import moderateGalleryHandler from './moderateGallery.js';
 import moderateHandler from './moderate.js';
 import moderateProjectHandler from './moderateProject.js';
@@ -87,6 +99,7 @@ import getLLMTranslationsHandler from './getLLMTranslations.js';
 import analyzeLocalizationHandler from './analyzeLocalization.js';
 import getPagePreviewHandler from './getPagePreview.js';
 import getSitemapHandler from './getSitemap.js';
+import getPublicGalleriesHandler from './getPublicGalleries.js';
 import getWebpageHandler from './getWebpage.js';
 import { sendChatDigests, sendReviewDigests } from './emailDigests.js';
 import postFeedbackHandler from './postFeedback.js';
@@ -95,6 +108,7 @@ import refreshContributorsHandler from './refreshContributors.js';
 import { isNonProdDeployment } from './prodOnly.js';
 import { isAdminRequest } from './adminRequest.js';
 import sweepReservationsHandler from './sweepReservations.js';
+import { rebuildClaimIndex } from './claimIndex.js';
 import reviewAgesOfConsentHandler from './reviewAgesOfConsent.js';
 import tidyStaleAssignmentsHandler, {
     tidyStaleAssignmentsRequest,
@@ -249,10 +263,8 @@ export const findCreator = onCall<
 /**
  * Everyone who holds a privilege, for the /admin page.
  *
- * A custom claim is not a field any query reaches, so this pages all of Auth —
- * the same sweep emailDigests runs daily, affordable per page load only because
- * an administrator is the only caller and there are very few of them. The
- * raised timeout is that sweep; see the handler for the ceiling on it.
+ * Read from the index of holders. The raised timeout and memory are for the
+ * one call that builds that index, on a project that has never had it.
  */
 export const getClaimHolders = onCall<void, Promise<GetClaimHoldersOutput>>(
     { ...cors, ...appcheck, timeoutSeconds: 120, memory: '512MiB' },
@@ -328,10 +340,22 @@ export const getWebpage = onRequest(
 );
 
 /** Serves project/gallery URLs (hosting rewrite) as the SPA shell with injected title/og metadata for public docs (#1133). */
-export const getPagePreview = onRequest(cors, getPagePreviewHandler);
+export const getPagePreview = onRequest(
+    // One instance stays warm in production: this is on the page-load path of
+    // every shared link, and a cold start there is a slow first paint.
+    { ...cors, minInstances: isNonProdDeployment() ? 0 : 1 },
+    getPagePreviewHandler,
+);
 
 /** Serves /sitemap.xml (hosting rewrite): static routes, examples, and public Firestore projects/galleries (#1133). */
 export const getSitemap = onRequest(cors, getSitemapHandler);
+
+/** Serves /galleries.json (hosting rewrite): the approved public galleries, kept
+ *  by the CDN so a visit to the galleries page reads none of them. */
+export const getPublicGalleries = onRequest(
+    { ...cors, maxInstances: 5 },
+    getPublicGalleriesHandler,
+);
 
 /** Every day, delete projects that were archived more than 30 days ago. */
 export const purgeArchivedProjects = onSchedule(
@@ -394,7 +418,11 @@ export const moderateGallery = onCall<ModerateGalleryInputs>(
 export const createClass = onCall<
     CreateClassInputs,
     Promise<CreateClassOutput>
->({ ...cors, ...appcheck }, noProxy(createClassHandler));
+>(
+    // A class is up to fifty accounts; the default minute cut slow ones off.
+    { ...cors, ...appcheck, timeoutSeconds: CreateClassTimeoutSeconds },
+    noProxy(createClassHandler),
+);
 
 /** One more student account in an existing password class. App Check, like
  *  every other account-minting callable. */
@@ -402,6 +430,39 @@ export const addClassStudent = onCall<
     AddClassStudentInputs,
     Promise<AddClassStudentOutput>
 >({ ...cors, ...appcheck }, noProxy(addClassStudentHandler));
+
+/** A teacher gives a student whose account they made a new password. App
+ *  Check, since it changes who can sign in to an account. */
+export const resetStudentPassword = onCall<
+    ResetStudentPasswordInputs,
+    Promise<ResetStudentPasswordOutput>
+>({ ...cors, ...appcheck }, noProxy(resetStudentPasswordHandler));
+
+/** Ask to teach. Mails whoever approves requests, so it declares the mail
+ *  secret. */
+export const requestTeacher = onCall<
+    RequestTeacherInputs,
+    Promise<RequestTeacherOutput>
+>(
+    { ...cors, ...appcheck, secrets: [resendKey] },
+    noProxy(requestTeacherHandler),
+);
+
+/** The requests to teach that are waiting, for a superuser. */
+export const getTeacherRequests = onCall<
+    void,
+    Promise<GetTeacherRequestsOutput>
+>({ ...cors, ...appcheck }, noProxy(getTeacherRequestsHandler));
+
+/** Approve or deny requests to teach. It gives a privilege and mails whoever
+ *  was approved. */
+export const decideTeacherRequests = onCall<
+    DecideTeacherRequestsInputs,
+    Promise<DecideTeacherRequestsOutput>
+>(
+    { ...cors, ...appcheck, secrets: [resendKey] },
+    noProxy(decideTeacherRequestsHandler),
+);
 
 /** Fetches all GitHub contributors and opens a PR with the updated JSON every Friday at 2 am PT. */
 export const refreshContributors = onSchedule(
@@ -438,6 +499,24 @@ export const sweepReservations = onSchedule(
     { schedule: 'every day 01:00', timeZone: 'UTC' },
     async () => {
         await sweepReservationsHandler();
+    },
+);
+
+/**
+ * Every week, bring the index of privilege holders back in step with Auth,
+ * which stays the truth. It repairs a claim set outside the app, a copy that
+ * failed to write, and a holder whose account is gone.
+ */
+export const repairClaimIndex = onSchedule(
+    {
+        schedule: 'every monday 02:00',
+        timeZone: 'UTC',
+        timeoutSeconds: 540,
+        memory: '512MiB',
+    },
+    async () => {
+        const { written, removed } = await rebuildClaimIndex();
+        console.log(`Claim index: ${written} written, ${removed} removed`);
     },
 );
 

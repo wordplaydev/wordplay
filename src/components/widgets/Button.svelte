@@ -12,7 +12,7 @@
     import { getLocalizing, getTip } from '#components/project/Contexts.ts';
     import LocalizedText from '#components/widgets/LocalizedText.svelte';
     import { locales } from '#db/Database.ts';
-    import { type LocaleTextAccessor } from '#locale/Locales.ts';
+    import type { LocaleTextAccessor } from '#locale/Locales.ts';
     import { withMonoEmoji } from '#unicode/emoji.ts';
     import {
         getNameWithShownWords,

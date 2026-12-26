@@ -1,4 +1,5 @@
 import type { ObjectDetector } from '@mediapipe/tasks-vision';
+import { visionFileset } from '#input/visionFileset.ts';
 import createLandmarkerRuntime, {
     fetchModel,
     isWebKit,
@@ -28,7 +29,7 @@ const runtime = createLandmarkerRuntime<ObjectDetector>(async (onProgress) => {
     const { ObjectDetector, FilesetResolver } =
         await import('@mediapipe/tasks-vision');
     const [fileset, modelAssetBuffer] = await Promise.all([
-        FilesetResolver.forVisionTasks('/wasm'),
+        visionFileset(FilesetResolver),
         fetchModel(MODEL_URL, onProgress),
     ]);
     return ObjectDetector.createFromOptions(fileset, {

@@ -328,11 +328,24 @@
                 "error": {
                     "offline": "$~نتوانستیم وضعیت معلمی شما را بررسی کنیم. آیا وارد حساب خود شده‌اید؟",
                     "login": "$~برای مدیریت کلاس‌ها باید <وارد حساب خود شوید@://login>.",
-                    "teacher": "$~برای ساختن و مدیریت کلاس‌ها باید امتیاز معلمی داشته باشید. این فورم را پر کنید تا با هم آشنا شویم!"
+                    "teacher": "$!برای ساختن و مدیریت کلاس‌ها باید امتیاز معلمی داشته باشید. این فورم را پر کنید تا با هم آشنا شویم!"
                 },
                 "link": {
-                    "request": "$~درخواست امتیاز معلمی",
                     "new": "$~ساختن یک کلاس"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -436,14 +449,17 @@
                     "students": "$~دانش‌آموزان",
                     "galleries": "$~نگارخانه‌ها",
                     "existing": "$~افزودن یک حساب موجود",
-                    "new": "$~ساختن یک حساب نو"
+                    "new": "$~ساختن یک حساب نو",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~برای کلاس خود یک نگارخانه بسازید تا یک تکلیف یا پروژه را سازمان‌دهی کنید. همهٔ معلمان این پروژه سرپرست نگارخانه خواهند بود و همهٔ دانش‌آموزان سازندهٔ نگارخانه.",
                     "delete": "$~حذف این کلاس، اطلاعات کلاس را برای همیشه پاک می‌کند، اما پروژه‌ها، نگارخانه‌ها، یا حساب‌های دانش‌آموزی آن را پاک نمی‌کند.",
                     "newstudent": "$~هنوز حساب ندارد؟ برایش یک نام کاربری و یک رمز عبور انتخاب کن و هر دو را به شاگرد بده. نام کاربری نباید شامل نام شاگرد یا معلومات دیگری باشد که او را معرفی کند.",
                     "created": "$~*$username* آماده است و در این صنف قرار دارد. همین حالا نام کاربری و رمز عبور را بنویس و به شاگرد بده. بعداً هیچ راهی برای دیدن یا دوباره پیدا کردن این رمز عبور وجود ندارد.",
-                    "existing": "$~شاگردی که از قبل حساب وردپلی دارد، با نام کاربری که با آن وارد می‌شود افزوده می‌شود، یا اگر با ایمیل وارد می‌شود، با آدرس ایمیل خود."
+                    "existing": "$~شاگردی که از قبل حساب وردپلی دارد، با نام کاربری که با آن وارد می‌شود افزوده می‌شود، یا اگر با ایمیل وارد می‌شود، با آدرس ایمیل خود.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -461,13 +477,20 @@
                     "create": {
                         "tip": "$~ساختن حساب شاگرد نو در این صنف",
                         "label": "$~ساختن حساب"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~ما این کلاس را پیدا نکردیم یا شما اجازهٔ دیدن آن را ندارید.",
                     "gallery": "$~ما نتوانستیم برای این کلاس یک نگارخانه بسازیم.",
                     "limit": "$~این صنف از قبل ۵۰ شاگرد دارد و بیشتر از این گنجایش ندارد.",
-                    "create": "$~ما نتوانستیم آن حساب را بسازیم. کمی بعد دوباره تلاش کن."
+                    "create": "$~ما نتوانستیم آن حساب را بسازیم. کمی بعد دوباره تلاش کن.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1441,7 +1464,27 @@
                         "label": "$~دیدن",
                         "tip": "$~باز کردن یک نشست فقط-خواندنی به‌جای این آفرینشگر در یک تب نو"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

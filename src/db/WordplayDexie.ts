@@ -1,6 +1,6 @@
-import {
-    type SerializedProject,
-    type SerializedProjectUnknownVersion,
+import type {
+    SerializedProject,
+    SerializedProjectUnknownVersion,
 } from '#db/projects/ProjectSchemas.ts';
 import type { SerializedGallery } from '#db/galleries/Gallery.ts';
 import type { Character } from '#db/characters/Character.ts';
@@ -8,6 +8,7 @@ import type { HowToDocument } from '#db/howtos/HowToDatabase.svelte.ts';
 import type { SerializedChat } from '#db/chats/ChatDatabase.svelte.ts';
 import type { SyncDomain } from '#db/Domains.ts';
 import type { SerializedKit, SerializedKitVersion } from '#db/kits/Kit.ts';
+import { endTransactionsOnLeave } from '#db/endTransactionsOnLeave.ts';
 import Dexie, { type Observable, type Table, liveQuery } from 'dexie';
 
 /**
@@ -70,6 +71,7 @@ export class WordplayDexie extends Dexie {
      *  so every existing caller and every test is unchanged. */
     constructor(name = 'wordplay') {
         super(name);
+        endTransactionsOnLeave(this);
         // v8 (historical): the projects-only schema that shipped previously.
         // Kept verbatim — including the legacy `collabators` index spelling —
         // so existing users' IndexedDB upgrades cleanly to v9.

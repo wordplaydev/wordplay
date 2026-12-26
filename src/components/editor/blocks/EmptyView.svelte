@@ -7,7 +7,7 @@
     import { enumerateSymbols } from '#nodes/Node.ts';
     import Token from '#nodes/Token.ts';
     import MenuTrigger from '#components/editor/menu/MenuTrigger.svelte';
-    import { type Format } from '#components/editor/nodes/NodeView.svelte';
+    import type { Format } from '#components/editor/nodes/NodeView.svelte';
 
     interface Props {
         /** The node containing a list of nodes to render */

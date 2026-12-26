@@ -2999,6 +2999,12 @@
                 "heading": "$~नई बातचीत",
                 "open": "$~उन्हें पढ़ें",
                 "body": "$~$#count[एक चैट|$count चैट] में ऐसे संदेश हैं जो आपने अभी तक नहीं पढ़े हैं।"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

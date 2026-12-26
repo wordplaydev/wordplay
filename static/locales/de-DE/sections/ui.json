@@ -3013,6 +3013,12 @@
                 "heading": "$~Neue Chats",
                 "open": "$~Lies sie",
                 "body": "$~Es gibt Nachrichten, die du noch nicht gelesen hast, in $#count[einem Chat|$count Chats]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

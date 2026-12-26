@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~ನಿಮ್ಮ ಶಿಕ್ಷಕರ ಸ್ಥಿತಿಯನ್ನು ಪರಿಶೀಲಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ನೀವು ಲಾಗಿನ್ ಆಗಿದ್ದೀರಾ?",
                     "login": "$~ತರಗತಿಗಳನ್ನು ನಿರ್ವಹಿಸಲು ನೀವು <ಲಾಗಿನ್ ಆಗಿರಬೇಕು@://login>.",
-                    "teacher": "$~ತರಗತಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ನಿಮಗೆ ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳು ಬೇಕಾಗುತ್ತವೆ. ಈ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ ಮತ್ತು ಪರಸ್ಪರ ತಿಳಿದುಕೊಳ್ಳೋಣ!"
+                    "teacher": "$!ತರಗತಿಗಳನ್ನು ರಚಿಸಲು ಮತ್ತು ನಿರ್ವಹಿಸಲು ನಿಮಗೆ ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳು ಬೇಕಾಗುತ್ತವೆ. ಈ ಫಾರ್ಮ್ ಅನ್ನು ಭರ್ತಿ ಮಾಡಿ ಮತ್ತು ಪರಸ್ಪರ ತಿಳಿದುಕೊಳ್ಳೋಣ!"
                 },
                 "link": {
-                    "request": "$~ಶಿಕ್ಷಕರ ಸವಲತ್ತುಗಳನ್ನು ವಿನಂತಿಸಿ",
                     "new": "$~ತರಗತಿಯನ್ನು ರಚಿಸಿ"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~ವಿದ್ಯಾರ್ಥಿಗಳು",
                     "galleries": "$~ಗ್ಯಾಲರಿಗಳು",
                     "existing": "$~ಈಗಾಗಲೇ ಇರುವ ಖಾತೆಯನ್ನು ಸೇರಿಸಿ",
-                    "new": "$~ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸಿ"
+                    "new": "$~ಹೊಸ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~ನಿಮ್ಮ ತರಗತಿಗೆ ನಿಯೋಜನೆ ಅಥವಾ ಯೋಜನೆಯನ್ನು ಆಯೋಜಿಸಲು ಗ್ಯಾಲರಿಯನ್ನು ರಚಿಸಿ. ಯೋಜನೆಯಲ್ಲಿರುವ ಎಲ್ಲಾ ಶಿಕ್ಷಕರು ಗ್ಯಾಲರಿ ಕ್ಯುರೇಟರ್‌ಗಳಾಗಿರುತ್ತಾರೆ ಮತ್ತು ಎಲ್ಲಾ ವಿದ್ಯಾರ್ಥಿಗಳು ಗ್ಯಾಲರಿ ರಚನೆಕಾರರಾಗಿರುತ್ತಾರೆ.",
                     "delete": "$~ಈ ತರಗತಿಯನ್ನು ಅಳಿಸುವುದರಿಂದ ತರಗತಿಯ ಬಗ್ಗೆ ಮಾಹಿತಿ ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಿಹೋಗುತ್ತದೆ, ಆದರೆ ಅದರ ಯೋಜನೆಗಳು, ಗ್ಯಾಲರಿಗಳು ಅಥವಾ ವಿದ್ಯಾರ್ಥಿ ಖಾತೆಗಳು ಮಾತ್ರ ಅಳಿಸಿಹೋಗುತ್ತವೆ.",
                     "newstudent": "$~ಇನ್ನೂ ಖಾತೆ ಇಲ್ಲವೇ? ಅವರಿಗಾಗಿ ಒಂದು ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಆಯ್ಕೆಮಾಡಿ, ನಂತರ ಎರಡನ್ನೂ ವಿದ್ಯಾರ್ಥಿಗೆ ನೀಡಿ. ಬಳಕೆದಾರಹೆಸರಿನಲ್ಲಿ ವಿದ್ಯಾರ್ಥಿಯ ಹೆಸರು ಅಥವಾ ಗುರುತು ತಿಳಿಸುವ ಬೇರೆ ಮಾಹಿತಿ ಇರಬಾರದು.",
                     "created": "$~*$username* ಸಿದ್ಧವಾಗಿದೆ ಮತ್ತು ಈ ತರಗತಿಯಲ್ಲಿದೆ. ಬಳಕೆದಾರಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ಈಗಲೇ ಬರೆದಿಟ್ಟುಕೊಂಡು ವಿದ್ಯಾರ್ಥಿಗೆ ನೀಡಿ: ಈ ಪಾಸ್‌ವರ್ಡ್ ಅನ್ನು ನಂತರ ನೋಡಲು ಅಥವಾ ಮರುಪಡೆಯಲು ಯಾವುದೇ ಮಾರ್ಗವಿಲ್ಲ.",
-                    "existing": "$~ಈಗಾಗಲೇ Wordplay ಖಾತೆ ಹೊಂದಿರುವ ವಿದ್ಯಾರ್ಥಿಯನ್ನು, ಅವರು ಸೈನ್ ಇನ್ ಮಾಡುವ ಬಳಕೆದಾರಹೆಸರಿನಿಂದ ಅಥವಾ ಇಮೇಲ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡುವುದಾದರೆ ಅವರ ಇಮೇಲ್ ವಿಳಾಸದಿಂದ ಸೇರಿಸಬಹುದು."
+                    "existing": "$~ಈಗಾಗಲೇ Wordplay ಖಾತೆ ಹೊಂದಿರುವ ವಿದ್ಯಾರ್ಥಿಯನ್ನು, ಅವರು ಸೈನ್ ಇನ್ ಮಾಡುವ ಬಳಕೆದಾರಹೆಸರಿನಿಂದ ಅಥವಾ ಇಮೇಲ್‌ನಿಂದ ಸೈನ್ ಇನ್ ಮಾಡುವುದಾದರೆ ಅವರ ಇಮೇಲ್ ವಿಳಾಸದಿಂದ ಸೇರಿಸಬಹುದು.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~ಈ ತರಗತಿಯಲ್ಲಿ ಹೊಸ ವಿದ್ಯಾರ್ಥಿ ಖಾತೆಯನ್ನು ರಚಿಸಿ",
                         "label": "$~ಖಾತೆ ರಚಿಸಿ"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~ನಮಗೆ ಈ ತರಗತಿ ಸಿಗಲಿಲ್ಲ ಅಥವಾ ನಿಮಗೆ ಇದನ್ನು ವೀಕ್ಷಿಸಲು ಅನುಮತಿ ಇಲ್ಲ.",
                     "gallery": "$~ಈ ತರಗತಿಗೆ ಗ್ಯಾಲರಿ ರಚಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ.",
                     "limit": "$~ಈ ತರಗತಿಯಲ್ಲಿ ಈಗಾಗಲೇ 50 ವಿದ್ಯಾರ್ಥಿಗಳಿದ್ದಾರೆ. ಒಂದು ತರಗತಿಯಲ್ಲಿ ಇರಬಹುದಾದ ಗರಿಷ್ಠ ಸಂಖ್ಯೆ ಇದೇ.",
-                    "create": "$~ಆ ಖಾತೆಯನ್ನು ರಚಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ."
+                    "create": "$~ಆ ಖಾತೆಯನ್ನು ರಚಿಸಲು ನಮಗೆ ಸಾಧ್ಯವಾಗಲಿಲ್ಲ. ಸ್ವಲ್ಪ ಸಮಯದ ನಂತರ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~ನೋಡಿ",
                         "tip": "$~ಈ ರಚನೆಕಾರರಂತೆ ಹೊಸ ಟ್ಯಾಬ್‌ನಲ್ಲಿ ಓದಲು-ಮಾತ್ರ ಅವಧಿಯನ್ನು ತೆರೆಯಿರಿ"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

@@ -331,11 +331,24 @@
                 "error": {
                     "offline": "$~Hum aapki ustaad hone ki haalat check nahin kar sakay. Kya aap login hain?",
                     "login": "$~Jamaatein sambhaalne ke liye aapko <login@://login> hona zaroori hai.",
-                    "teacher": "$~Jamaatein banane aur sambhaalne ke liye aapko ustaad ke ikhtiyaar chahiye. Yeh form bharein taake hum ek doosre ko jaan sakein!"
+                    "teacher": "$!Jamaatein banane aur sambhaalne ke liye aapko ustaad ke ikhtiyaar chahiye. Yeh form bharein taake hum ek doosre ko jaan sakein!"
                 },
                 "link": {
-                    "request": "$~Ustaad ke ikhtiyaar ki darkhwast karein",
                     "new": "$~Jamaat banayein"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -439,14 +452,17 @@
                     "students": "$~Talib-ilm",
                     "galleries": "$~Numaish gahein",
                     "existing": "$~Pehle se maujood account shamil karein",
-                    "new": "$~Naya account banayein"
+                    "new": "$~Naya account banayein",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Apni jamaat ke liye ek numaish gah banayein taake koi kaam ya mansooba tarteeb se rakha ja sake. Mansoobe ke tamam ustaad numaish gah ke nigehbaan honge aur tamam talib-ilm numaish gah ke banane wale.",
                     "delete": "$~Is class ko mitaane se class ki maloomaat hamesha ke liye mit jaayengi, lekin us ki mansoobay, numaish gahein, ya talib-e-ilm ke account nahin mitenge.",
                     "newstudent": "$~Abhi tak account nahin hai? Un ke liye ek sarf-kaar ka naam aur password chunein, phir dono talib-e-ilm ko de dein. Sarf-kaar ke naam mein talib-e-ilm ka naam ya pehchaan ki doosri maloomat nahin honi chahiye.",
                     "created": "$~*$username* tayyar hai aur is jamaat mein hai. Sarf-kaar ka naam aur password abhi likh lein aur talib-e-ilm ko de dein: baad mein yeh password dekhne ya wapas hasil karne ka koi tareeqa nahin hai.",
-                    "existing": "$~Jis talib-e-ilm ka Wordplay account pehle se hai, usay us sarf-kaar ke naam se shamil kiya ja sakta hai jis se woh sign in karta hai, ya us ke email address se agar woh email se sign in karta hai."
+                    "existing": "$~Jis talib-e-ilm ka Wordplay account pehle se hai, usay us sarf-kaar ke naam se shamil kiya ja sakta hai jis se woh sign in karta hai, ya us ke email address se agar woh email se sign in karta hai.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -464,13 +480,20 @@
                     "create": {
                         "tip": "$~is jamaat mein talib-e-ilm ka naya account banayein",
                         "label": "$~account banayein"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Hum yeh class nahin dhoond sake, ya aap ko ise dekhne ki ijaazat nahin hai.",
                     "gallery": "$~Hum is class ke liye numaish gah nahin bana sake.",
                     "limit": "$~Is jamaat mein pehle hi 50 talib-e-ilm hain, aur ek jamaat mein is se zyada nahin ho sakte.",
-                    "create": "$~Hum woh account nahin bana sake. Thori der baad dobara koshish karein."
+                    "create": "$~Hum woh account nahin bana sake. Thori der baad dobara koshish karein.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1444,7 +1467,27 @@
                     "offline": "$~Hum yeh load nahin kar sake ke kis ke paas ijaazatein hain. Kya aap online hain?",
                     "save": "$~Hum woh tabdeeli mehfooz nahin kar sake. Dobara koshish karein?",
                     "none": "$~Kisi ko shaamil karne se pehle kam az kam ek ijaazat chunein."
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

@@ -3011,6 +3011,12 @@
                 "heading": "$~নতুন কথোপকথন",
                 "open": "$~সেইবোৰ পঢ়ক",
                 "body": "$~আপুনি $#count[এটা কথোপকথনত|$count টা কথোপকথনত] নপঢ়া বাৰ্তা আছে।"
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

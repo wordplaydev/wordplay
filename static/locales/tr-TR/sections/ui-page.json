@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Öğretmen durumunuzu kontrol edemedik. Giriş yaptınız mı?",
                     "login": "$~Sınıfları yönetmek için <giriş yapmış@://login> olmalısın.",
-                    "teacher": "$~Sınıfları oluşturmak ve yönetmek için öğretmen ayrıcalıklarına ihtiyacınız var. Bu formu doldurun ve birbirimizi tanıyalım!"
+                    "teacher": "$!Sınıfları oluşturmak ve yönetmek için öğretmen ayrıcalıklarına ihtiyacınız var. Bu formu doldurun ve birbirimizi tanıyalım!"
                 },
                 "link": {
-                    "request": "$~Öğretmen ayrıcalıkları talep edin",
                     "new": "$~Bir sınıf oluştur"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~Öğrenciler",
                     "galleries": "$~Galeriler",
                     "existing": "$~Var olan bir hesabı ekle",
-                    "new": "$~Yeni bir hesap oluştur"
+                    "new": "$~Yeni bir hesap oluştur",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Sınıfınız için bir ödev veya proje düzenlemek üzere bir galeri oluşturun. Projedeki tüm öğretmenler galeri küratörleri ve tüm öğrenciler galeri yaratıcıları olacak.",
                     "delete": "$~Bu dersi silmek, dersle ilgili bilgilerin yanı sıra, projelerin, galerilerin veya öğrenci hesaplarının kalıcı olarak silinmesine neden olur.",
                     "newstudent": "$~Henüz hesabı yok mu? Öğrenci için bir kullanıcı adı ve parola seç, sonra ikisini de öğrenciye ver. Kullanıcı adları öğrencinin adını veya kimliğini belli eden başka bilgiler içermemelidir.",
                     "created": "$~*$username* hazır ve bu sınıfta. Kullanıcı adını ve parolayı şimdi yaz ve öğrenciye ver: Bu parolayı daha sonra görmenin veya geri almanın hiçbir yolu yok.",
-                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir."
+                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~bu sınıfta yeni bir öğrenci hesabı oluştur",
                         "label": "$~hesap oluştur"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Bu dersi bulamadık veya görüntüleme yetkiniz yok.",
                     "gallery": "$~Bu ders için bir galeri oluşturamadık.",
                     "limit": "$~Bu sınıfta zaten 50 öğrenci var. Bir sınıfta olabilecek en fazla sayı bu.",
-                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene."
+                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Bak",
                         "tip": "$~Bu yaratıcı gibi yeni bir sekmede salt okunur bir oturum aç"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

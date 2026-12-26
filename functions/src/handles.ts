@@ -1,6 +1,7 @@
 import { getFirestore } from 'firebase-admin/firestore';
 import { isRecord, must } from './shared/guards.js';
 import { foldUsername, isValidUsername } from './username.js';
+import { namedAs, PublicNamesCollection } from './publicName.js';
 
 /**
  * A creator's username, and the index that makes it unique.
@@ -35,6 +36,10 @@ export type Handle = {
      *  join from a region and birthday that are never stored. Absent means
      *  already eligible — accounts made before this, and class students. */
     emailEligibleOn?: number;
+    /** The teacher who made this account for a class. Only that teacher may
+     *  change its password: being in a class proves nothing, since a teacher
+     *  can add any account to theirs. */
+    madeBy?: string;
 };
 
 /** Whether a stored document is a handle. A field the type lists as optional
@@ -47,7 +52,8 @@ export function isHandle(value: unknown): value is Handle {
         typeof value.folded === 'string' &&
         typeof value.claimed === 'number' &&
         (value.emailEligibleOn === undefined ||
-            typeof value.emailEligibleOn === 'number')
+            typeof value.emailEligibleOn === 'number') &&
+        (value.madeBy === undefined || typeof value.madeBy === 'string')
     );
 }
 
@@ -133,7 +139,7 @@ export async function reserveUsername(
 export async function assignUsername(
     uid: string,
     username: string,
-    extra: { emailEligibleOn?: number } = {},
+    extra: { emailEligibleOn?: number; madeBy?: string } = {},
 ): Promise<void> {
     const db = getFirestore();
     const folded = foldUsername(username);
@@ -153,7 +159,13 @@ export async function assignUsername(
         ...(extra.emailEligibleOn === undefined
             ? {}
             : { emailEligibleOn: extra.emailEligibleOn }),
+        ...(extra.madeBy === undefined ? {} : { madeBy: extra.madeBy }),
     } satisfies Handle);
+    batch.set(
+        db.collection(PublicNamesCollection).doc(uid),
+        namedAs(username),
+        { merge: true },
+    );
     await batch.commit();
 }
 
@@ -217,9 +229,44 @@ export async function unassignUsername(
             )
                 transaction.delete(reservation);
             transaction.delete(db.collection(HandleCollection).doc(uid));
+            transaction.delete(db.collection(PublicNamesCollection).doc(uid));
         })
         .catch((error) => {
             console.error('Could not undo a username assignment', error);
+        });
+}
+
+/**
+ * Give back a name that a class attempt which died was holding for `uid`.
+ *
+ * Unlike `unassignUsername` it frees a hold with no account only when the
+ * hold is as old as the attempt: a hold taken since belongs to someone who is
+ * joining right now.
+ */
+export async function releaseAbandoned(
+    uid: string,
+    username: string,
+    before: number,
+): Promise<void> {
+    const db = getFirestore();
+    const reservation = db
+        .collection(UsernameCollection)
+        .doc(foldUsername(username));
+    await db
+        .runTransaction(async (transaction) => {
+            const stored = (await transaction.get(reservation)).data();
+            if (
+                isReservation(stored) &&
+                stored.retiredAt === undefined &&
+                (stored.uid === uid ||
+                    (stored.uid === null && stored.claimed <= before))
+            )
+                transaction.delete(reservation);
+            transaction.delete(db.collection(HandleCollection).doc(uid));
+            transaction.delete(db.collection(PublicNamesCollection).doc(uid));
+        })
+        .catch((error) => {
+            console.error('Could not release an abandoned username', error);
         });
 }
 
@@ -269,6 +316,11 @@ export async function claimUsername(
                 ? {}
                 : { emailEligibleOn: extra.emailEligibleOn }),
         } satisfies Handle);
+        transaction.set(
+            db.collection(PublicNamesCollection).doc(uid),
+            namedAs(username),
+            { merge: true },
+        );
         return 'claimed';
     });
 }
@@ -358,6 +410,7 @@ export async function retireUsername(uid: string): Promise<void> {
     if (handle === undefined) return;
     const batch = db.batch();
     batch.delete(db.collection(HandleCollection).doc(uid));
+    batch.delete(db.collection(PublicNamesCollection).doc(uid));
     batch.update(db.collection(UsernameCollection).doc(handle.folded), {
         uid: null,
         retiredAt: Date.now(),

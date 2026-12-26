@@ -31,6 +31,7 @@
     import Nested from '#components/app/Nested.svelte';
     import AddCreator from '#components/project/AddCreator.svelte';
     import NewStudent from './NewStudent.svelte';
+    import ResetPassword from './ResetPassword.svelte';
 
     let teach = getTeachData();
     let classData = $derived(
@@ -197,6 +198,15 @@
                         />
                         <NewStudent classy={classData} />
                     </section>
+                    {#if classData.learners.length > 0}
+                        <section class="stack">
+                            <Subheader
+                                spaced
+                                text={(l) => l.ui.page.class.subheader.password}
+                            />
+                            <ResetPassword classy={classData} />
+                        </section>
+                    {/if}
                 {/if}
             </Nested>
         </div>

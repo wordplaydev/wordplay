@@ -108,7 +108,7 @@
     import { controlKeyLabel } from '#components/editor/commands/shortcuts.ts';
     import type LocaleText from '#locale/LocaleText.ts';
     import type { Template } from '#locale/LocaleText.ts';
-    import { type ModeText } from '#locale/UITexts.ts';
+    import type { ModeText } from '#locale/UITexts.ts';
     import ConceptLink, { CharacterName } from '#nodes/ConceptLink.ts';
     import { toProgram } from '#parser/parseProgram.ts';
     import {

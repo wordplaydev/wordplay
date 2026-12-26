@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Hindi namin nasuri ang katayuan ng iyong guro. Naka-log in ka na ba?",
                     "login": "$~Kailangan mong <login@://login> para mapamahalaan ang mga klase.",
-                    "teacher": "$~Kailangan mo ng mga pribilehiyo bilang guro para makagawa at makapamahalaan ang mga klase. Punan ang form na ito at kilalanin natin ang isa't isa!"
+                    "teacher": "$!Kailangan mo ng mga pribilehiyo bilang guro para makagawa at makapamahalaan ang mga klase. Punan ang form na ito at kilalanin natin ang isa't isa!"
                 },
                 "link": {
-                    "request": "$~Humingi ng mga pribilehiyo ng guro",
                     "new": "$~Gumawa ng klase"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~mga Mag-aaral",
                     "galleries": "$~Mga Galeriya",
                     "existing": "$~Magdagdag ng umiiral na account",
-                    "new": "$~Gumawa ng bagong account"
+                    "new": "$~Gumawa ng bagong account",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Gumawa ng gallery para sa iyong klase upang isaayos ang isang takdang-aralin o proyekto. Lahat ng guro sa proyekto ay magiging mga tagapangasiwa ng gallery at lahat ng estudyante ay magiging mga tagalikha ng gallery.",
                     "delete": "$~Ang pagbura sa klaseng ito ay permanenteng magbubura ng impormasyon tungkol sa klase, ngunit ang mga proyekto, gallery, o student account nito.",
                     "newstudent": "$~Wala pang account? Pumili ng username at password para sa kanila, at ibigay ang dalawa sa mag-aaral. Hindi dapat nasa username ang pangalan ng mag-aaral o iba pang impormasyong nakakakilala sa kanya.",
                     "created": "$~Handa na ang *$username* at nasa klaseng ito. Isulat na ngayon ang username at password at ibigay sa mag-aaral: walang paraan para makita o mabawi ang password na ito sa susunod.",
-                    "existing": "$~Ang mag-aaral na may Wordplay account na ay maaaring idagdag gamit ang username na ginagamit niya sa pag-sign in, o ang kanyang email address kung email ang ginagamit niya sa pag-sign in."
+                    "existing": "$~Ang mag-aaral na may Wordplay account na ay maaaring idagdag gamit ang username na ginagamit niya sa pag-sign in, o ang kanyang email address kung email ang ginagamit niya sa pag-sign in.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~gumawa ng bagong account ng mag-aaral sa klaseng ito",
                         "label": "$~gumawa ng account"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Hindi namin mahanap ang klaseng ito o wala kang pahintulot na tingnan ito.",
                     "gallery": "$~Hindi kami makagawa ng gallery para sa klaseng ito.",
                     "limit": "$~May 50 mag-aaral na ang klaseng ito, ang pinakamarami na puwedeng mapasok sa isang klase.",
-                    "create": "$~Hindi namin nagawa ang account na iyon. Subukan ulit sa ilang sandali."
+                    "create": "$~Hindi namin nagawa ang account na iyon. Subukan ulit sa ilang sandali.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Tumingin",
                         "tip": "$~Magbukas ng read-only na session bilang creator na ito sa bagong tab"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

@@ -324,11 +324,24 @@
                 "error": {
                     "offline": "$~Nu am putut verifica statutul dumneavoastră de profesor. Sunteți conectat(ă)?",
                     "login": "$~Trebuie să fii<logged in@://login> să gestioneze clasele.",
-                    "teacher": "$~Ai nevoie de privilegii de profesor pentru a crea și gestiona cursuri. Completează acest formular și hai să ne cunoaștem!"
+                    "teacher": "$!Ai nevoie de privilegii de profesor pentru a crea și gestiona cursuri. Completează acest formular și hai să ne cunoaștem!"
                 },
                 "link": {
-                    "request": "$~Solicitați privilegii de profesor",
                     "new": "$~Creați o clasă"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -432,14 +445,17 @@
                     "students": "$~Studenți",
                     "galleries": "$~Galerii",
                     "existing": "$~Adaugă un cont existent",
-                    "new": "$~Creează un cont nou"
+                    "new": "$~Creează un cont nou",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Creează o galerie pentru clasa ta pentru a organiza o temă sau un proiect. Toți profesorii implicați în proiect vor fi curatori de galerii, iar toți elevii vor fi creatori de galerii.",
                     "delete": "$~Ștergerea acestui curs va șterge definitiv informațiile despre el, dar nu și proiectele, galeriile sau conturile de elevi ale acestuia.",
                     "newstudent": "$~Încă nu are cont? Alege un nume de utilizator și o parolă pentru elev, apoi dă-le ambele elevului. Numele de utilizator nu trebuie să conțină numele elevului sau alte informații care îl identifică.",
                     "created": "$~*$username* este gata și face parte din această clasă. Notează acum numele de utilizator și parola și dă-le elevului: nu există nicio cale de a vedea sau recupera această parolă mai târziu.",
-                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una."
+                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -457,13 +473,20 @@
                     "create": {
                         "tip": "$~creează un cont nou de elev în această clasă",
                         "label": "$~creează cont"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Nu am putut găsi acest curs sau nu aveți permisiunea de a-l vizualiza.",
                     "gallery": "$~Nu am putut crea o galerie pentru acest curs.",
                     "limit": "$~Această clasă are deja 50 de elevi, cel mai mare număr pe care îl poate avea o clasă.",
-                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp."
+                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~Privește",
                         "tip": "$~Deschide o sesiune doar pentru privire ca acest creator, într-o filă nouă"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

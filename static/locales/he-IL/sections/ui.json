@@ -2998,6 +2998,12 @@
                 "heading": "$~שיחות חדשות",
                 "open": "$~קרא אותם",
                 "body": "$~יש הודעות שלא קראת ב-$#count[צ'אט אחד|שני צ'אטים|$count צ'אטים]."
+            },
+            "teacher": {
+                "subject": "$?You can now teach with Wordplay",
+                "heading": "$?Welcome, teacher",
+                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
+                "open": "$?Create a class"
             }
         },
         "markup": {

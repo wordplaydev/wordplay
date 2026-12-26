@@ -6,7 +6,7 @@
         writingMode,
     } from '#db/Database.ts';
     import { scrolling } from '#db/settings/scrolling.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import { slide } from 'svelte/transition';
     import Concept from '#concepts/Concept.ts';
     import type BasisCharacter from '../../lore/BasisCharacter';

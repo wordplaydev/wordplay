@@ -3,15 +3,23 @@ import { getAuth, type UserRecord } from 'firebase-admin/auth';
 import { getFirestore } from 'firebase-admin/firestore';
 import type { CallableRequest } from 'firebase-functions/v2/https';
 import type { CreateClassInputs, CreateClassOutput } from 'shared-types';
-import { claimCreation, creationRef } from './classCreation.js';
+import {
+    abandonedAccounts,
+    claimAction,
+    claimCreation,
+    creationRef,
+    InFlightGraceMs,
+    isClassCreation,
+} from './classCreation.js';
 import {
     isCreationKey,
     readRoster,
     type RosterStudent,
 } from './classRoster.js';
 import { hasClaim } from './claims.js';
-import { getHandles } from './handles.js';
+import { getHandles, releaseAbandoned } from './handles.js';
 import { mintAccounts, undoAccounts } from './mintAccounts.js';
+import { pooled } from './pooled.js';
 import { usernameFromEmail } from './username.js';
 
 /**
@@ -102,16 +110,53 @@ export default async function createClass(
     // called. Their *handle*, never their address: the class document is read
     // by every member, and this field used to hold `user.email` verbatim.
     const existingUsers = new Map<string, UserRecord>();
-    for (const uid of existing) {
-        try {
-            existingUsers.set(uid, await auth.getUser(uid));
-        } catch (error) {
-            console.error(JSON.stringify(error));
-            return fail(
-                'generic',
-                "One of the existing user ids provided doesn't exist",
+    const lookups = await pooled(existing, 8, async (uid) =>
+        existingUsers.set(uid, await auth.getUser(uid)),
+    );
+    if (lookups.failed)
+        return fail(
+            'generic',
+            "One of the existing user ids provided doesn't exist",
+        );
+
+    // An earlier run of this attempt that died partway left accounts and held
+    // names behind, and every retry then failed on its own usernames. Take
+    // them back before asking which names are free.
+    const stored = (
+        await creationRef(db, key)
+            .get()
+            .catch(() => undefined)
+    )?.data();
+    const attempt = isClassCreation(stored) ? stored : undefined;
+
+    // Answer a repeat of an attempt before asking which names are free: in a
+    // password class the names its own first run took read as taken, so the
+    // retry this record exists for was refused.
+    const earlier = claimAction(attempt, teacher, Date.now());
+    if (earlier.kind === 'done')
+        return {
+            classid: earlier.classid,
+            error: undefined,
+            students: earlier.students,
+        };
+    if (earlier.kind === 'inflight')
+        return fail(
+            'inflight',
+            'This class may already have been created; check your classes',
+        );
+
+    const abandoned = abandonedAccounts(attempt, teacher, Date.now());
+    if (attempt !== undefined && abandoned.length > 0) {
+        await auth
+            .deleteUsers(abandoned.map((account) => account.uid))
+            .catch((error) =>
+                console.error('Could not undo abandoned accounts', error),
             );
-        }
+        // A name the dead run held is no newer than the run itself.
+        const before = attempt.started + InFlightGraceMs;
+        await pooled(abandoned, 8, (account) =>
+            releaseAbandoned(account.uid, account.username, before),
+        );
     }
 
     // Which addresses already have accounts. An address the teacher supplied is
@@ -183,8 +228,27 @@ export default async function createClass(
         );
     }
 
+    // Choose each new account's uid and record them all before making any,
+    // so a run that is cut off leaves a list of what to take back.
+    const planned = mint.map((student) => ({
+        ...student,
+        uid: db.collection('handles').doc().id,
+    }));
+    const recorded = await creationRef(db, key)
+        .update({
+            accounts: planned.map(({ uid, username }) => ({ uid, username })),
+        })
+        .then(
+            () => true,
+            () => false,
+        );
+    if (!recorded) {
+        await forgetAttempt();
+        return fail('generic', 'Could not record this attempt');
+    }
+
     // Okay, we're ready to create the user accounts!
-    const minted = await mintAccounts(mint, signin);
+    const minted = await mintAccounts(planned, signin, teacher);
     if ('failure' in minted) {
         await forgetAttempt();
         return minted.failure === 'taken'

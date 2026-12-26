@@ -43,6 +43,8 @@ type PageText = {
     ownAdmin: string;
     /** [formatted] Shown when nobody holds any privilege at all */
     nobody: FormattedText;
+    /** [formatted] Shown under the list when more teachers hold the privilege than it shows */
+    moreTeachers: FormattedText;
     /** Looking at Wordplay as another creator, to debug what they see (#1313) */
     proxy: {
         /** [plain] Heading for the section that starts a read-only session as someone else */
@@ -51,6 +53,25 @@ type PageText = {
         prompt: FormattedText;
         /** The button that opens the session in a new tab */
         start: ButtonText;
+    };
+    /** The people who asked to teach and are waiting for a decision */
+    requests: {
+        /** [plain] Heading for the section listing requests to teach */
+        header: string;
+        /** [formatted] What approving and denying a request do */
+        prompt: FormattedText;
+        /** [formatted] Shown when nobody is waiting */
+        none: FormattedText;
+        /** [plain] Column heading for what someone wrote about where they teach */
+        about: string;
+        /** The button that lets one person teach */
+        approve: ButtonText;
+        /** The button that turns one request down */
+        deny: ButtonText;
+        /** The button that lets everyone listed teach */
+        all: ButtonText;
+        /** [formatted] Shown when more are waiting than the list holds */
+        more: FormattedText;
     };
     error: {
         /** [formatted] When signed in, but not a superuser */

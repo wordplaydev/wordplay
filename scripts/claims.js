@@ -13,6 +13,7 @@
  */
 import { cert, initializeApp } from 'firebase-admin/app';
 import { getAuth } from 'firebase-admin/auth';
+import { getFirestore } from 'firebase-admin/firestore';
 import { readFileSync } from 'fs';
 
 const flags = ['admin', 'mod', 'banned', 'teacher'];
@@ -87,11 +88,25 @@ getAuth()
         }
         // Otherwise, update.
         else {
-            if (currentCustomClaims === undefined) currentCustomClaims = {};
-            currentCustomClaims[privilege] = operation === '+';
+            const claims = { ...(currentCustomClaims ?? {}) };
+            claims[privilege] = operation === '+';
             // Add custom claims for additional privileges.
             getAuth()
-                .setCustomUserClaims(user.uid, currentCustomClaims)
+                .setCustomUserClaims(user.uid, claims)
+                // The app lists privilege holders from `claimHolders`, a copy
+                // of each holder's claims, so keep it in step. The weekly
+                // repairClaimIndex function would catch a miss.
+                .then(() => {
+                    const held = Object.fromEntries(
+                        flags.map((flag) => [flag, claims[flag] === true]),
+                    );
+                    const copy = getFirestore()
+                        .collection('claimHolders')
+                        .doc(user.uid);
+                    return Object.values(held).some((value) => value)
+                        ? copy.set({ ...held, updated: Date.now() })
+                        : copy.delete();
+                })
                 .then(() => {
                     console.log(
                         `Successfully ${

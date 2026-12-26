@@ -12,6 +12,7 @@ import {
     isReservation,
 } from './handles.js';
 import { foldUsername, isValidUsername } from './username.js';
+import { namedAs, PublicNamesCollection } from './publicName.js';
 
 /**
  * Change the signed-in creator's username (#628 follow-up).
@@ -148,7 +149,17 @@ export default async function changeUsername(
             ...(previous?.emailEligibleOn === undefined
                 ? {}
                 : { emailEligibleOn: previous.emailEligibleOn }),
+            // A renamed student is still the account their teacher made.
+            ...(previous?.madeBy === undefined
+                ? {}
+                : { madeBy: previous.madeBy }),
         } satisfies Handle);
+        // What a signed-out visitor reads to name this creator.
+        batch.set(
+            db.collection(PublicNamesCollection).doc(uid),
+            namedAs(username),
+            { merge: true },
+        );
 
         if (previous !== undefined) {
             // An alias, not a tombstone: same creator, still resolvable.

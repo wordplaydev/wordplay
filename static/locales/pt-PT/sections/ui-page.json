@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "Não foi possível verificar o seu estatuto de professor. Você está ligado?",
                     "login": "Necessita de estar <logado em@://login> para gerir as turmas.",
-                    "teacher": "Precisa de privilégios de professor para criar e gerir turmas. Preencha este formulário e vamos conhecer-nos!"
+                    "teacher": "$!Precisa de privilégios de professor para criar e gerir turmas. Preencha este formulário e vamos conhecer-nos!"
                 },
                 "link": {
-                    "request": "Solicitar privilégios de professor",
                     "new": "Criar uma classe"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "Estudantes",
                     "galleries": "Galerias",
                     "existing": "$~Adicionar uma conta existente",
-                    "new": "$~Criar uma conta nova"
+                    "new": "$~Criar uma conta nova",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "Crie uma galeria para a sua turma organizar uma tarefa ou projeto. Todos os professores envolvidos no projeto serão curadores da galeria e todos os alunos, criadores.",
                     "delete": "Apagar esta turma apagará permanentemente a informação sobre ela, mas não os seus projetos, galerias ou contas de aluno.",
                     "newstudent": "$~Ainda não tem conta? Escolha um nome de utilizador e uma palavra-passe, e depois entregue ambos ao aluno. Os nomes de utilizador não devem conter o nome do aluno nem outras informações que o identifiquem.",
                     "created": "$~*$username* está pronta e faz parte desta turma. Anote já o nome de utilizador e a palavra-passe e entregue-os ao aluno: não há forma de ver ou recuperar esta palavra-passe mais tarde.",
-                    "existing": "$~Um aluno que já tenha uma conta Wordplay pode ser adicionado através do nome de utilizador com que inicia sessão, ou do endereço de email, se iniciar sessão com um."
+                    "existing": "$~Um aluno que já tenha uma conta Wordplay pode ser adicionado através do nome de utilizador com que inicia sessão, ou do endereço de email, se iniciar sessão com um.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~criar uma conta de aluno nova nesta turma",
                         "label": "$~criar conta"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "Não foi possível encontrar esta aula ou não tem permissão para a visualizar.",
                     "gallery": "Não foi possível criar uma galeria para esta aula.",
                     "limit": "$~Esta turma já tem 50 alunos, o máximo que uma turma pode ter.",
-                    "create": "$~Não foi possível criar essa conta. Tente novamente dentro de instantes."
+                    "create": "$~Não foi possível criar essa conta. Tente novamente dentro de instantes.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~Ver",
                         "tip": "$~abrir uma sessão apenas de leitura como este criador num novo separador"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

@@ -10,7 +10,7 @@ import {
     isHowToBundle,
 } from '#concepts/HowTo.ts';
 import type { Database } from '#db/Database.ts';
-import { type Concretizer } from '#locale/concretize.ts';
+import type { Concretizer } from '#locale/concretize.ts';
 import { registerDateTimeData } from '#locale/dateTimeData.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import DefaultLocales from '#locale/DefaultLocales.ts';

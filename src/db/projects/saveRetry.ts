@@ -18,16 +18,42 @@ export const FirstSaveRetryMs = 5_000;
  *  drifting to an interval that never comes back. */
 export const MaxSaveRetryMs = 60_000;
 
+/** `ceiling` scaled into its upper half by a roll, so the many devices that
+ *  failed at one moment do not all come back at another. */
+function spread(ceiling: number, random: () => number): number {
+    const roll = random();
+    const share = Number.isFinite(roll) ? Math.min(1, Math.max(0, roll)) : 1;
+    return ceiling * (0.5 + share / 2);
+}
+
 /**
  * The delay before attempt `attempt` (0 is the first retry after a failed
- * round), doubling to the ceiling. Deliberately no jitter: these are single
- * creators on a classroom connection rather than a fleet stampeding one server,
- * and a predictable schedule is one a person can be told about.
+ * round), doubling to the ceiling and then spread over its upper half. It had
+ * no spread while a failure was one creator's connection; a backend that is
+ * unreachable fails a whole school at once, and a fixed schedule has every
+ * device try again in the same second.
  */
-export default function nextSaveRetryDelay(attempt: number): number {
-    if (!Number.isFinite(attempt) || attempt < 0) return FirstSaveRetryMs;
-    const doubled = FirstSaveRetryMs * Math.pow(2, Math.floor(attempt));
-    return Math.min(doubled, MaxSaveRetryMs);
+export default function nextSaveRetryDelay(
+    attempt: number,
+    random: () => number = Math.random,
+): number {
+    const steps =
+        Number.isFinite(attempt) && attempt > 0 ? Math.floor(attempt) : 0;
+    return spread(
+        Math.min(FirstSaveRetryMs * Math.pow(2, steps), MaxSaveRetryMs),
+        random,
+    );
+}
+
+/** How long the saves waiting on a connection are spread over once it is
+ *  back, since every device learns that at the same moment. */
+export const ReconnectSpreadMs = 5_000;
+
+/** The wait before sending what was held while the cloud was unreachable. */
+export function reconnectDelay(random: () => number = Math.random): number {
+    const roll = random();
+    const share = Number.isFinite(roll) ? Math.min(1, Math.max(0, roll)) : 1;
+    return SaveQuietMs + share * ReconnectSpreadMs;
 }
 
 /** The pause in typing that a save waits for. */
@@ -67,11 +93,8 @@ export function nextPublishRetryDelay(
 ): number {
     const steps =
         Number.isFinite(attempt) && attempt > 0 ? Math.floor(attempt) : 0;
-    const ceiling = Math.min(
-        FirstPublishRetryMs * Math.pow(2, steps),
-        MaxPublishRetryMs,
+    return spread(
+        Math.min(FirstPublishRetryMs * Math.pow(2, steps), MaxPublishRetryMs),
+        random,
     );
-    const roll = random();
-    const share = Number.isFinite(roll) ? Math.min(1, Math.max(0, roll)) : 1;
-    return ceiling * (0.5 + share / 2);
 }

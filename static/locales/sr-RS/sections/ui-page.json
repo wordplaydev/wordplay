@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Нисмо могли да проверимо ваш статус наставника. Јесте ли пријављени?",
                     "login": "$~Мораш да будеш <пријављен@://login> да би управљао разредима.",
-                    "teacher": "$~Потребне су вам привилегије наставника да бисте креирали часове и управљали њима. Попуните овај формулар и упознајмо се!"
+                    "teacher": "$!Потребне су вам привилегије наставника да бисте креирали часове и управљали њима. Попуните овај формулар и упознајмо се!"
                 },
                 "link": {
-                    "request": "$~Затражите привилегије наставника",
                     "new": "$~Направите класу"
+                },
+                "request": {
+                    "about": {
+                        "description": "$?Where you teach and who your students are",
+                        "placeholder": "$?school, grade, subject"
+                    },
+                    "submit": {
+                        "label": "$?Ask to teach",
+                        "tip": "$?Send your request to become a teacher"
+                    },
+                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
+                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
+                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
+                    "failed": "$?We weren't able to send your request. Try again?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~Студенти",
                     "galleries": "$~Галерије",
                     "existing": "$~Додај постојећи налог",
-                    "new": "$~Направи нови налог"
+                    "new": "$~Направи нови налог",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Направите галерију за свој разред да бисте организовали задатак или пројекат. Сви наставници на пројекту биће кустоси галерије, а сви ученици креатори галерија.",
                     "delete": "$~Брисањем овог предмета трајно ће се избрисати информације о предмету, али његови пројекти, галерије или налози ученика.",
                     "newstudent": "$~Ученик још нема налог? Изабери корисничко име и лозинку за њега, па их обоје дај ученику. Корисничко име не сме да садржи име ученика ни друге податке по којима се може препознати.",
                     "created": "$~*$username* је спреман и налази се у овом разреду. Одмах запиши корисничко име и лозинку и дај их ученику: ову лозинку касније нико не може да види нити да поврати.",
-                    "existing": "$~Ученик који већ има Wordplay налог може да се дода преко корисничког имена којим се пријављује, или преко е-адресе ако се пријављује њоме."
+                    "existing": "$~Ученик који већ има Wordplay налог може да се дода преко корисничког имена којим се пријављује, или преко е-адресе ако се пријављује њоме.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~направи нови ученички налог у овом разреду",
                         "label": "$~направи налог"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Нисмо могли да пронађемо овај предмет или немате дозволу да га видите.",
                     "gallery": "$~Нисмо могли да направимо галерију за овај разред.",
                     "limit": "$~Овај разред већ има 50 ученика, а толико је највише дозвољено.",
-                    "create": "$~Нисмо успели да направимо тај налог. Покушај поново за тренутак."
+                    "create": "$~Нисмо успели да направимо тај налог. Покушај поново за тренутак.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~Гледај",
                         "tip": "$~Отвори сесију само за читање као овај творац у новом језичку"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$?Teacher requests",
+                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
+                    "none": "$?Nobody is waiting.",
+                    "about": "$?Where they teach",
+                    "approve": {
+                        "label": "$?Approve",
+                        "tip": "$?Let this person teach"
+                    },
+                    "deny": {
+                        "label": "$?Deny",
+                        "tip": "$?Turn down this request"
+                    },
+                    "all": {
+                        "label": "$?Approve all",
+                        "tip": "$?Let everyone listed here teach"
+                    },
+                    "more": "$?More are waiting. Decide these to see the rest."
+                },
+                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
             }
         }
     }

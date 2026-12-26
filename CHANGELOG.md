@@ -6,6 +6,26 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Added
+
+- 🔑 A teacher can now give a student a new password from the class page, for accounts the teacher created there.
+- 🧑‍🏫 You can now ask to become a teacher on the [Teach](https://wordplay.dev/teach) page, and it opens up for you as soon as you are approved.
+
+### Changed
+
+- 💾 A private project that looks like it has personal information in it is now saved online, and only a public one waits until you check it.
+- 📖 A how-to that is published again after being taken back no longer emails everyone in its gallery a second time.
+- ⚡ Making a class with many students is faster.
+- 🤝 A gallery that was just approved can take up to ten minutes to appear on the [Galleries](https://wordplay.dev/galleries) page.
+
+### Fixed
+
+- 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
+- 🔒 We fixed a problem where marking text as not personal information did nothing until you changed the project's code.
+- 🌐 We fixed a problem where a shared link to an example project showed its name in every language at once, with quotation marks and language codes.
+- 🔑 We fixed a problem where trying again after making a class was interrupted said your own students' usernames were taken.
+- 💾 We fixed a problem in Safari where opening another page right after signing in could stop your projects from saving on your device.
+
 ## 0.46.1 - 2026-12-25
 
 ### Changed
