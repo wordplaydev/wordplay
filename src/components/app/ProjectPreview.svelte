@@ -112,6 +112,23 @@
     // visit hits the cached path.
     let displayed = $state<SerializedPreview | null>(null);
 
+    // A gallery lists a class's ninety projects at once, and a tile whose card
+    // has no preview reads its whole project to make one. So that work waits
+    // until the tile is near the screen, and stays done once it has started.
+    let tile = $state<HTMLElement>();
+    let near = $state(typeof IntersectionObserver === 'undefined');
+    $effect(() => {
+        if (near || tile === undefined) return;
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) near = true;
+            },
+            { rootMargin: '300px' },
+        );
+        observer.observe(tile);
+        return () => observer.disconnect();
+    });
+
     $effect(() => {
         if (card === undefined) return;
         const id = card.id;
@@ -130,7 +147,7 @@
                 cached.foreground === null &&
                 cached.background === null &&
                 cached.face === null;
-            if (glyphOnly) {
+            if (glyphOnly && near) {
                 let cancelled = false;
                 whole(id)
                     .then((source) =>
@@ -165,6 +182,7 @@
         // were saved has none, and its tile should not stay blank until its
         // owner comes back.
         displayed = null;
+        if (!near) return;
         let cancelled = false;
         whole(id)
             .then((source) => {
@@ -274,6 +292,7 @@
      element, and the same idiom the language and palette lists use — and the
      keys that act on the choice are named in the list's instructions. -->
 <div
+    bind:this={tile}
     class="project"
     class:named={name}
     class:selected

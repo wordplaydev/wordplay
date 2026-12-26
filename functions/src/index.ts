@@ -328,7 +328,12 @@ export const getWebpage = onRequest(
 );
 
 /** Serves project/gallery URLs (hosting rewrite) as the SPA shell with injected title/og metadata for public docs (#1133). */
-export const getPagePreview = onRequest(cors, getPagePreviewHandler);
+export const getPagePreview = onRequest(
+    // One instance stays warm in production: this is on the page-load path of
+    // every shared link, and a cold start there is a slow first paint.
+    { ...cors, minInstances: isNonProdDeployment() ? 0 : 1 },
+    getPagePreviewHandler,
+);
 
 /** Serves /sitemap.xml (hosting rewrite): static routes, examples, and public Firestore projects/galleries (#1133). */
 export const getSitemap = onRequest(cors, getSitemapHandler);
