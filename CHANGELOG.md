@@ -16,6 +16,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 💾 A private project that looks like it has personal information in it is now saved online, and only a public one waits until you check it.
 - 📖 A how-to that is published again after being taken back no longer emails everyone in its gallery a second time.
 - ⚡ Making a class with many students is faster.
+- 🤝 A gallery that was just approved can take up to ten minutes to appear on the [Galleries](https://wordplay.dev/galleries) page.
 
 ### Fixed
 

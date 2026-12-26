@@ -169,6 +169,14 @@
                 }
             },
             {
+                "source": "/galleries.json",
+                "function": {
+                    "functionId": "getPublicGalleries",
+                    "region": "us-central1",
+                    "pinTag": true
+                }
+            },
+            {
                 "source": "/sitemap.xml",
                 "function": {
                     "functionId": "getSitemap",
