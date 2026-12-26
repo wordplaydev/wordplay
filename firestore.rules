@@ -468,6 +468,23 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+    // What anyone may know about an account: its username and the character
+    // its owner chose, so a visitor who is not signed in can name a project's
+    // owner without a function call. Read one at a time by uid and never
+    // listed, which would hand over every account there is. The server writes
+    // the username; the owner may change only the character.
+    match /names/{uid} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(['character'])
+        && (request.resource.data.character == null
+          || (request.resource.data.character is string
+            && request.resource.data.character.size() <= 200))
+        && notProxying();
+      allow delete: if false;
+    }
     // A request to teach: written only by the requestTeacher and
     // decideTeacherRequests callables, and read by its own account so the
     // Teach page can say where it stands. A superuser reads the queue through

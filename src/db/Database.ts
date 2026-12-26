@@ -1254,6 +1254,10 @@ export class Database {
             return;
         }
 
+        // What others are shown of this account's character, which only its own
+        // session can copy out of Auth.
+        void this.Creators.publishCharacter(user);
+
         // Signed in: bring each domain online serially, in priority order.
         this.startSync(remove, previous);
     }
