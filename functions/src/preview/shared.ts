@@ -189,6 +189,9 @@ export type PreviewTarget = {
  * shell untouched — the hosting rewrite regex should make that unreachable,
  * but the function must not trust it.
  */
+/** A language, then optional script and region subtags: `es`, `es-MX`, `ur-Latn-PK`. */
+const LocaleShape = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
+
 export function parsePreviewPath(path: string): PreviewTarget | undefined {
     let segments;
     try {
@@ -205,6 +208,9 @@ export function parsePreviewPath(path: string): PreviewTarget | undefined {
         segments.length === 3
             ? (segments[0]?.split('+').filter(Boolean) ?? [])
             : [];
+    // The rewrite sends any word in that place here; one that is not shaped
+    // like locale codes gets the plain shell, not a preview at a made-up URL.
+    if (!locales.every((locale) => LocaleShape.test(locale))) return undefined;
     const rest = segments.length === 3 ? segments.slice(1) : segments;
     const [kind, id] = rest;
     if (rest.length !== 2 || id === undefined) return undefined;
