@@ -1,3 +1,4 @@
+import { randomUUID } from 'node:crypto';
 import { expect, test } from '../../playwright/pageErrors';
 import { expectNoAxeViolationsInBothSchemes } from '../helpers/checkAccessibility';
 import { loginNewContext } from '../helpers/loginNewContext';
@@ -23,7 +24,7 @@ test('a teacher changes the password of a student they made, and of no other', a
 
         // Make an account, which is what records this teacher as its maker.
         // Random, since tests running at once share the seeded class.
-        const username = `late${Math.random().toString(36).slice(2, 10)}`;
+        const username = `late${randomUUID().replaceAll('-', '').slice(0, 8)}`;
         await page.locator('#new-student-username').fill(username);
         await page.locator('#new-student-password').fill('first password');
         await page.getByTestId('new-student-button').click();
