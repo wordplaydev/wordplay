@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.46.1 - 2026-12-25
+
 ### Changed
 
 - 🔒 A gallery's curators, such as a class's teacher, can read and comment on the projects in it and remove them from the gallery, but only a project's owner and collaborators can change it.
