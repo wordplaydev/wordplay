@@ -224,6 +224,39 @@ export async function unassignUsername(
 }
 
 /**
+ * Give back a name that a class attempt which died was holding for `uid`.
+ *
+ * Unlike `unassignUsername` it frees a hold with no account only when the
+ * hold is as old as the attempt: a hold taken since belongs to someone who is
+ * joining right now.
+ */
+export async function releaseAbandoned(
+    uid: string,
+    username: string,
+    before: number,
+): Promise<void> {
+    const db = getFirestore();
+    const reservation = db
+        .collection(UsernameCollection)
+        .doc(foldUsername(username));
+    await db
+        .runTransaction(async (transaction) => {
+            const stored = (await transaction.get(reservation)).data();
+            if (
+                isReservation(stored) &&
+                stored.retiredAt === undefined &&
+                (stored.uid === uid ||
+                    (stored.uid === null && stored.claimed <= before))
+            )
+                transaction.delete(reservation);
+            transaction.delete(db.collection(HandleCollection).doc(uid));
+        })
+        .catch((error) => {
+            console.error('Could not release an abandoned username', error);
+        });
+}
+
+/**
  * Reserve `username` for an account that already exists, and write its handle,
  * in one transaction. Used when the uid is known up front — an existing creator
  * recording their name before changing how they sign in.

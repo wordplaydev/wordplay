@@ -5,6 +5,11 @@ import {
     reserveUsername,
     unassignUsername,
 } from './handles.js';
+import { pooled } from './pooled.js';
+
+/** How many accounts or names are in flight at once. One at a time, fifty
+ *  students took most of a minute and a slow one timed the class out. */
+const AtOnce = 8;
 
 /**
  * Create accounts on a teacher's behalf (#1347), shared by `createClass` and
@@ -18,6 +23,9 @@ export type AccountToMint = {
     username: string;
     address: string;
     password?: string;
+    /** The uid to create the account under. Chosen and recorded before
+     *  anything is made, so a run that dies can be cleaned up by name. */
+    uid?: string;
 };
 
 export type MintedAccount = { uid: string; username: string };
@@ -40,10 +48,10 @@ export async function undoAccounts(made: MintedAccount[]): Promise<void> {
             .catch((error) =>
                 console.error('Could not undo class accounts', error),
             );
-    for (const m of made) await unassignUsername(m.uid, m.username);
+    await pooled(made, AtOnce, (m) => unassignUsername(m.uid, m.username));
 }
 
-/** Make one account per entry, in order, or none at all. */
+/** Make one account per entry, answered in order, or none at all. */
 export async function mintAccounts(
     accounts: AccountToMint[],
     signin: 'password' | 'email',
@@ -54,50 +62,64 @@ export async function mintAccounts(
 
     const rollback = async () => {
         await undoAccounts(made);
-        for (const username of held)
-            if (!made.some((m) => m.username === username))
-                await releaseReservation(username);
+        await pooled(
+            held.filter(
+                (username) => !made.some((m) => m.username === username),
+            ),
+            AtOnce,
+            releaseReservation,
+        );
     };
 
     // Hold every name before creating anything (#628). Without reservations a
     // class username and a join-page username occupy two disjoint namespaces
     // that both render through Creator.getUsername, so two accounts could end
     // up showing the same name and owning characters called `alice/Cat`.
-    for (const account of accounts) {
+    const reservations = await pooled(accounts, AtOnce, async (account) => {
         const result = await reserveUsername(account.username).catch(
             () => 'failed' as const,
         );
-        if (result !== 'reserved') {
-            await rollback();
-            return { failure: 'taken', username: account.username };
-        }
-        held.push(account.username);
+        if (result === 'reserved') held.push(account.username);
+        return result;
+    });
+    // The first name in roster order that was not held, so the teacher is
+    // told the same name whichever request happened to finish first.
+    const refused = accounts.find(
+        (_, index) => reservations.results[index] !== 'reserved',
+    );
+    if (refused !== undefined) {
+        await rollback();
+        return { failure: 'taken', username: refused.username };
     }
 
-    for (const account of accounts) {
-        try {
-            const user = await auth.createUser(
-                account.password === undefined
-                    ? { email: account.address }
-                    : { email: account.address, password: account.password },
-            );
-            made.push({ uid: user.uid, username: account.username });
-            // `emailEligibleOn` only for a student given a real address. It
-            // behaves exactly as absent does — both read as eligible — but
-            // absent means "we never asked", and this is the per-student half
-            // of the teacher's affirmation that they may.
-            await assignUsername(
-                user.uid,
-                account.username,
-                signin === 'email' ? { emailEligibleOn: Date.now() } : {},
-            );
-        } catch (error) {
-            // Never include the accounts in the message: they carry passwords.
-            console.error('Could not create a class account', error);
-            await rollback();
-            return { failure: 'failed' };
-        }
+    const creations = await pooled(accounts, AtOnce, async (account) => {
+        const user = await auth.createUser({
+            email: account.address,
+            ...(account.password === undefined
+                ? {}
+                : { password: account.password }),
+            ...(account.uid === undefined ? {} : { uid: account.uid }),
+        });
+        const minted = { uid: user.uid, username: account.username };
+        made.push(minted);
+        // `emailEligibleOn` only for a student given a real address. It
+        // behaves exactly as absent does — both read as eligible — but
+        // absent means "we never asked", and this is the per-student half
+        // of the teacher's affirmation that they may.
+        await assignUsername(
+            user.uid,
+            account.username,
+            signin === 'email' ? { emailEligibleOn: Date.now() } : {},
+        );
+        return minted;
+    });
+    const ordered = creations.results.filter((m) => m !== undefined);
+    if (creations.failed || ordered.length !== accounts.length) {
+        // Never log the accounts: they carry passwords.
+        console.error('Could not create every class account');
+        await rollback();
+        return { failure: 'failed' };
     }
 
-    return { made };
+    return { made: ordered };
 }

@@ -175,6 +175,10 @@
         const createClass = httpsCallable<CreateClassInputs, CreateClassOutput>(
             functions,
             'createClass',
+            // A class is up to fifty accounts, and the default seventy seconds
+            // gave up on a class the server was still making. A little longer
+            // than the server allows itself, so its answer is the one shown.
+            { timeout: 250_000 },
         );
         // Stable across retries of the same roster: the server answers a second
         // call with the same key by handing back the class the first one made,
@@ -185,26 +189,32 @@
             classid,
             error,
             students: placed,
-        } = (
-            await createClass({
-                teacher: $user.uid,
-                name,
-                description,
-                existing: existingStudents,
-                students: finalStudents.map((s) => ({
-                    username: s.username,
-                    meta: s.meta,
-                    // An address or a password, never both: which of the two a
-                    // student has is what tells the server how they sign in.
-                    ...(s.email === undefined
-                        ? { password: s.password }
-                        : { email: s.email }),
-                })),
-                method,
-                affirmed,
-                key: creationKey,
-            })
-        ).data;
+        } = await createClass({
+            teacher: $user.uid,
+            name,
+            description,
+            existing: existingStudents,
+            students: finalStudents.map((s) => ({
+                username: s.username,
+                meta: s.meta,
+                // An address or a password, never both: which of the two a
+                // student has is what tells the server how they sign in.
+                ...(s.email === undefined
+                    ? { password: s.password }
+                    : { email: s.email }),
+            })),
+            method,
+            affirmed,
+            key: creationKey,
+        }).then(
+            (result) => result.data,
+            // No answer is not a refusal: the class may exist. The same key
+            // is sent on the next try, so the server can say which.
+            (): CreateClassOutput => ({
+                classid: undefined,
+                error: { kind: 'inflight', info: '' },
+            }),
+        );
 
         submitting = false;
 
@@ -662,7 +672,7 @@
                 <Notice
                     ><LocalizedText
                         path={(l) => l.ui.page.newclass.error[kind]}
-                    />: {createError.info}</Notice
+                    />{#if createError.info !== ''}: {createError.info}{/if}</Notice
                 >
             {/if}
         {/if}
