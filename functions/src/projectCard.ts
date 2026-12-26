@@ -12,6 +12,7 @@ import {
     ProjectCardFields,
     ProjectCardsCollection,
     ProjectsCollection,
+    serverStamps,
 } from './projectCardFields.js';
 
 export { ProjectCardFields, ProjectCardsCollection, ProjectsCollection };
@@ -31,15 +32,23 @@ export function cardPatch(
  * card. Added to `batch` when one is given, committed together otherwise. The
  * card is merged by field, so a project that has no card yet gets a partial
  * one, which clients treat as missing and its owner's next visit completes.
+ * The change is stamped from `current`, the project as the caller read it, or
+ * from a read made here.
  */
 export async function updateProjectAndCard(
     db: Firestore,
     id: string,
     change: Record<string, unknown>,
     batch?: WriteBatch,
+    current?: Record<string, unknown>,
 ): Promise<void> {
     const writes = batch ?? db.batch();
-    writes.update(db.collection(ProjectsCollection).doc(id), change);
+    const project = db.collection(ProjectsCollection).doc(id);
+    const data = current ?? (await project.get()).data();
+    writes.update(project, {
+        ...change,
+        ...serverStamps(change, data, Date.now()),
+    });
     const patch = cardPatch(change);
     const fields = Object.keys(patch);
     if (fields.length > 0)

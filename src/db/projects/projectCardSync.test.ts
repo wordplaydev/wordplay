@@ -6,9 +6,15 @@ import {
     ProjectCardFields,
     ProjectCardsCollection,
 } from '#db/projects/projectCard.ts';
+import { Locales } from '#db/Database.ts';
+import DefaultLocale from '#locale/DefaultLocale.ts';
+import Source from '#nodes/Source.ts';
+import Project from '#db/projects/Project.ts';
+import { ProjectSchema } from '#db/projects/ProjectSchemas.ts';
 import {
     ProjectCardFields as ServerFields,
     ProjectCardsCollection as ServerCollection,
+    serverStamps,
 } from '../../../functions/src/projectCardFields';
 
 /**
@@ -65,6 +71,63 @@ const ServerProjectFiles: Record<string, 'helper' | 'reads' | 'crdt'> = {
 
 const NamesProjects =
     /collection\(\s*(?:'projects'|"projects"|ProjectsCollection|Projects)\s*\)|'projects'|"projects"|`projects\//;
+
+describe('a server change to a project', () => {
+    test('is kept by a device that holds the project, whatever its clock', async () => {
+        // A moderator's decision arrived with no stamp, tied with the device's
+        // own, and lost: the owner's next save made the project public again.
+        const base = Project.make(
+            'taken-down',
+            'name',
+            new Source('main', '1'),
+            [],
+            DefaultLocale,
+        ).asPersisted();
+        const held = base
+            .asPublic(true)
+            .bumpStampsFrom(base, 'device')
+            .withNewTime();
+        const stored = held.serialize();
+        const change = { public: false };
+        const carried = serverStamps(change, stored, 0);
+
+        const lamport = stored.stamps.lamport + 1;
+        expect(carried).toEqual({
+            timestamp: stored.timestamp + 1,
+            'stamps.lamport': lamport,
+            'stamps.fields.public': { c: lamport, w: 'server' },
+        });
+        const cloud = ProjectSchema.parse({
+            ...stored,
+            ...change,
+            timestamp: stored.timestamp + 1,
+            stamps: {
+                lamport,
+                fields: {
+                    ...stored.stamps.fields,
+                    public: { c: lamport, w: 'server' },
+                },
+            },
+        });
+        // The change alone, as it used to be written, loses the tie.
+        const unstamped = await Project.deserialize(Locales, {
+            ...stored,
+            ...change,
+        });
+        expect(held.mergeWith(unstamped, true).isPublic()).toBe(true);
+        const arriving = await Project.deserialize(Locales, cloud);
+        expect(held.mergeWith(arriving, true).isPublic()).toBe(false);
+    });
+
+    test('to a project from before stamps is only made later', () => {
+        expect(serverStamps({ public: false }, { timestamp: 5 }, 9)).toEqual({
+            timestamp: 9,
+        });
+        expect(serverStamps({ public: false }, undefined, 9)).toEqual({
+            timestamp: 9,
+        });
+    });
+});
 
 describe('a server write to a project', () => {
     const directory = 'functions/src';
