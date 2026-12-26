@@ -71,6 +71,7 @@ import usernameAvailableHandler from './usernameAvailable.js';
 import compactProjectUpdatesHandler from './compactProjectUpdates.js';
 import addClassStudentHandler from './addClassStudent.js';
 import createClassHandler from './createClass.js';
+import { CreateClassTimeoutSeconds } from './classCreation.js';
 import moderateGalleryHandler from './moderateGallery.js';
 import moderateHandler from './moderate.js';
 import moderateProjectHandler from './moderateProject.js';
@@ -399,7 +400,11 @@ export const moderateGallery = onCall<ModerateGalleryInputs>(
 export const createClass = onCall<
     CreateClassInputs,
     Promise<CreateClassOutput>
->({ ...cors, ...appcheck }, noProxy(createClassHandler));
+>(
+    // A class is up to fifty accounts; the default minute cut slow ones off.
+    { ...cors, ...appcheck, timeoutSeconds: CreateClassTimeoutSeconds },
+    noProxy(createClassHandler),
+);
 
 /** One more student account in an existing password class. App Check, like
  *  every other account-minting callable. */

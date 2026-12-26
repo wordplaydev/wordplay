@@ -23,6 +23,10 @@ export const ClassCreationCollection = 'classCreations';
  *  Generously longer than minting fifty accounts, which takes seconds. */
 export const InFlightGraceMs = 5 * 60 * 1000;
 
+/** How long the function may run. Under the grace, so an attempt a retry
+ *  takes over has stopped and cannot make an account after it is cleaned up. */
+export const CreateClassTimeoutSeconds = 240;
+
 /** How long a finished record is kept before the reservation sweep tidies it.
  *  Long enough that a retry days later still answers, short enough that the
  *  collection is not a permanent log of every class ever made. */
@@ -38,7 +42,20 @@ export type ClassCreation = {
      *  attempt finished, and this is the answer every later retry gets. */
     classid?: string;
     students?: ClassCreationStudent[];
+    /** The accounts this attempt set out to make, written before the first is
+     *  made. If the attempt dies, these are what a retry has to take back. */
+    accounts?: PlannedAccount[];
 };
+
+export type PlannedAccount = { uid: string; username: string };
+
+function isPlannedAccount(value: unknown): value is PlannedAccount {
+    return (
+        isRecord(value) &&
+        typeof value.uid === 'string' &&
+        typeof value.username === 'string'
+    );
+}
 
 /** Whether a stored document is a class-creation attempt. */
 export function isClassCreation(value: unknown): value is ClassCreation {
@@ -55,8 +72,31 @@ export function isClassCreation(value: unknown): value is ClassCreation {
                         isRecord(student) &&
                         typeof student.username === 'string' &&
                         typeof student.existed === 'boolean',
-                )))
+                ))) &&
+        (value.accounts === undefined ||
+            (Array.isArray(value.accounts) &&
+                value.accounts.every(isPlannedAccount)))
     );
+}
+
+/**
+ * The accounts a dead attempt left behind, for its own teacher's retry to take
+ * back before it checks which names are free. None while the attempt may still
+ * be running, and none once it finished.
+ */
+export function abandonedAccounts(
+    stored: ClassCreation | undefined,
+    teacher: string,
+    now: number,
+): PlannedAccount[] {
+    if (
+        stored === undefined ||
+        stored.teacher !== teacher ||
+        stored.classid !== undefined ||
+        now - stored.started < InFlightGraceMs
+    )
+        return [];
+    return stored.accounts ?? [];
 }
 
 export type ClaimResult =

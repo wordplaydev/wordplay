@@ -10,12 +10,14 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 - 💾 A private project that looks like it has personal information in it is now saved online, and only a public one waits until you check it.
 - 📖 A how-to that is published again after being taken back no longer emails everyone in its gallery a second time.
+- ⚡ Making a class with many students is faster.
 
 ### Fixed
 
 - 🔒 We fixed a problem where a project a moderator made private could become public again the next time its owner saved it.
 - 🔒 We fixed a problem where marking text as not personal information did nothing until you changed the project's code.
 - 🌐 We fixed a problem where a shared link to an example project showed its name in every language at once, with quotation marks and language codes.
+- 🔑 We fixed a problem where trying again after making a class was interrupted said your own students' usernames were taken.
 
 ## 0.46.1 - 2026-12-25
 
