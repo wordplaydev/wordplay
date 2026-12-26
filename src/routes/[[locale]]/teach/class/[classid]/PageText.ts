@@ -15,6 +15,8 @@ type PageText = {
         existing: string;
         /** [plain] Header over creating an account for a student who has none */
         new: string;
+        /** [plain] Header over giving a student a new password */
+        password: string;
     };
     prompt: {
         /** [formatted] Encourage galleries */
@@ -27,6 +29,10 @@ type PageText = {
         newstudent: FormattedText;
         /** [formatted] Confirm a new student account, and say to write its password down now */
         created: Template<['username']>;
+        /** [formatted] Explain giving a new password to a student who forgot theirs, and which students it works for */
+        password: FormattedText;
+        /** [formatted] Confirm a student's new password, and say to write it down now */
+        changed: Template<['username']>;
     };
     field: {
         /** The name of the class */
@@ -37,6 +43,10 @@ type PageText = {
         delete: ButtonText;
         /** Create a new student account in this class */
         create: ButtonText;
+        /** Give the chosen student a new password */
+        password: ButtonText;
+        /** [plain] Names the menu for choosing which student gets a new password */
+        student: string;
     };
     error: {
         /** [plain] Couldn't find the requested class */
@@ -47,6 +57,10 @@ type PageText = {
         limit: string;
         /** [plain] A new student account couldn't be created */
         create: string;
+        /** [plain] A student's password couldn't be changed */
+        password: string;
+        /** [plain] This teacher didn't create the student's account, so can't change its password */
+        notyours: string;
     };
 };
 

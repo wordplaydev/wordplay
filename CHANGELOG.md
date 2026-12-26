@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Added
+
+- 🔑 A teacher can now give a student a new password from the class page, for accounts the teacher created there.
+
 ### Changed
 
 - 💾 A private project that looks like it has personal information in it is now saved online, and only a public one waits until you check it.

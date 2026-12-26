@@ -319,14 +319,17 @@
                     "students": "$~Öğrenciler",
                     "galleries": "$~Galeriler",
                     "existing": "$~Var olan bir hesabı ekle",
-                    "new": "$~Yeni bir hesap oluştur"
+                    "new": "$~Yeni bir hesap oluştur",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Sınıfınız için bir ödev veya proje düzenlemek üzere bir galeri oluşturun. Projedeki tüm öğretmenler galeri küratörleri ve tüm öğrenciler galeri yaratıcıları olacak.",
                     "delete": "$~Bu dersi silmek, dersle ilgili bilgilerin yanı sıra, projelerin, galerilerin veya öğrenci hesaplarının kalıcı olarak silinmesine neden olur.",
                     "newstudent": "$~Henüz hesabı yok mu? Öğrenci için bir kullanıcı adı ve parola seç, sonra ikisini de öğrenciye ver. Kullanıcı adları öğrencinin adını veya kimliğini belli eden başka bilgiler içermemelidir.",
                     "created": "$~*$username* hazır ve bu sınıfta. Kullanıcı adını ve parolayı şimdi yaz ve öğrenciye ver: Bu parolayı daha sonra görmenin veya geri almanın hiçbir yolu yok.",
-                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir."
+                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~bu sınıfta yeni bir öğrenci hesabı oluştur",
                         "label": "$~hesap oluştur"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Bu dersi bulamadık veya görüntüleme yetkiniz yok.",
                     "gallery": "$~Bu ders için bir galeri oluşturamadık.",
                     "limit": "$~Bu sınıfta zaten 50 öğrenci var. Bir sınıfta olabilecek en fazla sayı bu.",
-                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene."
+                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

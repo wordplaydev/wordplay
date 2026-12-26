@@ -319,14 +319,17 @@
                     "students": "$~Studenci",
                     "galleries": "$~Galerie",
                     "existing": "$~Dodaj istniejące konto",
-                    "new": "$~Utwórz nowe konto"
+                    "new": "$~Utwórz nowe konto",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Utwórz galerię dla swojej klasy, aby zorganizować zadanie lub projekt. Wszyscy nauczyciele w projekcie będą kuratorami galerii, a wszyscy uczniowie twórcami galerii.",
                     "delete": "$~Usunięcie tych zajęć spowoduje trwałe usunięcie informacji o zajęciach, ale także ich projektów, galerii i kont uczniów.",
                     "newstudent": "$~Nie ma jeszcze konta? Wybierz dla ucznia nazwę użytkownika i hasło, a potem przekaż je uczniowi. Nazwa użytkownika nie powinna zawierać imienia ucznia ani innych danych, po których można go rozpoznać.",
                     "created": "$~Konto *$username* jest gotowe i należy do tej klasy. Zapisz teraz nazwę użytkownika i hasło i przekaż je uczniowi. Nie ma sposobu, aby później zobaczyć lub odzyskać to hasło.",
-                    "existing": "$~Ucznia, który ma już konto w Wordplay, można dodać po nazwie użytkownika, której używa do logowania, albo po adresie e-mail, jeśli loguje się za jego pomocą."
+                    "existing": "$~Ucznia, który ma już konto w Wordplay, można dodać po nazwie użytkownika, której używa do logowania, albo po adresie e-mail, jeśli loguje się za jego pomocą.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~utwórz nowe konto ucznia w tej klasie",
                         "label": "$~utwórz konto"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Nie znaleźliśmy tych zajęć lub nie masz uprawnień do ich przeglądania.",
                     "gallery": "$~Nie udało się utworzyć galerii dla tej klasy.",
                     "limit": "$~W tej klasie jest już 50 uczniów. Tyle to największa możliwa liczba uczniów w klasie.",
-                    "create": "$~Nie udało się utworzyć tego konta. Spróbuj ponownie za chwilę."
+                    "create": "$~Nie udało się utworzyć tego konta. Spróbuj ponownie za chwilę.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

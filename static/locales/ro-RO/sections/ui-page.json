@@ -432,14 +432,17 @@
                     "students": "$~Studenți",
                     "galleries": "$~Galerii",
                     "existing": "$~Adaugă un cont existent",
-                    "new": "$~Creează un cont nou"
+                    "new": "$~Creează un cont nou",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Creează o galerie pentru clasa ta pentru a organiza o temă sau un proiect. Toți profesorii implicați în proiect vor fi curatori de galerii, iar toți elevii vor fi creatori de galerii.",
                     "delete": "$~Ștergerea acestui curs va șterge definitiv informațiile despre el, dar nu și proiectele, galeriile sau conturile de elevi ale acestuia.",
                     "newstudent": "$~Încă nu are cont? Alege un nume de utilizator și o parolă pentru elev, apoi dă-le ambele elevului. Numele de utilizator nu trebuie să conțină numele elevului sau alte informații care îl identifică.",
                     "created": "$~*$username* este gata și face parte din această clasă. Notează acum numele de utilizator și parola și dă-le elevului: nu există nicio cale de a vedea sau recupera această parolă mai târziu.",
-                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una."
+                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -457,13 +460,20 @@
                     "create": {
                         "tip": "$~creează un cont nou de elev în această clasă",
                         "label": "$~creează cont"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Nu am putut găsi acest curs sau nu aveți permisiunea de a-l vizualiza.",
                     "gallery": "$~Nu am putut crea o galerie pentru acest curs.",
                     "limit": "$~Această clasă are deja 50 de elevi, cel mai mare număr pe care îl poate avea o clasă.",
-                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp."
+                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {

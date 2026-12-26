@@ -826,14 +826,17 @@
                     "students": "$~Studenten",
                     "galleries": "$~Galerien",
                     "existing": "$~Ein vorhandenes Konto hinzufügen",
-                    "new": "$~Ein neues Konto erstellen"
+                    "new": "$~Ein neues Konto erstellen",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~Erstellen Sie für Ihre Klasse eine Galerie, um eine Aufgabe oder ein Projekt zu organisieren. Alle am Projekt beteiligten Lehrer sind Kuratoren der Galerie und alle Schüler sind Galerie-Ersteller.",
                     "delete": "$~Durch das Löschen dieses Kurses werden die Informationen zum Kurs, aber seine Projekte, Galerien oder Schülerkonten dauerhaft gelöscht.",
                     "newstudent": "$~Noch kein Konto? Wähle einen Benutzernamen und ein Passwort aus und gib beides dem Schüler. Der Benutzername sollte nicht den Namen des Schülers oder andere persönliche Angaben enthalten.",
                     "created": "$~*$username* ist bereit und in dieser Klasse. Schreibe den Benutzernamen und das Passwort jetzt auf und gib sie dem Schüler: Das Passwort kann später nicht mehr angezeigt oder wiederhergestellt werden.",
-                    "existing": "$~Ein Schüler, der schon ein Wordplay-Konto hat, kann über den Benutzernamen hinzugefügt werden, mit dem er sich anmeldet, oder über seine E-Mail-Adresse, wenn er sich damit anmeldet."
+                    "existing": "$~Ein Schüler, der schon ein Wordplay-Konto hat, kann über den Benutzernamen hinzugefügt werden, mit dem er sich anmeldet, oder über seine E-Mail-Adresse, wenn er sich damit anmeldet.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -851,13 +854,20 @@
                     "create": {
                         "tip": "$~ein neues Schülerkonto in dieser Klasse erstellen",
                         "label": "$~Konto erstellen"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~Wir konnten diesen Kurs nicht finden oder Sie haben keine Berechtigung, ihn anzuzeigen.",
                     "gallery": "$~Wir konnten für diese Klasse keine Galerie erstellen.",
                     "limit": "$~Diese Klasse hat schon 50 Schüler. Mehr sind in einer Klasse nicht möglich.",
-                    "create": "$~Wir konnten dieses Konto nicht erstellen. Versuche es gleich noch einmal."
+                    "create": "$~Wir konnten dieses Konto nicht erstellen. Versuche es gleich noch einmal.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "characters": {

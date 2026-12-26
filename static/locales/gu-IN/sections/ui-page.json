@@ -319,14 +319,17 @@
                     "students": "$~વિદ્યાર્થીઓ",
                     "galleries": "$~ગેલેરીઓ",
                     "existing": "$~પહેલેથી હોય તેવું ખાતું ઉમેરો",
-                    "new": "$~નવું ખાતું બનાવો"
+                    "new": "$~નવું ખાતું બનાવો",
+                    "password": "$?Change a password"
                 },
                 "prompt": {
                     "gallery": "$~અસાઇનમેન્ટ અથવા પ્રોજેક્ટ ગોઠવવા માટે તમારા વર્ગ માટે એક ગેલેરી બનાવો. પ્રોજેક્ટ પરના તમામ શિક્ષકો ગેલેરી ક્યુરેટર અને તમામ વિદ્યાર્થીઓ ગેલેરી સર્જકો હશે.",
                     "delete": "$~આ વર્ગને કાઢી નાખવાથી વર્ગ, પરંતુ તેના પ્રોજેક્ટ્સ, ગેલેરીઓ અથવા વિદ્યાર્થી એકાઉન્ટ્સ વિશેની માહિતી કાયમીરૂપે કાઢી નાખવામાં આવશે.",
                     "newstudent": "$~હજી ખાતું નથી? તેમના માટે એક યુઝરનેમ અને પાસવર્ડ પસંદ કરો, પછી બંને વિદ્યાર્થીને આપો. યુઝરનેમમાં વિદ્યાર્થીનું નામ કે બીજી ઓળખની માહિતી ન હોવી જોઈએ.",
                     "created": "$~*$username* તૈયાર છે અને આ વર્ગમાં છે. યુઝરનેમ અને પાસવર્ડ હમણાં જ લખી લો અને વિદ્યાર્થીને આપો: આ પાસવર્ડ પછીથી જોવાનો કે પાછો મેળવવાનો કોઈ રસ્તો નથી.",
-                    "existing": "$~જે વિદ્યાર્થી પાસે પહેલેથી Wordplay ખાતું છે, તેને તે જે યુઝરનેમથી સાઇન ઇન કરે છે તેનાથી ઉમેરી શકાય છે, અથવા જો તે ઇમેઇલથી સાઇન ઇન કરે છે તો તેના ઇમેઇલ સરનામાથી ઉમેરી શકાય છે."
+                    "existing": "$~જે વિદ્યાર્થી પાસે પહેલેથી Wordplay ખાતું છે, તેને તે જે યુઝરનેમથી સાઇન ઇન કરે છે તેનાથી ઉમેરી શકાય છે, અથવા જો તે ઇમેઇલથી સાઇન ઇન કરે છે તો તેના ઇમેઇલ સરનામાથી ઉમેરી શકાય છે.",
+                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
+                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
                 },
                 "field": {
                     "name": {
@@ -344,13 +347,20 @@
                     "create": {
                         "tip": "$~આ વર્ગમાં નવું વિદ્યાર્થી ખાતું બનાવો",
                         "label": "$~ખાતું બનાવો"
-                    }
+                    },
+                    "password": {
+                        "tip": "$?give this student a new password",
+                        "label": "$?change password"
+                    },
+                    "student": "$?student who needs a new password"
                 },
                 "error": {
                     "notfound": "$~અમે આ વર્ગ શોધી શક્યા નથી અથવા તમારી પાસે તેને જોવાની પરવાનગી નથી.",
                     "gallery": "$~અમે આ વર્ગ માટે ગેલેરી બનાવી શક્યા નથી.",
                     "limit": "$~આ વર્ગમાં પહેલેથી 50 વિદ્યાર્થીઓ છે, જે વર્ગમાં હોઈ શકે તેટલા સૌથી વધુ છે.",
-                    "create": "$~અમે તે ખાતું બનાવી શક્યા નથી. થોડી વાર પછી ફરી પ્રયાસ કરો."
+                    "create": "$~અમે તે ખાતું બનાવી શક્યા નથી. થોડી વાર પછી ફરી પ્રયાસ કરો.",
+                    "password": "$?We couldn't change that password. Try again in a moment.",
+                    "notyours": "$?You can only change the password of an account you created for this class."
                 }
             },
             "guide": {
