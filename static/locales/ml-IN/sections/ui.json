@@ -2426,7 +2426,7 @@
                     "description": "$~അയയ്ക്കാനുള്ള ചാറ്റ് സന്ദേശം",
                     "placeholder": "$~ഒരു സന്ദേശം ടൈപ്പ് ചെയ്യുക"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~ഈ സന്ദേശം അയയ്ക്കാൻ കഴിയാത്തത്ര നീളമുള്ളതാണ്. ഇത് ചെറുതാക്കുക, അല്ലെങ്കിൽ കുറച്ച് സന്ദേശങ്ങളായി അയയ്ക്കുക."
             },
             "thread": {
                 "reply": "$~മറുപടി",

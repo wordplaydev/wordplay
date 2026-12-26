@@ -1033,7 +1033,7 @@
                     "tooMany": "$~Anda telah mencoba masuk dan gagal terlalu banyak kali. Anda harus menunggu untuk mencoba lagi.",
                     "unsaved": "$~Kamu punya perubahan yang belum tersimpan secara daring. Jika kamu keluar sekarang, perubahan itu akan hilang dari perangkat ini.",
                     "deletePartial": "$~Kami telah menghapus data akun Anda, tetapi tidak dapat menyelesaikan penghapusan akun Anda. Silakan coba lagi, atau hubungi kami jika hal ini terus terjadi.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Kamu sudah melakukan ini sebanyak yang bisa dilakukan hari ini. Coba lagi besok."
                 },
                 "feedback": {
                     "changing": "$~Mengirim email baru...",

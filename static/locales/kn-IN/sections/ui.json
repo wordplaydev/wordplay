@@ -2184,7 +2184,7 @@
                     "description": "$~ಸಲ್ಲಿಸಬೇಕಾದ ಚಾಟ್ ಸಂದೇಶ",
                     "placeholder": "$~ಸಂದೇಶವನ್ನು ಟೈಪ್ ಮಾಡಿ"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~ಈ ಸಂದೇಶ ಕಳುಹಿಸಲು ತುಂಬಾ ಉದ್ದವಾಗಿದೆ. ಅದನ್ನು ಚಿಕ್ಕದಾಗಿ ಮಾಡಿ, ಅಥವಾ ಕೆಲವು ಸಂದೇಶಗಳಾಗಿ ಕಳುಹಿಸಿ."
             },
             "button": {
                 "submit": {

@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Screenreader können jetzt die Pfeile öffnen und schließen, die mehr anzeigen. Das Drücken der Leertaste auf einem Pfeil oder einem Schalter scrollt die Seite nicht mehr. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Ladeanimationen bleiben jetzt still, wenn du Animationen ausschaltest. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Wir haben einige Übersetzungen korrigiert, die zusätzliche Schrägstriche um Wörter hatten. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Eine <Figur@https://wordplay.dev/characters> verliert nicht mehr ihren Namen oder deine neuesten Änderungen, wenn du sie kurz nach dem Bearbeiten neu lädst oder wieder öffnest."
+        "e114201f7ea61": "$~Eine <Figur@https://wordplay.dev/characters> verliert nicht mehr ihren Namen oder deine neuesten Änderungen, wenn du sie kurz nach dem Bearbeiten neu lädst oder wieder öffnest.",
+        "ed0240694b4cf": "$~Die Kuratoren einer Galerie, zum Beispiel die Lehrkraft einer Klasse, können die Projekte darin lesen und kommentieren und sie aus der Galerie entfernen. Nur der Eigentümer eines Projekts und seine Mitarbeiter können es aber ändern.",
+        "e09333c9b0a12": "$~Wenn mehrere Leute gemeinsam ein Projekt bearbeiten, kommt das, was die anderen tippen, jetzt etwa einmal pro Sekunde an und nicht mehr sofort.",
+        "e3f18a45b6081": "$~Die Projektliste einer Galerie wird jetzt aktualisiert, während du sie ansiehst. Ein neues Bild oder eine neue Beschreibung eines Projekts kann etwa eine Minute brauchen, bis sie angezeigt werden.",
+        "e4ed301baa324": "$~Wenn eine Chatnachricht zu lang zum Senden ist, sagen wir dir das jetzt. Du kannst sie dann kürzen oder in mehreren Nachrichten senden.",
+        "e36260a2e839e": "$~Wenn du an einem Tag so oft, wie es erlaubt ist, deinen Benutzernamen geändert, Klassen erstellt, Schülerkonten hinzugefügt oder Übersetzungen gesendet hast, sagen wir dir das jetzt und bitten dich, es morgen noch einmal zu versuchen.",
+        "e49209028097f": "$~Wir haben den Namen eines remixten Projekts korrigiert. Er konnte Anführungszeichen und einen Sprachcode zeigen, zum Beispiel \"Band\"//en, statt nur Band.",
+        "e252fe34bf196": "$~Wir haben Reaktionen und Lesezeichen bei einer Anleitung korrigiert. Sie konnten verschwinden, wenn jemand anderes gleichzeitig reagierte oder ein Lesezeichen setzte. Außerdem wurden Aufrufe manchmal nicht gezählt.",
+        "e8e256ec00de8": "$~Wir haben ein Problem behoben: Was du getippt hast, kam bei den anderen, die mit dir ein Projekt bearbeiten, manchmal erst an, nachdem du die Seite neu geladen hast."
     }
 }

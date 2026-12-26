@@ -2435,7 +2435,7 @@
                     "description": "$~Повідомлення в чаті, яке треба надіслати",
                     "placeholder": "$~Введи повідомлення"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Це повідомлення задовге, щоб його надіслати. Скороти його або надішли кількома повідомленнями."
             },
             "thread": {
                 "reply": "$~відповісти",

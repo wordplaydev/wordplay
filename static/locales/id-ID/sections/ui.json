@@ -2223,7 +2223,7 @@
                     "description": "$~Pesan obrolan yang akan dikirim",
                     "placeholder": "$~Ketik pesan"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Pesan ini terlalu panjang untuk dikirim. Buat lebih pendek, atau kirim sebagai beberapa pesan."
             },
             "button": {
                 "submit": {

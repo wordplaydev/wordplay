@@ -2443,7 +2443,7 @@
                     "description": "$~Beh sàng-tshut ê liâu-thian sìn-sit",
                     "placeholder": "$~Phah tsi̍t-tsâng sìn-sit"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Tsit-ê sìn-sit siuⁿ tn̂g, sàng bē-tshut-khì. Lí kā i siu-té khah té, á-sī hun-sîng kúi-ê sìn-sit sàng."
             },
             "thread": {
                 "reply": "$~tuè-huê",

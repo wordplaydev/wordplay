@@ -2431,7 +2431,7 @@
                     "description": "$~Сообщение, которое нужно отправить в чат",
                     "placeholder": "$~Напиши сообщение"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Это сообщение слишком длинное, его нельзя отправить. Сделай его короче или отправь несколькими сообщениями."
             },
             "thread": {
                 "reply": "$~ответить",

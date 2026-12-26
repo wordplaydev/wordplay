@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Ang mga screen reader ay puwede nang magbukas at magsara ng mga arrow na nagpapakita ng higit pa, at ang pagpindot ng Space sa isang arrow o switch ay hindi na nag-i-scroll ng pahina. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~Ang mga loading animation ay mananatiling nakahinto kapag pinatay mo ang mga animation. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Inayos namin ang ilang pagsasalin na may sobrang slash sa paligid ng mga salita. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Ang isang <karakter@https://wordplay.dev/characters> ay hindi na mawawalan ng pangalan o ng iyong mga pinakabagong pagbabago kapag nag-reload o muling binuksan mo ito pagkatapos ng pag-edit."
+        "e114201f7ea61": "$~Ang isang <karakter@https://wordplay.dev/characters> ay hindi na mawawalan ng pangalan o ng iyong mga pinakabagong pagbabago kapag nag-reload o muling binuksan mo ito pagkatapos ng pag-edit.",
+        "ed0240694b4cf": "$~Ang mga kurador ng isang gallery, gaya ng guro ng isang klase, ay maaaring bumasa at magkomento sa mga proyekto roon at mag-alis ng mga ito sa gallery, ngunit ang may-ari at mga katuwang lamang ng isang proyekto ang maaaring magbago nito.",
+        "e09333c9b0a12": "$~Kapag magkakasamang nag-e-edit ng proyekto ang mga tao, dumarating na ngayon ang tina-type ng bawat isa nang mga isang beses kada segundo, sa halip na agad-agad.",
+        "e3f18a45b6081": "$~Ang listahan ng mga proyekto ng isang gallery ay nag-a-update na ngayon habang tinitingnan mo ito, at ang bagong larawan o paglalarawan ng isang proyekto ay maaaring abutin ng mga isang minuto bago lumabas.",
+        "e4ed301baa324": "$~Ang mensahe sa chat na masyadong mahaba para ipadala ay sinasabi na ngayon iyon, at maaari itong paikliin o ipadala bilang ilang mensahe.",
+        "e36260a2e839e": "$~Kapag nabago mo na ang iyong username, nakagawa ng mga klase, nakapagdagdag ng mga account ng estudyante, o nakapagpadala ng mga salin nang kasingdalas ng pinapayagan sa isang araw, sinasabi na namin ito ngayon at hinihiling naming subukan mo ulit bukas.",
+        "e49209028097f": "$~Inayos namin ang pangalan ng isang na-remix na proyekto, na dating maaaring magpakita ng mga panipi at code ng wika, gaya ng \"Band\"//en, sa halip na Band lang.",
+        "e252fe34bf196": "$~Inayos namin ang mga reaksyon at bookmark sa isang kung paano gawin, na dating maaaring mawala kapag may ibang tao na sabay na nag-react o nag-bookmark, pati ang mga panonood na minsan ay hindi nabibilang.",
+        "e8e256ec00de8": "$~Inayos namin ang problemang minsan ay hindi umaabot ang tina-type mo sa mga taong kasamang nag-e-edit ng proyekto hanggang sa i-reload mo ang pahina."
     }
 }

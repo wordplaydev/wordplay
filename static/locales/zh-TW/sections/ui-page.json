@@ -408,7 +408,7 @@
                     "usernameTaken": "$~這個使用者名稱已被使用。",
                     "unsaved": "$~你有一些變更還沒有儲存到網路上。如果現在登出，這些變更會從這台裝置消失。",
                     "deletePartial": "$~我們移除了你帳號的資料，但無法完成移除你的帳號。請再試一次，或如果一直發生就聯絡我們。",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~你今天已經做到次數上限了。請明天再試一次。"
                 },
                 "feedback": {
                     "changing": "正在提交新的電子郵件地址…",

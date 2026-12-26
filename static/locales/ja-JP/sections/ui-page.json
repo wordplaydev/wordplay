@@ -563,7 +563,7 @@
                     "usernameTaken": "$~このユーザー名はすでに使われています。",
                     "unsaved": "$~まだオンラインに保存されていない変更があります。今ログアウトすると、この端末からその変更が消えてしまいます。",
                     "deletePartial": "$~アカウントのデータは削除しましたが、アカウントの削除を完了できませんでした。もう一度試すか、これが続くようなら私たちに連絡してください。",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~今日はこれ以上できません。あしたもう一度ためしてください。"
                 },
                 "feedback": {
                     "changing": "$~新しいメールを送信中...",

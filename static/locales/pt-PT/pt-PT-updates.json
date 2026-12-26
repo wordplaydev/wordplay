@@ -1130,6 +1130,14 @@
         "e01e9e18cb653": "$~Os leitores de ecrã podem agora abrir e fechar as setas que mostram mais, e premir a tecla Espaço numa seta ou num interruptor já não desloca a página. (<1527@https://github.com/wordplaydev/wordplay/issues/1527>)",
         "eb5bff0f2ec34": "$~As animações de carregamento ficam agora paradas quando desliga as animações. (<1528@https://github.com/wordplaydev/wordplay/issues/1528>)",
         "e0accdfbd65c2": "$~Corrigimos algumas traduções que tinham barras a mais à volta das palavras. (<1608@https://github.com/wordplaydev/wordplay/issues/1608>)",
-        "e114201f7ea61": "$~Uma <personagem@https://wordplay.dev/characters> já não perde o nome nem as suas últimas alterações quando a recarrega ou volta a abri-la pouco depois de a editar."
+        "e114201f7ea61": "$~Uma <personagem@https://wordplay.dev/characters> já não perde o nome nem as suas últimas alterações quando a recarrega ou volta a abri-la pouco depois de a editar.",
+        "ed0240694b4cf": "$~Os curadores de uma galeria, como o professor ou a professora de uma turma, podem ler e comentar os projetos que estão nela e removê-los da galeria. No entanto, só o proprietário(a) de um projeto e os colaboradores o podem alterar.",
+        "e09333c9b0a12": "$~Quando várias pessoas editam um projeto em conjunto, o que cada uma escreve passa a chegar às outras cerca de uma vez por segundo, em vez de chegar logo.",
+        "e3f18a45b6081": "$~A lista de projetos de uma galeria passa a atualizar-se enquanto a está a ver. A nova imagem ou descrição de um projeto pode demorar cerca de um minuto a aparecer.",
+        "e4ed301baa324": "$~Uma mensagem de conversa que seja demasiado longa para ser enviada passa a avisar disso. Pode ser encurtada ou enviada em várias mensagens.",
+        "e36260a2e839e": "$~Quando já alterou o seu nome de utilizador, criou turmas, adicionou contas de alunos ou enviou traduções tantas vezes quantas um dia permite, passamos a avisá-lo(a) e a pedir que tente outra vez amanhã.",
+        "e49209028097f": "$~Corrigimos o nome de um projeto remisturado, que podia mostrar aspas e um código de idioma, como \"Band\"//en, em vez de apenas Band.",
+        "e252fe34bf196": "$~Corrigimos as reações e os marcadores num guia prático, que podiam desaparecer quando outra pessoa reagia ou marcava ao mesmo tempo, e as visualizações que por vezes não eram contadas.",
+        "e8e256ec00de8": "$~Corrigimos um problema em que o que escrevia às vezes não chegava às pessoas que editavam um projeto consigo, até recarregar a página."
     }
 }

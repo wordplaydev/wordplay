@@ -1961,7 +1961,7 @@
                     "description": "$~Wiadomość czatu do wysłania",
                     "placeholder": "$~Wpisz wiadomość"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Ta wiadomość jest za długa, żeby ją wysłać. Skróć ją albo wyślij ją jako kilka wiadomości."
             },
             "button": {
                 "submit": {

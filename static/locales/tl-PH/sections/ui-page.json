@@ -921,7 +921,7 @@
                     "tooMany": "$~Napakaraming beses mo nang sinubukang mag-log in at nabigo. Kailangan mong maghintay para subukan muli.",
                     "unsaved": "$~May mga pagbabago ka na hindi pa na-save online. Kung mag-log out ka ngayon, mawawala ang mga ito sa device na ito.",
                     "deletePartial": "$~Inalis namin ang data ng iyong account, ngunit hindi namin matapos ang pag-alis nito. Pakisubukang muli, o makipag-ugnayan sa amin kung patuloy itong nangyayari.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Nagawa mo na ito nang pinakamaraming beses na maaari ngayong araw. Subukan ulit bukas."
                 },
                 "feedback": {
                     "changing": "$~Nagsusumite ng bagong email...",

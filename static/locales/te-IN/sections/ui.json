@@ -2184,7 +2184,7 @@
                     "description": "$~సమర్పించాల్సిన చాట్ సందేశం",
                     "placeholder": "$~సందేశాన్ని టైప్ చేయండి"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~ఈ సందేశం పంపడానికి చాలా పొడవుగా ఉంది. దాన్ని చిన్నగా చేయండి, లేదా కొన్ని సందేశాలుగా పంపండి."
             },
             "button": {
                 "submit": {

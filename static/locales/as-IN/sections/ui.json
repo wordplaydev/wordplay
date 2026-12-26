@@ -2192,7 +2192,7 @@
                     "description": "$~জমা দিবলগীয়া আড্ডা বাৰ্তাটো",
                     "placeholder": "$~এটা বাৰ্তা টাইপ কৰক"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~এই বাৰ্তাটো পঠিয়াবলৈ বেছি দীঘল। ইয়াক চুটি কৰক, বা কেইটামান বাৰ্তা হিচাপে পঠিয়াওক।"
             },
             "button": {
                 "submit": {

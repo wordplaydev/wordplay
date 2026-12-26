@@ -563,7 +563,7 @@
                     "usernameTaken": "$~Bu kullanıcı adı zaten alınmış.",
                     "unsaved": "$~Çevrimiçi olarak kaydedilmemiş değişikliklerin var. Şimdi çıkış yaparsan, bu cihazdan silinirler.",
                     "deletePartial": "$~Hesabınızın verilerini sildik, ancak hesabınızı tamamen silemedik. Lütfen tekrar deneyin veya sorun devam ederse bizimle iletişime geçin.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Bugün bunu yapabileceğin kadar çok kez yaptın. Yarın tekrar dene."
                 },
                 "feedback": {
                     "changing": "$~Yeni e-posta gönderiliyor...",

@@ -1959,7 +1959,7 @@
                     "description": "$~Порука за ћаскање за слање",
                     "placeholder": "$~Унесите поруку"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Ова порука је предугачка за слање. Скрати је или је пошаљи као неколико порука."
             },
             "button": {
                 "submit": {

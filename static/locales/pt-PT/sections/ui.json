@@ -2213,7 +2213,7 @@
                     "description": "A mensagem de chat a enviar",
                     "placeholder": "Introduza uma mensagem"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Esta mensagem é demasiado longa para ser enviada. Torne-a mais curta ou envie-a em várias mensagens."
             },
             "button": {
                 "submit": {

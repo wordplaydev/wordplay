@@ -2194,7 +2194,7 @@
                     "description": "$~El mensaje de chat que quieres enviar",
                     "placeholder": "$~escribe un mensaje"
                 },
-                "tooLong": "$?This message is too long to send. Make it shorter, or send it as a few messages."
+                "tooLong": "$~Este mensaje es demasiado largo para enviarse. Hazlo más corto o envíalo en varios mensajes."
             },
             "button": {
                 "submit": {

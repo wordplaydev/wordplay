@@ -563,7 +563,7 @@
                     "usernameTaken": "$~Detta användarnamn är redan upptaget.",
                     "unsaved": "$~Du har ändringar som inte är sparade online än. Om du loggar ut nu försvinner de från den här enheten.",
                     "deletePartial": "$~Vi tog bort dina kontouppgifter, men det gick inte att slutföra borttagningen av ditt konto. Försök igen eller kontakta oss om det fortsätter att hända.",
-                    "dailyLimit": "$?You've done this as many times as you can today. Try again tomorrow."
+                    "dailyLimit": "$~Du har gjort det här så många gånger du kan idag. Försök igen i morgon."
                 },
                 "feedback": {
                     "changing": "$~Skickar nytt e-postmeddelande...",
