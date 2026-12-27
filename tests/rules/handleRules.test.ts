@@ -309,6 +309,21 @@ describe('claimHolders', () => {
     });
 });
 
+describe('stats', () => {
+    it('anyone, signed out included, reads the public counts', async () => {
+        await assertSucceeds(db(null).doc('stats/public').get());
+        await assertSucceeds(db(Users.Creator).doc('stats/public').get());
+    });
+
+    it('nothing else in stats is readable, and nobody writes it', async () => {
+        await assertFails(db(null).doc('stats/other').get());
+        await assertFails(db(Users.Creator).collection('stats').get());
+        await assertFails(
+            db(Users.Mod, true).doc('stats/public').set({ accounts: 1 }),
+        );
+    });
+});
+
 describe('teacherRequests', () => {
     it('someone can read where their own request stands', async () => {
         await assertSucceeds(
