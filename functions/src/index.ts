@@ -109,6 +109,7 @@ import { isNonProdDeployment } from './prodOnly.js';
 import { isAdminRequest } from './adminRequest.js';
 import sweepReservationsHandler from './sweepReservations.js';
 import { rebuildClaimIndex } from './claimIndex.js';
+import { publishUsageStats } from './publishUsageStats.js';
 import reviewAgesOfConsentHandler from './reviewAgesOfConsent.js';
 import tidyStaleAssignmentsHandler, {
     tidyStaleAssignmentsRequest,
@@ -517,6 +518,25 @@ export const repairClaimIndex = onSchedule(
     async () => {
         const { written, removed } = await rebuildClaimIndex();
         console.log(`Claim index: ${written} written, ${removed} removed`);
+    },
+);
+
+/**
+ * Once a day, publish how much Wordplay is used, for the donate page's cost
+ * calculator. Counts only; it writes nothing outside its own project.
+ */
+export const refreshUsageStats = onSchedule(
+    {
+        schedule: 'every day 09:00',
+        timeZone: 'UTC',
+        timeoutSeconds: 540,
+        memory: '512MiB',
+    },
+    async () => {
+        const stats = await publishUsageStats();
+        console.log(
+            `Usage stats: ${stats.accounts} accounts, ${stats.activeAccounts} active, ${stats.classes} classes`,
+        );
     },
 );
 

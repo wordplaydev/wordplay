@@ -529,6 +529,12 @@ service cloud.firestore {
     match /claimHolders/{uid} {
       allow read, write: if false;
     }
+    // How much Wordplay is used, counts only, written daily by refreshUsageStats
+    // for the donate page's cost calculator; anyone may read the one document.
+    match /stats/{id} {
+      allow get: if id == 'public';
+      allow list, write: if false;
+    }
     // Claims on localization submissions (#1586), keyed by a hash of who sent
     // which edits, so one batch opens one pull request. Only the
     // submitLocalizationBundle callable touches them; a client that could write
