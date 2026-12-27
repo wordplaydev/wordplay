@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.47.0 - 2026-12-26
+
 ### Added
 
 - 🔑 A teacher can now give a student a new password from the class page, for accounts the teacher created there.

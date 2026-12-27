@@ -1,6 +1,6 @@
 {
     "name": "wordplay",
-    "version": "0.46.1",
+    "version": "0.47.0",
     "type": "module",
     "imports": {
         "#components/*": "./src/components/*",
