@@ -1360,7 +1360,36 @@
                     "با فرض ۵ دانشجو با دستمزد ۲۰ دلار آمریکا در ساعت، ۱۰ ساعت در هفته در طول سال تحصیلی (۳۶ هفته) و ۲ دانشجو در تابستان (۱۲ هفته)، به‌همراه خدمات ابری، هزینهٔ کنونی ما در حدود ۶۰ هزار دلار آمریکا در سال است.",
                     "اگر ۲٬۴۰۰ نفر هر کدام سالانه ۲۵ دلار آمریکا بدهند، این هزینه‌ها پوشش داده می‌شود، و هر مقدار اضافی صرف دستمزد دانشجویان و معلمان بیشتر می‌شود.",
                     "می‌توانی یکی از آن ۲٬۴۰۰ نفر باشی؟ اگر بله، این هم پیوند اهدا به دانشگاه واشینگتن:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "design": {
                 "header": "$~طراحی",

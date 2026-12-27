@@ -885,7 +885,36 @@
                     "எங்கள் தற்போதைய செலவுகள், 5 இளங்கலைப் பட்டதாரிகளுக்கு $$20 USD//மணி, 10 மணிநேரம்/வாரம் கல்வியாண்டில் (36 வாரங்கள்) மற்றும் 2 இளங்கலைப் பட்டதாரிகளுக்கு கோடையில் (12 வாரங்கள்), கிளவுட் சேவைகள், ஒன்றுக்கு $60K USD ஆகும். ஆண்டு.",
                     "2,400 பேர் வருடத்திற்கு $25 USD கொடுத்தால், அது நமது தற்போதைய செலவுகளை ஈடுசெய்யும், மேலும் அதிகமான மாணவர்கள் மற்றும் ஆசிரியர்களுக்கு இழப்பீடு கிடைக்கும்.",
                     "அந்த 2,400 பேரில் நீங்களும் ஒருவராக இருக்க முடியுமா? அப்படியானால், இதோ எங்கள் வாஷிங்டன் பல்கலைக்கழகம் இணைப்பு கொடுக்கிறது:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "characters": {
                 "header": "$~பாத்திரங்கள்",

@@ -1219,7 +1219,36 @@
                     "ಶೈಕ್ಷಣಿಕ ವರ್ಷದಲ್ಲಿ (36 ವಾರಗಳು) ಪ್ರತಿ ವಾರ 10 ಗಂಟೆ, ಗಂಟೆಗೆ $$20 USD ದರದಲ್ಲಿ 5 ಪದವಿ ವಿದ್ಯಾರ್ಥಿಗಳು ಮತ್ತು ಬೇಸಿಗೆಯಲ್ಲಿ (12 ವಾರಗಳು) 2 ಪದವಿ ವಿದ್ಯಾರ್ಥಿಗಳು, ಜೊತೆಗೆ ಕ್ಲೌಡ್ ಸೇವೆಗಳು — ಹೀಗೆ ಲೆಕ್ಕ ಹಾಕಿದರೆ ನಮ್ಮ ಈಗಿನ ವೆಚ್ಚ ವರ್ಷಕ್ಕೆ ಸುಮಾರು $$60K USD ಆಗಿದೆ.",
                     "2,400 ಜನರು ವರ್ಷಕ್ಕೆ $$25 USD ನೀಡಿದರೆ, ಅದು ನಮ್ಮ ಈಗಿನ ವೆಚ್ಚಗಳನ್ನು ಸರಿದೂಗಿಸುತ್ತದೆ. ಹೆಚ್ಚುವರಿ ಹಣ ಹೆಚ್ಚಿನ ವಿದ್ಯಾರ್ಥಿಗಳಿಗೆ ಮತ್ತು ಶಿಕ್ಷಕರಿಗೆ ಸಂಬಳ ನೀಡಲು ಬಳಕೆಯಾಗುತ್ತದೆ.",
                     "ಆ 2,400 ಜನರಲ್ಲಿ ನೀವು ಒಬ್ಬರಾಗಬಹುದೇ? ಆದರೆ, ಇಲ್ಲಿ ನಮ್ಮ University of Washington ಕೊಡುಗೆ ಲಿಂಕ್ ಇದೆ:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "updates": {
                 "header": "$~ನವೀಕರಣಗಳು",

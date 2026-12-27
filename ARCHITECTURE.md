@@ -772,7 +772,7 @@ The cast of characters is defined in [src/lore/](https://github.com/wordplaydev/
 
 ### Costs
 
-[src/costs/](src/costs/) estimates what a month of Wordplay costs, after Chen and Luo's Math 381 model: a sum of price × (use − free allowance)₊, with Firestore's daily allowance applied to a school day and a quiet day separately. [rates.ts](src/costs/rates.ts) holds how much each unit of activity uses, measured by the load tests in [tests/load/](tests/load/) or marked as estimated, and [prices.ts](src/costs/prices.ts) holds each service's published price; every entry names its source and date. Re-measure the rates after a change to listeners, saves, presence or chat.
+[src/costs/](src/costs/) estimates what a month of Wordplay costs, after Chen and Luo's Math 381 model: a sum of price × (use − free allowance)₊, with Firestore's daily allowance applied to a school day and a quiet day separately. [rates.ts](src/costs/rates.ts) holds how much each unit of activity uses, measured by the load tests in [tests/load/](tests/load/) or marked as estimated, and [prices.ts](src/costs/prices.ts) holds each service's published price; every entry names its source and date. Re-measure the rates after a change to listeners, saves, presence or chat. The scheduled `refreshUsageStats` ([publishUsageStats.ts](functions/src/publishUsageStats.ts)) writes `stats/public` once a day: accounts, accounts active in the last 30 days, classes, students, and Firestore's actual use from Cloud Monitoring. Anyone may read it, and the donate page's [CostCalculator](src/components/app/CostCalculator.svelte) starts from it.
 
 ## Immutability
 

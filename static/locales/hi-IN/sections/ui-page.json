@@ -706,7 +706,36 @@
                     "हमारे मौजूदा खर्च, यह मानते हुए कि 5 स्नातक छात्र $$20 USD//घंटा, शैक्षणिक वर्ष के दौरान 10 घंटे//सप्ताह (36 सप्ताह) और गर्मियों के दौरान 2 स्नातक छात्र (12 सप्ताह), साथ ही क्लाउड सेवाएँ, प्रति वर्ष लगभग $$60K USD हैं।",
                     "अगर 2,400 लोग प्रति वर्ष $$25 USD दें, तो यह हमारे मौजूदा खर्च को पूरा कर देगा, और जो अतिरिक्त होगा वह और छात्रों तथा शिक्षकों को भुगतान करने में जाएगा।",
                     "क्या आप उन 2,400 लोगों में से एक बन सकते हैं? अगर हाँ, तो यहाँ हमारा University of Washington दान लिंक है:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "teach": {
                 "header": "$~सिखाएँ",

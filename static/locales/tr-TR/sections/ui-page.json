@@ -881,7 +881,36 @@
                     "Akademik yıl boyunca (36 hafta) haftada 10 saat, saatte 20 USD//saat ve yaz döneminde 2 lisans öğrencisi (12 hafta) ve bulut hizmetleri varsayarak, mevcut maliyetlerimiz yılda yaklaşık 60.000 USD//saattir.",
                     "Eğer 2.400 kişi yılda 25 ABD doları bağışta bulunsaydı, bu mevcut maliyetlerimizi karşılardı; aşan miktar ise daha fazla öğrenciye ve öğretmene tazminat olarak giderilirdi.",
                     "Bu 2.400 kişiden biri olabilir misiniz? Eğer öyleyse, işte Washington Üniversitesi bağış bağlantısı:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "characters": {
                 "header": "$~Karakterler",

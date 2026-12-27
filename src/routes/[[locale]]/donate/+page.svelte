@@ -14,13 +14,19 @@
         description={(l) => l.ui.page.donate.content}
     />
 
-    <p class="donate">
+    <!-- A div, not a p: BigLink renders a div, which a p cannot hold. -->
+    <div class="donate">
         <BigLink
             external
             to="https://www.washington.edu/giving/make-a-gift/?page=make&code=GIDGET&amount=25"
             ><LocalizedText path={(l) => l.ui.page.donate.header} /></BigLink
-        ></p
+        ></div
     >
+
+    <!-- Imported on demand: the cost model is needed by no other page. -->
+    {#await import('#components/app/CostCalculator.svelte') then { default: CostCalculator }}
+        <CostCalculator />
+    {/await}
 </Writing>
 
 <style>
