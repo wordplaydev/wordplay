@@ -14,7 +14,7 @@
  * main-thread task longer than 50ms.
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
-import { chromium, type Browser, type Page } from 'playwright';
+import { chromium, type Browser, type CDPSession, type Page } from 'playwright';
 import { getFirestore } from 'firebase-admin/firestore';
 import { adminApp, classAccounts, LoadSite, passwordFor } from './environment';
 import { LoadRunsCollection, type Account } from './setupClass';
@@ -51,6 +51,27 @@ const parts = Number(partsText);
 const minutes = Number(minutesText);
 const debugToken = process.env.WORDPLAY_LOAD_DEBUG_TOKEN ?? '';
 
+/** Where the teacher's browser goes; a local build with source maps, when profiling. */
+const TeacherSite = process.env.WORDPLAY_LOAD_TEACHER_SITE ?? LoadSite;
+/** Students sign in and make a project, then do nothing: the comparison for the teacher. */
+const quiet = process.env.WORDPLAY_LOAD_QUIET === '1';
+/** Record a CPU profile of the teacher's page into the results folder. */
+const profile = process.env.WORDPLAY_LOAD_PROFILE === '1';
+/** Take heap snapshots of the teacher's page early and at the end, to compare. */
+const heap = process.env.WORDPLAY_LOAD_HEAP === '1';
+
+/** Write a heap snapshot of the page behind `cdp` to the results folder. */
+async function snapshot(cdp: CDPSession, name: string) {
+    const chunks: string[] = [];
+    const take = (event: { chunk: string }) => chunks.push(event.chunk);
+    cdp.on('HeapProfiler.addHeapSnapshotChunk', take);
+    await cdp.send('HeapProfiler.collectGarbage');
+    await cdp.send('HeapProfiler.takeHeapSnapshot', { reportProgress: false });
+    cdp.off('HeapProfiler.addHeapSnapshotChunk', take);
+    mkdirSync('tests/load/results', { recursive: true });
+    writeFileSync(`tests/load/results/${name}.heapsnapshot`, chunks.join(''));
+}
+
 const sleep = (ms: number) => new Promise((done) => setTimeout(done, ms));
 const between = (low: number, high: number) =>
     low + Math.random() * (high - low);
@@ -80,8 +101,8 @@ async function harvest(page: Page, into: number[]) {
         for (const task of tasks) if (typeof task === 'number') into.push(task);
 }
 
-async function signIn(page: Page, account: Account) {
-    await page.goto(`${LoadSite}/en-US/login`);
+async function signIn(page: Page, account: Account, site = LoadSite) {
+    await page.goto(`${site}/en-US/login`);
     await page.locator('#login-username-field').fill(account.username);
     await page.locator('#login-password-field').fill(account.password);
     await page.getByTestId('login-button').click();
@@ -154,6 +175,10 @@ async function student(
             .waitFor({ timeout: 60_000 });
         let nextMessage = Date.now() + between(120_000, 480_000);
         while (Date.now() < end) {
+            if (quiet) {
+                await sleep(30_000);
+                continue;
+            }
             await burst(page, report.bursts++);
             if (Date.now() > nextMessage) {
                 await message(page, report.messages++);
@@ -184,8 +209,8 @@ async function teacher(
     const page = await newPage(browser);
     page.on('pageerror', (error) => report.pageErrors.push(error.message));
     try {
-        await signIn(page, account);
-        await page.goto(`${LoadSite}/en-US/teach/class/${classId}`);
+        await signIn(page, account, TeacherSite);
+        await page.goto(`${TeacherSite}/en-US/teach/class/${classId}`);
         // The label is the fallback until the test id reaches the test site.
         await page
             .getByTestId('class-new-gallery')
@@ -196,14 +221,22 @@ async function teacher(
         gallery(report.galleryId);
         const cdp = await page.context().newCDPSession(page);
         await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+        if (profile) {
+            await cdp.send('Profiler.enable');
+            await cdp.send('Profiler.start');
+        }
         const galleryURL = page.url();
         const durations: number[] = [];
+        if (heap) {
+            await cdp.send('HeapProfiler.enable');
+            await sleep(90_000);
+            await snapshot(cdp, `${runId}-teacher-early`);
+        }
         while (Date.now() < end) {
             await sleep(between(60_000, 120_000));
             const tiles = page.getByTestId('preview');
             const count = await tiles.count();
             if (count === 0) continue;
-            await harvest(page, durations);
             const opened = Date.now();
             await tiles.nth(Math.floor(Math.random() * count)).click();
             await page.waitForURL(/\/project\//, { timeout: 60_000 });
@@ -215,9 +248,21 @@ async function teacher(
             report.opens.push(Date.now() - opened);
             await sleep(between(10_000, 30_000));
             await harvest(page, durations);
-            await page.goto(galleryURL);
+            // Back, as a teacher would, rather than a reload: that keeps one
+            // document, so the long-task log and a profile span the session.
+            await page.goBack();
+            await page.waitForURL(galleryURL, { timeout: 60_000 });
         }
         await harvest(page, durations);
+        if (heap) await snapshot(cdp, `${runId}-teacher-late`);
+        if (profile) {
+            const { profile: recorded } = await cdp.send('Profiler.stop');
+            mkdirSync('tests/load/results', { recursive: true });
+            writeFileSync(
+                `tests/load/results/${runId}-teacher.cpuprofile`,
+                JSON.stringify(recorded),
+            );
+        }
         report.longTasks = {
             count: durations.length,
             totalMs: Math.round(durations.reduce((a, b) => a + b, 0)),
