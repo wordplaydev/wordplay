@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.48.0 - 2026-12-27
+
 ### Added
 
 - 💰 The [Donate](https://wordplay.dev/donate) page now estimates what it costs each month to keep Wordplay running, with sliders to see what more classes would cost.

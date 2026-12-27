@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Örnek bir projenin paylaşılan bağlantısının, adını tüm dillerde birden, tırnak işaretleri ve dil kodlarıyla göstermesi sorununu düzelttik.",
         "e8aa5a5adba51": "$~Bir sınıf oluşturulurken yarıda kesildikten sonra yeniden denemenin, kendi öğrencilerinin kullanıcı adlarının alınmış olduğunu söylemesi sorununu düzelttik.",
         "e33aa8b176cc6": "$~Safari'de giriş yaptıktan hemen sonra başka bir sayfa açmanın, projelerinin cihazına kaydedilmesini durdurabilmesi sorununu düzelttik.",
-        "e69358457a346": "$~Bir ders boyunca açık bırakılan bir sayfanın yavaş yavaş yavaşlaması sorununu düzelttik."
+        "e69358457a346": "$~Bir ders boyunca açık bırakılan bir sayfanın yavaş yavaş yavaşlaması sorununu düzelttik.",
+        "e058fc7f042a0": "$~<Bağış yapmak@https://wordplay.dev/donate> sayfası artık Wordplay'in çalışmaya devam etmesinin her ay ne kadara mal olduğunu tahmin ediyor. Daha fazla sınıfın ne kadar tutacağını görmek için kaydırıcılar da var.",
+        "e99994093b652": "$~Henüz mesajı olmayan bir sohbete klavyeyle ulaşılamaması sorununu düzelttik."
     }
 }
