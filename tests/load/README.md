@@ -17,6 +17,15 @@ npx tsx tests/load/usage.ts <start ISO> <end ISO>
 npx tsx tests/load/cleanup.ts <runId>
 ```
 
+## Re-measuring the cost calculator's rates
+
+The donate page's calculator ([src/costs/](../../src/costs/)) prices activity with rates measured here, so re-measure them after any change to listeners, saves, presence or chat. Run several classes for 30 minutes, then read two windows:
+
+1. **The steady part**, from a few minutes after the classes start until they stop, with `--student-hours` set to classes × students × hours. That gives the per-student-hour rates.
+2. **The whole run**, without it. What the whole run used beyond the steady part, divided by classes × students, is the per-student-lesson rate (signing in and opening the gallery).
+
+Update each rate's `value`, `source` and `date` in [rates.ts](../../src/costs/rates.ts), and the two runs `costModel.test.ts` holds them against.
+
 ## What it relies on
 
 - **An App Check debug token** registered for the test project's web app (`WORDPLAY_LOAD_DEBUG_TOKEN`), which every page presents, since reCAPTCHA scores a headless browser as a bot. Only the callables enforce App Check on the test project.
