@@ -3,6 +3,12 @@
      the circle/triangle/square shapes face on script-neutral surfaces and
      while loading. Decorative by default (aria-hidden); pass a label to make
      it meaningful content. -->
+<script lang="ts" module>
+    /** Shared by every logo on the page; undefined until the first measures. */
+    let measuringContext: CanvasRenderingContext2D | null | undefined =
+        undefined;
+</script>
+
 <script lang="ts">
     import { FallbackFontFamilies } from '#basis/faces/FallbackFonts.ts';
     import { locales } from '#db/Database.ts';
@@ -73,7 +79,10 @@
     const emoji = $derived(hasEmoji(shownGlyph));
 
     function measure(glyph: string, emojiFace: boolean) {
-        const context = document.createElement('canvas').getContext('2d');
+        // One canvas for every logo: each tile can carry one, and each
+        // re-measures whenever a font finishes loading.
+        measuringContext ??= document.createElement('canvas').getContext('2d');
+        const context = measuringContext;
         if (context === null) return;
         // The same faces the SVG text uses below; canvas font strings can't
         // resolve CSS variables, so the literal family list is used, the way
@@ -114,6 +123,8 @@
     }
 
     $effect(() => {
+        // The shapes face draws no glyph, so there is nothing to measure.
+        if (variant === 'shapes') return;
         const glyph = shownGlyph;
         const emojiFace = emoji;
         let alive = true;

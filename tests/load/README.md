@@ -23,3 +23,14 @@ npx tsx tests/load/cleanup.ts <runId>
 - **Passwords derived from that token and the username**, so the jobs of a run can sign in without passwords passing between them.
 - **Monitoring Viewer** for the test project's admin service account, which `usage.ts` needs.
 - **Every account named `load<runId>…`** and listed in `loadruns/<runId>`, which is how `cleanup.ts` finds what to remove. Nothing here ever runs against production: the key is refused unless it is the test project's.
+
+## Looking closer at the teacher's page
+
+`driveClass.ts` takes four switches in the environment, used to find what slowed a teacher's page:
+
+- `WORDPLAY_LOAD_TEACHER_SITE` sends the teacher's browser elsewhere, such as a local `vite preview` of a build with source maps or without minifying, while students stay on the test site.
+- `WORDPLAY_LOAD_PROFILE=1` writes a CPU profile of the teacher's page to `results/`.
+- `WORDPLAY_LOAD_HEAP=1` writes heap snapshots of it 90 seconds in and at the end, to compare what a long session keeps.
+- `WORDPLAY_LOAD_QUIET=1` has students sign in and make a project but not type: the comparison for the teacher.
+
+The teacher goes back to the gallery rather than reloading it, so one document lasts the whole session and both the long-task log and a profile cover all of it.

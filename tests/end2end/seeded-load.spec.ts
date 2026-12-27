@@ -103,6 +103,12 @@ test('a signed-out visitor reads a public space and cannot take part', async ({
         await dump('signed-out public space never loaded');
         throw problem;
     }
+    // Opened, as a visitor would: a dialog's contents are built only when it
+    // first opens, so a closed how-to holds none of its text.
+    await page
+        .getByRole('button', { name: text(enUS.ui.howto.viewer.view.tip) })
+        .first()
+        .click();
     // A how-to's markup is rendered, not just its title: `@Phrase` becomes a
     // link only if this page built a concept index a visitor can resolve
     // against. (The narrower gate #1375 also fixed — gallery how-tos being left

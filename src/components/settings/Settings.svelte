@@ -107,14 +107,18 @@
             mics = devices.filter((device) => device.kind === 'audioinput');
             devicesRetrieved = true;
         }
+    });
 
-        if (typeof speechSynthesis !== 'undefined') {
-            function loadVoices() {
-                voices = speechSynthesis.getVoices();
-            }
-            loadVoices();
-            speechSynthesis.addEventListener('voiceschanged', loadVoices);
-        }
+    // An effect rather than the async onMount above, whose cleanup Svelte
+    // ignores: a listener left on speechSynthesis kept every page this
+    // component was ever on alive, with each project opened on it.
+    $effect(() => {
+        if (typeof speechSynthesis === 'undefined') return;
+        const loadVoices = () => (voices = speechSynthesis.getVoices());
+        loadVoices();
+        speechSynthesis.addEventListener('voiceschanged', loadVoices);
+        return () =>
+            speechSynthesis.removeEventListener('voiceschanged', loadVoices);
     });
 
     /** Resolved on mount, not at module scope, so a prerendered page doesn't
