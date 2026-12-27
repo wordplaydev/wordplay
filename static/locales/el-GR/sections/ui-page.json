@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~Δεν μπορέσαμε να ελέγξουμε την κατάσταση του δασκάλου σας. Είστε συνδεδεμένοι;",
                     "login": "$~Πρέπει να έχεις <συνδεθεί@://login> για να διαχειριστείς τάξεις.",
-                    "teacher": "$!Χρειάζεστε δικαιώματα δασκάλου για να δημιουργήσετε και να διαχειριστείτε μαθήματα. Συμπληρώστε αυτήν τη φόρμα και ας γνωριστούμε!"
+                    "teacher": "$~Χρειάζεσαι δικαιώματα εκπαιδευτικού για να δημιουργείς και να διαχειρίζεσαι τάξεις. Πες μας πού διδάσκεις και ποιοι είναι οι μαθητές σου, και θα σου στείλουμε email όταν εγκριθείς."
                 },
                 "link": {
                     "new": "$~Δημιουργήστε μια τάξη"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Πού διδάσκεις και ποιοι είναι οι μαθητές σου",
+                        "placeholder": "$~το σχολείο ή το πρόγραμμά σου, τι διδάσκεις και πόσων ετών είναι οι μαθητές σου"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Ζήτα να διδάξεις",
+                        "tip": "$~Στείλε το αίτημά σου για να γίνεις εκπαιδευτικός"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Ευχαριστούμε! Λάβαμε το αίτημά σου και θα σου στείλουμε email όταν εγκριθεί. Αυτή η σελίδα θα αλλάξει όταν γίνει αυτό.",
+                    "denied": "$~Δεν εγκρίναμε το αίτημά σου για διδασκαλία. Αν νομίζεις ότι κάναμε λάθος, γράψε μας στο hi@wordplay.dev.",
+                    "ineligible": "$~Ένας εκπαιδευτικός χρειάζεται λογαριασμό με διεύθυνση email, και αυτός ο λογαριασμός δεν έχει. <Γράψου@://join> πρώτα με το email σου και μετά γύρισε εδώ για να κάνεις το αίτημα.",
+                    "failed": "$~Δεν μπορέσαμε να στείλουμε το αίτημά σου. Θέλεις να δοκιμάσεις ξανά;"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~Γκαλερί",
                     "existing": "$~Προσθήκη υπάρχοντος λογαριασμού",
                     "new": "$~Δημιουργία νέου λογαριασμού",
-                    "password": "$?Change a password"
+                    "password": "$~Αλλαγή κωδικού πρόσβασης"
                 },
                 "prompt": {
                     "gallery": "$~Δημιουργήστε μια συλλογή για την τάξη σας, ώστε να οργανώσετε μια εργασία ή ένα έργο. Όλοι οι καθηγητές του έργου θα είναι επιμελητές συλλογής και όλοι οι μαθητές θα είναι δημιουργοί συλλογής.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~Δεν υπάρχει λογαριασμός ακόμα; Διάλεξε ένα όνομα χρήστη και έναν κωδικό πρόσβασης για τον μαθητή και δώσε τα και τα δύο σε αυτόν. Τα ονόματα χρήστη δεν πρέπει να περιέχουν το όνομα του μαθητή ή άλλες πληροφορίες που τον προσδιορίζουν.",
                     "created": "$~Ο λογαριασμός *$username* είναι έτοιμος και βρίσκεται σε αυτή την τάξη. Γράψε τώρα το όνομα χρήστη και τον κωδικό πρόσβασης και δώσε τα στον μαθητή: δεν υπάρχει τρόπος να δεις ή να ανακτήσεις αυτόν τον κωδικό αργότερα.",
                     "existing": "$~Ένας μαθητής που έχει ήδη λογαριασμό στο Wordplay μπορεί να προστεθεί με το όνομα χρήστη που χρησιμοποιεί για να συνδεθεί, ή με τη διεύθυνση email του, αν συνδέεται με email.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Ξέχασε ο μαθητής τον κωδικό του; Διάλεξε τον μαθητή και έναν νέο κωδικό και δώσε του τον. Αυτό λειτουργεί για λογαριασμούς που δημιούργησες για αυτή την τάξη.",
+                    "changed": "$~Ο λογαριασμός *$username* έχει νέο κωδικό. Γράψ' τον τώρα και δώσ' τον στον μαθητή: δεν υπάρχει τρόπος να τον δεις αργότερα."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~δημιουργία λογαριασμού"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~δώσε σε αυτόν τον μαθητή νέο κωδικό",
+                        "label": "$~αλλαγή κωδικού"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~μαθητής που χρειάζεται νέο κωδικό"
                 },
                 "error": {
                     "notfound": "$~Δεν μπορέσαμε να βρούμε αυτήν την τάξη ή δεν έχετε άδεια να την δείτε.",
                     "gallery": "$~Δεν ήταν δυνατή η δημιουργία συλλογής για αυτήν την τάξη.",
                     "limit": "$~Αυτή η τάξη έχει ήδη 50 μαθητές, που είναι το μέγιστο για μια τάξη.",
                     "create": "$~Δεν μπορέσαμε να δημιουργήσουμε αυτόν τον λογαριασμό. Δοκίμασε ξανά σε λίγο.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Δεν μπορέσαμε να αλλάξουμε αυτόν τον κωδικό. Δοκίμασε ξανά σε λίγο.",
+                    "notyours": "$~Μπορείς να αλλάξεις μόνο τον κωδικό ενός λογαριασμού που δημιούργησες για αυτή την τάξη."
                 }
             },
             "guide": {
@@ -1458,25 +1458,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Αιτήματα εκπαιδευτικών",
+                    "prompt": "$~Αυτά τα άτομα ζήτησαν να διδάξουν. Αν εγκρίνεις ένα αίτημα, το άτομο μπορεί να δημιουργεί τάξεις και να φτιάχνει λογαριασμούς για μαθητές, και του στέλνεται email. Αν το απορρίψεις, το βλέπει στη σελίδα Διδασκαλίας του. Επίλεξε μια διεύθυνση για να τους γράψεις.",
+                    "none": "$~Κανείς δεν περιμένει.",
+                    "about": "$~Πού διδάσκουν",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Έγκριση",
+                        "tip": "$~Επίτρεψε σε αυτό το άτομο να διδάσκει"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Απόρριψη",
+                        "tip": "$~Απόρριψη αυτού του αιτήματος"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Έγκριση όλων",
+                        "tip": "$~Επίτρεψε σε όλους όσους είναι στη λίστα να διδάσκουν"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Περιμένουν κι άλλα. Αποφασίστε για αυτά για να δείτε τα υπόλοιπα."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Υπάρχουν περισσότεροι εκπαιδευτικοί από όσους δείχνει αυτή η λίστα. Για να δείτε ή να αλλάξετε κάποιον που δεν είναι στη λίστα, προσθέστε τον με όνομα χρήστη ή email, με επιλεγμένο το πλαίσιο εκπαιδευτικού."
             }
         }
     }

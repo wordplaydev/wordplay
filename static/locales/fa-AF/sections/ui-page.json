@@ -328,24 +328,24 @@
                 "error": {
                     "offline": "$~نتوانستیم وضعیت معلمی شما را بررسی کنیم. آیا وارد حساب خود شده‌اید؟",
                     "login": "$~برای مدیریت کلاس‌ها باید <وارد حساب خود شوید@://login>.",
-                    "teacher": "$!برای ساختن و مدیریت کلاس‌ها باید امتیاز معلمی داشته باشید. این فورم را پر کنید تا با هم آشنا شویم!"
+                    "teacher": "$~برای ساختن و مدیریت صنف‌ها به دسترسی معلم نیاز دارید. به ما بگویید کجا تدریس می‌کنید و شاگردانتان چه کسانی هستند. وقتی تأیید شدید، برای شما ایمیل می‌فرستیم."
                 },
                 "link": {
                     "new": "$~ساختن یک کلاس"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~محل تدریس شما و شاگردانتان",
+                        "placeholder": "$~مکتب یا برنامهٔ شما، موضوعی که تدریس می‌کنید و سن شاگردانتان"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~درخواست تدریس",
+                        "tip": "$~درخواست خود را برای معلم شدن بفرستید"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~تشکر! درخواست شما را گرفتیم و وقتی تأیید شد برای شما ایمیل می‌فرستیم. وقتی تأیید شود، این صفحه تغییر می‌کند.",
+                    "denied": "$~ما درخواست تدریس شما را تأیید نکردیم. اگر فکر می‌کنید اشتباه شده است، به hi@wordplay.dev برای ما بنویسید.",
+                    "ineligible": "$~معلم به حسابی با آدرس ایمیل نیاز دارد و این حساب ایمیل ندارد. اول با ایمیل خود <عضو شوید@://join>، بعد دوباره به اینجا بیایید و درخواست بدهید.",
+                    "failed": "$~نتوانستیم درخواست شما را بفرستیم. دوباره امتحان می‌کنید؟"
                 }
             },
             "newclass": {
@@ -450,7 +450,7 @@
                     "galleries": "$~نگارخانه‌ها",
                     "existing": "$~افزودن یک حساب موجود",
                     "new": "$~ساختن یک حساب نو",
-                    "password": "$?Change a password"
+                    "password": "$~تغییر رمز عبور"
                 },
                 "prompt": {
                     "gallery": "$~برای کلاس خود یک نگارخانه بسازید تا یک تکلیف یا پروژه را سازمان‌دهی کنید. همهٔ معلمان این پروژه سرپرست نگارخانه خواهند بود و همهٔ دانش‌آموزان سازندهٔ نگارخانه.",
@@ -458,8 +458,8 @@
                     "newstudent": "$~هنوز حساب ندارد؟ برایش یک نام کاربری و یک رمز عبور انتخاب کن و هر دو را به شاگرد بده. نام کاربری نباید شامل نام شاگرد یا معلومات دیگری باشد که او را معرفی کند.",
                     "created": "$~*$username* آماده است و در این صنف قرار دارد. همین حالا نام کاربری و رمز عبور را بنویس و به شاگرد بده. بعداً هیچ راهی برای دیدن یا دوباره پیدا کردن این رمز عبور وجود ندارد.",
                     "existing": "$~شاگردی که از قبل حساب وردپلی دارد، با نام کاربری که با آن وارد می‌شود افزوده می‌شود، یا اگر با ایمیل وارد می‌شود، با آدرس ایمیل خود.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~رمز عبور شاگردی را فراموش کرده است؟ شاگرد و یک رمز عبور نو را انتخاب کنید، بعد آن را به او بدهید. این کار برای حساب‌هایی است که برای این صنف ساخته‌اید.",
+                    "changed": "$~*$username* رمز عبور نو دارد. همین حالا آن را بنویسید و به شاگرد بدهید: بعداً راهی برای دیدنش وجود ندارد."
                 },
                 "field": {
                     "name": {
@@ -479,18 +479,18 @@
                         "label": "$~ساختن حساب"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~به این شاگرد رمز عبور نو بدهید",
+                        "label": "$~تغییر رمز عبور"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~شاگردی که به رمز عبور نو نیاز دارد"
                 },
                 "error": {
                     "notfound": "$~ما این کلاس را پیدا نکردیم یا شما اجازهٔ دیدن آن را ندارید.",
                     "gallery": "$~ما نتوانستیم برای این کلاس یک نگارخانه بسازیم.",
                     "limit": "$~این صنف از قبل ۵۰ شاگرد دارد و بیشتر از این گنجایش ندارد.",
                     "create": "$~ما نتوانستیم آن حساب را بسازیم. کمی بعد دوباره تلاش کن.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~نتوانستیم آن رمز عبور را تغییر دهیم. کمی بعد دوباره امتحان کنید.",
+                    "notyours": "$~فقط می‌توانید رمز عبور حسابی را تغییر دهید که برای این صنف ساخته‌اید."
                 }
             },
             "guide": {
@@ -1466,25 +1466,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~درخواست‌های معلمان",
+                    "prompt": "$~این افراد درخواست تدریس داده‌اند. با تأیید یک درخواست، آن شخص می‌تواند صنف بسازد و برای شاگردان حساب بسازد، و برایش ایمیل فرستاده می‌شود. با رد کردن یک درخواست، این موضوع در صفحهٔ تدریس خودش به او گفته می‌شود. یک آدرس را انتخاب کنید تا برایش بنویسید.",
+                    "none": "$~هیچ‌کس منتظر نیست.",
+                    "about": "$~جایی که آموزش می‌دهند",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~تأیید",
+                        "tip": "$~به این شخص اجازه بده آموزش بدهد"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~رد",
+                        "tip": "$~این درخواست را رد کن"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~تأیید همه",
+                        "tip": "$~به همه‌ٔ کسانی که اینجا فهرست شده‌اند اجازهٔ آموزش بده"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~درخواست‌های بیشتری منتظر هستند. دربارهٔ این‌ها تصمیم بگیر تا بقیه را ببینی."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~شمار آموزگاران از این فهرست بیشتر است. برای دیدن یا تغییر آموزگاری که در فهرست نیست، او را با نام کاربری یا ایمیل اضافه کن و جعبهٔ آموزگار را علامت بزن."
             }
         }
     }

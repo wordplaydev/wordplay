@@ -204,7 +204,7 @@
                     "indexedDBWriteFailed": "$~Hindi ma-save ng iyong browser ang mga proyektong ito sa device na ito.",
                     "indexedDBUnsupported": "$~Hindi papayagan ng iyong browser ang @wordplay na mag-save ng mga proyekto sa device na ito.",
                     "firestoreBatchFailed": "$~Hindi namin ito naipadala sa cloud. Ligtas pa rin ito sa device na ito.",
-                    "projectContainsPII": "$~Mukhang may personal na impormasyon ang mga proyektong ito, kaya hindi namin na-save online. Buksan ang bawat isa para tingnan kung ano ang mukhang personal.",
+                    "projectContainsPII": "$~Mukhang may personal na impormasyon ang mga pampublikong proyektong ito, kaya hindi namin na-save online ang iyong mga pinakabagong pagbabago. Buksan ang bawat isa para tingnan kung ano ang mukhang personal, o gawin itong pribado.",
                     "localProjectStorageFailed": "$~Naubusan na ng espasyo para i-save ang device na ito, at wala pa sa cloud ang mga proyektong ito, kaya nasa panganib ang mga ito.<Sign in@://login> , na nagse-save sa mga ito online sa halip na sa device na ito lang.",
                     "projectTooLarge": "$~Napakalaki ng mga proyektong ito para i-save online. Ligtas pa rin sila sa device na ito. Subukan mong gawing mas maliit ang mga ito.",
                     "noCloudTarget": "$~Ang mga proyektong ito ay nasa device na ito lamang, dahil walang lugar ang @wordplay para i-save ang mga ito online. <Mag-sign in@://login> para i-save ang mga ito.",
@@ -3021,10 +3021,10 @@
                 "body": "$~May mga mensaheng hindi mo pa nababasa sa $#count[isang chat|$count na chat]."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Maaari ka nang magturo gamit ang Wordplay",
+                "heading": "$~Maligayang pagdating, guro",
+                "body": "$~Naaprubahan ang iyong kahilingan. Maaari ka na ngayong gumawa ng mga klase, gumawa ng account para sa iyong mga estudyante, at makita ang mga proyektong ibinabahagi nila sa kanilang klase.",
+                "open": "$~Gumawa ng klase"
             }
         },
         "markup": {

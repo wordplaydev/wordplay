@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~你的浏览器无法在这台设备上保存这些项目。",
                     "indexedDBUnsupported": "$~你的浏览器不允许 @wordplay 在这台设备上保存项目。",
                     "firestoreBatchFailed": "$~我们无法把这些上传到云端。它们仍安全地保存在这台设备上。",
-                    "projectContainsPII": "$~这些项目看起来含有个人信息，所以我们没有把它们保存到网上。请逐个打开，检查哪些内容看起来是私人的。",
+                    "projectContainsPII": "$~这些公开项目似乎包含个人信息，所以我们没有在线保存你的最新修改。请打开每一个项目，检查哪些内容看起来是个人信息，或者把它设为私有。",
                     "localProjectStorageFailed": "$~这台设备的保存空间已用完，而这些项目还没保存到云端，所以它们有丢失的风险。<登录@://login>，这样可以把它们保存到网上，而不是只保存在这台设备上。",
                     "projectTooLarge": "$~这些项目太大了，无法在线保存。它们仍然安全地存在这台设备上。请试着把它们变小一些。",
                     "noCloudTarget": "$~这些项目只存在这台设备上，因为 @wordplay 没有地方把它们保存到线上。<登录@://login>后即可保存它们。",
@@ -2974,10 +2974,10 @@
                 "body": "$~你在 $#count[$count 个聊天]中有未读消息。"
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~现在你可以用 Wordplay 来教学了",
+                "heading": "$~欢迎你，老师",
+                "body": "$~你的申请已通过。现在你可以创建班级，为学生创建账号，并查看他们分享给班级的项目。",
+                "open": "$~创建班级"
             }
         },
         "markup": {

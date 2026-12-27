@@ -331,24 +331,24 @@
                 "error": {
                     "offline": "$~Hum aapki ustaad hone ki haalat check nahin kar sakay. Kya aap login hain?",
                     "login": "$~Jamaatein sambhaalne ke liye aapko <login@://login> hona zaroori hai.",
-                    "teacher": "$!Jamaatein banane aur sambhaalne ke liye aapko ustaad ke ikhtiyaar chahiye. Yeh form bharein taake hum ek doosre ko jaan sakein!"
+                    "teacher": "$~Jamaatein banane aur sambhalne ke liye aap ko ustaad ka ikhtiyaar chahiye. Hamein batayein ke aap kahan parhate hain aur aap ke talibilm kaun hain. Manzoori par hum aap ko email bhejein ge."
                 },
                 "link": {
                     "new": "$~Jamaat banayein"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Aap kahan parhate hain aur aap ke talibilm kaun hain",
+                        "placeholder": "$~aap ka school ya program, aap kya parhate hain, aur aap ke talibilmon ki umar"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Parhane ki ijaazat maangein",
+                        "tip": "$~Ustaad banne ki darkhwaast bhejein"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Shukriya! Hamein aap ki darkhwaast mil gayi hai. Manzoori par hum aap ko email bhejein ge. Manzoori ke baad yeh safha badal jaye ga.",
+                    "denied": "$~Humne aap ki parhane ki darkhwaast manzoor nahin ki. Agar aap samajhte hain ke humse ghalti hui hai, to hamein hi@wordplay.dev par likhein.",
+                    "ineligible": "$~Ustaad ke liye email pate wala account zaroori hai, aur is account mein email nahin hai. Pehle apni email ke saath <shamil hon@://join>, phir yahan wapas aa kar darkhwaast dein.",
+                    "failed": "$~Hum aap ki darkhwaast nahin bhej sake. Dobara koshish karein?"
                 }
             },
             "newclass": {
@@ -453,7 +453,7 @@
                     "galleries": "$~Numaish gahein",
                     "existing": "$~Pehle se maujood account shamil karein",
                     "new": "$~Naya account banayein",
-                    "password": "$?Change a password"
+                    "password": "$~Password badlein"
                 },
                 "prompt": {
                     "gallery": "$~Apni jamaat ke liye ek numaish gah banayein taake koi kaam ya mansooba tarteeb se rakha ja sake. Mansoobe ke tamam ustaad numaish gah ke nigehbaan honge aur tamam talib-ilm numaish gah ke banane wale.",
@@ -461,8 +461,8 @@
                     "newstudent": "$~Abhi tak account nahin hai? Un ke liye ek sarf-kaar ka naam aur password chunein, phir dono talib-e-ilm ko de dein. Sarf-kaar ke naam mein talib-e-ilm ka naam ya pehchaan ki doosri maloomat nahin honi chahiye.",
                     "created": "$~*$username* tayyar hai aur is jamaat mein hai. Sarf-kaar ka naam aur password abhi likh lein aur talib-e-ilm ko de dein: baad mein yeh password dekhne ya wapas hasil karne ka koi tareeqa nahin hai.",
                     "existing": "$~Jis talib-e-ilm ka Wordplay account pehle se hai, usay us sarf-kaar ke naam se shamil kiya ja sakta hai jis se woh sign in karta hai, ya us ke email address se agar woh email se sign in karta hai.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Kisi ka password bhool gaya? Talibilm chunein aur naya password likhein, phir woh usay de dein. Yeh sirf un accounts ke liye kaam karta hai jo aap ne is jamaat ke liye banaye hain.",
+                    "changed": "$~*$username* ka naya password lag gaya hai. Abhi usay likh lein aur talibilm ko de dein. Baad mein usay dekhne ka koi tareeqa nahin hai."
                 },
                 "field": {
                     "name": {
@@ -482,18 +482,18 @@
                         "label": "$~account banayein"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~is talibilm ko naya password dein",
+                        "label": "$~password badlein"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~woh talibilm jis ko naya password chahiye"
                 },
                 "error": {
                     "notfound": "$~Hum yeh class nahin dhoond sake, ya aap ko ise dekhne ki ijaazat nahin hai.",
                     "gallery": "$~Hum is class ke liye numaish gah nahin bana sake.",
                     "limit": "$~Is jamaat mein pehle hi 50 talib-e-ilm hain, aur ek jamaat mein is se zyada nahin ho sakte.",
                     "create": "$~Hum woh account nahin bana sake. Thori der baad dobara koshish karein.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Hum woh password nahin badal sake. Thodi dair baad dobara koshish karein.",
+                    "notyours": "$~Aap sirf us account ka password badal sakte hain jo aap ne is jamaat ke liye banaya ho."
                 }
             },
             "guide": {
@@ -1469,25 +1469,25 @@
                     "none": "$~Kisi ko shaamil karne se pehle kam az kam ek ijaazat chunein."
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Ustaad banne ki darkhwaastein",
+                    "prompt": "$~In logon ne parhane ki ijaazat maangi hai. Kisi ko manzoor karne se woh jamaatein aur talibilmon ke account bana sakte hain, aur unhein email jaati hai. Kisi ko radd karne par unke Teach safhe par yehi batayaa jata hai. Unhein likhne ke liye koi pata chunein.",
+                    "none": "$~Koi intezaar mein nahin hai.",
+                    "about": "$~Jahan woh parhate hain",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Manzoor karein",
+                        "tip": "$~Is shakhs ko parhane dein"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Mustarad karein",
+                        "tip": "$~Is darkhwast ko radd karein"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Sab ko manzoor karein",
+                        "tip": "$~Yahan likhe har shakhs ko parhane dein"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Aur bhi intezaar mein hain. Baaqi dekhne ke liye in par faisla karein."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Is fehrist mein dikhaye gaye se zyada ustaad hain. Jo yahan nahin hai usay dekhne ya badalne ke liye, sarf-kaar ka naam ya email likh kar usay shamil karein aur ustaad ka dabba chun lein."
             }
         }
     }

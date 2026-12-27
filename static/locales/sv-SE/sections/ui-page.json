@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~Vi kunde inte kontrollera din lärarstatus. Är du inloggad?",
                     "login": "$~Du måste vara <inloggad@://login> för att hantera klasser.",
-                    "teacher": "$!Du behöver lärarbehörighet för att skapa och hantera klasser. Fyll i detta formulär och låt oss lära känna varandra!"
+                    "teacher": "$~Du behöver lärarrättigheter för att skapa och hantera klasser. Berätta var du undervisar och vilka dina elever är, så skickar vi ett e-postmeddelande när du är godkänd."
                 },
                 "link": {
                     "new": "$~Skapa en klass"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Var du undervisar och vilka dina elever är",
+                        "placeholder": "$~din skola eller ditt program, vad du undervisar i och hur gamla dina elever är"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Be om att få undervisa",
+                        "tip": "$~Skicka din förfrågan om att bli lärare"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Tack! Vi har fått din förfrågan och mejlar dig när den är godkänd. Den här sidan ändras när det händer.",
+                    "denied": "$~Vi godkände inte din förfrågan om att undervisa. Om du tycker att vi har gjort fel kan du skriva till oss på hi@wordplay.dev.",
+                    "ineligible": "$~En lärare behöver ett konto med en e-postadress, och det här kontot har ingen. <Gå med@://join> med din e-postadress först och kom sedan tillbaka hit och fråga.",
+                    "failed": "$~Vi kunde inte skicka din förfrågan. Vill du försöka igen?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~Gallerier",
                     "existing": "$~Lägg till ett befintligt konto",
                     "new": "$~Skapa ett nytt konto",
-                    "password": "$?Change a password"
+                    "password": "$~Byt lösenord"
                 },
                 "prompt": {
                     "gallery": "$~Skapa ett galleri för din klass för att organisera en uppgift eller ett projekt. Alla lärare i projektet kommer att vara gallerikuratorer och alla studenter galleriskapare.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~Inget konto än? Välj ett användarnamn och ett lösenord åt eleven och ge båda till eleven. Användarnamn ska inte innehålla elevens namn eller annan information som visar vem eleven är.",
                     "created": "$~*$username* är klar och finns i den här klassen. Skriv ner användarnamnet och lösenordet nu och ge dem till eleven: det går inte att se eller få tillbaka det här lösenordet senare.",
                     "existing": "$~En elev som redan har ett Wordplay-konto kan läggas till med det användarnamn som eleven loggar in med, eller med sin e-postadress om eleven loggar in med en sådan.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Har någon glömt sitt lösenord? Välj eleven och ett nytt lösenord och ge det sedan till eleven. Det här fungerar för konton som du har skapat för den här klassen.",
+                    "changed": "$~*$username* har fått ett nytt lösenord. Skriv ner det nu och ge det till eleven: det går inte att se det senare."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~skapa konto"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~ge den här eleven ett nytt lösenord",
+                        "label": "$~byt lösenord"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~elev som behöver ett nytt lösenord"
                 },
                 "error": {
                     "notfound": "$~Vi kunde inte hitta den här klassen eller så har du inte behörighet att se den.",
                     "gallery": "$~Vi kunde inte skapa ett galleri för den här klassen.",
                     "limit": "$~Den här klassen har redan 50 elever, det är så många som en klass kan ha.",
                     "create": "$~Vi kunde inte skapa det kontot. Försök igen om en stund.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Vi kunde inte byta det lösenordet. Försök igen om en stund.",
+                    "notyours": "$~Du kan bara byta lösenord för ett konto som du har skapat för den här klassen."
                 }
             },
             "guide": {
@@ -1458,25 +1458,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Lärarförfrågningar",
+                    "prompt": "$~De här personerna har bett om att få undervisa. Om du godkänner någon kan hen skapa klasser och göra konton åt elever, och får ett e-postmeddelande. Om du nekar någon får hen veta det på sin sida Undervisa. Välj en adress för att skriva till dem.",
+                    "none": "$~Ingen väntar.",
+                    "about": "$~Var de undervisar",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Godkänn",
+                        "tip": "$~Låt den här personen undervisa"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Neka",
+                        "tip": "$~Tacka nej till den här förfrågan"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Godkänn alla",
+                        "tip": "$~Låt alla som finns i listan undervisa"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Fler väntar. Ta ställning till dessa för att se resten."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Det finns fler lärare än den här listan visar. Om du vill se eller ändra en lärare som inte finns i listan, lägg till personen med användarnamn eller e-post och kryssa i rutan för lärare."
             }
         }
     }

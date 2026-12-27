@@ -1138,6 +1138,17 @@
         "e36260a2e839e": "$~Khi bạn đã đổi tên người dùng, tạo lớp, thêm tài khoản học sinh hoặc gửi bản dịch đủ số lần mà một ngày cho phép, giờ đây chúng tôi sẽ báo cho bạn biết và nhờ bạn thử lại vào ngày mai.",
         "e49209028097f": "$~Chúng tôi đã sửa tên của một dự án được phối lại. Trước đây tên có thể hiện dấu ngoặc kép và mã ngôn ngữ, như \"Band\"//en, thay vì chỉ hiện Band.",
         "e252fe34bf196": "$~Chúng tôi đã sửa lỗi phản ứng và dấu trang trên một bài làm cách nào để, vốn có thể biến mất khi người khác cùng lúc bày tỏ phản ứng hoặc đánh dấu trang. Chúng tôi cũng sửa lỗi lượt xem đôi khi không được đếm.",
-        "e8e256ec00de8": "$~Chúng tôi đã sửa một lỗi khiến nội dung bạn gõ đôi khi không đến được với những người cùng chỉnh sửa dự án với bạn cho đến khi bạn tải lại trang."
+        "e8e256ec00de8": "$~Chúng tôi đã sửa một lỗi khiến nội dung bạn gõ đôi khi không đến được với những người cùng chỉnh sửa dự án với bạn cho đến khi bạn tải lại trang.",
+        "e120d98026e08": "$~Giáo viên giờ đây có thể cấp mật khẩu mới cho học sinh từ trang lớp học, với những tài khoản do giáo viên tạo ở đó.",
+        "e33c5936c2aed": "$~Bạn giờ đây có thể xin trở thành giáo viên trên trang <Dạy bảo@https://wordplay.dev/teach>, và trang đó sẽ mở ra cho bạn ngay khi bạn được duyệt.",
+        "edd0223fe6a97": "$~Một dự án riêng tư trông như có thông tin cá nhân giờ đây được lưu trực tuyến, và chỉ dự án công khai mới phải chờ cho đến khi bạn kiểm tra.",
+        "e6bbe0b2bac8e": "$~Một bài làm cách nào để được đăng lại sau khi bị gỡ xuống sẽ không còn gửi email cho mọi người trong phòng trưng bày của nó lần thứ hai.",
+        "e62c5c22a0774": "$~Tạo một lớp học có nhiều học sinh giờ nhanh hơn.",
+        "ea92446000d16": "$~Một phòng trưng bày vừa được duyệt có thể mất đến mười phút để xuất hiện trên trang <Phòng trưng bày@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Chúng tôi đã sửa lỗi khiến một dự án mà người kiểm duyệt đã đặt thành riêng tư có thể trở lại công khai vào lần tiếp theo chủ sở hữu lưu nó.",
+        "e141a861be8e8": "$~Chúng tôi đã sửa lỗi khiến việc đánh dấu văn bản là không phải thông tin cá nhân không có tác dụng cho đến khi bạn đổi mã số của dự án.",
+        "e1ed51d4fb73e": "$~Chúng tôi đã sửa lỗi khiến một liên kết được chia sẻ tới một dự án mẫu hiện tên của nó bằng mọi ngôn ngữ cùng một lúc, kèm dấu ngoặc kép và mã ngôn ngữ.",
+        "e8aa5a5adba51": "$~Chúng tôi đã sửa lỗi khiến việc thử lại sau khi tạo lớp học bị gián đoạn báo rằng tên người dùng của chính học sinh của bạn đã có người dùng.",
+        "e33aa8b176cc6": "$~Chúng tôi đã sửa lỗi trên Safari khiến việc mở một trang khác ngay sau khi đăng nhập có thể làm các dự án của bạn không được lưu trên thiết bị."
     }
 }

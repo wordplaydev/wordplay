@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~Nie mogliśmy sprawdzić Twojego statusu nauczyciela. Czy jesteś zalogowany?",
                     "login": "$~Musisz być <zalogowany@://login>, aby zarządzać klasami.",
-                    "teacher": "$!Potrzebujesz uprawnień nauczyciela, aby tworzyć i zarządzać klasami. Wypełnij ten formularz i poznajmy się!"
+                    "teacher": "$~Aby tworzyć klasy i nimi zarządzać, potrzebujesz uprawnień nauczyciela. Napisz, gdzie uczysz i kim są twoi uczniowie. Wyślemy ci e-mail, gdy prośba zostanie zatwierdzona."
                 },
                 "link": {
                     "new": "$~Utwórz klasę"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Gdzie uczysz i kim są twoi uczniowie",
+                        "placeholder": "$~twoja szkoła lub program, czego uczysz i ile lat mają twoi uczniowie"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Poproś o uprawnienia nauczyciela",
+                        "tip": "$~Wyślij prośbę o zostanie nauczycielem"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Dziękujemy! Mamy twoją prośbę i wyślemy ci e-mail, gdy zostanie zatwierdzona. Ta strona zmieni się, gdy to nastąpi.",
+                    "denied": "$~Nie zatwierdziliśmy twojej prośby o uprawnienia nauczyciela. Jeśli uważasz, że to pomyłka, napisz do nas na hi@wordplay.dev.",
+                    "ineligible": "$~Nauczyciel potrzebuje konta z adresem e-mail, a to konto go nie ma. Najpierw <dołącz@://join> z adresem e-mail, a potem wróć tutaj i poproś o uprawnienia.",
+                    "failed": "$~Nie udało się wysłać twojej prośby. Spróbować jeszcze raz?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~Galerie",
                     "existing": "$~Dodaj istniejące konto",
                     "new": "$~Utwórz nowe konto",
-                    "password": "$?Change a password"
+                    "password": "$~Zmień hasło"
                 },
                 "prompt": {
                     "gallery": "$~Utwórz galerię dla swojej klasy, aby zorganizować zadanie lub projekt. Wszyscy nauczyciele w projekcie będą kuratorami galerii, a wszyscy uczniowie twórcami galerii.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~Nie ma jeszcze konta? Wybierz dla ucznia nazwę użytkownika i hasło, a potem przekaż je uczniowi. Nazwa użytkownika nie powinna zawierać imienia ucznia ani innych danych, po których można go rozpoznać.",
                     "created": "$~Konto *$username* jest gotowe i należy do tej klasy. Zapisz teraz nazwę użytkownika i hasło i przekaż je uczniowi. Nie ma sposobu, aby później zobaczyć lub odzyskać to hasło.",
                     "existing": "$~Ucznia, który ma już konto w Wordplay, można dodać po nazwie użytkownika, której używa do logowania, albo po adresie e-mail, jeśli loguje się za jego pomocą.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Uczeń zapomniał hasła? Wybierz ucznia i nowe hasło, a potem mu je przekaż. To działa dla kont, które utworzyłeś dla tej klasy.",
+                    "changed": "$~*$username* ma nowe hasło. Zapisz je teraz i przekaż uczniowi: potem nie da się go zobaczyć."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~utwórz konto"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~nadaj temu uczniowi nowe hasło",
+                        "label": "$~zmień hasło"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~uczeń, który potrzebuje nowego hasła"
                 },
                 "error": {
                     "notfound": "$~Nie znaleźliśmy tych zajęć lub nie masz uprawnień do ich przeglądania.",
                     "gallery": "$~Nie udało się utworzyć galerii dla tej klasy.",
                     "limit": "$~W tej klasie jest już 50 uczniów. Tyle to największa możliwa liczba uczniów w klasie.",
                     "create": "$~Nie udało się utworzyć tego konta. Spróbuj ponownie za chwilę.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Nie udało się zmienić tego hasła. Spróbuj ponownie za chwilę.",
+                    "notyours": "$~Możesz zmienić hasło tylko do konta, które utworzyłeś dla tej klasy."
                 }
             },
             "guide": {
@@ -1461,25 +1461,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Prośby nauczycieli",
+                    "prompt": "$~Te osoby poprosiły o uprawnienia nauczyciela. Zatwierdzenie pozwala im tworzyć klasy i zakładać konta dla uczniów, a także wysyła im e-mail. Odmowa informuje je o tym na ich stronie nauczyciela. Wybierz adres, aby do nich napisać.",
+                    "none": "$~Nikt nie czeka.",
+                    "about": "$~Gdzie uczą",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Zatwierdź",
+                        "tip": "$~Pozwól tej osobie uczyć"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Odrzuć",
+                        "tip": "$~Odrzuć tę prośbę"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Zatwierdź wszystkie",
+                        "tip": "$~Pozwól uczyć wszystkim osobom z tej listy"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Czeka jeszcze więcej próśb. Rozpatrz te, aby zobaczyć resztę."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Nauczycieli jest więcej, niż pokazuje ta lista. Aby zobaczyć lub zmienić kogoś, kogo tu nie ma, dodaj tę osobę przez nazwę użytkownika lub adres e-mail z zaznaczonym polem nauczyciela."
             }
         }
     }

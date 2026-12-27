@@ -204,7 +204,7 @@
                     "indexedDBWriteFailed": "O seu navegador não conseguiu guardar estes projetos neste dispositivo.",
                     "indexedDBUnsupported": "O seu navegador não permite que o @wordplay guarde projetos neste dispositivo.",
                     "firestoreBatchFailed": "Não foi possível enviar estes projetos para a nuvem. Ainda estão seguros neste dispositivo.",
-                    "projectContainsPII": "Estes projetos parecem conter informações pessoais, por isso não os guardamos online. Abra cada um para verificar o que parece ser informação pessoal.",
+                    "projectContainsPII": "$~Estes projetos públicos parecem ter informação pessoal, por isso não guardámos online as suas últimas alterações. Abra cada um para ver o que parece pessoal ou torne-o privado.",
                     "localProjectStorageFailed": "Este dispositivo ficou sem espaço para guardar, e estes projetos ainda não estão na cloud, pelo que estão em risco.<Sign in@://login> , que as guarda online em vez de apenas neste dispositivo.",
                     "projectTooLarge": "$~Estes projetos são grandes demais para guardar online. Continuam seguros neste dispositivo. Tenta torná-los mais pequenos.",
                     "noCloudTarget": "$~Estes projetos estão apenas neste dispositivo, porque o @wordplay não tinha onde os guardar online. <Inicia sessão@://login> para os guardar.",
@@ -3009,10 +3009,10 @@
                 "body": "$~Há mensagens que ainda não leu em $#count[uma conversa|$#count conversas|$count conversas]."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Já pode ensinar com o Wordplay",
+                "heading": "$~Bem-vindo(a), professor(a)",
+                "body": "$~O seu pedido foi aprovado. Já pode criar turmas, criar contas para os seus alunos e ver os projetos que eles partilham com a turma.",
+                "open": "$~Criar uma turma"
             }
         },
         "markup": {

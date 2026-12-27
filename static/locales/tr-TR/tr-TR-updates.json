@@ -1138,6 +1138,17 @@
         "e36260a2e839e": "$~Bir günde izin verilen kadar çok kullanıcı adı değiştirdiğinde, sınıf oluşturduğunda, öğrenci hesabı eklediğinde veya çeviri gönderdiğinde, artık bunu söylüyoruz ve senden yarın tekrar denemeni istiyoruz.",
         "e49209028097f": "$~Yeniden düzenlenmiş bir projenin ismini düzelttik. Bu isim bazen sadece Band yerine tırnak işaretleri ve bir dil koduyla, örneğin \"Band\"//en gibi, görünebiliyordu.",
         "e252fe34bf196": "$~Bir nasıl yapılır kılavuzundaki tepkileri ve yer imlerini düzelttik. Başka biri aynı anda tepki verdiğinde veya yer imi eklediğinde bunlar kaybolabiliyordu. Bazen sayılmayan görüntülemeleri de düzelttik.",
-        "e8e256ec00de8": "$~Yazdıklarının, projeyi seninle birlikte düzenleyen kişilere bazen sayfayı yenileyene kadar ulaşmaması sorununu düzelttik."
+        "e8e256ec00de8": "$~Yazdıklarının, projeyi seninle birlikte düzenleyen kişilere bazen sayfayı yenileyene kadar ulaşmaması sorununu düzelttik.",
+        "e120d98026e08": "$~Bir öğretmen artık sınıf sayfasından, orada kendisinin oluşturduğu hesaplar için öğrenciye yeni bir şifre verebilir.",
+        "e33c5936c2aed": "$~Artık <Öğretmek@https://wordplay.dev/teach> sayfasında öğretmen olmak için istekte bulunabilirsin. Onaylanır onaylanmaz sayfa senin için açılır.",
+        "edd0223fe6a97": "$~İçinde kişisel bilgi olduğu anlaşılan özel bir proje artık çevrimiçi kaydediliyor. Sadece herkese açık bir proje, sen kontrol edene kadar bekliyor.",
+        "e6bbe0b2bac8e": "$~Geri alındıktan sonra yeniden yayımlanan bir nasıl yapılır kılavuzu artık galerisindeki herkese ikinci kez e-posta göndermiyor.",
+        "e62c5c22a0774": "$~Çok öğrencili bir sınıf oluşturmak artık daha hızlı.",
+        "ea92446000d16": "$~Yeni onaylanan bir galerinin <Galeriler@https://wordplay.dev/galleries> sayfasında görünmesi on dakikaya kadar sürebilir.",
+        "e58e007900b54": "$~Bir moderatörün özel yaptığı projenin, sahibi onu bir sonraki kaydettiğinde yeniden herkese açık olabilmesi sorununu düzelttik.",
+        "e141a861be8e8": "$~Bir metni kişisel bilgi değil olarak işaretlemenin, projenin kodunu değiştirene kadar hiçbir şey yapmaması sorununu düzelttik.",
+        "e1ed51d4fb73e": "$~Örnek bir projenin paylaşılan bağlantısının, adını tüm dillerde birden, tırnak işaretleri ve dil kodlarıyla göstermesi sorununu düzelttik.",
+        "e8aa5a5adba51": "$~Bir sınıf oluşturulurken yarıda kesildikten sonra yeniden denemenin, kendi öğrencilerinin kullanıcı adlarının alınmış olduğunu söylemesi sorununu düzelttik.",
+        "e33aa8b176cc6": "$~Safari'de giriş yaptıktan hemen sonra başka bir sayfa açmanın, projelerinin cihazına kaydedilmesini durdurabilmesi sorununu düzelttik."
     }
 }

@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~మీ టీచర్ స్టేటస్‌ను మేము తనిఖీ చేయలేకపోయాము. మీరు లాగిన్ అయ్యారా?",
                     "login": "$~తరగతులను నిర్వహించడానికి మీరు <లాగిన్ అయి@://login> ఉండాలి.",
-                    "teacher": "$!తరగతులను సృష్టించడానికి మరియు నిర్వహించడానికి మీకు ఉపాధ్యాయ అధికారాలు అవసరం. ఈ ఫారమ్ నింపండి మరియు ఒకరినొకరు తెలుసుకుందాం!"
+                    "teacher": "$~తరగతులను సృష్టించడానికి, నిర్వహించడానికి మీకు ఉపాధ్యాయ అనుమతులు కావాలి. మీరు ఎక్కడ బోధిస్తారో, మీ విద్యార్థులు ఎవరో మాకు చెప్పండి. ఆమోదం అయినప్పుడు మేము మీకు ఇమెయిల్ పంపుతాము."
                 },
                 "link": {
                     "new": "$~తరగతిని సృష్టించండి"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~మీరు ఎక్కడ బోధిస్తారు, మీ విద్యార్థులు ఎవరు",
+                        "placeholder": "$~మీ పాఠశాల లేదా కార్యక్రమం, మీరు బోధించే అంశం, మీ విద్యార్థుల వయస్సు"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~బోధించడానికి అడగండి",
+                        "tip": "$~ఉపాధ్యాయులు కావడానికి మీ అభ్యర్థనను పంపండి"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~ధన్యవాదాలు! మీ అభ్యర్థన మాకు అందింది. ఆమోదం అయినప్పుడు మీకు ఇమెయిల్ పంపుతాము. అప్పుడు ఈ పేజీ మారుతుంది.",
+                    "denied": "$~బోధించడానికి మీ అభ్యర్థనను మేము ఆమోదించలేదు. మేము పొరపాటు చేశామని మీరు అనుకుంటే, hi@wordplay.dev కి మాకు రాయండి.",
+                    "ineligible": "$~ఉపాధ్యాయులకు ఇమెయిల్ చిరునామా ఉన్న ఖాతా కావాలి, ఈ ఖాతాకు అది లేదు. ముందు మీ ఇమెయిల్‌తో <చేరండి@://join>, తర్వాత అడగడానికి ఇక్కడికి తిరిగి రండి.",
+                    "failed": "$~మేము మీ అభ్యర్థనను పంపలేకపోయాము. మళ్లీ ప్రయత్నిస్తారా?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~గ్యాలరీలు",
                     "existing": "$~ఇప్పటికే ఉన్న ఖాతాను చేర్చండి",
                     "new": "$~కొత్త ఖాతాను సృష్టించండి",
-                    "password": "$?Change a password"
+                    "password": "$~పాస్‌వర్డ్ మార్చండి"
                 },
                 "prompt": {
                     "gallery": "$~మీ తరగతికి ఒక అసైన్‌మెంట్ లేదా ప్రాజెక్ట్‌ను నిర్వహించడానికి ఒక గ్యాలరీని సృష్టించండి. ప్రాజెక్ట్‌లోని అందరు ఉపాధ్యాయులు గ్యాలరీ క్యూరేటర్‌లుగా మరియు అందరు విద్యార్థులు గ్యాలరీ సృష్టికర్తలుగా ఉంటారు.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~ఇంకా ఖాతా లేదా? వారి కోసం ఒక వాడుకరిపేరు, పాస్‌వర్డ్ ఎంచుకోండి, తర్వాత రెండింటినీ విద్యార్థికి ఇవ్వండి. వాడుకరిపేర్లలో విద్యార్థి పేరు లేదా ఇతర గుర్తింపు వివరాలు ఉండకూడదు.",
                     "created": "$~*$username* సిద్ధంగా ఉంది, ఈ తరగతిలో ఉంది. ఇప్పుడే వాడుకరిపేరు, పాస్‌వర్డ్ రాసి విద్యార్థికి ఇవ్వండి: ఈ పాస్‌వర్డ్‌ను తర్వాత చూడటానికి లేదా తిరిగి పొందడానికి మార్గం లేదు.",
                     "existing": "$~ఇప్పటికే Wordplay ఖాతా ఉన్న విద్యార్థిని, వారు సైన్ ఇన్ చేసే వాడుకరిపేరుతో లేదా ఇమెయిల్‌తో సైన్ ఇన్ చేస్తే ఆ ఇమెయిల్ చిరునామాతో చేర్చవచ్చు.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~పాస్‌వర్డ్ మర్చిపోయారా? విద్యార్థిని, కొత్త పాస్‌వర్డ్‌ను ఎంచుకుని, దాన్ని వారికి ఇవ్వండి. ఇది ఈ తరగతి కోసం మీరు సృష్టించిన ఖాతాలకు పనిచేస్తుంది.",
+                    "changed": "$~*$username* కి కొత్త పాస్‌వర్డ్ వచ్చింది. ఇప్పుడే దాన్ని రాసుకుని విద్యార్థికి ఇవ్వండి: తర్వాత దాన్ని చూసే మార్గం లేదు."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~ఖాతాను సృష్టించు"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~ఈ విద్యార్థికి కొత్త పాస్‌వర్డ్ ఇవ్వండి",
+                        "label": "$~పాస్‌వర్డ్ మార్చండి"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~కొత్త పాస్‌వర్డ్ అవసరమైన విద్యార్థి"
                 },
                 "error": {
                     "notfound": "$~మేము ఈ తరగతిని కనుగొనలేకపోయాము లేదా మీకు దీన్ని వీక్షించడానికి అనుమతి లేదు.",
                     "gallery": "$~ఈ తరగతి కోసం మేము గ్యాలరీని సృష్టించలేకపోయాము.",
                     "limit": "$~ఈ తరగతిలో ఇప్పటికే 50 మంది విద్యార్థులు ఉన్నారు. ఒక తరగతిలో ఇంతకంటే ఎక్కువ ఉండకూడదు.",
                     "create": "$~ఆ ఖాతాను మేము సృష్టించలేకపోయాము. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~ఆ పాస్‌వర్డ్‌ను మేము మార్చలేకపోయాము. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.",
+                    "notyours": "$~ఈ తరగతి కోసం మీరు సృష్టించిన ఖాతా పాస్‌వర్డ్‌ను మాత్రమే మీరు మార్చగలరు."
                 }
             },
             "guide": {
@@ -1458,25 +1458,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~ఉపాధ్యాయ అభ్యర్థనలు",
+                    "prompt": "$~ఈ వ్యక్తులు బోధించడానికి అడిగారు. ఒకరిని ఆమోదిస్తే వారు తరగతులను సృష్టించవచ్చు, విద్యార్థులకు ఖాతాలు తయారు చేయవచ్చు, వారికి ఇమెయిల్ వెళ్తుంది. ఒకరిని తిరస్కరిస్తే వారి బోధన పేజీలో ఆ విషయం చెబుతుంది. వారికి రాయడానికి ఒక చిరునామాను ఎంచుకోండి.",
+                    "none": "$~ఎవరూ వేచి లేరు.",
+                    "about": "$~వారు ఎక్కడ బోధిస్తారు",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~ఆమోదించండి",
+                        "tip": "$~ఈ వ్యక్తిని బోధించనివ్వండి"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~తిరస్కరించండి",
+                        "tip": "$~ఈ అభ్యర్థనను తిరస్కరించండి"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~అన్నింటినీ ఆమోదించండి",
+                        "tip": "$~ఇక్కడ ఉన్న అందరినీ బోధించనివ్వండి"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~ఇంకా కొన్ని వేచి ఉన్నాయి. మిగిలినవి చూడటానికి వీటిపై నిర్ణయం తీసుకోండి."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~ఈ జాబితా చూపించే వారి కంటే ఎక్కువ మంది ఉపాధ్యాయులు ఉన్నారు. జాబితాలో లేని వారిని చూడటానికి లేదా మార్చడానికి, ఉపాధ్యాయ పెట్టెను టిక్ చేసి వారిని వాడుకరిపేరు లేదా ఇమెయిల్‌తో చేర్చండి."
             }
         }
     }

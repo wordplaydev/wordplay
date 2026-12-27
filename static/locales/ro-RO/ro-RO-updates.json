@@ -1138,6 +1138,17 @@
         "e36260a2e839e": "$~Dacă ți-ai schimbat numele de utilizator, ai creat clase, ai adăugat conturi de elevi sau ai trimis traduceri de câte ori permite o zi, acum îți spunem acest lucru și îți cerem să încerci din nou mâine.",
         "e49209028097f": "$~Am reparat numele unui proiect remixat, care putea arăta ghilimele și un cod de limbă, de exemplu \"Band\"//en, în loc de doar Band.",
         "e252fe34bf196": "$~Am reparat reacțiile și marcajele de la o instrucțiune, care puteau dispărea când altcineva reacționa sau punea un marcaj în același timp, precum și vizualizările care uneori nu erau numărate.",
-        "e8e256ec00de8": "$~Am reparat o problemă din cauza căreia ce scriai nu ajungea uneori la persoanele care editau proiectul împreună cu tine până când reîncărcai pagina."
+        "e8e256ec00de8": "$~Am reparat o problemă din cauza căreia ce scriai nu ajungea uneori la persoanele care editau proiectul împreună cu tine până când reîncărcai pagina.",
+        "e120d98026e08": "$~Acum, un profesor poate da unui elev o parolă nouă din pagina clasei, pentru conturile create de profesor acolo.",
+        "e33c5936c2aed": "$~Acum poți cere să devii profesor pe pagina <Predă@https://wordplay.dev/teach>, iar funcția se deschide pentru tine imediat ce ești aprobat.",
+        "edd0223fe6a97": "$~Un proiect privat care pare să conțină informații personale este acum salvat online, iar doar un proiect public așteaptă până când îl verifici.",
+        "e6bbe0b2bac8e": "$~Instrucțiunile publicate din nou după ce au fost retrase nu mai trimit a doua oară un e-mail tuturor celor din galeria lor.",
+        "e62c5c22a0774": "$~Crearea unei clase cu mulți elevi este acum mai rapidă.",
+        "ea92446000d16": "$~O galerie care tocmai a fost aprobată poate dura până la zece minute să apară pe pagina <Galerii@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Am rezolvat o problemă prin care un proiect făcut privat de un moderator putea deveni din nou public la următoarea salvare făcută de proprietarul lui.",
+        "e141a861be8e8": "$~Am rezolvat o problemă prin care marcarea unui text ca fiind fără informații personale nu avea niciun efect până când schimbai codul proiectului.",
+        "e1ed51d4fb73e": "$~Am rezolvat o problemă prin care un link partajat către un proiect exemplu arăta numele lui în toate limbile deodată, cu ghilimele și coduri de limbă.",
+        "e8aa5a5adba51": "$~Am rezolvat o problemă prin care, la o nouă încercare după o creare de clasă întreruptă, apărea mesajul că numele de utilizator ale propriilor tăi elevi sunt deja folosite.",
+        "e33aa8b176cc6": "$~Am rezolvat o problemă din Safari prin care deschiderea unei alte pagini imediat după conectare putea opri salvarea proiectelor tale pe dispozitiv."
     }
 }

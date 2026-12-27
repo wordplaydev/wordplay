@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~Tarayıcınız bu projeleri bu cihaza kaydedemedi.",
                     "indexedDBUnsupported": "$~Tarayıcınız @wordplay'in bu cihazda proje kaydetmesine izin vermiyor.",
                     "firestoreBatchFailed": "$~Bunları buluta gönderemedik. Yine de bu cihazda güvendeler.",
-                    "projectContainsPII": "$~Bu projelerde kişisel bilgiler bulunuyor gibi göründüğü için bunları çevrimiçi olarak kaydetmedik. Kişisel bilgi içerip içermediğini kontrol etmek için her birini açın.",
+                    "projectContainsPII": "$~Bu herkese açık projeler kişisel bilgi içeriyor gibi görünüyor. Bu yüzden son değişikliklerini çevrimiçi kaydetmedik. Kişisel görünen şeyleri kontrol etmek için her birini aç ya da projeyi özel yap.",
                     "localProjectStorageFailed": "$~Bu cihazda kaydedilecek yer kalmadı ve bu projeler henüz bulutta değil, bu yüzden risk altındalar.<Sign in@://login> Bu sayede veriler yalnızca bu cihazda değil, çevrimiçi olarak da kaydedilir.",
                     "projectTooLarge": "$~Bu projeler çevrimiçi kaydedilemeyecek kadar büyük. Yine de bu cihazda güvende. Onları daha küçük yapmayı deneyin.",
                     "noCloudTarget": "$~Bu projeler yalnızca bu cihazda, çünkü @wordplay onları çevrimiçi kaydedecek bir yer bulamadı. Kaydetmek için <giriş yapın@://login>.",
@@ -3008,10 +3008,10 @@
                 "body": "$~$#count[bir sohbette|$count sohbette] okumadığın mesajlar var."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Artık Wordplay ile ders verebilirsin",
+                "heading": "$~Hoş geldin, öğretmenim",
+                "body": "$~İsteğin onaylandı. Artık sınıflar oluşturabilir, öğrencilerin için hesaplar açabilir ve öğrencilerinin sınıfla paylaştığı projeleri görebilirsin.",
+                "open": "$~Sınıf oluştur"
             }
         },
         "markup": {

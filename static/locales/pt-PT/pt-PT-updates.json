@@ -1138,6 +1138,17 @@
         "e36260a2e839e": "$~Quando já alterou o seu nome de utilizador, criou turmas, adicionou contas de alunos ou enviou traduções tantas vezes quantas um dia permite, passamos a avisá-lo(a) e a pedir que tente outra vez amanhã.",
         "e49209028097f": "$~Corrigimos o nome de um projeto remisturado, que podia mostrar aspas e um código de idioma, como \"Band\"//en, em vez de apenas Band.",
         "e252fe34bf196": "$~Corrigimos as reações e os marcadores num guia prático, que podiam desaparecer quando outra pessoa reagia ou marcava ao mesmo tempo, e as visualizações que por vezes não eram contadas.",
-        "e8e256ec00de8": "$~Corrigimos um problema em que o que escrevia às vezes não chegava às pessoas que editavam um projeto consigo, até recarregar a página."
+        "e8e256ec00de8": "$~Corrigimos um problema em que o que escrevia às vezes não chegava às pessoas que editavam um projeto consigo, até recarregar a página.",
+        "e120d98026e08": "$~Um(a) professor(a) pode agora dar uma nova palavra-passe a um(a) aluno(a) na página da turma, nas contas que criou aí.",
+        "e33c5936c2aed": "$~Já pode pedir para se tornar professor(a) na página <Ensinar@https://wordplay.dev/teach>, e ela fica disponível assim que for aprovado(a).",
+        "edd0223fe6a97": "$~Um projeto privado que parece ter informações pessoais é agora guardado online, e só um projeto público fica à espera até que o verifique.",
+        "e6bbe0b2bac8e": "$~Um guia prático que é publicado outra vez depois de ter sido retirado já não envia um segundo email a todos os membros da sua galeria.",
+        "e62c5c22a0774": "$~Criar uma turma com muitos alunos é agora mais rápido.",
+        "ea92446000d16": "$~Uma galeria que acabou de ser aprovada pode demorar até dez minutos a aparecer na página <Galerias@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Corrigimos um problema em que um projeto que um(a) moderador(a) tornou privado podia voltar a ficar público na vez seguinte em que o seu proprietário(a) o guardasse.",
+        "e141a861be8e8": "$~Corrigimos um problema em que marcar um texto como não sendo informação pessoal não tinha efeito até alterar o código do projeto.",
+        "e1ed51d4fb73e": "$~Corrigimos um problema em que uma ligação partilhada para um projeto de exemplo mostrava o seu nome em todos os idiomas ao mesmo tempo, com aspas e códigos de idioma.",
+        "e8aa5a5adba51": "$~Corrigimos um problema em que tentar outra vez depois de uma criação de turma interrompida dizia que os nomes de utilizador dos seus próprios alunos já estavam em uso.",
+        "e33aa8b176cc6": "$~Corrigimos um problema no Safari em que abrir outra página logo depois de iniciar sessão podia impedir que os seus projetos fossem guardados no seu dispositivo."
     }
 }

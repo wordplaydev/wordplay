@@ -53,10 +53,10 @@
                 "disclaimer": "$~如果你冇要求登入，唔使理呢封電郵。冇咗呢個連結，冇人可以入到你嘅帳戶。"
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~你而家可以用 Wordplay 教書㗎啦",
+                "heading": "$~歡迎你，老師",
+                "body": "$~你嘅申請已經批准咗。你而家可以開班、幫學生開帳戶，同埋睇學生同班入面分享嘅專案。",
+                "open": "$~開一個班"
             }
         },
         "font": {
@@ -268,7 +268,7 @@
                     "indexedDBUnsupported": "$~你嘅瀏覽器唔俾 @wordplay 喺呢部裝置儲存專案。",
                     "firestoreBatchFailed": "$~我哋送唔到呢啲去雲端。佢哋仲安全咁喺呢部裝置度。",
                     "cloudWriteRefused": "$~雲端唔接受呢啲更改，所以我哋用咗網上嗰份複本。如果你覺得你應該可以改呢啲，就問吓分享畀你嘅人啦。",
-                    "projectContainsPII": "$~呢啲專案好似有個人資料，所以我哋冇儲存佢哋上網。逐個打開，睇吓邊度似個人資料啦。",
+                    "projectContainsPII": "$~呢啲公開專案好似有個人資料，所以我哋冇喺網上儲存你最新嘅改動。逐個打開嚟睇下邊度似個人資料，或者將佢設為私人。",
                     "projectTooLarge": "$~呢啲專案太大，儲存唔到上網。佢哋仲安全咁喺呢部裝置度。試吓整細啲佢哋啦。",
                     "noCloudTarget": "$~呢啲專案淨係喺呢部裝置度，因為 @wordplay 冇地方將佢哋儲存上網。<登入@://login>就可以儲存佢哋。"
                 }

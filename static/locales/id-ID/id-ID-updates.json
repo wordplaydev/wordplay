@@ -1138,6 +1138,17 @@
         "e36260a2e839e": "$~Jika kamu sudah mengganti nama pengguna, membuat kelas, menambahkan akun siswa, atau mengirim terjemahan sebanyak yang diizinkan dalam satu hari, kini kami memberi tahu hal itu dan meminta kamu mencoba lagi besok.",
         "e49209028097f": "$~Kami memperbaiki nama proyek hasil remix, yang bisa menampilkan tanda kutip dan kode bahasa, seperti \"Band\"//en, bukan hanya Band.",
         "e252fe34bf196": "$~Kami memperbaiki reaksi dan penanda pada sebuah panduan cara, yang bisa hilang saat orang lain memberi reaksi atau penanda pada waktu yang sama, serta jumlah tayangan yang kadang tidak dihitung.",
-        "e8e256ec00de8": "$~Kami memperbaiki masalah ketika ketikanmu kadang tidak sampai ke orang-orang yang mengedit proyek bersamamu sampai kamu memuat ulang halaman."
+        "e8e256ec00de8": "$~Kami memperbaiki masalah ketika ketikanmu kadang tidak sampai ke orang-orang yang mengedit proyek bersamamu sampai kamu memuat ulang halaman.",
+        "e120d98026e08": "$~Sekarang guru bisa memberi siswa kata sandi baru dari halaman kelas, untuk akun yang dibuat guru di sana.",
+        "e33c5936c2aed": "$~Sekarang kamu bisa meminta untuk menjadi guru di halaman <Mengajar@https://wordplay.dev/teach>, dan halaman itu terbuka untukmu begitu kamu disetujui.",
+        "edd0223fe6a97": "$~Proyek pribadi yang tampaknya berisi informasi pribadi sekarang disimpan secara online, dan hanya proyek publik yang menunggu sampai kamu memeriksanya.",
+        "e6bbe0b2bac8e": "$~Panduan cara yang diterbitkan lagi setelah ditarik tidak lagi mengirim email ke semua orang di galerinya untuk kedua kalinya.",
+        "e62c5c22a0774": "$~Membuat kelas dengan banyak siswa sekarang lebih cepat.",
+        "ea92446000d16": "$~Galeri yang baru disetujui bisa memerlukan waktu sampai sepuluh menit untuk muncul di halaman <Galeri@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Kami memperbaiki masalah ketika proyek yang dibuat pribadi oleh moderator bisa menjadi publik lagi saat pemiliknya menyimpannya berikutnya.",
+        "e141a861be8e8": "$~Kami memperbaiki masalah ketika menandai teks sebagai bukan informasi pribadi tidak berefek apa pun sampai kamu mengubah kode proyek.",
+        "e1ed51d4fb73e": "$~Kami memperbaiki masalah ketika tautan bagikan ke proyek contoh menampilkan namanya dalam semua bahasa sekaligus, lengkap dengan tanda kutip dan kode bahasa.",
+        "e8aa5a5adba51": "$~Kami memperbaiki masalah ketika mencoba lagi setelah pembuatan kelas terhenti menyebabkan muncul pesan bahwa nama pengguna siswamu sendiri sudah dipakai.",
+        "e33aa8b176cc6": "$~Kami memperbaiki masalah di Safari ketika membuka halaman lain tepat setelah masuk bisa membuat proyekmu berhenti tersimpan di perangkatmu."
     }
 }
