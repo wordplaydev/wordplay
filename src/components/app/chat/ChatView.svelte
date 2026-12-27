@@ -344,6 +344,8 @@
     /** The conversation sorted into what was said in the room and what was said
      *  in a thread about one of those messages. */
     let threads = $derived(groupThreads(chat ? chat.getMessages() : []));
+    /** No conversation yet, or one with nothing in it. */
+    let empty = $derived(!chat || threads.roots.length === 0);
 
     /** The message the open thread is about, or undefined if it has since gone
      *  (deleted for everyone, or trimmed). */
@@ -1352,10 +1354,21 @@
                  they cannot see, and a screen reader reads the whole room as
                  the thread's siblings. Nothing axe checks — an overlay is not
                  something it can see. -->
+            <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
+            <!-- Focusable only while empty: in a short pane even the empty note
+                 scrolls, and with no button inside, a keyboard could not reach
+                 it to scroll. With messages, their controls give it focus. -->
             <div
                 class="scroller"
                 bind:this={scrollerView}
                 inert={threadRoot !== undefined}
+                tabindex={empty ? 0 : undefined}
+                role={empty ? 'region' : undefined}
+                aria-label={empty
+                    ? $locales.getPrimaryPlainText(
+                          (l) => l.ui.collaborate.error.empty,
+                      )
+                    : undefined}
             >
                 <div class="messages">
                     <!-- The same empty state whether the conversation exists yet

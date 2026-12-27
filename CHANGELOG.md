@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Fixed
+
+- ⌨️ We fixed a problem where a chat with no messages yet could not be reached with the keyboard.
+
 ## 0.47.0 - 2026-12-26
 
 ### Added
