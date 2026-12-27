@@ -34,3 +34,16 @@ npx tsx tests/load/cleanup.ts <runId>
 - `WORDPLAY_LOAD_QUIET=1` has students sign in and make a project but not type: the comparison for the teacher.
 
 The teacher goes back to the gallery rather than reloading it, so one document lasts the whole session and both the long-task log and a profile cover all of it.
+
+## On rented machines
+
+A class of 31 browsers needs about 18 cores by the end of 30 minutes, more than a laptop or a GitHub runner can give several classes. `vm/machines.sh` starts spot machines on the test project with your own `gcloud` sign-in, each running some classes; `vm/startup.sh` is what each machine runs. Each class writes its report to `loadruns/<runId>/reports`, so a machine can be deleted as soon as it says `done`, and every machine deletes itself after two hours regardless.
+
+```bash
+npx tsx tests/load/setupRun.ts <runId> <classes>
+tests/load/vm/machines.sh start <runId> <name> <zone> n2-standard-48 "0 1 2" 30
+tests/load/vm/machines.sh watch <name> <zone>
+tests/load/vm/machines.sh delete <name> <zone>
+```
+
+Three classes to a 48-core machine is the most that ran without browsers starving. The machines carry the test project's key in their metadata, which is why they are deleted after the run.

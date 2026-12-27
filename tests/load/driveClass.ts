@@ -373,6 +373,13 @@ async function main() {
         `tests/load/results/${runId}-c${index}p${part}.json`,
         JSON.stringify({ summary, students: studentReports }, null, 2),
     );
+    // Also on the run's record, so a machine that is deleted after the run
+    // leaves its report where the others' are. Students are named there by
+    // username only; passwords are never written anywhere.
+    await run.ref
+        .collection('reports')
+        .doc(`c${index}p${part}`)
+        .set(JSON.parse(JSON.stringify({ summary, students: studentReports })));
     console.log(JSON.stringify(summary, null, 2));
 }
 
