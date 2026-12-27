@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Kami memperbaiki masalah ketika menandai teks sebagai bukan informasi pribadi tidak berefek apa pun sampai kamu mengubah kode proyek.",
         "e1ed51d4fb73e": "$~Kami memperbaiki masalah ketika tautan bagikan ke proyek contoh menampilkan namanya dalam semua bahasa sekaligus, lengkap dengan tanda kutip dan kode bahasa.",
         "e8aa5a5adba51": "$~Kami memperbaiki masalah ketika mencoba lagi setelah pembuatan kelas terhenti menyebabkan muncul pesan bahwa nama pengguna siswamu sendiri sudah dipakai.",
-        "e33aa8b176cc6": "$~Kami memperbaiki masalah di Safari ketika membuka halaman lain tepat setelah masuk bisa membuat proyekmu berhenti tersimpan di perangkatmu."
+        "e33aa8b176cc6": "$~Kami memperbaiki masalah di Safari ketika membuka halaman lain tepat setelah masuk bisa membuat proyekmu berhenti tersimpan di perangkatmu.",
+        "e69358457a346": "$~Kami memperbaiki masalah ketika halaman yang dibiarkan terbuka selama satu pelajaran penuh perlahan menjadi semakin lambat."
     }
 }

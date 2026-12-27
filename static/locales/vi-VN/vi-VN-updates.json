@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Chúng tôi đã sửa lỗi khiến việc đánh dấu văn bản là không phải thông tin cá nhân không có tác dụng cho đến khi bạn đổi mã số của dự án.",
         "e1ed51d4fb73e": "$~Chúng tôi đã sửa lỗi khiến một liên kết được chia sẻ tới một dự án mẫu hiện tên của nó bằng mọi ngôn ngữ cùng một lúc, kèm dấu ngoặc kép và mã ngôn ngữ.",
         "e8aa5a5adba51": "$~Chúng tôi đã sửa lỗi khiến việc thử lại sau khi tạo lớp học bị gián đoạn báo rằng tên người dùng của chính học sinh của bạn đã có người dùng.",
-        "e33aa8b176cc6": "$~Chúng tôi đã sửa lỗi trên Safari khiến việc mở một trang khác ngay sau khi đăng nhập có thể làm các dự án của bạn không được lưu trên thiết bị."
+        "e33aa8b176cc6": "$~Chúng tôi đã sửa lỗi trên Safari khiến việc mở một trang khác ngay sau khi đăng nhập có thể làm các dự án của bạn không được lưu trên thiết bị.",
+        "e69358457a346": "$~Chúng tôi đã sửa một lỗi khiến trang bị mở suốt cả bài học chạy chậm dần."
     }
 }

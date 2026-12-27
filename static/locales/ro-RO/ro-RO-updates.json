@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Am rezolvat o problemă prin care marcarea unui text ca fiind fără informații personale nu avea niciun efect până când schimbai codul proiectului.",
         "e1ed51d4fb73e": "$~Am rezolvat o problemă prin care un link partajat către un proiect exemplu arăta numele lui în toate limbile deodată, cu ghilimele și coduri de limbă.",
         "e8aa5a5adba51": "$~Am rezolvat o problemă prin care, la o nouă încercare după o creare de clasă întreruptă, apărea mesajul că numele de utilizator ale propriilor tăi elevi sunt deja folosite.",
-        "e33aa8b176cc6": "$~Am rezolvat o problemă din Safari prin care deschiderea unei alte pagini imediat după conectare putea opri salvarea proiectelor tale pe dispozitiv."
+        "e33aa8b176cc6": "$~Am rezolvat o problemă din Safari prin care deschiderea unei alte pagini imediat după conectare putea opri salvarea proiectelor tale pe dispozitiv.",
+        "e69358457a346": "$~Am rezolvat o problemă: o pagină lăsată deschisă tot timpul unei lecții devenea încet-încet tot mai lentă."
     }
 }

@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Wir haben einen Fehler behoben: Wenn du Text als nicht persönlich markiert hast, passierte nichts, bis du den Code des Projekts geändert hast.",
         "e1ed51d4fb73e": "$~Wir haben einen Fehler behoben: Ein geteilter Link zu einem Beispielprojekt zeigte seinen Namen in allen Sprachen gleichzeitig an, mit Anführungszeichen und Sprachcodes.",
         "e8aa5a5adba51": "$~Wir haben einen Fehler behoben: Wenn du es nach einer unterbrochenen Klassenerstellung noch einmal versucht hast, hieß es, die Benutzernamen deiner eigenen Schülerinnen und Schüler seien schon vergeben.",
-        "e33aa8b176cc6": "$~Wir haben einen Fehler in Safari behoben: Wenn du direkt nach dem Anmelden eine andere Seite geöffnet hast, konnte es passieren, dass deine Projekte nicht auf deinem Gerät gespeichert wurden."
+        "e33aa8b176cc6": "$~Wir haben einen Fehler in Safari behoben: Wenn du direkt nach dem Anmelden eine andere Seite geöffnet hast, konnte es passieren, dass deine Projekte nicht auf deinem Gerät gespeichert wurden.",
+        "e69358457a346": "$~Wir haben ein Problem behoben: Eine Seite, die eine ganze Lektion lang offen blieb, wurde nach und nach immer langsamer."
     }
 }

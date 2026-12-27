@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Naprawiliśmy błąd, przez który oznaczenie tekstu jako niebędącego danymi osobowymi nic nie zmieniało, dopóki nie zmieniłeś kodu projektu.",
         "e1ed51d4fb73e": "$~Naprawiliśmy błąd, przez który udostępniony link do przykładowego projektu pokazywał jego nazwę we wszystkich językach naraz, z cudzysłowami i kodami języków.",
         "e8aa5a5adba51": "$~Naprawiliśmy błąd, przez który ponowna próba po przerwanym tworzeniu klasy pokazywała, że nazwy użytkowników Twoich własnych uczniów są zajęte.",
-        "e33aa8b176cc6": "$~Naprawiliśmy błąd w przeglądarce Safari, przez który otwarcie innej strony zaraz po zalogowaniu mogło zatrzymać zapisywanie Twoich projektów na urządzeniu."
+        "e33aa8b176cc6": "$~Naprawiliśmy błąd w przeglądarce Safari, przez który otwarcie innej strony zaraz po zalogowaniu mogło zatrzymać zapisywanie Twoich projektów na urządzeniu.",
+        "e69358457a346": "$~Naprawiliśmy problem, przez który strona otwarta przez całą lekcję stopniowo zaczynała działać coraz wolniej."
     }
 }

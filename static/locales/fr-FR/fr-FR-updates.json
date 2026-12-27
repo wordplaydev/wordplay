@@ -1149,6 +1149,7 @@
         "e141a861be8e8": "$~Nous avons corrigé un problème : marquer un texte comme n'étant pas une information personnelle ne faisait rien tant que tu ne modifiais pas le code du projet.",
         "e1ed51d4fb73e": "$~Nous avons corrigé un problème : un lien partagé vers un projet d'exemple affichait son nom dans toutes les langues à la fois, avec des guillemets et des codes de langue.",
         "e8aa5a5adba51": "$~Nous avons corrigé un problème : réessayer après l'interruption de la création d'une classe indiquait que les noms d'utilisateur de tes propres élèves étaient déjà pris.",
-        "e33aa8b176cc6": "$~Nous avons corrigé un problème dans Safari : ouvrir une autre page juste après la connexion pouvait empêcher l'enregistrement de tes projets sur ton appareil."
+        "e33aa8b176cc6": "$~Nous avons corrigé un problème dans Safari : ouvrir une autre page juste après la connexion pouvait empêcher l'enregistrement de tes projets sur ton appareil.",
+        "e69358457a346": "$~Nous avons réglé un problème : une page laissée ouverte pendant toute une leçon devenait peu à peu plus lente."
     }
 }
