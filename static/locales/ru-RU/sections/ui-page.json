@@ -328,24 +328,24 @@
                 "error": {
                     "offline": "$~Мы не смогли проверить, есть ли у тебя права учителя. Ты вошёл в аккаунт?",
                     "login": "$~Чтобы управлять классами, нужно <войти в аккаунт@://login>.",
-                    "teacher": "$!Чтобы создавать классы и управлять ими, нужны права учителя. Заполни эту форму, и давай познакомимся!"
+                    "teacher": "$~Чтобы создавать классы и управлять ими, нужны права учителя. Расскажи, где ты преподаёшь и кто твои ученики, и мы напишем тебе на почту, когда одобрим запрос."
                 },
                 "link": {
                     "new": "$~Создать класс"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Где ты преподаёшь и кто твои ученики",
+                        "placeholder": "$~твоя школа или программа, что ты преподаёшь и сколько лет твоим ученикам"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Попросить права учителя",
+                        "tip": "$~Отправить запрос, чтобы стать учителем"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Спасибо! Мы получили твой запрос и напишем тебе на почту, когда одобрим его. Эта страница изменится, когда это случится.",
+                    "denied": "$~Мы не одобрили твой запрос на права учителя. Если ты думаешь, что мы ошиблись, напиши нам на hi@wordplay.dev.",
+                    "ineligible": "$~Учителю нужен аккаунт с адресом электронной почты, а у этого аккаунта его нет. Сначала <зарегистрируйся@://join> с почтой, а потом вернись сюда и отправь запрос.",
+                    "failed": "$~Мы не смогли отправить твой запрос. Попробовать ещё раз?"
                 }
             },
             "newclass": {
@@ -450,7 +450,7 @@
                     "galleries": "$~Галереи",
                     "existing": "$~Добавить существующий аккаунт",
                     "new": "$~Создать новый аккаунт",
-                    "password": "$?Change a password"
+                    "password": "$~Сменить пароль"
                 },
                 "prompt": {
                     "gallery": "$~Создай галерею для своего класса, чтобы собрать задание или проект. Все учителя класса станут хранителями галереи, а все ученики — её авторами.",
@@ -458,8 +458,8 @@
                     "newstudent": "$~Аккаунта ещё нет? Придумай для ученика имя пользователя и пароль, а потом передай их ему. В имени пользователя не должно быть имени ученика и другой личной информации.",
                     "created": "$~Аккаунт *$username* готов и уже в этом классе. Запиши имя пользователя и пароль прямо сейчас и передай их ученику. Потом посмотреть или восстановить этот пароль будет нельзя.",
                     "existing": "$~Ученика, у которого уже есть аккаунт Wordplay, можно добавить по имени пользователя, с которым он входит, или по адресу электронной почты, если он входит с почтой.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Ученик забыл пароль? Выбери ученика и новый пароль, а потом передай его ученику. Это работает для аккаунтов, которые ты создал для этого класса.",
+                    "changed": "$~У пользователя *$username* теперь новый пароль. Запиши его сейчас и передай ученику: потом посмотреть его будет нельзя."
                 },
                 "field": {
                     "name": {
@@ -479,18 +479,18 @@
                         "label": "$~создать аккаунт"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~дать этому ученику новый пароль",
+                        "label": "$~сменить пароль"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~ученик, которому нужен новый пароль"
                 },
                 "error": {
                     "notfound": "$~Мы не нашли этот класс, или у тебя нет прав его смотреть.",
                     "gallery": "$~Мы не смогли создать галерею для этого класса.",
                     "limit": "$~В этом классе уже 50 учеников. Больше в классе быть не может.",
                     "create": "$~Не получилось создать этот аккаунт. Попробуй ещё раз через минуту.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Мы не смогли сменить этот пароль. Попробуй ещё раз через минуту.",
+                    "notyours": "$~Ты можешь сменить пароль только у аккаунта, который создал для этого класса."
                 }
             },
             "guide": {
@@ -1458,25 +1458,25 @@
                     "none": "$~Выбери хотя бы одно право, прежде чем добавлять человека."
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Запросы учителей",
+                    "prompt": "$~Эти люди попросили права учителя. Если одобрить запрос, человек сможет создавать классы и делать аккаунты для учеников, и мы напишем ему на почту. Если отклонить запрос, человек узнает об этом на своей странице для учителей. Выбери адрес, чтобы написать этому человеку.",
+                    "none": "$~Никто не ждёт.",
+                    "about": "$~Где они преподают",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Одобрить",
+                        "tip": "$~Разрешить этому человеку преподавать"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Отклонить",
+                        "tip": "$~Отклонить этот запрос"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Одобрить всех",
+                        "tip": "$~Разрешить преподавать всем из этого списка"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Остальные ещё ждут. Прими решение по этим, чтобы увидеть остальных."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Учителей больше, чем показано в этом списке. Чтобы увидеть или изменить того, кого здесь нет, добавь его по имени пользователя или электронной почте и поставь галочку «учитель»."
             }
         }
     }

@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~ਅਸੀਂ ਤੁਹਾਡੀ ਅਧਿਆਪਕ ਸਥਿਤੀ ਦੀ ਜਾਂਚ ਕਰਨ ਦੇ ਯੋਗ ਨਹੀਂ ਸੀ। ਕੀ ਤੁਸੀਂ ਲੌਗ ਇਨ ਹੋ?",
                     "login": "$~ਕਲਾਸਾਂ ਦਾ ਪ੍ਰਬੰਧ ਕਰਨ ਲਈ ਤੁਹਾਨੂੰ <ਲੌਗ ਇਨ ਹੋਣਾ@://login> ਪਵੇਗਾ।",
-                    "teacher": "$!ਤੁਹਾਨੂੰ ਕਲਾਸਾਂ ਬਣਾਉਣ ਅਤੇ ਪ੍ਰਬੰਧਿਤ ਕਰਨ ਲਈ ਅਧਿਆਪਕ ਦੇ ਵਿਸ਼ੇਸ਼ ਅਧਿਕਾਰਾਂ ਦੀ ਲੋੜ ਹੁੰਦੀ ਹੈ। ਇਸ ਫਾਰਮ ਨੂੰ ਭਰੋ ਅਤੇ ਆਓ ਇੱਕ ਦੂਜੇ ਨੂੰ ਜਾਣੀਏ!"
+                    "teacher": "$~ਜਮਾਤਾਂ ਬਣਾਉਣ ਅਤੇ ਸੰਭਾਲਣ ਲਈ ਤੁਹਾਡੇ ਕੋਲ ਅਧਿਆਪਕ ਦੇ ਅਧਿਕਾਰ ਹੋਣੇ ਜ਼ਰੂਰੀ ਹਨ। ਸਾਨੂੰ ਦੱਸੋ ਕਿ ਤੁਸੀਂ ਕਿੱਥੇ ਪੜ੍ਹਾਉਂਦੇ ਹੋ ਅਤੇ ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਕੌਣ ਹਨ, ਅਤੇ ਮਨਜ਼ੂਰੀ ਮਿਲਣ 'ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਈਮੇਲ ਕਰਾਂਗੇ।"
                 },
                 "link": {
                     "new": "$~ਇੱਕ ਕਲਾਸ ਬਣਾਓ"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~ਤੁਸੀਂ ਕਿੱਥੇ ਪੜ੍ਹਾਉਂਦੇ ਹੋ ਅਤੇ ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀ ਕੌਣ ਹਨ",
+                        "placeholder": "$~ਤੁਹਾਡਾ ਸਕੂਲ ਜਾਂ ਪ੍ਰੋਗਰਾਮ, ਤੁਸੀਂ ਕੀ ਪੜ੍ਹਾਉਂਦੇ ਹੋ, ਅਤੇ ਤੁਹਾਡੇ ਵਿਦਿਆਰਥੀਆਂ ਦੀ ਉਮਰ ਕਿੰਨੀ ਹੈ"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~ਪੜ੍ਹਾਉਣ ਲਈ ਪੁੱਛੋ",
+                        "tip": "$~ਅਧਿਆਪਕ ਬਣਨ ਲਈ ਆਪਣੀ ਬੇਨਤੀ ਭੇਜੋ"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~ਧੰਨਵਾਦ! ਸਾਨੂੰ ਤੁਹਾਡੀ ਬੇਨਤੀ ਮਿਲ ਗਈ ਹੈ, ਅਤੇ ਮਨਜ਼ੂਰ ਹੋਣ 'ਤੇ ਅਸੀਂ ਤੁਹਾਨੂੰ ਈਮੇਲ ਕਰਾਂਗੇ। ਮਨਜ਼ੂਰ ਹੋਣ 'ਤੇ ਇਹ ਪੰਨਾ ਬਦਲ ਜਾਵੇਗਾ।",
+                    "denied": "$~ਅਸੀਂ ਤੁਹਾਡੀ ਪੜ੍ਹਾਉਣ ਦੀ ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਨਹੀਂ ਕੀਤੀ। ਜੇ ਤੁਹਾਨੂੰ ਲੱਗਦਾ ਹੈ ਕਿ ਸਾਡੇ ਤੋਂ ਗਲਤੀ ਹੋਈ ਹੈ, ਤਾਂ ਸਾਨੂੰ hi@wordplay.dev 'ਤੇ ਲਿਖੋ।",
+                    "ineligible": "$~ਅਧਿਆਪਕ ਕੋਲ ਈਮੇਲ ਪਤੇ ਵਾਲਾ ਖਾਤਾ ਹੋਣਾ ਜ਼ਰੂਰੀ ਹੈ, ਅਤੇ ਇਸ ਖਾਤੇ ਵਿੱਚ ਈਮੇਲ ਪਤਾ ਨਹੀਂ ਹੈ। ਪਹਿਲਾਂ ਆਪਣੀ ਈਮੇਲ ਨਾਲ <ਸ਼ਾਮਲ ਹੋਵੋ@://join>, ਫਿਰ ਪੁੱਛਣ ਲਈ ਇੱਥੇ ਵਾਪਸ ਆਓ।",
+                    "failed": "$~ਅਸੀਂ ਤੁਹਾਡੀ ਬੇਨਤੀ ਨਹੀਂ ਭੇਜ ਸਕੇ। ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~ਗੈਲਰੀਆਂ",
                     "existing": "$~ਪਹਿਲਾਂ ਤੋਂ ਮੌਜੂਦ ਖਾਤਾ ਜੋੜੋ",
                     "new": "$~ਨਵਾਂ ਖਾਤਾ ਬਣਾਓ",
-                    "password": "$?Change a password"
+                    "password": "$~ਪਾਸਵਰਡ ਬਦਲੋ"
                 },
                 "prompt": {
                     "gallery": "$~ਕਿਸੇ ਅਸਾਈਨਮੈਂਟ ਜਾਂ ਪ੍ਰੋਜੈਕਟ ਨੂੰ ਸੰਗਠਿਤ ਕਰਨ ਲਈ ਆਪਣੀ ਕਲਾਸ ਲਈ ਇੱਕ ਗੈਲਰੀ ਬਣਾਓ। ਪ੍ਰੋਜੈਕਟ ਦੇ ਸਾਰੇ ਅਧਿਆਪਕ ਗੈਲਰੀ ਕਿਊਰੇਟਰ ਅਤੇ ਸਾਰੇ ਵਿਦਿਆਰਥੀ ਗੈਲਰੀ ਨਿਰਮਾਤਾ ਹੋਣਗੇ।",
@@ -341,8 +341,8 @@
                     "newstudent": "$~ਅਜੇ ਤੱਕ ਕੋਈ ਖਾਤਾ ਨਹੀਂ ਹੈ? ਉਨ੍ਹਾਂ ਲਈ ਇੱਕ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਚੁਣੋ, ਫਿਰ ਦੋਵੇਂ ਵਿਦਿਆਰਥੀ ਨੂੰ ਦੇ ਦਿਓ। ਵਰਤੋਂਕਾਰ-ਨਾਮ ਵਿੱਚ ਵਿਦਿਆਰਥੀ ਦਾ ਨਾਮ ਜਾਂ ਹੋਰ ਪਛਾਣ ਵਾਲੀ ਜਾਣਕਾਰੀ ਨਹੀਂ ਹੋਣੀ ਚਾਹੀਦੀ।",
                     "created": "$~*$username* ਤਿਆਰ ਹੈ ਅਤੇ ਇਸ ਜਮਾਤ ਵਿੱਚ ਹੈ। ਵਰਤੋਂਕਾਰ-ਨਾਮ ਅਤੇ ਪਾਸਵਰਡ ਹੁਣੇ ਲਿਖ ਲਓ ਅਤੇ ਵਿਦਿਆਰਥੀ ਨੂੰ ਦੇ ਦਿਓ: ਇਸ ਪਾਸਵਰਡ ਨੂੰ ਬਾਅਦ ਵਿੱਚ ਦੇਖਣ ਜਾਂ ਵਾਪਸ ਲੈਣ ਦਾ ਕੋਈ ਤਰੀਕਾ ਨਹੀਂ ਹੈ।",
                     "existing": "$~ਜਿਸ ਵਿਦਿਆਰਥੀ ਕੋਲ ਪਹਿਲਾਂ ਹੀ Wordplay ਖਾਤਾ ਹੈ, ਉਸ ਨੂੰ ਉਸ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਨਾਲ ਜੋੜਿਆ ਜਾ ਸਕਦਾ ਹੈ ਜਿਸ ਨਾਲ ਉਹ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ, ਜਾਂ ਉਸ ਦੇ ਈਮੇਲ ਪਤੇ ਨਾਲ ਜੇ ਉਹ ਈਮੇਲ ਨਾਲ ਸਾਈਨ ਇਨ ਕਰਦਾ ਹੈ।",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~ਕਿਸੇ ਦਾ ਪਾਸਵਰਡ ਭੁੱਲ ਗਿਆ? ਵਿਦਿਆਰਥੀ ਅਤੇ ਨਵਾਂ ਪਾਸਵਰਡ ਚੁਣੋ, ਫਿਰ ਉਸਨੂੰ ਦੇ ਦਿਓ। ਇਹ ਉਨ੍ਹਾਂ ਖਾਤਿਆਂ ਲਈ ਕੰਮ ਕਰਦਾ ਹੈ ਜੋ ਤੁਸੀਂ ਇਸ ਜਮਾਤ ਲਈ ਬਣਾਏ ਸਨ।",
+                    "changed": "$~*$username* ਦਾ ਨਵਾਂ ਪਾਸਵਰਡ ਬਣ ਗਿਆ ਹੈ। ਇਸਨੂੰ ਹੁਣੇ ਲਿਖ ਲਓ ਅਤੇ ਵਿਦਿਆਰਥੀ ਨੂੰ ਦੇ ਦਿਓ: ਬਾਅਦ ਵਿੱਚ ਇਸਨੂੰ ਦੇਖਣ ਦਾ ਕੋਈ ਤਰੀਕਾ ਨਹੀਂ ਹੈ।"
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~ਖਾਤਾ ਬਣਾਓ"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~ਇਸ ਵਿਦਿਆਰਥੀ ਨੂੰ ਨਵਾਂ ਪਾਸਵਰਡ ਦਿਓ",
+                        "label": "$~ਪਾਸਵਰਡ ਬਦਲੋ"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~ਜਿਸ ਵਿਦਿਆਰਥੀ ਨੂੰ ਨਵਾਂ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ"
                 },
                 "error": {
                     "notfound": "$~ਅਸੀਂ ਇਸ ਕਲਾਸ ਨੂੰ ਨਹੀਂ ਲੱਭ ਸਕੇ ਜਾਂ ਤੁਹਾਡੇ ਕੋਲ ਇਸਨੂੰ ਦੇਖਣ ਦੀ ਇਜਾਜ਼ਤ ਨਹੀਂ ਹੈ।",
                     "gallery": "$~ਅਸੀਂ ਇਸ ਕਲਾਸ ਲਈ ਗੈਲਰੀ ਨਹੀਂ ਬਣਾ ਸਕੇ।",
                     "limit": "$~ਇਸ ਜਮਾਤ ਵਿੱਚ ਪਹਿਲਾਂ ਹੀ 50 ਵਿਦਿਆਰਥੀ ਹਨ, ਜੋ ਕਿ ਇੱਕ ਜਮਾਤ ਵਿੱਚ ਵੱਧ ਤੋਂ ਵੱਧ ਹੋ ਸਕਦੇ ਹਨ।",
                     "create": "$~ਅਸੀਂ ਉਹ ਖਾਤਾ ਨਹੀਂ ਬਣਾ ਸਕੇ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~ਅਸੀਂ ਉਹ ਪਾਸਵਰਡ ਨਹੀਂ ਬਦਲ ਸਕੇ। ਥੋੜ੍ਹੀ ਦੇਰ ਬਾਅਦ ਦੁਬਾਰਾ ਕੋਸ਼ਿਸ਼ ਕਰੋ।",
+                    "notyours": "$~ਤੁਸੀਂ ਸਿਰਫ਼ ਉਸ ਖਾਤੇ ਦਾ ਪਾਸਵਰਡ ਬਦਲ ਸਕਦੇ ਹੋ ਜੋ ਤੁਸੀਂ ਇਸ ਜਮਾਤ ਲਈ ਬਣਾਇਆ ਸੀ।"
                 }
             },
             "guide": {
@@ -1452,25 +1452,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~ਅਧਿਆਪਕ ਬੇਨਤੀਆਂ",
+                    "prompt": "$~ਇਨ੍ਹਾਂ ਲੋਕਾਂ ਨੇ ਪੜ੍ਹਾਉਣ ਲਈ ਪੁੱਛਿਆ ਹੈ। ਕਿਸੇ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰਨ ਨਾਲ ਉਹ ਜਮਾਤਾਂ ਅਤੇ ਵਿਦਿਆਰਥੀਆਂ ਦੇ ਖਾਤੇ ਬਣਾ ਸਕਣਗੇ, ਅਤੇ ਉਨ੍ਹਾਂ ਨੂੰ ਈਮੇਲ ਜਾਵੇਗੀ। ਕਿਸੇ ਨੂੰ ਨਾਮਨਜ਼ੂਰ ਕਰਨ ਨਾਲ ਉਨ੍ਹਾਂ ਦੇ ਪੜ੍ਹਾਓ ਪੰਨੇ 'ਤੇ ਇਹ ਦੱਸ ਦਿੱਤਾ ਜਾਵੇਗਾ। ਉਨ੍ਹਾਂ ਨੂੰ ਲਿਖਣ ਲਈ ਕੋਈ ਪਤਾ ਚੁਣੋ।",
+                    "none": "$~ਕੋਈ ਵੀ ਉਡੀਕ ਵਿੱਚ ਨਹੀਂ ਹੈ।",
+                    "about": "$~ਉਹ ਕਿੱਥੇ ਪੜ੍ਹਾਉਂਦੇ ਹਨ",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~ਮਨਜ਼ੂਰ ਕਰੋ",
+                        "tip": "$~ਇਸ ਵਿਅਕਤੀ ਨੂੰ ਪੜ੍ਹਾਉਣ ਦਿਓ"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~ਰੱਦ ਕਰੋ",
+                        "tip": "$~ਇਸ ਬੇਨਤੀ ਨੂੰ ਠੁਕਰਾ ਦਿਓ"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~ਸਭ ਨੂੰ ਮਨਜ਼ੂਰ ਕਰੋ",
+                        "tip": "$~ਇੱਥੇ ਸੂਚੀ ਵਿੱਚ ਦਿੱਤੇ ਹਰ ਕਿਸੇ ਨੂੰ ਪੜ੍ਹਾਉਣ ਦਿਓ"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~ਹੋਰ ਬੇਨਤੀਆਂ ਉਡੀਕ ਵਿੱਚ ਹਨ। ਬਾਕੀ ਦੇਖਣ ਲਈ ਇਨ੍ਹਾਂ ਦਾ ਫ਼ੈਸਲਾ ਕਰੋ।"
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~ਇਸ ਸੂਚੀ ਵਿੱਚ ਦਿਖਾਏ ਗਏ ਅਧਿਆਪਕਾਂ ਤੋਂ ਵੱਧ ਅਧਿਆਪਕ ਹਨ। ਜਿਹੜਾ ਅਧਿਆਪਕ ਸੂਚੀ ਵਿੱਚ ਨਹੀਂ ਹੈ, ਉਸਨੂੰ ਦੇਖਣ ਜਾਂ ਬਦਲਣ ਲਈ, ਅਧਿਆਪਕ ਵਾਲਾ ਡੱਬਾ ਟਿਕ ਕਰਕੇ ਉਸਨੂੰ ਵਰਤੋਂਕਾਰ-ਨਾਮ ਜਾਂ ਈਮੇਲ ਨਾਲ ਜੋੜੋ।"
             }
         }
     }

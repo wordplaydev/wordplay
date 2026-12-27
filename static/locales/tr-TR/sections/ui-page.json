@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~Öğretmen durumunuzu kontrol edemedik. Giriş yaptınız mı?",
                     "login": "$~Sınıfları yönetmek için <giriş yapmış@://login> olmalısın.",
-                    "teacher": "$!Sınıfları oluşturmak ve yönetmek için öğretmen ayrıcalıklarına ihtiyacınız var. Bu formu doldurun ve birbirimizi tanıyalım!"
+                    "teacher": "$~Sınıf oluşturmak ve yönetmek için öğretmen yetkisine ihtiyacın var. Nerede ders verdiğini ve öğrencilerinin kim olduğunu bize anlat. Onaylandığında sana e-posta göndeririz."
                 },
                 "link": {
                     "new": "$~Bir sınıf oluştur"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Nerede ders veriyorsun ve öğrencilerin kim",
+                        "placeholder": "$~okulun ya da programın, verdiğin ders ve öğrencilerinin yaşı"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Öğretmen olmak için başvur",
+                        "tip": "$~Öğretmen olma isteğini gönder"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Teşekkürler! İsteğini aldık ve onaylandığında sana e-posta göndereceğiz. Onaylandığında bu sayfa değişecek.",
+                    "denied": "$~Öğretmenlik isteğini onaylamadık. Bunun bir hata olduğunu düşünüyorsan bize hi@wordplay.dev adresinden yaz.",
+                    "ineligible": "$~Öğretmenin e-posta adresi olan bir hesabı olmalı, bu hesapta ise e-posta adresi yok. Önce e-postanla <Katıl@://join>, sonra buraya dönüp başvur.",
+                    "failed": "$~İsteğini gönderemedik. Tekrar dener misin?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~Galeriler",
                     "existing": "$~Var olan bir hesabı ekle",
                     "new": "$~Yeni bir hesap oluştur",
-                    "password": "$?Change a password"
+                    "password": "$~Şifre değiştir"
                 },
                 "prompt": {
                     "gallery": "$~Sınıfınız için bir ödev veya proje düzenlemek üzere bir galeri oluşturun. Projedeki tüm öğretmenler galeri küratörleri ve tüm öğrenciler galeri yaratıcıları olacak.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~Henüz hesabı yok mu? Öğrenci için bir kullanıcı adı ve parola seç, sonra ikisini de öğrenciye ver. Kullanıcı adları öğrencinin adını veya kimliğini belli eden başka bilgiler içermemelidir.",
                     "created": "$~*$username* hazır ve bu sınıfta. Kullanıcı adını ve parolayı şimdi yaz ve öğrenciye ver: Bu parolayı daha sonra görmenin veya geri almanın hiçbir yolu yok.",
                     "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Şifresini mi unuttu? Öğrenciyi ve yeni bir şifre seç, sonra şifreyi öğrenciye ver. Bu, bu sınıf için senin oluşturduğun hesaplarda çalışır.",
+                    "changed": "$~*$username* için yeni bir şifre belirlendi. Şifreyi şimdi yaz ve öğrenciye ver: sonradan görmenin bir yolu yok."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~hesap oluştur"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~bu öğrenciye yeni bir şifre ver",
+                        "label": "$~şifreyi değiştir"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~yeni şifreye ihtiyacı olan öğrenci"
                 },
                 "error": {
                     "notfound": "$~Bu dersi bulamadık veya görüntüleme yetkiniz yok.",
                     "gallery": "$~Bu ders için bir galeri oluşturamadık.",
                     "limit": "$~Bu sınıfta zaten 50 öğrenci var. Bir sınıfta olabilecek en fazla sayı bu.",
                     "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Bu şifreyi değiştiremedik. Biraz sonra tekrar dene.",
+                    "notyours": "$~Yalnızca bu sınıf için oluşturduğun bir hesabın şifresini değiştirebilirsin."
                 }
             },
             "guide": {
@@ -1465,25 +1465,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Öğretmenlik istekleri",
+                    "prompt": "$~Bu kişiler öğretmen olmak istedi. Birini onaylarsan sınıf oluşturabilir ve öğrenciler için hesap açabilir, ayrıca ona e-posta gönderilir. Birini reddedersen bunu Öğret sayfasında görür. Onlara yazmak için bir adres seç.",
+                    "none": "$~Bekleyen kimse yok.",
+                    "about": "$~Nerede ders veriyorlar",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Onayla",
+                        "tip": "$~Bu kişinin öğretmen olmasına izin ver"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Reddet",
+                        "tip": "$~Bu isteği geri çevir"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Hepsini onayla",
+                        "tip": "$~Burada listelenen herkesin öğretmen olmasına izin ver"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Daha fazlası bekliyor. Geri kalanları görmek için bunlara karar ver."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Bu listede gösterilenden daha fazla öğretmen var. Listede olmayan birini görmek veya değiştirmek için onu kullanıcı adı veya e-posta ile ekle ve öğretmen kutusunu işaretle."
             }
         }
     }

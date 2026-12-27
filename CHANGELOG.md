@@ -6,6 +6,8 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.47.0 - 2026-12-26
+
 ### Added
 
 - 🔑 A teacher can now give a student a new password from the class page, for accounts the teacher created there.
@@ -25,6 +27,7 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 - 🌐 We fixed a problem where a shared link to an example project showed its name in every language at once, with quotation marks and language codes.
 - 🔑 We fixed a problem where trying again after making a class was interrupted said your own students' usernames were taken.
 - 💾 We fixed a problem in Safari where opening another page right after signing in could stop your projects from saving on your device.
+- ⚡ We fixed a problem where a page left open for a whole lesson slowly got slower.
 
 ## 0.46.1 - 2026-12-25
 

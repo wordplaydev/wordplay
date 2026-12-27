@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~לא הצלחנו לבדוק את סטטוס המורה שלך. האם אתה מחובר?",
                     "login": "$~עליך להיות <logged in@://login> כדי לנהל שיעורים.",
-                    "teacher": "$!אתה זקוק להרשאות מורה כדי ליצור ולנהל כיתות. מלא את הטופס הזה ובואו נכיר אחד את השני!"
+                    "teacher": "$~כדי ליצור כיתות ולנהל אותן צריך הרשאת מורה. ספרו לנו איפה אתם מלמדים ומי התלמידים שלכם, ונשלח לכם אימייל כשהבקשה תאושר."
                 },
                 "link": {
                     "new": "$~צור כיתה"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~איפה אתם מלמדים ומי התלמידים שלכם",
+                        "placeholder": "$~בית הספר או התוכנית שלכם, מה אתם מלמדים, ומה גיל התלמידים"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~בקשה ללמד",
+                        "tip": "$~שלחו את הבקשה להפוך למורה"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~תודה! קיבלנו את הבקשה שלכם ונשלח לכם אימייל כשהיא תאושר. הדף הזה ישתנה כשזה יקרה.",
+                    "denied": "$~לא אישרנו את הבקשה שלכם ללמד. אם אתם חושבים שטעינו, כתבו לנו לכתובת hi@wordplay.dev.",
+                    "ineligible": "$~מורה צריך חשבון עם כתובת אימייל, ולחשבון הזה אין כתובת כזו. <הצטרפו@://join> קודם עם האימייל שלכם, ואז חזרו לכאן כדי לבקש.",
+                    "failed": "$~לא הצלחנו לשלוח את הבקשה שלכם. לנסות שוב?"
                 }
             },
             "newclass": {
@@ -330,7 +330,7 @@
                     "galleries": "$~גלריות",
                     "existing": "$~הוספת חשבון קיים",
                     "new": "$~יצירת חשבון חדש",
-                    "password": "$?Change a password"
+                    "password": "$~שינוי סיסמה"
                 },
                 "prompt": {
                     "gallery": "$~צרו גלריה לכיתה שלכם כדי לארגן מטלה או פרויקט. כל המורים בפרויקט יהיו אוצרי גלריות וכל התלמידים יהיו יוצרי גלריות.",
@@ -338,8 +338,8 @@
                     "newstudent": "$~אין עדיין חשבון? בחרו שם משתמש וסיסמה, ואז תנו את שניהם לתלמיד או לתלמידה. שם המשתמש לא צריך לכלול את שם התלמיד או מידע אחר שמזהה אותו.",
                     "created": "$~החשבון *$username* מוכן והוא נמצא בכיתה הזאת. רשמו עכשיו את שם המשתמש ואת הסיסמה ותנו אותם לתלמיד: אי אפשר לראות או לשחזר את הסיסמה הזאת אחר כך.",
                     "existing": "$~אפשר להוסיף תלמיד שכבר יש לו חשבון Wordplay לפי שם המשתמש שבו הוא נכנס, או לפי כתובת האימייל שלו אם הוא נכנס עם אימייל.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~שכחו את הסיסמה? בחרו את התלמיד ואת הסיסמה החדשה, ואז תנו אותה לתלמיד. זה עובד עבור חשבונות שיצרתם לכיתה הזאת.",
+                    "changed": "$~ל*$username* יש סיסמה חדשה. רשמו אותה עכשיו ותנו אותה לתלמיד: אי אפשר לראות אותה אחר כך."
                 },
                 "field": {
                     "name": {
@@ -359,18 +359,18 @@
                         "label": "$~יצירת חשבון"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~תנו לתלמיד הזה סיסמה חדשה",
+                        "label": "$~שינוי סיסמה"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~תלמיד שצריך סיסמה חדשה"
                 },
                 "error": {
                     "notfound": "$~לא הצלחנו למצוא את הקורס הזה או שאין לך הרשאה לצפות בו.",
                     "gallery": "$~לא הצלחנו ליצור גלריה עבור מחלקה זו.",
                     "limit": "$~בכיתה הזאת כבר יש 50 תלמידים, וזה המספר הגדול ביותר שיכול להיות בכיתה.",
                     "create": "$~לא הצלחנו ליצור את החשבון הזה. נסו שוב בעוד רגע.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~לא הצלחנו לשנות את הסיסמה. נסו שוב בעוד רגע.",
+                    "notyours": "$~אפשר לשנות רק סיסמה של חשבון שיצרתם לכיתה הזאת."
                 }
             },
             "guide": {
@@ -1455,25 +1455,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~בקשות של מורים",
+                    "prompt": "$~האנשים האלה ביקשו ללמד. אם תאשרו בקשה, הם יוכלו ליצור כיתות ולפתוח חשבונות לתלמידים, ונשלח להם אימייל. אם תדחו בקשה, נודיע להם על כך בדף ההוראה שלהם. בחרו כתובת כדי לכתוב להם.",
+                    "none": "$~אף אחד לא ממתין.",
+                    "about": "$~איפה הם מלמדים",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~אישור",
+                        "tip": "$~לאפשר לאדם הזה ללמד"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~דחייה",
+                        "tip": "$~לדחות את הבקשה הזאת"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~לאשר את כולם",
+                        "tip": "$~לאפשר לכל מי שמופיע כאן ללמד"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~עוד בקשות מחכות. החליטו על אלה כדי לראות את השאר."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~יש יותר מורים ממה שהרשימה הזאת מציגה. כדי לראות או לשנות מורה שלא מופיע ברשימה, הוסיפו אותו לפי שם משתמש או אימייל, כשתיבת הסימון של מורה מסומנת."
             }
         }
     }

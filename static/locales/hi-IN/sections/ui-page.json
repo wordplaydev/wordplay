@@ -717,24 +717,24 @@
                 "error": {
                     "offline": "$~हम आपकी शिक्षक स्थिति जाँच नहीं सके। क्या आप लॉग इन हैं?",
                     "login": "$~कक्षाएँ संभालने के लिए आपको <लॉग इन@://login> होना ज़रूरी है।",
-                    "teacher": "$!कक्षाएँ बनाने और संभालने के लिए आपको शिक्षक विशेषाधिकार चाहिए। यह फ़ॉर्म भरें और आइए एक-दूसरे को जानें!"
+                    "teacher": "$~कक्षाएँ बनाने और चलाने के लिए आपके पास शिक्षक का अधिकार होना चाहिए। हमें बताएँ कि आप कहाँ पढ़ाते हैं और आपके छात्र कौन हैं। मंज़ूरी मिलने पर हम आपको ईमेल करेंगे।"
                 },
                 "link": {
                     "new": "$~एक कक्षा बनाएँ"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~आप कहाँ पढ़ाते हैं और आपके छात्र कौन हैं",
+                        "placeholder": "$~आपका स्कूल या कार्यक्रम, आप क्या पढ़ाते हैं, और आपके छात्रों की उम्र कितनी है"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~पढ़ाने की अनुमति माँगें",
+                        "tip": "$~शिक्षक बनने के लिए अपना अनुरोध भेजें"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~धन्यवाद! हमें आपका अनुरोध मिल गया है। मंज़ूर होने पर हम आपको ईमेल करेंगे। मंज़ूर होने पर यह पन्ना बदल जाएगा।",
+                    "denied": "$~हमने आपका पढ़ाने का अनुरोध मंज़ूर नहीं किया। अगर आपको लगता है कि हमसे ग़लती हुई, तो हमें hi@wordplay.dev पर लिखें।",
+                    "ineligible": "$~शिक्षक के पास ईमेल पते वाला खाता होना चाहिए, और इस खाते में ईमेल पता नहीं है। पहले अपने ईमेल से <जुड़ें@://join>, फिर यहाँ लौटकर अनुरोध करें।",
+                    "failed": "$~हम आपका अनुरोध भेज नहीं पाए। क्या आप फिर से कोशिश करेंगे?"
                 }
             },
             "newclass": {
@@ -839,7 +839,7 @@
                     "galleries": "$~गैलरियाँ",
                     "existing": "$~पहले से बना खाता जोड़ें",
                     "new": "$~नया खाता बनाएँ",
-                    "password": "$?Change a password"
+                    "password": "$~पासवर्ड बदलें"
                 },
                 "prompt": {
                     "gallery": "$~किसी काम या कार्यक्रम को व्यवस्थित करने के लिए अपनी कक्षा के लिए एक गैलरी बनाएँ। कार्यक्रम के सभी शिक्षक गैलरी संचालक होंगे और सभी छात्र गैलरी रचनाकार।",
@@ -847,8 +847,8 @@
                     "newstudent": "$~अभी खाता नहीं है? उनके लिए एक यूज़रनेम और पासवर्ड चुनें, फिर दोनों छात्र को दे दें। यूज़रनेम में छात्र का नाम या कोई और पहचानने वाली जानकारी नहीं होनी चाहिए।",
                     "created": "$~*$username* तैयार है और इस कक्षा में है। यूज़रनेम और पासवर्ड अभी लिख लें और छात्र को दे दें: बाद में यह पासवर्ड देखने या वापस पाने का कोई तरीका नहीं है।",
                     "existing": "$~जिस छात्र के पास पहले से शब्दकला खाता है, उसे उस यूज़रनेम से जोड़ा जा सकता है जिससे वह साइन इन करता है, या उसके ईमेल पते से, अगर वह ईमेल से साइन इन करता है।",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~क्या किसी छात्र का पासवर्ड भूल गया? छात्र को चुनें और नया पासवर्ड डालें, फिर उसे छात्र को दे दें। यह उन खातों के लिए काम करता है जो आपने इस कक्षा के लिए बनाए हैं।",
+                    "changed": "$~*$username* का नया पासवर्ड बन गया है। इसे अभी लिख लें और छात्र को दे दें: बाद में इसे देखने का कोई तरीका नहीं है।"
                 },
                 "field": {
                     "name": {
@@ -868,18 +868,18 @@
                         "label": "$~खाता बनाएँ"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~इस छात्र को नया पासवर्ड दें",
+                        "label": "$~पासवर्ड बदलें"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~जिस छात्र को नया पासवर्ड चाहिए"
                 },
                 "error": {
                     "notfound": "$~हम यह कक्षा नहीं ढूँढ सके या आपके पास इसे देखने की अनुमति नहीं है।",
                     "gallery": "$~हम इस कक्षा के लिए एक गैलरी नहीं बना सके।",
                     "limit": "$~इस कक्षा में पहले से 50 छात्र हैं, जो एक कक्षा में सबसे ज़्यादा हो सकते हैं।",
                     "create": "$~हम वह खाता नहीं बना सके। थोड़ी देर बाद फिर कोशिश करें।",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~हम वह पासवर्ड नहीं बदल पाए। थोड़ी देर बाद फिर कोशिश करें।",
+                    "notyours": "$~आप सिर्फ़ उसी खाते का पासवर्ड बदल सकते हैं जो आपने इस कक्षा के लिए बनाया है।"
                 }
             },
             "characters": {
@@ -1457,25 +1457,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~शिक्षक अनुरोध",
+                    "prompt": "$~इन लोगों ने पढ़ाने की अनुमति माँगी है। किसी को मंज़ूर करने पर वे कक्षाएँ बना सकते हैं और छात्रों के लिए खाते बना सकते हैं, और उन्हें ईमेल मिलता है। किसी को मना करने पर उनके पढ़ाने वाले पन्ने पर यह बता दिया जाता है। उन्हें लिखने के लिए पते पर क्लिक करें।",
+                    "none": "$~कोई इंतज़ार में नहीं है।",
+                    "about": "$~वे कहाँ पढ़ाते हैं",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~मंज़ूर करें",
+                        "tip": "$~इस व्यक्ति को पढ़ाने दें"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~मना करें",
+                        "tip": "$~इस अनुरोध को ठुकरा दें"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~सभी को मंज़ूर करें",
+                        "tip": "$~यहाँ सूचीबद्ध सभी को पढ़ाने दें"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~और अनुरोध इंतज़ार में हैं। बाकी देखने के लिए इन पर फ़ैसला करें।"
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~इस सूची में दिखने वालों से ज़्यादा शिक्षक हैं। जो शिक्षक सूची में नहीं है, उसे देखने या बदलने के लिए, शिक्षक वाले बॉक्स पर निशान लगाकर उसे यूज़रनेम या ईमेल से जोड़ें।"
             }
         }
     }

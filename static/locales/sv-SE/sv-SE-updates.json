@@ -1138,6 +1138,18 @@
         "e36260a2e839e": "$~När du har ändrat ditt användarnamn, skapat klasser, lagt till elevkonton eller skickat översättningar så många gånger som en dag tillåter, säger vi nu det och ber dig försöka igen i morgon.",
         "e49209028097f": "$~Vi har rättat namnet på ett remixat projekt, som kunde visa citattecken och en språkkod, som \"Band\"//en, i stället för bara Band.",
         "e252fe34bf196": "$~Vi har rättat reaktioner och bokmärken på en instruktion, som kunde försvinna när någon annan reagerade eller bokmärkte samtidigt, och visningar som ibland inte räknades.",
-        "e8e256ec00de8": "$~Vi har rättat ett problem där det du skrev ibland inte nådde de som redigerade ett projekt med dig förrän du laddade om sidan."
+        "e8e256ec00de8": "$~Vi har rättat ett problem där det du skrev ibland inte nådde de som redigerade ett projekt med dig förrän du laddade om sidan.",
+        "e120d98026e08": "$~En lärare kan nu ge en elev ett nytt lösenord från klasssidan, för konton som läraren har skapat där.",
+        "e33c5936c2aed": "$~Du kan nu be om att bli lärare på sidan <Lära@https://wordplay.dev/teach>, och den öppnas för dig så fort du har blivit godkänd.",
+        "edd0223fe6a97": "$~Ett privat projekt som verkar innehålla personlig information sparas nu online, och bara ett offentligt projekt väntar tills du har kontrollerat det.",
+        "e6bbe0b2bac8e": "$~En instruktion som publiceras igen efter att ha tagits tillbaka skickar inte längre ett e-postmeddelande till alla i galleriet en andra gång.",
+        "e62c5c22a0774": "$~Det går nu snabbare att skapa en klass med många elever.",
+        "ea92446000d16": "$~Ett galleri som precis har godkänts kan ta upp till tio minuter på sig att dyka upp på sidan <Gallerier@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Vi har rättat ett fel där ett projekt som en moderator hade gjort privat kunde bli offentligt igen nästa gång ägaren sparade det.",
+        "e141a861be8e8": "$~Vi har rättat ett fel där det inte hände något när du markerade text som icke-personlig information, förrän du ändrade projektets kod.",
+        "e1ed51d4fb73e": "$~Vi har rättat ett fel där en delad länk till ett exempelprojekt visade projektets namn på alla språk samtidigt, med citattecken och språkkoder.",
+        "e8aa5a5adba51": "$~Vi har rättat ett fel där ett nytt försök, efter att skapandet av en klass hade avbrutits, sa att dina egna elevers användarnamn var upptagna.",
+        "e33aa8b176cc6": "$~Vi har rättat ett fel i Safari där det kunde hända att dina projekt inte sparades på din enhet om du öppnade en annan sida direkt efter att du loggat in.",
+        "e69358457a346": "$~Vi har fixat ett problem där en sida som stod öppen under en hel lektion långsamt blev långsammare."
     }
 }

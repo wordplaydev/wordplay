@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~Din webbläsare kunde inte spara dessa projekt på den här enheten.",
                     "indexedDBUnsupported": "$~Din webbläsare tillåter inte @wordplay att spara projekt på den här enheten.",
                     "firestoreBatchFailed": "$~Vi kunde inte skicka dessa till molnet. De är fortfarande säkra på den här enheten.",
-                    "projectContainsPII": "$~Dessa projekt ser ut att innehålla personlig information, så vi har inte sparat dem online. Öppna vart och ett för att kontrollera vad som ser personligt ut.",
+                    "projectContainsPII": "$~De här offentliga projekten verkar innehålla personlig information, så vi sparade inte dina senaste ändringar online. Öppna varje projekt och kolla vad som verkar personligt, eller gör det privat.",
                     "localProjectStorageFailed": "$~Den här enheten har slut på utrymme att spara, och dessa projekt finns inte i molnet än, så de är i riskzonen.<Sign in@://login> , vilket sparar dem online istället för bara på den här enheten.",
                     "projectTooLarge": "$~Dessa projekt är för stora för att sparas online. De är fortfarande säkra på den här enheten. Försök att göra dem mindre.",
                     "noCloudTarget": "$~Dessa projekt finns bara på den här enheten, eftersom @wordplay inte hade någonstans att spara dem online. <Logga in@://login> för att spara dem.",
@@ -3010,10 +3010,10 @@
                 "body": "$~Det finns meddelanden du inte har läst i $#count[en chatt|$count chattar]."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Nu kan du undervisa med Wordplay",
+                "heading": "$~Välkommen, lärare",
+                "body": "$~Din förfrågan godkändes. Nu kan du skapa klasser, göra konton åt dina elever och se projekten som de delar med sin klass.",
+                "open": "$~Skapa en klass"
             }
         },
         "markup": {

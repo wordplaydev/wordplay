@@ -1138,6 +1138,18 @@
         "e36260a2e839e": "$~Wenn du an einem Tag so oft, wie es erlaubt ist, deinen Benutzernamen geändert, Klassen erstellt, Schülerkonten hinzugefügt oder Übersetzungen gesendet hast, sagen wir dir das jetzt und bitten dich, es morgen noch einmal zu versuchen.",
         "e49209028097f": "$~Wir haben den Namen eines remixten Projekts korrigiert. Er konnte Anführungszeichen und einen Sprachcode zeigen, zum Beispiel \"Band\"//en, statt nur Band.",
         "e252fe34bf196": "$~Wir haben Reaktionen und Lesezeichen bei einer Anleitung korrigiert. Sie konnten verschwinden, wenn jemand anderes gleichzeitig reagierte oder ein Lesezeichen setzte. Außerdem wurden Aufrufe manchmal nicht gezählt.",
-        "e8e256ec00de8": "$~Wir haben ein Problem behoben: Was du getippt hast, kam bei den anderen, die mit dir ein Projekt bearbeiten, manchmal erst an, nachdem du die Seite neu geladen hast."
+        "e8e256ec00de8": "$~Wir haben ein Problem behoben: Was du getippt hast, kam bei den anderen, die mit dir ein Projekt bearbeiten, manchmal erst an, nachdem du die Seite neu geladen hast.",
+        "e120d98026e08": "$~Eine Lehrkraft kann einer Schülerin oder einem Schüler jetzt auf der Klassenseite ein neues Passwort geben, wenn die Lehrkraft das Konto dort erstellt hat.",
+        "e33c5936c2aed": "$~Du kannst jetzt auf der Seite <Unterrichten@https://wordplay.dev/teach> anfragen, Lehrkraft zu werden. Sobald du bestätigt wirst, steht sie dir sofort offen.",
+        "edd0223fe6a97": "$~Ein privates Projekt, das aussieht, als enthielte es persönliche Daten, wird jetzt online gespeichert. Nur ein öffentliches Projekt wartet, bis du es geprüft hast.",
+        "e6bbe0b2bac8e": "$~Wird eine Anleitung erneut veröffentlicht, nachdem sie zurückgezogen wurde, bekommt nicht mehr jeder in ihrer Galerie ein zweites Mal eine E-Mail.",
+        "e62c5c22a0774": "$~Eine Klasse mit vielen Schülerinnen und Schülern zu erstellen geht jetzt schneller.",
+        "ea92446000d16": "$~Eine Galerie, die gerade bestätigt wurde, kann bis zu zehn Minuten brauchen, bis sie auf der Seite <Galerien@https://wordplay.dev/galleries> erscheint.",
+        "e58e007900b54": "$~Wir haben einen Fehler behoben: Ein Projekt, das eine Moderatorin oder ein Moderator auf privat gestellt hatte, konnte beim nächsten Speichern durch den Eigentümer wieder öffentlich werden.",
+        "e141a861be8e8": "$~Wir haben einen Fehler behoben: Wenn du Text als nicht persönlich markiert hast, passierte nichts, bis du den Code des Projekts geändert hast.",
+        "e1ed51d4fb73e": "$~Wir haben einen Fehler behoben: Ein geteilter Link zu einem Beispielprojekt zeigte seinen Namen in allen Sprachen gleichzeitig an, mit Anführungszeichen und Sprachcodes.",
+        "e8aa5a5adba51": "$~Wir haben einen Fehler behoben: Wenn du es nach einer unterbrochenen Klassenerstellung noch einmal versucht hast, hieß es, die Benutzernamen deiner eigenen Schülerinnen und Schüler seien schon vergeben.",
+        "e33aa8b176cc6": "$~Wir haben einen Fehler in Safari behoben: Wenn du direkt nach dem Anmelden eine andere Seite geöffnet hast, konnte es passieren, dass deine Projekte nicht auf deinem Gerät gespeichert wurden.",
+        "e69358457a346": "$~Wir haben ein Problem behoben: Eine Seite, die eine ganze Lektion lang offen blieb, wurde nach und nach immer langsamer."
     }
 }

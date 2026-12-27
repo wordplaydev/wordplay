@@ -53,10 +53,10 @@
                 "disclaimer": "$~Nā-sī lí bô sái-ji̍p tuà-ji̍p, tsit hui email thang m̄-thang tsù-ì. Bô tsit ê link, bô lâng ē-sái ji̍p lí ê tsiàu-hō."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Tan lí ē-sái iōng Wordplay lâi kà-sik",
+                "heading": "$~Hoan-gîng, lāu-su",
+                "body": "$~Lí ê sin-tshíng í-king tsún-ún. Tan lí ē-sái khai pan-kip, kā ha̍k-sing tsò tsiàu-hō, koh khuànn in kap pan-kip hun-hióng ê tsuan-àn.",
+                "open": "$~Khai pan-kip"
             }
         },
         "font": {
@@ -268,7 +268,7 @@
                     "indexedDBUnsupported": "$~Lí ê liû-lám-khì m̄ hōo @wordplay kā tsuan-àn khǹg tī tsit-tsiah ki-khì.",
                     "firestoreBatchFailed": "$~Lán bô hoat-tōo kā tsia-ê sàng khì uân-tīng. In iáu-sī an-tsuân tī tsit-tsiah ki-khì.",
                     "cloudWriteRefused": "$~Uân-tīng m̄ siu-tha̍k tsia-ê kái-piàn, só-í lán iōng uân-tīng tíng-bīn ê pún. Nā lí siūnn-kóng lí ē-tàng kái tsia-ê, khì mn̄g hōo lí tsia-ê ê lâng.",
-                    "projectContainsPII": "$~Tsia-ê tsuan-àn khuànn-khí-lâi ū kò-jîn ê tsu-liāu, só-í lán bô khǹg tī uân-tīng. Ta̍k-ê khui khí-lâi khuànn, khuànn tó-ūi khuànn-khí-lâi sī kò-jîn ê.",
+                    "projectContainsPII": "$~Tsiah-ê kong-khai ê tsuan-àn khuànn-khí-lâi ū kò-jîn ê tsu-liāu, số-í guán bô kā lí siōng sin ê kái-piàn khǹg tī bāng-lōo-téng. Pah tsi̍t-ê khui khí-lâi khuànn, khuànn siánn-mih sī kò-jîn ê, a-sī kā i kái-tsò su-jîn.",
                     "projectTooLarge": "$~Tsia-ê tsuan-àn siunn tuā, bô hoat-tōo khǹg tī uân-tīng. In iáu-sī an-tsuân tī tsit-tsiah ki-khì. Tshì-khuànn hōo in khah sè.",
                     "noCloudTarget": "$~Tsia-ê tsuan-àn tsí-ū tī tsit-tsiah ki-khì, in-uī @wordplay bô tē-hng thang kā in khǹg tī uân-tīng. <Teng-ji̍p@://login> lâi pó-tsûn in."
                 }

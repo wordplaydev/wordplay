@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~Ihr Browser konnte diese Projekte auf diesem Gerät nicht speichern.",
                     "indexedDBUnsupported": "$~Ihr Browser erlaubt @wordplay nicht, Projekte auf diesem Gerät zu speichern.",
                     "firestoreBatchFailed": "$~Wir konnten diese nicht in die Cloud senden. Sie sind noch sicher auf diesem Gerät.",
-                    "projectContainsPII": "$~Diese Projekte scheinen persönliche Informationen zu enthalten, daher haben wir sie nicht online gespeichert. Öffnen Sie jedes Projekt, um zu prüfen, welche Informationen persönlich erscheinen.",
+                    "projectContainsPII": "$~Diese öffentlichen Projekte scheinen persönliche Angaben zu enthalten. Deshalb haben wir deine letzten Änderungen nicht online gespeichert. Öffne jedes Projekt und prüfe, was persönlich aussieht, oder stelle es auf privat.",
                     "localProjectStorageFailed": "$~Auf diesem Gerät war kein Speicherplatz mehr verfügbar, und diese Projekte befinden sich noch nicht in der Cloud, daher sind sie gefährdet.<Sign in@://login> Dadurch werden sie online gespeichert, anstatt nur auf diesem Gerät.",
                     "projectTooLarge": "$~Diese Projekte sind zu groß, um sie online zu speichern. Sie sind auf diesem Gerät weiterhin sicher. Versuche, sie kleiner zu machen.",
                     "noCloudTarget": "$~Diese Projekte sind nur auf diesem Gerät, weil @wordplay keinen Ort hatte, um sie online zu speichern. <Melde dich an@://login>, um sie zu speichern.",
@@ -3015,10 +3015,10 @@
                 "body": "$~Es gibt Nachrichten, die du noch nicht gelesen hast, in $#count[einem Chat|$count Chats]."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Du kannst jetzt mit Wordplay unterrichten",
+                "heading": "$~Willkommen, Lehrkraft",
+                "body": "$~Deine Anfrage wurde genehmigt. Du kannst jetzt Klassen erstellen, Konten für deine Schülerinnen und Schüler anlegen und die Projekte sehen, die sie mit ihrer Klasse teilen.",
+                "open": "$~Eine Klasse erstellen"
             }
         },
         "markup": {

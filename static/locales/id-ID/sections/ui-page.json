@@ -327,24 +327,24 @@
                 "error": {
                     "offline": "$~Kami tidak dapat memeriksa status guru Anda. Apakah Anda sudah masuk?",
                     "login": "$~Anda perlu menjadi<logged in@://login> untuk mengelola kelas.",
-                    "teacher": "$!Anda memerlukan hak akses guru untuk membuat dan mengelola kelas. Isi formulir ini dan mari kita saling mengenal!"
+                    "teacher": "$~Kamu butuh hak akses guru untuk membuat dan mengelola kelas. Beri tahu kami di mana kamu mengajar dan siapa murid-muridmu. Kami akan mengirim email saat kamu disetujui."
                 },
                 "link": {
                     "new": "$~Buat kelas"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Tempat kamu mengajar dan siapa murid-muridmu",
+                        "placeholder": "$~sekolah atau programmu, apa yang kamu ajarkan, dan berapa usia murid-muridmu"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Minta untuk mengajar",
+                        "tip": "$~Kirim permintaanmu untuk menjadi guru"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Terima kasih! Kami sudah menerima permintaanmu dan akan mengirim email saat disetujui. Halaman ini akan berubah saat itu terjadi.",
+                    "denied": "$~Kami tidak menyetujui permintaanmu untuk mengajar. Jika kamu merasa kami keliru, tulis kepada kami di hi@wordplay.dev.",
+                    "ineligible": "$~Seorang guru perlu akun dengan alamat email, dan akun ini belum punya. <Bergabunglah@://join> dengan emailmu dulu, lalu kembali ke sini untuk meminta.",
+                    "failed": "$~Kami tidak bisa mengirim permintaanmu. Coba lagi?"
                 }
             },
             "newclass": {
@@ -449,7 +449,7 @@
                     "galleries": "$~Galeri",
                     "existing": "$~Tambahkan akun yang sudah ada",
                     "new": "$~Buat akun baru",
-                    "password": "$?Change a password"
+                    "password": "$~Ubah kata sandi"
                 },
                 "prompt": {
                     "gallery": "$~Buatlah galeri untuk kelas Anda guna mengorganisir tugas atau proyek. Semua guru yang terlibat dalam proyek ini akan menjadi kurator galeri dan semua siswa akan menjadi pembuat galeri.",
@@ -457,8 +457,8 @@
                     "newstudent": "$~Belum punya akun? Pilih nama pengguna dan kata sandi untuk siswa, lalu berikan keduanya kepada siswa. Nama pengguna sebaiknya tidak berisi nama siswa atau informasi pribadi lainnya.",
                     "created": "$~*$username* sudah siap dan ada di kelas ini. Tulis nama pengguna dan kata sandinya sekarang, lalu berikan kepada siswa: kata sandi ini tidak bisa dilihat atau dipulihkan nanti.",
                     "existing": "$~Siswa yang sudah punya akun Wordplay bisa ditambahkan dengan nama pengguna yang dipakai untuk masuk, atau dengan alamat email jika siswa masuk memakai email.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Murid lupa kata sandinya? Pilih murid dan kata sandi baru, lalu berikan kepadanya. Ini berlaku untuk akun yang kamu buat untuk kelas ini.",
+                    "changed": "$~*$username* punya kata sandi baru. Tulis sekarang dan berikan kepada murid: kata sandi itu tidak bisa dilihat lagi nanti."
                 },
                 "field": {
                     "name": {
@@ -478,18 +478,18 @@
                         "label": "$~buat akun"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~beri murid ini kata sandi baru",
+                        "label": "$~ubah kata sandi"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~murid yang butuh kata sandi baru"
                 },
                 "error": {
                     "notfound": "$~Kami tidak dapat menemukan kelas ini atau Anda tidak memiliki izin untuk melihatnya.",
                     "gallery": "$~Kami tidak dapat membuat galeri untuk kelas ini.",
                     "limit": "$~Kelas ini sudah punya 50 siswa, jumlah paling banyak untuk satu kelas.",
                     "create": "$~Kami tidak bisa membuat akun itu. Coba lagi sebentar lagi.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Kami tidak bisa mengubah kata sandi itu. Coba lagi sebentar lagi.",
+                    "notyours": "$~Kamu hanya bisa mengubah kata sandi akun yang kamu buat untuk kelas ini."
                 }
             },
             "guide": {
@@ -1461,25 +1461,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Permintaan guru",
+                    "prompt": "$~Orang-orang ini meminta untuk mengajar. Menyetujui satu permintaan membuat mereka bisa membuat kelas dan akun untuk murid, dan mereka akan menerima email. Menolak satu permintaan akan memberi tahu mereka di halaman Mengajar mereka. Pilih sebuah alamat untuk menulis kepada mereka.",
+                    "none": "$~Tidak ada yang menunggu.",
+                    "about": "$~Tempat mereka mengajar",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Setujui",
+                        "tip": "$~Izinkan orang ini mengajar"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Tolak",
+                        "tip": "$~Tolak permintaan ini"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Setujui semua",
+                        "tip": "$~Izinkan semua orang yang terdaftar di sini mengajar"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Masih ada yang menunggu. Putuskan yang ini untuk melihat sisanya."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Ada lebih banyak guru daripada yang ditampilkan daftar ini. Untuk melihat atau mengubah guru yang tidak ada di daftar, tambahkan mereka dengan nama pengguna atau email, dan centang kotak guru."
             }
         }
     }

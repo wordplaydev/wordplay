@@ -211,24 +211,24 @@
                 "error": {
                     "offline": "$~Нисмо могли да проверимо ваш статус наставника. Јесте ли пријављени?",
                     "login": "$~Мораш да будеш <пријављен@://login> да би управљао разредима.",
-                    "teacher": "$!Потребне су вам привилегије наставника да бисте креирали часове и управљали њима. Попуните овај формулар и упознајмо се!"
+                    "teacher": "$~Потребна су вам наставничка права да бисте правили одељења и њима управљали. Реците нам где предајете и ко су ваши ученици, а ми ћемо вам послати имејл када вас одобримо."
                 },
                 "link": {
                     "new": "$~Направите класу"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~Где предајете и ко су ваши ученици",
+                        "placeholder": "$~ваша школа или програм, шта предајете и колико година имају ваши ученици"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~Затражи да предајеш",
+                        "tip": "$~Пошаљите захтев да постанете наставник"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~Хвала! Добили смо ваш захтев и послаћемо вам имејл када буде одобрен. Ова страница ће се променити када се то деси.",
+                    "denied": "$~Нисмо одобрили ваш захтев да предајете. Ако мислите да смо погрешили, пишите нам на hi@wordplay.dev.",
+                    "ineligible": "$~Наставнику је потребан налог са имејл адресом, а овај је нема. Прво се <придружите@://join> са својим имејлом, па се вратите овде да затражите.",
+                    "failed": "$~Нисмо успели да пошаљемо ваш захтев. Покушајте поново?"
                 }
             },
             "newclass": {
@@ -333,7 +333,7 @@
                     "galleries": "$~Галерије",
                     "existing": "$~Додај постојећи налог",
                     "new": "$~Направи нови налог",
-                    "password": "$?Change a password"
+                    "password": "$~Промена лозинке"
                 },
                 "prompt": {
                     "gallery": "$~Направите галерију за свој разред да бисте организовали задатак или пројекат. Сви наставници на пројекту биће кустоси галерије, а сви ученици креатори галерија.",
@@ -341,8 +341,8 @@
                     "newstudent": "$~Ученик још нема налог? Изабери корисничко име и лозинку за њега, па их обоје дај ученику. Корисничко име не сме да садржи име ученика ни друге податке по којима се може препознати.",
                     "created": "$~*$username* је спреман и налази се у овом разреду. Одмах запиши корисничко име и лозинку и дај их ученику: ову лозинку касније нико не може да види нити да поврати.",
                     "existing": "$~Ученик који већ има Wordplay налог може да се дода преко корисничког имена којим се пријављује, или преко е-адресе ако се пријављује њоме.",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~Заборавили су лозинку? Изаберите ученика и нову лозинку, а затим му је дајте. Ово ради за налоге које сте направили за ово одељење.",
+                    "changed": "$~*$username* има нову лозинку. Запишите је сада и дајте је ученику: касније нема начина да се види."
                 },
                 "field": {
                     "name": {
@@ -362,18 +362,18 @@
                         "label": "$~направи налог"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~дај овом ученику нову лозинку",
+                        "label": "$~промени лозинку"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~ученик коме је потребна нова лозинка"
                 },
                 "error": {
                     "notfound": "$~Нисмо могли да пронађемо овај предмет или немате дозволу да га видите.",
                     "gallery": "$~Нисмо могли да направимо галерију за овај разред.",
                     "limit": "$~Овај разред већ има 50 ученика, а толико је највише дозвољено.",
                     "create": "$~Нисмо успели да направимо тај налог. Покушај поново за тренутак.",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~Нисмо могли да променимо ту лозинку. Покушајте поново за тренутак.",
+                    "notyours": "$~Можете да промените лозинку само налогу који сте направили за ово одељење."
                 }
             },
             "guide": {
@@ -1458,25 +1458,25 @@
                     }
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~Захтеви наставника",
+                    "prompt": "$~Ови људи су затражили да предају. Ако одобрите захтев, могу да праве одељења и отварају налоге за ученике, а ми им шаљемо имејл. Ако одбијете захтев, они то виде на својој страници за наставнике. Изаберите адресу да им пишете.",
+                    "none": "$~Нико не чека.",
+                    "about": "$~Где предају",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~Одобри",
+                        "tip": "$~Дозволи овој особи да предаје"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~Одбиј",
+                        "tip": "$~Одбиј овај захтев"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~Одобри све",
+                        "tip": "$~Дозволи свима са овог списка да предају"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~Још њих чека. Одлучи о овима да видиш остале."
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~Има више наставника него што овај списак приказује. Да видиш или промениш некога ко није на списку, додај га преко корисничког имена или имејла, уз означено поље за наставника."
             }
         }
     }

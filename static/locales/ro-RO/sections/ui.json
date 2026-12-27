@@ -205,7 +205,7 @@
                     "indexedDBWriteFailed": "$~Browserul dvs. nu a putut salva aceste proiecte pe acest dispozitiv.",
                     "indexedDBUnsupported": "$~Browserul tău nu permite @wordplay să salveze proiecte pe acest dispozitiv.",
                     "firestoreBatchFailed": "$~Nu am putut trimite acestea în cloud. Sunt încă în siguranță pe acest dispozitiv.",
-                    "projectContainsPII": "$~Aceste proiecte par să conțină informații personale, așa că nu le-am salvat online. Deschideți fiecare proiect pentru a vedea ce pare personal.",
+                    "projectContainsPII": "$~Aceste proiecte publice par să conțină informații personale, așa că nu ți-am salvat online ultimele modificări. Deschide fiecare proiect ca să verifici ce pare personal sau fă-l privat.",
                     "localProjectStorageFailed": "$~Acest dispozitiv a rămas fără spațiu pentru salvare, iar aceste proiecte nu sunt încă în cloud, așa că sunt în pericol.<Sign in@://login> , ceea ce le salvează online în loc să fie doar pe acest dispozitiv.",
                     "projectTooLarge": "$~Aceste proiecte sunt prea mari pentru a fi salvate online. Sunt încă în siguranță pe acest dispozitiv. Încearcă să le faci mai mici.",
                     "noCloudTarget": "$~Aceste proiecte sunt doar pe acest dispozitiv, pentru că @wordplay nu a avut unde să le salveze online. <Conectează-te@://login> pentru a le salva.",
@@ -3016,10 +3016,10 @@
                 "body": "$~Ai mesaje necitite în $#count[o discuție|$#count discuții|$count de discuții]."
             },
             "teacher": {
-                "subject": "$?You can now teach with Wordplay",
-                "heading": "$?Welcome, teacher",
-                "body": "$?Your request was approved. You can now create classes, make accounts for your students, and see the projects they share with their class.",
-                "open": "$?Create a class"
+                "subject": "$~Acum poți preda cu Wordplay",
+                "heading": "$~Bine ai venit, profesorule",
+                "body": "$~Cererea ta a fost aprobată. Acum poți crea clase, poți face conturi pentru elevii tăi și poți vedea proiectele pe care le partajează cu clasa lor.",
+                "open": "$~Creează o clasă"
             }
         },
         "markup": {

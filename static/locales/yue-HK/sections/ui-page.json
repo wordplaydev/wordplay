@@ -328,24 +328,24 @@
                 "error": {
                     "offline": "$~我哋查唔到你係唔係老師。你登入咗未呀？",
                     "login": "$~你要先<登入@://login>，先可以管理班別。",
-                    "teacher": "$!你要有老師權限，先可以開同管理班別。填好呢張表格，等我哋認識吓你吖！"
+                    "teacher": "$~你要有老師權限先可以開班同管理班。話畀我哋知你喺邊度教書、你嘅學生係啲咩人，批准咗之後我哋會電郵通知你。"
                 },
                 "link": {
                     "new": "$~開一個班別"
                 },
                 "request": {
                     "about": {
-                        "description": "$?Where you teach and who your students are",
-                        "placeholder": "$?school, grade, subject"
+                        "description": "$~你喺邊度教書同你嘅學生係啲咩人",
+                        "placeholder": "$~你嘅學校或者課程、你教啲咩，同埋學生幾多歲"
                     },
                     "submit": {
-                        "label": "$?Ask to teach",
-                        "tip": "$?Send your request to become a teacher"
+                        "label": "$~申請教書",
+                        "tip": "$~遞交你成為老師嘅申請"
                     },
-                    "pending": "$?Thanks! We have your request and will email you when it's approved. This page will change when it is.",
-                    "denied": "$?We weren't able to approve your request. You can tell us more and ask again.",
-                    "ineligible": "$?A teacher needs an account with an email address, and this one doesn't have one. <Join@://join> with your email, then come back here.",
-                    "failed": "$?We weren't able to send your request. Try again?"
+                    "pending": "$~多謝你！我哋收到你嘅申請，批准咗就會電郵通知你。批准咗之後，呢一頁會變。",
+                    "denied": "$~我哋冇批准你教書嘅申請。如果你覺得我哋搞錯咗，請電郵到 hi@wordplay.dev 話畀我哋知。",
+                    "ineligible": "$~老師要有一個有電郵地址嘅帳戶，而呢個帳戶冇電郵地址。請先用你嘅電郵<加入@://join>，再返嚟呢度申請。",
+                    "failed": "$~我哋送唔到你嘅申請。再試一次吖？"
                 }
             },
             "newclass": {
@@ -447,7 +447,7 @@
                     "galleries": "$~作品展覽館",
                     "existing": "$~新增現有帳戶",
                     "new": "$~建立新帳戶",
-                    "password": "$?Change a password"
+                    "password": "$~更改密碼"
                 },
                 "prompt": {
                     "gallery": "$~為你嘅班別建立一個作品展覽館，用嚟整理功課或者專案。專案入面所有老師都會係展覽館嘅策展人，所有學生都會係展覽館嘅創作者。",
@@ -455,8 +455,8 @@
                     "newstudent": "$~仲未有帳戶？幫佢哋揀一個使用者名稱同密碼，然後將兩樣都畀學生。使用者名稱唔好包含學生嘅名或者其他可以認出佢嘅資料。",
                     "created": "$~*$username* 已經準備好，而且喺呢個班入面。而家就寫低使用者名稱同密碼，再畀學生：之後冇辦法再睇到或者救返呢個密碼㗎。",
                     "existing": "$~已經有 Wordplay 帳戶嘅學生，可以用佢登入嘅使用者名稱加入；如果佢用電郵登入，就可以用佢嘅電郵地址加入。",
-                    "password": "$?Forgot their password? Choose the student and a new password, then give it to them. This works for accounts you created for this class.",
-                    "changed": "$?*$username* has a new password. Write it down now and give it to the student: there is no way to see it later."
+                    "password": "$~學生唔記得密碼？揀返呢位學生同一個新密碼，再畀佢。呢個做法只適用於你喺呢個班開嘅帳戶。",
+                    "changed": "$~*$username* 有咗新密碼。依家寫低，再畀返學生：之後冇辦法再睇到㗎。"
                 },
                 "field": {
                     "name": {
@@ -476,18 +476,18 @@
                         "label": "$~建立帳戶"
                     },
                     "password": {
-                        "tip": "$?give this student a new password",
-                        "label": "$?change password"
+                        "tip": "$~畀呢位學生一個新密碼",
+                        "label": "$~更改密碼"
                     },
-                    "student": "$?student who needs a new password"
+                    "student": "$~需要新密碼嘅學生"
                 },
                 "error": {
                     "notfound": "$~我哋搵唔到呢個班，或者你冇權限睇佢。",
                     "gallery": "$~我哋喺呢個班建立唔到作品展覽館。",
                     "limit": "$~呢個班已經有 50 個學生，一個班最多就係咁多。",
                     "create": "$~我哋未能建立嗰個帳戶。等一陣再試吓啦。",
-                    "password": "$?We couldn't change that password. Try again in a moment.",
-                    "notyours": "$?You can only change the password of an account you created for this class."
+                    "password": "$~我哋改唔到呢個密碼。過一陣再試吖。",
+                    "notyours": "$~你只可以更改你喺呢個班開嘅帳戶嘅密碼。"
                 }
             },
             "guide": {
@@ -1452,25 +1452,25 @@
                     "none": "$~加人之前，請至少揀一個權限。"
                 },
                 "requests": {
-                    "header": "$?Teacher requests",
-                    "prompt": "$?These people asked to teach. Approving one lets them create classes and make accounts for students, and emails them. Denying one lets them ask again.",
-                    "none": "$?Nobody is waiting.",
-                    "about": "$?Where they teach",
+                    "header": "$~老師申請",
+                    "prompt": "$~以下嘅人申請教書。批准一個申請，佢就可以開班同幫學生開帳戶，我哋亦會電郵通知佢。拒絕一個申請，就會喺佢嘅教書頁面話畀佢知。㩒一個電郵地址就可以寫信畀佢。",
+                    "none": "$~冇人等緊。",
+                    "about": "$~佢哋教學嘅地方",
                     "approve": {
-                        "label": "$?Approve",
-                        "tip": "$?Let this person teach"
+                        "label": "$~批准",
+                        "tip": "$~畀呢個人做老師"
                     },
                     "deny": {
-                        "label": "$?Deny",
-                        "tip": "$?Turn down this request"
+                        "label": "$~拒絕",
+                        "tip": "$~唔批准呢個申請"
                     },
                     "all": {
-                        "label": "$?Approve all",
-                        "tip": "$?Let everyone listed here teach"
+                        "label": "$~全部批准",
+                        "tip": "$~畀呢度列出嘅所有人做老師"
                     },
-                    "more": "$?More are waiting. Decide these to see the rest."
+                    "more": "$~仲有其他申請等緊。處理完呢啲，就可以睇到其餘嘅。"
                 },
-                "moreTeachers": "$?There are more teachers than this list shows. To see or change one who isn't listed, add them by username or email with the teacher box ticked."
+                "moreTeachers": "$~老師嘅數量比呢個清單顯示嘅多。如果想睇或者改一位冇列出嚟嘅老師，請用使用者名稱或者電郵加入佢，同時剔選老師個格。"
             }
         }
     }
