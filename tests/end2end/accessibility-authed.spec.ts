@@ -648,6 +648,11 @@ test.describe('authed views', () => {
                         }),
                     ),
             ).toBeVisible();
+            // Its messages arrive by their own listener after the dialog opens,
+            // so wait for the seeded one or the scan sees an empty thread.
+            await expect(howTo.getByText('Great how-to!').first()).toBeVisible({
+                timeout: LOAD_TIMEOUT,
+            });
             await expectNoAxeViolationsInBothSchemes(page, { verbose: true });
         } finally {
             await context.close();

@@ -764,6 +764,7 @@ service cloud.firestore {
         && request.resource.data.project == chat
         && request.resource.data.get("moderation", {}).size() == 0
         && request.auth.uid in request.resource.data.participants
+        && request.resource.data.get("messages", []).size() == 0
         && (!("latest" in request.resource.data) || latestIsSenders())
         && (
           request.resource.data.get("type", "project") == 'howto'
@@ -787,18 +788,13 @@ service cloud.firestore {
       // everyone else out of it. A client still notices; the
       // syncChatParticipants callable derives the list and writes it.
       //
-      // One hole stays open while messages are still accepted in the
-      // `messages` array, which a session running the previous release writes
-      // to. A participant can rewrite another participant's message *text*
-      // there, because a rule cannot reach inside an array. A message in the
-      // `messages` subcollection below is held to its author; the array goes
-      // once those sessions are gone. It is recorded in chatRules.test.ts
-      // rather than left silent.
+      // The old `messages` array is closed: every conversation was moved to
+      // the subcollection below, where a message is held to its author, and
+      // a rule cannot reach inside an array to do the same.
       allow update: if request.auth != null && resource.data != null
         && request.auth.uid in resource.data.participants
         && request.resource.data.diff(resource.data).affectedKeys()
-             .hasOnly(['messages', 'unread', 'latest'])
-        && request.resource.data.messages.size() >= resource.data.messages.size()
+             .hasOnly(['unread', 'latest'])
         && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['latest']) || latestIsSenders())
         && notProxying();
       // Which subject to ask about is the chat's own `type`. A pre-v2 document

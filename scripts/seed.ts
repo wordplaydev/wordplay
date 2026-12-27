@@ -933,9 +933,41 @@ async function seedChats(): Promise<void> {
     if (!creator || !creator2) throw new Error('creator/creator2 missing');
     const now = Date.now();
     const batch = firestore.batch();
+    // As a conversation is kept now: each message a document of its own, the
+    // chat's old list empty, and the newest named so a badge needs no read.
+    type SeedMessage = {
+        id: string;
+        time: number;
+        creator: string;
+        text: string;
+        moderation?: string;
+        reporter?: string;
+    };
+    const seedChat = (
+        id: string,
+        chat: { messages: SeedMessage[] } & Record<string, unknown>,
+    ) => {
+        const reference = firestore.collection('chats').doc(id);
+        const { messages, ...rest } = chat;
+        const newest = messages.reduce((a, b) => (b.time >= a.time ? b : a));
+        batch.set(reference, {
+            ...rest,
+            messages: [],
+            latest: {
+                id: newest.id,
+                time: newest.time,
+                creator: newest.creator,
+            },
+        });
+        for (const message of messages)
+            batch.set(
+                reference.collection('messages').doc(message.id),
+                message,
+            );
+    };
 
     // Chat on a public gallery project creator curates → moderation queue item.
-    batch.set(firestore.collection('chats').doc('seed-project-00'), {
+    seedChat('seed-project-00', {
         v: 2,
         type: 'project',
         project: 'seed-project-00',
@@ -960,7 +992,7 @@ async function seedChats(): Promise<void> {
     });
 
     // Chat on the collaborative project with an unread message for creator.
-    batch.set(firestore.collection('chats').doc(SEEDED_COLLAB_PROJECT_ID), {
+    seedChat(SEEDED_COLLAB_PROJECT_ID, {
         v: 2,
         type: 'project',
         project: SEEDED_COLLAB_PROJECT_ID,
@@ -977,7 +1009,7 @@ async function seedChats(): Promise<void> {
     });
 
     // A how-to chat on a seeded published how-to.
-    batch.set(firestore.collection('chats').doc('seed-howto-01'), {
+    seedChat('seed-howto-01', {
         v: 2,
         type: 'howto',
         project: 'seed-howto-01',

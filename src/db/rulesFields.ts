@@ -18,9 +18,10 @@
  * sent.
  *
  * `participants` is not among them: it decides who may read the conversation,
- * so the `syncChatParticipants` callable derives and writes it.
+ * so the `syncChatParticipants` callable derives and writes it. Nor is the old
+ * `messages` list, closed once every conversation moved to message documents.
  */
-export const ChatWritableFields = ['messages', 'unread'] as const;
+export const ChatWritableFields = ['unread'] as const;
 
 /** Everything the chat update rule admits: the above, and `latest`, which is
  *  sent with a message kept as its own document and never with a whole chat. */

@@ -40,7 +40,6 @@ import {
     onSnapshot,
     orderBy,
     query,
-    runTransaction,
     setDoc,
     updateDoc,
     where,
@@ -1131,43 +1130,19 @@ export class ChatDatabase {
     }
 
     /**
-     * Change one message where the cloud keeps it: its document if this
-     * session read one, else the chat's list in a transaction, else a
-     * document this session never read (older than the newest page).
+     * Change one message's own document. The chat's list of messages is
+     * closed to clients now that every conversation has been moved out of it.
      */
     private async changeMessage(
         chatID: string,
         messageID: string,
-        inList: (m: SerializedMessage) => SerializedMessage,
         inDocument: (reference: ReturnType<typeof doc>) => Promise<unknown>,
     ) {
         if (firestore === undefined) return;
-        const store = firestore;
-        const own = doc(chatMessages(store, chatID), messageID);
-        if (this.documents.get(chatID)?.has(messageID)) {
-            await this.trackSave(chatID, inDocument(own));
-            return;
-        }
-        const chatRef = doc(store, ChatsCollection, chatID);
-        const change = async () => {
-            const listed = await runTransaction(store, async (tx) => {
-                const snap = await tx.get(chatRef);
-                if (!snap.exists()) return false;
-                const stored = parseUnknownChat(snap.data());
-                if (stored === undefined) return false;
-                const current = upgradeChat(stored);
-                if (!current.messages.some((m) => m.id === messageID))
-                    return false;
-                tx.update(chatRef, {
-                    messages: current.messages.map((m) =>
-                        m.id === messageID ? inList(m) : m,
-                    ),
-                });
-                return true;
-            });
-            if (!listed) await inDocument(own);
-        };
-        await this.trackSave(chatID, change());
+        await this.trackSave(
+            chatID,
+            inDocument(doc(chatMessages(firestore, chatID), messageID)),
+        );
     }
 
     /** Whether a conversation holds something this account has not seen. */
@@ -1309,12 +1284,6 @@ export class ChatDatabase {
      * emoji and this would be another, so the caller can say so rather than
      * silently doing nothing.
      *
-     * A transaction rather than an atomic field operation: a reaction edits an
-     * element of the `messages` array, and `arrayUnion`/`arrayRemove` match
-     * whole elements. This is the same read-modify-write `deleteMessage` uses,
-     * and it retries on contention, which is what two people reacting at once
-     * needs.
-     *
      * The write is not awaited, for the reason `addMessage` doesn't await
      * either: offline it doesn't settle, and the caller's job here is to say
      * out loud what just happened. An announcement that waits for the network
@@ -1358,7 +1327,6 @@ export class ChatDatabase {
         void this.changeMessage(
             chatID,
             message.id,
-            (m) => withReactionToggled(m, emoji, user, on),
             // A document of its own keeps reactions by person, so this
             // changes only this account's key and the rule can hold it to
             // that. A FieldPath, since the key is not ours to choose.
@@ -1379,11 +1347,8 @@ export class ChatDatabase {
         const document = this.documents.get(chatID)?.get(message.id);
         if (document !== undefined)
             this.noteDocument(chatID, { ...document, text: null });
-        await this.changeMessage(
-            chatID,
-            message.id,
-            (m) => ({ ...m, text: null }),
-            (own) => updateDoc(own, { text: null }),
+        await this.changeMessage(chatID, message.id, (own) =>
+            updateDoc(own, { text: null }),
         );
         // The text is gone from the chat, but a cached translation of it is a
         // separate document and would outlive it. Moderator takedowns are
