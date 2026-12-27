@@ -2,6 +2,7 @@ import type { Page } from '../../playwright/pageErrors';
 import { expect, test } from '../../playwright/fixtures';
 import addBlankSource from '../helpers/addBlankSource';
 import { createTestProject } from '../helpers/createProject';
+import { enUS, text } from '../helpers/localize';
 import {
     getTestDocument,
     getTestFirestore,
@@ -54,6 +55,13 @@ test('the first message creates the chat and is a document of its own', async ({
     // Wait for the message editor to render — it has id="new-message".
     const messageEditor = page.locator('#new-message');
     await messageEditor.waitFor();
+
+    // An empty conversation can still be reached by keyboard: in a short pane
+    // even its note scrolls, and there is no button inside to land on.
+    const empty = page.getByRole('region', {
+        name: text(enUS.ui.collaborate.error.empty),
+    });
+    await expect(empty).toHaveAttribute('tabindex', '0');
 
     // Type a message and submit. The id is on the editor's wrapper, so clicking
     // it focuses the textarea inside.
