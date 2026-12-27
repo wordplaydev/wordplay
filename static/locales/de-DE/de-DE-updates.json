@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Wir haben einen Fehler behoben: Ein geteilter Link zu einem Beispielprojekt zeigte seinen Namen in allen Sprachen gleichzeitig an, mit Anführungszeichen und Sprachcodes.",
         "e8aa5a5adba51": "$~Wir haben einen Fehler behoben: Wenn du es nach einer unterbrochenen Klassenerstellung noch einmal versucht hast, hieß es, die Benutzernamen deiner eigenen Schülerinnen und Schüler seien schon vergeben.",
         "e33aa8b176cc6": "$~Wir haben einen Fehler in Safari behoben: Wenn du direkt nach dem Anmelden eine andere Seite geöffnet hast, konnte es passieren, dass deine Projekte nicht auf deinem Gerät gespeichert wurden.",
-        "e69358457a346": "$~Wir haben ein Problem behoben: Eine Seite, die eine ganze Lektion lang offen blieb, wurde nach und nach immer langsamer."
+        "e69358457a346": "$~Wir haben ein Problem behoben: Eine Seite, die eine ganze Lektion lang offen blieb, wurde nach und nach immer langsamer.",
+        "e058fc7f042a0": "$~Die Seite <Spenden@https://wordplay.dev/donate> zeigt jetzt eine Schätzung, was es jeden Monat kostet, Wordplay am Laufen zu halten. Mit Schiebereglern kannst du sehen, was mehr Klassen kosten würden.",
+        "e99994093b652": "$~Wir haben einen Fehler behoben: Ein Chat ohne Nachrichten konnte vorher nicht mit der Tastatur erreicht werden."
     }
 }

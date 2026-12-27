@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Corrigimos um problema em que uma ligação partilhada para um projeto de exemplo mostrava o seu nome em todos os idiomas ao mesmo tempo, com aspas e códigos de idioma.",
         "e8aa5a5adba51": "$~Corrigimos um problema em que tentar outra vez depois de uma criação de turma interrompida dizia que os nomes de utilizador dos seus próprios alunos já estavam em uso.",
         "e33aa8b176cc6": "$~Corrigimos um problema no Safari em que abrir outra página logo depois de iniciar sessão podia impedir que os seus projetos fossem guardados no seu dispositivo.",
-        "e69358457a346": "$~Corrigimos um problema em que uma página deixada aberta durante uma aula inteira ficava cada vez mais lenta."
+        "e69358457a346": "$~Corrigimos um problema em que uma página deixada aberta durante uma aula inteira ficava cada vez mais lenta.",
+        "e058fc7f042a0": "$~A página <Doar@https://wordplay.dev/donate> agora calcula quanto custa por mês manter o Wordplay a funcionar, com controlos deslizantes para ver quanto custariam mais turmas.",
+        "e99994093b652": "$~Corrigimos um problema que impedia aceder com o teclado a uma conversa que ainda não tinha mensagens."
     }
 }

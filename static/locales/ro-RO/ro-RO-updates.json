@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Am rezolvat o problemă prin care un link partajat către un proiect exemplu arăta numele lui în toate limbile deodată, cu ghilimele și coduri de limbă.",
         "e8aa5a5adba51": "$~Am rezolvat o problemă prin care, la o nouă încercare după o creare de clasă întreruptă, apărea mesajul că numele de utilizator ale propriilor tăi elevi sunt deja folosite.",
         "e33aa8b176cc6": "$~Am rezolvat o problemă din Safari prin care deschiderea unei alte pagini imediat după conectare putea opri salvarea proiectelor tale pe dispozitiv.",
-        "e69358457a346": "$~Am rezolvat o problemă: o pagină lăsată deschisă tot timpul unei lecții devenea încet-încet tot mai lentă."
+        "e69358457a346": "$~Am rezolvat o problemă: o pagină lăsată deschisă tot timpul unei lecții devenea încet-încet tot mai lentă.",
+        "e058fc7f042a0": "$~Pagina <Dona@https://wordplay.dev/donate> arată acum cât costă în fiecare lună menținerea Wordplay în funcțiune. Are și glisoare care arată cât ar costa mai multe clase.",
+        "e99994093b652": "$~Am rezolvat o problemă: un chat fără mesaje nu putea fi accesat cu tastatura."
     }
 }

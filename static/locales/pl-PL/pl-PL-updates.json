@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Naprawiliśmy błąd, przez który udostępniony link do przykładowego projektu pokazywał jego nazwę we wszystkich językach naraz, z cudzysłowami i kodami języków.",
         "e8aa5a5adba51": "$~Naprawiliśmy błąd, przez który ponowna próba po przerwanym tworzeniu klasy pokazywała, że nazwy użytkowników Twoich własnych uczniów są zajęte.",
         "e33aa8b176cc6": "$~Naprawiliśmy błąd w przeglądarce Safari, przez który otwarcie innej strony zaraz po zalogowaniu mogło zatrzymać zapisywanie Twoich projektów na urządzeniu.",
-        "e69358457a346": "$~Naprawiliśmy problem, przez który strona otwarta przez całą lekcję stopniowo zaczynała działać coraz wolniej."
+        "e69358457a346": "$~Naprawiliśmy problem, przez który strona otwarta przez całą lekcję stopniowo zaczynała działać coraz wolniej.",
+        "e058fc7f042a0": "$~Strona <Podarować@https://wordplay.dev/donate> pokazuje teraz, ile co miesiąc kosztuje utrzymanie Wordplay, a suwaki pozwalają zobaczyć, ile kosztowałoby obsłużenie większej liczby klas.",
+        "e99994093b652": "$~Naprawiliśmy błąd, przez który nie można było dotrzeć klawiaturą do czatu, w którym nie było jeszcze żadnych wiadomości."
     }
 }
