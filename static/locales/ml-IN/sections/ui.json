@@ -1388,6 +1388,26 @@
             "outline": {
                 "loading": "$~ഒന്നും നീങ്ങുന്നതിന് മുമ്പ് അക്ഷരരൂപങ്ങൾക്കായി കാത്തിരിക്കുന്നു…",
                 "boxes": "$~അക്ഷരരൂപങ്ങൾ ഡൗൺലോഡ് ആയില്ല, അതുകൊണ്ട് ഈ വാക്കുകൾ പെട്ടികൾ പോലെ വസ്തുക്കളിൽ തട്ടുന്നു."
+            },
+            "microbit": {
+                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
+                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "missing": {
+                    "header": "$?No micro:bit connected",
+                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                },
+                "dropped": {
+                    "header": "$?Your micro:bit disconnected",
+                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                },
+                "retry": {
+                    "label": "$?Connect",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                },
+                "without": {
+                    "label": "$?Run without",
+                    "tip": "$?Keep running as if a board were lying flat"
+                }
             }
         },
         "timeline": {
@@ -1547,6 +1567,10 @@
                 "reactions": {
                     "header": "$~പ്രതികരണങ്ങൾ",
                     "explanation": "$~/ഒരു ഇൻപുട്ട് പ്രവാഹത്തോട് പ്രതികരിക്കാനോ അത് വിശകലനം ചെയ്യാനോ ഉള്ള വഴികൾ./"
+                },
+                "microbit": {
+                    "header": "$?micro:bit",
+                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
                 }
             },
             "mode": {

@@ -124,6 +124,8 @@ type DocumentationText = {
         listening: HeaderAndExplanationText;
         /** Inputs from the camera header */
         camera: HeaderAndExplanationText;
+        /** Inputs from a BBC micro:bit header */
+        microbit: HeaderAndExplanationText;
         /** Inputs that step through scenes header */
         scenes: HeaderAndExplanationText;
         /** Inputs that get text and letter shapes header */

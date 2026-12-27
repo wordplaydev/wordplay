@@ -126,6 +126,8 @@ const Lanes = {
     /** Whether the camera has left anything on the stage — a discrete state change on
      *  both edges, not the latest of a stream. */
     'stage-visibility': 'queued',
+    // A micro:bit dropping out; said once per drop, when the stage's card appears.
+    microbit: 'queued',
     /** Confirmations that a command did something (see Command.feedback). */
     command: 'queued',
     /** A discrete result in the character editor — a point added, a segment

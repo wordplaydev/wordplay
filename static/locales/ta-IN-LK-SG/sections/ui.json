@@ -939,6 +939,26 @@
             "outline": {
                 "loading": "$~எதுவும் நகர்வதற்கு முன் எழுத்து வடிவங்களுக்காகக் காத்திருக்கிறது…",
                 "boxes": "$~எழுத்து வடிவங்கள் பதிவிறக்கம் ஆகவில்லை, அதனால் இந்த வார்த்தைகள் பெட்டிகளைப் போல பொருட்களில் மோதுகின்றன."
+            },
+            "microbit": {
+                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
+                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "missing": {
+                    "header": "$?No micro:bit connected",
+                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                },
+                "dropped": {
+                    "header": "$?Your micro:bit disconnected",
+                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                },
+                "retry": {
+                    "label": "$?Connect",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                },
+                "without": {
+                    "label": "$?Run without",
+                    "tip": "$?Keep running as if a board were lying flat"
+                }
             }
         },
         "timeline": {
@@ -1085,6 +1105,10 @@
                 "text": {
                     "header": "$~உரை",
                     "explanation": "$~/இணையத்திலிருந்து உரையும், எழுத்துகளின் வடிவங்களும்./"
+                },
+                "microbit": {
+                    "header": "$?micro:bit",
+                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
                 }
             },
             "how": {

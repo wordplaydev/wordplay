@@ -1204,6 +1204,26 @@
             "outline": {
                 "loading": "$~कुनै पनि चीज सार्नुअघि अक्षरका आकारहरू आउने प्रतीक्षा गर्दै…",
                 "boxes": "$~अक्षरका आकारहरू डाउनलोड भएनन्, त्यसैले यी शब्दहरू बाकसजस्ता चीजसँग ठोक्किन्छन्।"
+            },
+            "microbit": {
+                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
+                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "missing": {
+                    "header": "$?No micro:bit connected",
+                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                },
+                "dropped": {
+                    "header": "$?Your micro:bit disconnected",
+                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                },
+                "retry": {
+                    "label": "$?Connect",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                },
+                "without": {
+                    "label": "$?Run without",
+                    "tip": "$?Keep running as if a board were lying flat"
+                }
             }
         },
         "timeline": {
@@ -1363,6 +1383,10 @@
                 "text": {
                     "header": "$~पाठ",
                     "explanation": "$~/वेबबाट आएको पाठ, र अक्षरका आकारहरू।/"
+                },
+                "microbit": {
+                    "header": "$?micro:bit",
+                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
                 }
             },
             "mode": {

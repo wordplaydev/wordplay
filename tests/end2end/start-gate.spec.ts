@@ -48,3 +48,33 @@ test('the gate fits a small guide preview and its Start button is reachable', as
     await start.click();
     await expect(gate).toHaveCount(0);
 });
+
+/**
+ * A guide example that reads a micro:bit plays without the gate, on the values a
+ * board lying untouched would report, so its stage is covered by a card saying so,
+ * with a way to connect a board and a way to keep going without one. A browser with
+ * no Bluetooth (Safari, Firefox) can't connect one, so it shows no card; removing
+ * `navigator.bluetooth` before the page loads stands in for those browsers.
+ */
+test('a micro:bit example says no board is connected only where Bluetooth exists', async ({
+    page,
+}) => {
+    await page.goto('/en-US/guide/code/inputs/MicroBitButton');
+    const card = page.locator('[data-uiid="start-gate"]').first();
+    // Hydration can be slow; matches the accessibility sweep's budget.
+    await expect(card).toBeVisible({ timeout: 15000 });
+    await expect(card).toContainText('No micro:bit connected');
+    await expect(page.getByTestId('microbit-connect').first()).toBeVisible();
+    await page.getByTestId('microbit-without').first().click();
+    await expect(page.getByTestId('microbit-without')).toHaveCount(0);
+
+    await page.addInitScript(() => {
+        Reflect.deleteProperty(Navigator.prototype, 'bluetooth');
+    });
+    await page.reload();
+    // The stage is the card's host, so once it shows, the card would too.
+    await expect(page.locator('[data-uiid="stage"]').first()).toBeVisible({
+        timeout: 15000,
+    });
+    await expect(page.getByTestId('microbit-connect')).toHaveCount(0);
+});

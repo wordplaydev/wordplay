@@ -32,9 +32,23 @@
                   progress: number | undefined;
               }
             | undefined;
+        /** Relabels the primary button, for a gate that does something other than start. */
+        start?: {
+            label: LocaleTextAccessor;
+            tip: LocaleTextAccessor;
+            testid: string;
+        };
+        /** A second way out of the gate, beside the primary button. */
+        secondary?: {
+            label: LocaleTextAccessor;
+            tip: LocaleTextAccessor;
+            action: () => void;
+            testid: string;
+        };
     }
 
-    let { warnings, blocks, onstart, downloading }: Props = $props();
+    let { warnings, blocks, onstart, downloading, start, secondary }: Props =
+        $props();
 
     /** Names the scrolling body via the card's single heading. */
     const uid = $props.id();
@@ -58,6 +72,9 @@
     );
     let hasMusic = $derived(
         warnings.some((warning) => warning.kind === 'music'),
+    );
+    let missingBoard = $derived(
+        warnings.find((warning) => warning.kind === 'microbit-missing'),
     );
     let hasPermission = $derived(
         warnings.some((warning) => warning.kind === 'permission'),
@@ -83,7 +100,11 @@
                   ? (l) => l.musicsafety.warning.header
                   : hasUnmoderated
                     ? (l) => l.moderation.unmoderated.header
-                    : (l) => l.ui.output.permission.title,
+                    : missingBoard?.kind === 'microbit-missing'
+                      ? missingBoard.dropped
+                          ? (l) => l.ui.output.microbit.dropped.header
+                          : (l) => l.ui.output.microbit.missing.header
+                      : (l) => l.ui.output.permission.title,
     );
     let explanation = $derived<LocaleTextsAccessor | undefined>(
         blocked
@@ -222,14 +243,28 @@
              any output size. -->
         {#if hasItems && !blocked}
             <div class="actions">
-                <Button
-                    tip={(l) => l.ui.output.gate.start.tip}
-                    action={() => onstart()}
-                    background
-                    testid="start-gate-start"
-                >
-                    <LocalizedText path={(l) => l.ui.output.gate.start.label} />
-                </Button>
+                <div class="control-row buttons">
+                    <Button
+                        tip={start?.tip ?? ((l) => l.ui.output.gate.start.tip)}
+                        action={() => onstart()}
+                        background
+                        testid={start?.testid ?? 'start-gate-start'}
+                    >
+                        <LocalizedText
+                            path={start?.label ??
+                                ((l) => l.ui.output.gate.start.label)}
+                        />
+                    </Button>
+                    {#if secondary}
+                        <Button
+                            tip={secondary.tip}
+                            action={() => secondary.action()}
+                            testid={secondary.testid}
+                        >
+                            <LocalizedText path={secondary.label} />
+                        </Button>
+                    {/if}
+                </div>
                 {#if hasPermission}
                     <p class="note">
                         <LocalizedText
@@ -342,6 +377,10 @@
         gap: 0.5em;
         /* Never yields room to the scrolling body: this is the way out. */
         flex-shrink: 0;
+    }
+
+    .buttons {
+        justify-content: center;
     }
 
     .explanation {

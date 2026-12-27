@@ -1405,6 +1405,16 @@ export default class Project {
         return required;
     }
 
+    /** Whether this project's sources use a micro:bit, so the start gate can ask for one before it runs. */
+    usesMicroBit(): boolean {
+        const input = this.shares.input;
+        return [
+            input.MicroBitButton,
+            input.MicroBitTilt,
+            input.MicroBitGesture,
+        ].some((definition) => this.getReferences(definition).length > 0);
+    }
+
     withName(name: string) {
         return this.revised({ name });
     }

@@ -1592,6 +1592,31 @@ type UITexts = {
             /** [plain] Chip shown when an instrument's recordings couldn't load and it will sound synthesized */
             synthesized: Template<['instruments']>;
         };
+        /** Asking for a BBC micro:bit, for projects that use one */
+        microbit: {
+            /** [plain] Start gate item for a project that uses a BBC micro:bit; the browser will then ask which board to connect */
+            connect: string;
+            /** [plain] Start gate item for a project that uses a BBC micro:bit, in a browser that can't connect to one */
+            unsupported: string;
+            /** The card over the stage while a project that reads a BBC micro:bit runs with none connected */
+            missing: {
+                /** [plain] The card's heading */
+                header: string;
+                /** [formatted] What is happening and what the project does meanwhile */
+                explanation: FormattedText;
+            };
+            /** The same card after a connected BBC micro:bit stops answering */
+            dropped: {
+                /** [plain] The card's heading */
+                header: string;
+                /** [formatted] What is happening and what the project does meanwhile */
+                explanation: FormattedText;
+            };
+            /** The card's button that asks the browser for a BBC micro:bit */
+            retry: ButtonText;
+            /** The card's button that keeps the project running without a BBC micro:bit */
+            without: ButtonText;
+        };
         /** Chips explaining why output that collides by its letter shapes
          *  hasn't started moving, or why it collides by boxes instead */
         outline: {

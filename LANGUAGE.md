@@ -1358,6 +1358,16 @@ Pointer()
 Speech()
 ```
 
+Some read a [BBC micro:bit](https://microbit.org) connected over Bluetooth:
+
+```
+MicroBitButton()
+MicroBitTilt()
+MicroBitGesture()
+```
+
+`MicroBitButton` is `⊤` while its `button` (`'A'`, `'B'`, or `'logo'`, defaulting to `'A'`) is held. `MicroBitTilt` ticks with the animation frame and emits an `Acceleration` structure whose `x`, `y` and `z` are in gravities, so a board lying flat reads about `0 0 -1`; the board's readings are smoothed and rounded to hundredths, and a new value is reported only once some axis moves by at least two hundredths, so a board lying still stops changing. `MicroBitGesture` emits the name of the gesture the board recognizes, one of `'tilt up'`, `'tilt down'`, `'tilt left'`, `'tilt right'`, `'face up'`, `'face down'`, `'freefall'`, `'shake'`, `'2g'`, `'3g'`, `'6g'` and `'8g'`, and these names are code rather than prose, so they are never translated; the board's own "no gesture" reading is ignored, since it flickers on a board lying still. Every one starts at what a board lying untouched would report (`⊥`, `0 0 -1`, `'face up'`), so a program runs the same with no board connected, and records and replays like any other input. One board is shared by every stream on the page, and it stays connected across edits.
+
 Some are events from the physics engine:
 
 ```

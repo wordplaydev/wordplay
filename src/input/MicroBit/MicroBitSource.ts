@@ -1,0 +1,160 @@
+import { get, writable, type Readable } from 'svelte/store';
+import type { MicroBitEvent } from '#input/MicroBit/MicroBitEvents.ts';
+
+/**
+ * The one micro:bit a page talks to. Every MicroBit stream listens here, so a
+ * board connected once serves every program on the page and survives the
+ * evaluator being rebuilt on each edit. It is deliberately never disconnected
+ * when its last listener leaves: reconnecting to a remembered board over
+ * Bluetooth fails often enough (#1515) that dropping it between edits would
+ * strand students mid-lesson.
+ */
+
+export type MicroBitStatus =
+    /** This browser has no Web Bluetooth (Safari, Firefox). */
+    'unsupported' | 'disconnected' | 'connecting' | 'connected';
+
+/** What a connect attempt came to, so the start gate can say what happened. */
+export type MicroBitConnectResult =
+    'connected' | 'cancelled' | 'unsupported' | 'failed';
+
+/** The board itself, as the connection library presents it. An interface so tests can stand in a fake. */
+export interface MicroBitBoard {
+    connect(): Promise<MicroBitConnectResult>;
+    disconnect(): Promise<void>;
+}
+
+/** Makes a board that reports what it senses and when it connects or drops. */
+export type MicroBitBoardFactory = (
+    emit: (event: MicroBitEvent) => void,
+    connected: (connected: boolean) => void,
+) => Promise<MicroBitBoard>;
+
+function hasBluetooth(): boolean {
+    return typeof navigator !== 'undefined' && 'bluetooth' in navigator;
+}
+
+/** The library is only loaded once a page needs a board, keeping it off every page's bundle. */
+const defaultFactory: MicroBitBoardFactory = async (emit, connected) =>
+    (await import('#input/MicroBit/bluetoothBoard.ts')).createBluetoothBoard(
+        emit,
+        connected,
+    );
+
+let factory: MicroBitBoardFactory = defaultFactory;
+let supported = hasBluetooth();
+let board: Promise<MicroBitBoard> | undefined = undefined;
+const listeners = new Set<(event: MicroBitEvent) => void>();
+const status = writable<MicroBitStatus>(
+    supported ? 'disconnected' : 'unsupported',
+);
+
+/** Whether a board is connected, for the start gate and the reconnect button. */
+export const MicroBitStatusStore: Readable<MicroBitStatus> = status;
+
+/** Whether this page has already asked for a board. The start gate asks once per page,
+ * not on every edit, since each edit rebuilds the evaluator. */
+const asked = writable(false);
+export const MicroBitAskedStore: Readable<boolean> = asked;
+
+/** Whether the student chose to run without a board, by closing the picker or
+ *  pressing Run without. Cleared when a board connects, so a board that later
+ *  drops out is offered again. */
+const declined = writable(false);
+export const MicroBitDeclinedStore: Readable<boolean> = declined;
+
+/** Whether a board that was connected has since dropped out, which the stage
+ *  says differently from a board never connected. */
+const dropped = writable(false);
+export const MicroBitDroppedStore: Readable<boolean> = dropped;
+
+/** Keep running without a board until one connects. */
+export function declineMicroBit(): void {
+    declined.set(true);
+}
+
+function setStatus(next: MicroBitStatus) {
+    status.update((previous) => {
+        if (next === 'connected') {
+            declined.set(false);
+            dropped.set(false);
+        } else if (previous === 'connected' && next === 'disconnected')
+            dropped.set(true);
+        return next;
+    });
+}
+
+function getBoard(): Promise<MicroBitBoard> {
+    if (board === undefined) {
+        board = factory(
+            (event) => {
+                for (const listener of listeners) listener(event);
+            },
+            (isConnected) =>
+                setStatus(isConnected ? 'connected' : 'disconnected'),
+        );
+        if (typeof window !== 'undefined')
+            window.addEventListener('pagehide', () => void disconnect(), {
+                once: true,
+            });
+    }
+    return board;
+}
+
+/** Load the connection library ahead of a click that will need it, since the picker must open while the click still counts as a user gesture. */
+export function prepareMicroBit(): void {
+    if (supported) void getBoard().catch(() => undefined);
+}
+
+/**
+ * Ask the browser for a board. Must be called from a click: the browser only
+ * shows its device picker in response to one.
+ */
+export async function connectMicroBit(): Promise<MicroBitConnectResult> {
+    asked.set(true);
+    if (!supported) return 'unsupported';
+    // A connection already open stays open; asking again would drop it.
+    if (get(status) === 'connected') return 'connected';
+    setStatus('connecting');
+    try {
+        const result = await (await getBoard()).connect();
+        setStatus(result === 'connected' ? 'connected' : 'disconnected');
+        if (result === 'cancelled') declined.set(true);
+        return result;
+    } catch {
+        setStatus('disconnected');
+        return 'failed';
+    }
+}
+
+async function disconnect() {
+    if (board === undefined) return;
+    try {
+        await (await board).disconnect();
+    } catch {
+        // Leaving the page; nothing left to tell.
+    }
+}
+
+/** Hear everything the board reports. Returns a function that stops listening. */
+export function listenToMicroBit(
+    listener: (event: MicroBitEvent) => void,
+): () => void {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+}
+
+/** For tests: stand in a fake board, and forget any real one. */
+export function setMicroBitBoardFactory(
+    next: MicroBitBoardFactory | undefined,
+    isSupported = true,
+): void {
+    factory = next ?? defaultFactory;
+    supported = next === undefined ? hasBluetooth() : isSupported;
+    board = undefined;
+    listeners.clear();
+    asked.set(false);
+    declined.set(false);
+    dropped.set(false);
+    status.set(supported ? 'disconnected' : 'unsupported');
+}

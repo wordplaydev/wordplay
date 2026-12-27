@@ -910,6 +910,26 @@
             "outline": {
                 "loading": "$~正在等待字母形状加载，加载完之前什么都不会动……",
                 "boxes": "$~字母形状没有下载成功，所以这些文字会像盒子一样撞到东西。"
+            },
+            "microbit": {
+                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
+                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "missing": {
+                    "header": "$?No micro:bit connected",
+                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                },
+                "dropped": {
+                    "header": "$?Your micro:bit disconnected",
+                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                },
+                "retry": {
+                    "label": "$?Connect",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                },
+                "without": {
+                    "label": "$?Run without",
+                    "tip": "$?Keep running as if a board were lying flat"
+                }
             }
         },
         "timeline": {
@@ -1056,6 +1076,10 @@
                 "text": {
                     "header": "$~文本",
                     "explanation": "$~/来自网络的文本，以及字母的形状。/"
+                },
+                "microbit": {
+                    "header": "$?micro:bit",
+                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
                 }
             },
             "how": {

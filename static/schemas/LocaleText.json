@@ -3829,6 +3829,34 @@
                     "additionalProperties": false,
                     "description": "Documentation for input types.",
                     "properties": {
+                        "Acceleration": {
+                            "additionalProperties": false,
+                            "description": "The values that come out of a micro:bit tilt stream: acceleration in gravities.",
+                            "properties": {
+                                "doc": {
+                                    "$ref": "#/definitions/DocText",
+                                    "description": "[formatted] Documentation for this definition, to appear in the documentation browser."
+                                },
+                                "names": {
+                                    "$ref": "#/definitions/NameText",
+                                    "description": "[name] One or more names for this definition. Be careful not to introduce duplicates."
+                                },
+                                "x": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Acceleration from side to side."
+                                },
+                                "y": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Acceleration from front to back."
+                                },
+                                "z": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Acceleration up and down."
+                                }
+                            },
+                            "required": ["doc", "names", "x", "y", "z"],
+                            "type": "object"
+                        },
                         "Beat": {
                             "additionalProperties": false,
                             "description": "A stream of beats from playing music.",
@@ -4523,6 +4551,34 @@
                             },
                             "required": ["doc", "down", "key", "keys", "names"],
                             "type": "object"
+                        },
+                        "MicroBitButton": {
+                            "additionalProperties": false,
+                            "description": "A stream of whether one of a micro:bit's buttons is held.",
+                            "properties": {
+                                "button": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Which button to listen to: 'A', 'B', or 'logo'."
+                                },
+                                "doc": {
+                                    "$ref": "#/definitions/DocText",
+                                    "description": "[formatted] Documentation for this definition, to appear in the documentation browser."
+                                },
+                                "names": {
+                                    "$ref": "#/definitions/NameText",
+                                    "description": "[name] One or more names for this definition. Be careful not to introduce duplicates."
+                                }
+                            },
+                            "required": ["button", "doc", "names"],
+                            "type": "object"
+                        },
+                        "MicroBitGesture": {
+                            "$ref": "#/definitions/NameAndDoc",
+                            "description": "A stream of the gestures a micro:bit recognizes, such as 'shake'."
+                        },
+                        "MicroBitTilt": {
+                            "$ref": "#/definitions/NameAndDoc",
+                            "description": "A stream of a micro:bit's acceleration, which says how it is tilted."
                         },
                         "Moment": {
                             "additionalProperties": false,
@@ -5832,6 +5888,10 @@
                         "Beat",
                         "Downbeat",
                         "Part",
+                        "MicroBitButton",
+                        "MicroBitTilt",
+                        "MicroBitGesture",
+                        "Acceleration",
                         "Direction"
                     ],
                     "type": "object"
@@ -19901,6 +19961,10 @@
                                             "$ref": "#/definitions/HeaderAndExplanationText",
                                             "description": "Location header"
                                         },
+                                        "microbit": {
+                                            "$ref": "#/definitions/HeaderAndExplanationText",
+                                            "description": "Inputs from a BBC micro:bit header"
+                                        },
                                         "motion": {
                                             "$ref": "#/definitions/HeaderAndExplanationText",
                                             "description": "Inputs about output moving and colliding header"
@@ -19958,6 +20022,7 @@
                                         "motion",
                                         "listening",
                                         "camera",
+                                        "microbit",
                                         "scenes",
                                         "text",
                                         "reactions"
@@ -23105,6 +23170,75 @@
                                     "$ref": "#/definitions/Template%3C%5B%22%23count%22%2C%22container%22%2C%22example%22%5D%3E",
                                     "description": "[plain] Announced when too many outputs changed to list them. $count is how many, $container is what holds them, $example is one of the changes."
                                 },
+                                "microbit": {
+                                    "additionalProperties": false,
+                                    "description": "Asking for a BBC micro:bit, for projects that use one",
+                                    "properties": {
+                                        "connect": {
+                                            "description": "[plain] Start gate item for a project that uses a BBC micro:bit; the browser will then ask which board to connect",
+                                            "type": "string"
+                                        },
+                                        "dropped": {
+                                            "additionalProperties": false,
+                                            "description": "The same card after a connected BBC micro:bit stops answering",
+                                            "properties": {
+                                                "explanation": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] What is happening and what the project does meanwhile"
+                                                },
+                                                "header": {
+                                                    "description": "[plain] The card's heading",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "header",
+                                                "explanation"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "missing": {
+                                            "additionalProperties": false,
+                                            "description": "The card over the stage while a project that reads a BBC micro:bit runs with none connected",
+                                            "properties": {
+                                                "explanation": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] What is happening and what the project does meanwhile"
+                                                },
+                                                "header": {
+                                                    "description": "[plain] The card's heading",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "header",
+                                                "explanation"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "retry": {
+                                            "$ref": "#/definitions/ButtonText",
+                                            "description": "The card's button that asks the browser for a BBC micro:bit"
+                                        },
+                                        "unsupported": {
+                                            "description": "[plain] Start gate item for a project that uses a BBC micro:bit, in a browser that can't connect to one",
+                                            "type": "string"
+                                        },
+                                        "without": {
+                                            "$ref": "#/definitions/ButtonText",
+                                            "description": "The card's button that keeps the project running without a BBC micro:bit"
+                                        }
+                                    },
+                                    "required": [
+                                        "connect",
+                                        "unsupported",
+                                        "missing",
+                                        "dropped",
+                                        "retry",
+                                        "without"
+                                    ],
+                                    "type": "object"
+                                },
                                 "mode": {
                                     "additionalProperties": false,
                                     "description": "The evaluation mode switcher in the output toolbar",
@@ -23508,6 +23642,7 @@
                                 "download",
                                 "sensor",
                                 "sound",
+                                "microbit",
                                 "outline",
                                 "keypad"
                             ],

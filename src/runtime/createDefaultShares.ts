@@ -20,6 +20,10 @@ import { createPathType } from '#output/Output/Shape/Path.ts';
 import { createPolygonType } from '#output/Output/Shape/Polygon.ts';
 import { createSourceType } from '#output/Output/Source.ts';
 import { createButtonDefinition } from '#input/Button/Button.ts';
+import { createAccelerationType } from '#input/MicroBit/Acceleration.ts';
+import { createMicroBitButtonDefinition } from '#input/MicroBit/MicroBitButton.ts';
+import { createMicroBitGestureDefinition } from '#input/MicroBit/MicroBitGesture.ts';
+import { createMicroBitTiltDefinition } from '#input/MicroBit/MicroBitTilt.ts';
 import { createCameraDefinition } from '#input/Camera/Camera.ts';
 import { createChatDefinition } from '#input/Chat/Chat.ts';
 import { createChoiceDefinition } from '#input/Choice/Choice.ts';
@@ -88,6 +92,7 @@ export default function createDefaultShares(locales: Locales) {
     const ColorType = createColorType(locales);
     const DirectionType = createDirectionType(locales);
     const ReboundType = createReboundType(locales);
+    const AccelerationType = createAccelerationType(locales);
     const PhraseType = createPhraseType(locales);
     registerEvaluateAnalyzer(PhraseType, analyzePhraseEvaluate);
     const GroupType = createGroupType(locales);
@@ -139,6 +144,7 @@ export default function createDefaultShares(locales: Locales) {
         Velocity: VelocityType,
         Direction: DirectionType,
         Rebound: ReboundType,
+        Acceleration: AccelerationType,
         Gesture: HandType,
         Thing: ThingType,
         Expression: ExpressionType,
@@ -200,6 +206,9 @@ export default function createDefaultShares(locales: Locales) {
         Beat: createBeatDefinition(locales, DownbeatType),
         Scene: createSceneDefinition(locales, PhraseType, GroupType, ShapeType),
         Spotlight: createSpotlightDefinition(locales, SlateType),
+        MicroBitButton: createMicroBitButtonDefinition(locales),
+        MicroBitTilt: createMicroBitTiltDefinition(locales, AccelerationType),
+        MicroBitGesture: createMicroBitGestureDefinition(locales),
         Slate: SlateType,
         Reaction: createReactionDefinition(locales),
     };

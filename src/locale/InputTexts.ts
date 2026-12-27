@@ -330,6 +330,24 @@ type InputTexts = {
         /** The syllable this part is singing on this beat, if any. */
         words: NameAndDoc;
     };
+    /** A stream of whether one of a micro:bit's buttons is held. */
+    MicroBitButton: NameAndDoc & {
+        /** Which button to listen to: 'A', 'B', or 'logo'. */
+        button: NameAndDoc;
+    };
+    /** A stream of a micro:bit's acceleration, which says how it is tilted. */
+    MicroBitTilt: NameAndDoc;
+    /** A stream of the gestures a micro:bit recognizes, such as 'shake'. */
+    MicroBitGesture: NameAndDoc;
+    /** The values that come out of a micro:bit tilt stream: acceleration in gravities. */
+    Acceleration: NameAndDoc & {
+        /** Acceleration from side to side. */
+        x: NameAndDoc;
+        /** Acceleration from front to back. */
+        y: NameAndDoc;
+        /** Acceleration up and down. */
+        z: NameAndDoc;
+    };
     /** A vector indicating a direction and magnitude. */
     Direction: NameAndDoc & {
         /** The direction and magnitude on the x-axis */

@@ -186,6 +186,12 @@ test('inputs are grouped by what they sense, each stream just before the values 
     ]);
     expect(names(docs.camera)).toContain('Thing');
     expect(names(docs.camera)).toContain('Expression');
+    expect(names(docs.microbit)).toEqual([
+        'MicroBitButton',
+        'MicroBitTilt',
+        'Acceleration',
+        'MicroBitGesture',
+    ]);
     expect(names(docs.scenes)).toEqual(['Scene', 'Spotlight', 'Slate']);
     for (const concept of index.getPrimaryConceptsWithPurpose(Purpose.Inputs))
         expect(

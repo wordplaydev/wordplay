@@ -193,6 +193,7 @@ export function getOutputConcepts(
         types.Gesture,
         types.Thing,
         types.Expression,
+        types.Acceleration,
     ];
     return [
         ...Object.values(types).map((def) =>

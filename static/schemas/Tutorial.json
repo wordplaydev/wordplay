@@ -648,6 +648,22 @@
                     "type": "string"
                 },
                 {
+                    "const": "MicroBitButton",
+                    "type": "string"
+                },
+                {
+                    "const": "MicroBitTilt",
+                    "type": "string"
+                },
+                {
+                    "const": "MicroBitGesture",
+                    "type": "string"
+                },
+                {
+                    "const": "Acceleration",
+                    "type": "string"
+                },
+                {
                     "const": "Direction",
                     "type": "string"
                 },

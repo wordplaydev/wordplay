@@ -1396,6 +1396,26 @@
             "outline": {
                 "loading": "$~Teh tán jī-hîng ê hîng-tsōng, tsiah ē ū tōng-tsok…",
                 "boxes": "$~Jī-hîng ê hîng-tsōng bô the̍h-lâi, in-uī án-nī tsiah-ê jī tuì tiûⁿ-iūⁿ-á khah-kā."
+            },
+            "microbit": {
+                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
+                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "missing": {
+                    "header": "$?No micro:bit connected",
+                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                },
+                "dropped": {
+                    "header": "$?Your micro:bit disconnected",
+                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                },
+                "retry": {
+                    "label": "$?Connect",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                },
+                "without": {
+                    "label": "$?Run without",
+                    "tip": "$?Keep running as if a board were lying flat"
+                }
             }
         },
         "timeline": {
@@ -1555,6 +1575,10 @@
                 "reactions": {
                     "header": "$~Hóo-ìng",
                     "explanation": "$~/Huê-èng ia̍h-sī hun-sik su-ji̍p tsu-liāu-liû ê hong-sik./"
+                },
+                "microbit": {
+                    "header": "$?micro:bit",
+                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
                 }
             },
             "mode": {

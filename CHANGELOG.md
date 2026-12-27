@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Added
+
+- 📶 Programs can now use a BBC micro:bit's buttons, tilt, and gestures over Bluetooth, with `MicroBitButton`, `MicroBitTilt`, and `MicroBitGesture` in the [Guide](https://wordplay.dev/guide). (#1515)
+
 ## 0.48.0 - 2026-12-27
 
 ### Added
