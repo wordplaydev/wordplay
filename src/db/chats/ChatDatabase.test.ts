@@ -22,23 +22,6 @@ function opElements(operation: unknown): unknown[] {
     return operation.elements;
 }
 
-/** Whether a value a write carried is one of the chat's messages. Shallow, but
- *  enough to tell a message from whatever else a broken write would queue. */
-function isMessage(value: unknown): value is SerializedMessage {
-    return (
-        isRecord(value) &&
-        typeof value.id === 'string' &&
-        typeof value.creator === 'string'
-    );
-}
-
-/** The messages a write carried, checked rather than asserted. */
-function messagesOf(value: unknown): SerializedMessage[] {
-    if (!Array.isArray(value) || !value.every(isMessage))
-        throw new Error('not a list of messages');
-    return value;
-}
-
 /** A query snapshot with only the part the chat database reads. */
 function fakeQuerySnapshot(snapshot: {
     docs: { ref: unknown }[];
@@ -862,28 +845,6 @@ describe('ChatDatabase granular message operations', () => {
     });
 
     describe('toggleReaction', () => {
-        /** Let the transaction settle. The reaction write is deliberately not
-         *  awaited — an announcement that waits for the network never comes —
-         *  so the assertion has to wait for it rather than the caller. */
-        const settled = () => new Promise((resolve) => setTimeout(resolve, 0));
-
-        /** The conversation the transaction will read back, holding one
-         *  message with whatever reactions the test needs. */
-        function readsMessage(message: SerializedMessage) {
-            transactionReadSnap = {
-                exists: () => true,
-                data: () => ({
-                    v: 3,
-                    moderation: {},
-                    project: 'project-1',
-                    participants: ['user-1', 'user-2'],
-                    messages: [message],
-                    unread: [],
-                    type: 'project',
-                }),
-            };
-        }
-
         const message: SerializedMessage = {
             id: 'm1',
             time: 1000,
@@ -891,91 +852,68 @@ describe('ChatDatabase granular message operations', () => {
             text: 'look at this',
         };
 
-        it('adds the reacting creator to the emoji in a transaction', async () => {
-            readsMessage(message);
+        /** The one document write a reaction makes: the path and the change. */
+        function written() {
+            const [, path, operation] = must(
+                vi.mocked(updateDoc).mock.calls.at(-1),
+                'the reaction write',
+            );
+            return { path, operation };
+        }
 
+        /** What this session now shows as the message's reactions. */
+        const shown = () =>
+            must(db.chats.get('project-1'), 'the chat').getReactions('m1');
+
+        it('adds the reacting creator to the emoji, in their own key', () => {
             const added = db.toggleReaction(
                 makeChat({}, [message]),
                 message,
                 '👍',
                 true,
             );
-            await settled();
 
             expect(added).toBe(true);
-            const data = {
-                messages: messagesOf(
-                    fieldsOf(
-                        must(lastTransactionOps[0], 'the transaction').data,
-                    ).messages,
-                ),
-            };
-            expect(data.messages[0]?.reactions).toEqual({ '👍': ['user-1'] });
+            expect(shown()).toEqual({ '👍': ['user-1'] });
+            const { path, operation } = written();
+            expect(path).toMatchObject({ segments: ['reactions', 'user-1'] });
+            expect(operation).toMatchObject({ _op: 'arrayUnion' });
+            expect(opElements(operation)).toEqual(['👍']);
         });
 
-        it('drops an emoji nobody is left choosing', async () => {
+        it('drops an emoji nobody is left choosing', () => {
             const reacted = { ...message, reactions: { '👍': ['user-1'] } };
-            readsMessage(reacted);
 
             db.toggleReaction(makeChat({}, [reacted]), reacted, '👍', false);
-            await settled();
 
-            // The emoji goes rather than being left as an empty list, and with
-            // the last emoji gone the field goes too, so an abandoned reaction
-            // doesn't sit in the document forever.
-            const data = {
-                messages: messagesOf(
-                    fieldsOf(
-                        must(lastTransactionOps[0], 'the transaction').data,
-                    ).messages,
-                ),
-            };
-            expect(data.messages[0]?.reactions).toBeUndefined();
+            // The emoji goes rather than being left as an empty list.
+            expect(shown()['👍']).toBeUndefined();
+            expect(written().operation).toMatchObject({ _op: 'arrayRemove' });
         });
 
-        it('keeps other creators reacting when one takes theirs back', async () => {
+        it('keeps other creators reacting when one takes theirs back', () => {
             const reacted = {
                 ...message,
                 reactions: { '👍': ['user-1', 'user-2'] },
             };
-            readsMessage(reacted);
 
             db.toggleReaction(makeChat({}, [reacted]), reacted, '👍', false);
-            await settled();
 
-            const data = {
-                messages: messagesOf(
-                    fieldsOf(
-                        must(lastTransactionOps[0], 'the transaction').data,
-                    ).messages,
-                ),
-            };
-            expect(data.messages[0]?.reactions).toEqual({ '👍': ['user-2'] });
+            expect(shown()).toEqual({ '👍': ['user-2'] });
         });
 
-        it('stores a reaction under its bare codepoints', async () => {
-            readsMessage(message);
-
+        it('stores a reaction under its bare codepoints', () => {
             // ❤️ carries U+FE0F. A presentation selector says how a glyph is
             // drawn, not which glyph it is, so keying on it would give ❤ and
             // ❤️ one count each — and which one someone sent would depend on
             // whether they used the quick row or the chooser.
             db.toggleReaction(makeChat({}, [message]), message, '❤️', true);
-            await settled();
 
-            const data = {
-                messages: messagesOf(
-                    fieldsOf(
-                        must(lastTransactionOps[0], 'the transaction').data,
-                    ).messages,
-                ),
-            };
-            expect(Object.keys(data.messages[0]?.reactions ?? {})).toEqual([
-                '❤',
-            ]);
+            expect(opElements(written().operation)).toEqual(['❤']);
+            expect(Object.keys(shown())).toEqual(['❤']);
         });
 
-        it('refuses a new emoji past the cap, and says so', async () => {
+        it('refuses a new emoji past the cap, and says so', () => {
             // Full of distinct emoji, none of them the one being added.
             const reactions = Object.fromEntries(
                 Array.from({ length: MAX_REACTIONS_PER_MESSAGE }, (_, i) => [
@@ -984,7 +922,6 @@ describe('ChatDatabase granular message operations', () => {
                 ]),
             );
             const full = { ...message, reactions };
-            readsMessage(full);
 
             const added = db.toggleReaction(
                 makeChat({}, [full]),
@@ -992,15 +929,14 @@ describe('ChatDatabase granular message operations', () => {
                 '🎉',
                 true,
             );
-            await settled();
 
             // Refused rather than silently ignored, so the caller can say why,
             // and nothing was written.
             expect(added).toBe(false);
-            expect(lastTransactionOps).toHaveLength(0);
+            expect(updateDoc).not.toHaveBeenCalled();
         });
 
-        it('still lets a creator join an emoji the message already has when full', async () => {
+        it('still lets a creator join an emoji the message already has when full', () => {
             const reactions = Object.fromEntries(
                 Array.from({ length: MAX_REACTIONS_PER_MESSAGE }, (_, i) => [
                     String.fromCodePoint(0x1f600 + i),
@@ -1008,7 +944,6 @@ describe('ChatDatabase granular message operations', () => {
                 ]),
             );
             const full = { ...message, reactions };
-            readsMessage(full);
 
             const added = db.toggleReaction(
                 makeChat({}, [full]),
@@ -1016,31 +951,18 @@ describe('ChatDatabase granular message operations', () => {
                 '😀',
                 true,
             );
-            await settled();
 
             expect(added).toBe(true);
         });
     });
 
     describe('deleteMessage', () => {
-        it('uses a transaction that nulls the message text in-place', async () => {
+        it('takes the words away in the message’s own document', async () => {
             const existingMessage: SerializedMessage = {
                 id: 'm1',
                 time: 1000,
                 creator: 'user-1',
                 text: 'oops',
-            };
-            transactionReadSnap = {
-                exists: () => true,
-                data: () => ({
-                    v: 3,
-                    moderation: {},
-                    project: 'project-1',
-                    participants: ['user-1', 'user-2'],
-                    messages: [existingMessage],
-                    unread: [],
-                    type: 'project',
-                }),
             };
 
             await db.deleteMessage(
@@ -1048,17 +970,15 @@ describe('ChatDatabase granular message operations', () => {
                 existingMessage,
             );
 
-            const data = {
-                messages: messagesOf(
-                    fieldsOf(
-                        must(lastTransactionOps[0], 'the transaction').data,
-                    ).messages,
-                ),
-            };
-            expect(data.messages[0]).toMatchObject({
-                id: 'm1',
-                text: null,
+            const [ref, data] = must(
+                vi.mocked(updateDoc).mock.calls[0],
+                'the withdrawal',
+            );
+            expect(ref).toMatchObject({
+                _ref: { collection: MessagesOfProject, id: 'm1' },
             });
+            expect(data).toEqual({ text: null });
+            expect(lastTransactionOps).toHaveLength(0);
         });
 
         it('deletes the message from every language the chat has cached', async () => {
@@ -1099,10 +1019,11 @@ describe('ChatDatabase granular message operations', () => {
                 existingMessage,
             );
 
-            expect(updateDoc).toHaveBeenCalledTimes(1);
+            // The withdrawal first, then the cached translation.
+            expect(updateDoc).toHaveBeenCalledTimes(2);
             const [ref, data] = must(
-                vi.mocked(updateDoc).mock.calls[0],
-                'the updateDoc call asserted above',
+                vi.mocked(updateDoc).mock.calls[1],
+                'the translation removal',
             );
             expect(ref).toMatchObject({
                 _ref: { collection: 'chats/project-1/translations', id: 'es' },

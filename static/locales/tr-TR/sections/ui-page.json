@@ -881,7 +881,36 @@
                     "Akademik yıl boyunca (36 hafta) haftada 10 saat, saatte 20 USD//saat ve yaz döneminde 2 lisans öğrencisi (12 hafta) ve bulut hizmetleri varsayarak, mevcut maliyetlerimiz yılda yaklaşık 60.000 USD//saattir.",
                     "Eğer 2.400 kişi yılda 25 ABD doları bağışta bulunsaydı, bu mevcut maliyetlerimizi karşılardı; aşan miktar ise daha fazla öğrenciye ve öğretmene tazminat olarak giderilirdi.",
                     "Bu 2.400 kişiden biri olabilir misiniz? Eğer öyleyse, işte Washington Üniversitesi bağış bağlantısı:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Wordplay'i çalışır tutmanın maliyeti",
+                    "explanation": "$~Bu, @wordplay çalışır kalsın diye Google'ın ve diğer hizmetlerimizin her ay ne kadar ücret aldığını tahmin eder. Onu geliştiren insanlar buna dahil değildir. Hesap, son 30 günde @wordplay kullanan kişi sayısından başlar. Daha fazlasının neye mal olacağını görmek için sürgüleri oynat. Kullandığı modeli, Washington Üniversitesi'nden iki öğrenci olan Issy Chen ve Siran Luo tasarladı.",
+                    "classes": "$~Sınıflar",
+                    "students": "$~Her sınıftaki öğrenci sayısı",
+                    "lessons": "$~Haftada kaç ders",
+                    "minutes": "$~Her dersin dakikası",
+                    "creators": "$~Kendi başına üretenler",
+                    "hours": "$~Her birinin haftada üretim saati",
+                    "total": "$~Ayda yaklaşık $cost",
+                    "gift": "$~$gift tutarındaki bir bağış, yaklaşık $#hours[$hours saat|$hours saat] ders süresini karşılar.",
+                    "breakdown": "$~Para nereye gidiyor",
+                    "service": "$~Hizmet",
+                    "cost": "$~Aylık",
+                    "services": {
+                        "reads": "$~Kaydedilen çalışmaları okuma",
+                        "writes": "$~Çalışmaları kaydetme",
+                        "deletes": "$~Eski çalışmaları silme",
+                        "storage": "$~Çalışmaları saklama",
+                        "functions": "$~Sunucularımızdaki kod",
+                        "hosting": "$~Web sitesini gönderme",
+                        "mail": "$~E-posta",
+                        "checks": "$~Botları kontrol etme",
+                        "translation": "$~Çeviri",
+                        "fixed": "$~Her zaman açık olan hizmetler"
+                    },
+                    "actual": "$~Son 30 günde veritabanımız $reads belge okudu ve $writes belge kaydetti.",
+                    "checked": "$~Fiyatlar en son $date tarihinde kontrol edildi."
+                }
             },
             "characters": {
                 "header": "$~Karakterler",

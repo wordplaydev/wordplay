@@ -1363,7 +1363,36 @@
                     "Hamare maujooda akhraajaat, yeh maan kar ke tadreesi saal (36 hafte) mein 5 undergraduate talba $$20 USD//ghanta ke hisaab se hafte mein 10 ghante kaam karein, aur garmiyon (12 hafte) mein 2 talba, aur saath mein cloud khidmaat, saalana takreeban $$60K USD hain.",
                     "Agar 2,400 log har saal $$25 USD dein, to yeh hamare maujooda akhraajaat poore kar dega, aur jo baqi bachega woh mazeed talba aur ustaadon ko muaavza dene mein lagega.",
                     "Kya aap un 2,400 logon mein se ek ban sakte hain? Agar haan, to yeh hamara University of Washington ka atiya dene ka link hai:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Wordplay chalane ka kharcha",
+                    "explanation": "$~Yeh andaaza batata hai ke Google aur hamari doosri services har mahine @wordplay ko chalaye rakhne ke liye kitna kharcha leti hain. Is mein woh log shamil nahin jo ise banate hain. Yeh is baat se shuru hota hai ke pichhle 30 dinon mein kitne logon ne @wordplay istemaal kiya. Sliders hilayein aur dekhein ke zyada logon par kitna kharcha aayega. Issy Chen aur Siran Luo, University of Washington ke do talib-e-ilm, ne woh model banaya jo yeh istemaal karta hai.",
+                    "classes": "$~Jamaatein",
+                    "students": "$~Har jamaat mein talib-e-ilm",
+                    "lessons": "$~Har hafte ke sabaq",
+                    "minutes": "$~Har sabaq ke minute",
+                    "creators": "$~Akele banane wale log",
+                    "hours": "$~Har ek ke har hafte banane ke ghante",
+                    "total": "$~Takreeban $cost har mahina",
+                    "gift": "$~$gift ka tohfa takreeban $#hours[$hours ghante|$hours ghanton] ke jamaat ke waqt ka kharcha utha leta hai.",
+                    "breakdown": "$~Paisa kahan jaata hai",
+                    "service": "$~Service",
+                    "cost": "$~Har mahine",
+                    "services": {
+                        "reads": "$~Mehfooz kiya hua kaam parhna",
+                        "writes": "$~Kaam mehfooz karna",
+                        "deletes": "$~Purana kaam mitana",
+                        "storage": "$~Kaam jama rakhna",
+                        "functions": "$~Hamare servers par code",
+                        "hosting": "$~Website bhejna",
+                        "mail": "$~Email",
+                        "checks": "$~Bots ki jaanch",
+                        "translation": "$~Tarjuma",
+                        "fixed": "$~Hamesha chalne wali services"
+                    },
+                    "actual": "$~Pichhle 30 dinon mein hamare database ne $reads documents parhe aur $writes mehfooz kiye.",
+                    "checked": "$~Qeematein aakhri baar $date ko dekhi gayin."
+                }
             },
             "design": {
                 "header": "$~Naqsha",

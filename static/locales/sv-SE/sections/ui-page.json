@@ -881,7 +881,36 @@
                     "Våra nuvarande kostnader, förutsatt att 5 studenter på $20 USD//timme, 10 timmar//vecka under läsåret (36 veckor) och 2 studenter under sommaren (12 veckor), plus molntjänster, är cirka $60K USD per år.",
                     "Om 2 400 personer gav $25 USD per år, skulle det täcka våra nuvarande kostnader, med eventuell överskottskompensation till fler elever och lärare.",
                     "Kan du vara en av dessa 2 400 personer? Om så är fallet, här är vår University of Washington som ger länk:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Vad det kostar att driva Wordplay",
+                    "explanation": "$~Det här är en uppskattning av vad Google och våra andra tjänster tar betalt varje månad för att hålla @wordplay igång. Det räknar inte med de människor som bygger det. Uppskattningen utgår från hur många som använde @wordplay de senaste 30 dagarna. Flytta reglagen för att se vad mer skulle kosta. Issy Chen och Siran Luo, två studenter vid University of Washington, har gjort modellen som används.",
+                    "classes": "$~Klasser",
+                    "students": "$~Elever i varje klass",
+                    "lessons": "$~Lektioner varje vecka",
+                    "minutes": "$~Minuter i varje lektion",
+                    "creators": "$~Personer som skapar på egen hand",
+                    "hours": "$~Timmar som var och en skapar per vecka",
+                    "total": "$~Ungefär $cost i månaden",
+                    "gift": "$~En gåva på $gift betalar ungefär $#hours[$hours timme|$hours timmar] av lektionstid.",
+                    "breakdown": "$~Vart pengarna går",
+                    "service": "$~Tjänst",
+                    "cost": "$~Varje månad",
+                    "services": {
+                        "reads": "$~Läsa sparat arbete",
+                        "writes": "$~Spara arbete",
+                        "deletes": "$~Ta bort gammalt arbete",
+                        "storage": "$~Lagra arbete",
+                        "functions": "$~Kod på våra servrar",
+                        "hosting": "$~Skicka webbplatsen",
+                        "mail": "$~E-post",
+                        "checks": "$~Kontrollera om det är botar",
+                        "translation": "$~Översättning",
+                        "fixed": "$~Tjänster som alltid är igång"
+                    },
+                    "actual": "$~Under de senaste 30 dagarna läste vår databas $reads dokument och sparade $writes.",
+                    "checked": "$~Priserna kontrollerades senast $date."
+                }
             },
             "characters": {
                 "header": "$~Karaktärer",

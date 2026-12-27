@@ -3,17 +3,22 @@
  * reads, writes and deletes, and each function's invocations.
  *
  *   npx tsx tests/load/usage.ts <start ISO> <end ISO> [--per-minute]
+ *   npx tsx tests/load/usage.ts <start ISO> <end ISO> --student-hours <n>
  *
  * Per minute, it shows reads, writes and rule evaluations refused, which is
  * how a retry storm after an outage would show.
+ *
+ * With --student-hours, it also divides the totals by the student-hours worked
+ * in the window, in the units src/costs/rates.ts takes, for re-measuring them.
  *
  * Monitoring trails by a few minutes, so read a window that ended a while ago.
  * The service account needs the Monitoring Viewer role.
  */
 import { adminApp, LoadProject } from './environment';
 
-const [start = '', end = '', mode = ''] = process.argv.slice(2);
+const [start = '', end = '', mode = '', count = ''] = process.argv.slice(2);
 const perMinute = mode === '--per-minute';
+const studentHours = mode === '--student-hours' ? Number(count) : undefined;
 
 async function series(token: string, metric: string, groupBy?: string) {
     const window = (new Date(end).getTime() - new Date(start).getTime()) / 1000;
@@ -158,6 +163,24 @@ async function main() {
         ),
     };
     console.log(JSON.stringify(report, null, 2));
+    if (studentHours !== undefined && studentHours > 0) {
+        const calls = Object.values(report.functions).reduce(
+            (sum, value) => sum + value,
+            0,
+        );
+        console.log(
+            JSON.stringify(
+                {
+                    readsPerStudentHour: report.reads / studentHours,
+                    writesPerStudentHour: report.writes / studentHours,
+                    deletesPerStudentHour: report.deletes / studentHours,
+                    callsPerStudentHour: calls / studentHours,
+                },
+                null,
+                2,
+            ),
+        );
+    }
 }
 
 await main();

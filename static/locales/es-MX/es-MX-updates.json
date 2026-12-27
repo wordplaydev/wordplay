@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Arreglamos un problema por el que un enlace compartido a un proyecto de ejemplo mostraba su nombre en todos los idiomas a la vez, con comillas y códigos de idioma.",
         "e8aa5a5adba51": "$~Arreglamos un problema por el que volver a intentar después de que se interrumpió la creación de una clase decía que los nombres de usuaria de tus propios estudiantes ya estaban ocupados.",
         "e33aa8b176cc6": "$~Arreglamos un problema en Safari por el que abrir otra página justo después de iniciar sesión podía impedir que tus proyectos se guardaran en tu dispositivo.",
-        "e69358457a346": "$~Arreglamos un problema por el que una página que se quedaba abierta durante toda una lección se ponía cada vez más lenta."
+        "e69358457a346": "$~Arreglamos un problema por el que una página que se quedaba abierta durante toda una lección se ponía cada vez más lenta.",
+        "e058fc7f042a0": "$~La página <Donar@https://wordplay.dev/donate> ahora calcula cuánto cuesta cada mes mantener Wordplay en funcionamiento, con controles deslizantes para ver cuánto costarían más clases.",
+        "e99994093b652": "$~Arreglamos un problema por el que no se podía llegar con el teclado a un chat que aún no tenía mensajes."
     }
 }

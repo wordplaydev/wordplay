@@ -136,8 +136,19 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('a participant can add a message', async () => {
+    it('a participant marks who has yet to read the conversation', async () => {
         await assertSucceeds(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({ unread: [Users.Owner] }),
+        );
+    });
+
+    // Every conversation was moved to the `messages` subcollection, where a
+    // message is held to its author; a rule cannot reach inside an array to do
+    // the same, so nobody may write the old list at all.
+    it('the old list of messages is closed to adding', async () => {
+        await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
                 .update({
@@ -154,13 +165,8 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('a participant can react to a message', async () => {
-        // Reactions, reply parents, and code references all live inside the
-        // message objects rather than in a map of their own, which is what lets
-        // them exist without a rules change: `messages` is already a key a
-        // participant may write. A reaction edits an element in place, so the
-        // array is the same length, which the size guard below requires.
-        await assertSucceeds(
+    it('to reacting', async () => {
+        await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
                 .update({
@@ -177,28 +183,8 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('a stranger cannot react, however small the edit', async () => {
-        await assertFails(
-            as(Users.Stranger)
-                .doc(`chats/${Chat}`)
-                .update({
-                    messages: [
-                        {
-                            id: 'm1',
-                            time: 1,
-                            creator: Users.Owner,
-                            text: 'hi',
-                            reactions: { '👍': [Users.Stranger] },
-                        },
-                    ],
-                }),
-        );
-    });
-
-    it('a participant cannot slip a decision in alongside a reaction', async () => {
-        // The same guard as the message case below, checked here because a
-        // reaction is the one edit that rewrites an existing message and so is
-        // the natural place to try hiding something else.
+    it('to rewriting someone else’s words', async () => {
+        // The hole the list left open, which kept this test skipped.
         await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
@@ -208,12 +194,18 @@ describe('chats: participants take part, the project owner disposes', () => {
                             id: 'm1',
                             time: 1,
                             creator: Users.Owner,
-                            text: 'hi',
-                            reactions: { '👍': [Users.Collaborator] },
+                            text: 'words the owner never wrote',
                         },
                     ],
-                    moderation: { m1: 'approved' },
                 }),
+        );
+    });
+
+    it('and to emptying it to erase the record', async () => {
+        await assertFails(
+            as(Users.Collaborator)
+                .doc(`chats/${Chat}`)
+                .update({ messages: [] }),
         );
     });
 
@@ -244,20 +236,12 @@ describe('chats: participants take part, the project owner disposes', () => {
         );
     });
 
-    it('nor slip a decision in alongside a legitimate message', async () => {
+    it('nor slip a decision in alongside who has read it', async () => {
         await assertFails(
             as(Users.Collaborator)
                 .doc(`chats/${Chat}`)
                 .update({
-                    messages: [
-                        { id: 'm1', time: 1, creator: Users.Owner, text: 'hi' },
-                        {
-                            id: 'm2',
-                            time: 2,
-                            creator: Users.Collaborator,
-                            text: 'hello',
-                        },
-                    ],
+                    unread: [Users.Owner],
                     moderation: { m1: 'approved' },
                 }),
         );
@@ -288,10 +272,7 @@ describe('chats: participants take part, the project owner disposes', () => {
             project: Chat,
             type: 'project',
             participants,
-            messages: [
-                { id: 'm1', time: 1, creator: Users.Owner, text: 'hi' },
-                { id: 'm2', time: 2, creator: Users.Collaborator, text: 'yo' },
-            ],
+            messages: [{ id: 'm1', time: 1, creator: Users.Owner, text: 'hi' }],
             // What this client last saw, before the decision above.
             moderation: {},
             unread: [],
@@ -315,10 +296,9 @@ describe('chats: participants take part, the project owner disposes', () => {
         it('but the narrow write the client now sends succeeds', async () => {
             await serverDecides();
             await assertSucceeds(
-                as(Users.Collaborator).doc(`chats/${Chat}`).update({
-                    messages: stale.messages,
-                    unread: stale.unread,
-                }),
+                as(Users.Collaborator)
+                    .doc(`chats/${Chat}`)
+                    .update({ unread: [Users.Owner] }),
             );
         });
 
@@ -348,10 +328,9 @@ describe('chats: participants take part, the project owner disposes', () => {
             });
 
             await assertSucceeds(
-                as(Users.Collaborator).doc(`chats/${Orphan}`).update({
-                    messages: stale.messages,
-                    unread: stale.unread,
-                }),
+                as(Users.Collaborator)
+                    .doc(`chats/${Orphan}`)
+                    .update({ unread: [Users.Owner] }),
             );
             await assertFails(
                 as(Users.Collaborator)
@@ -359,36 +338,6 @@ describe('chats: participants take part, the project owner disposes', () => {
                     .set({ ...stale, project: Orphan }),
             );
         });
-    });
-
-    it('nor drop messages to erase the record', async () => {
-        await assertFails(
-            as(Users.Collaborator)
-                .doc(`chats/${Chat}`)
-                .update({ messages: [] }),
-        );
-    });
-
-    it.skip('a participant cannot rewrite someone else’s message text', async () => {
-        // Not closed, and not closable by a rule of this shape: an append-only
-        // guard over `messages` would make soft-deleting your own message
-        // inexpressible, and hasAll over an array that may approach 128KB
-        // risks the rules expression limits. Messages as a subcollection is
-        // the fix; skipped rather than deleted so the gap stays visible.
-        await assertFails(
-            as(Users.Collaborator)
-                .doc(`chats/${Chat}`)
-                .update({
-                    messages: [
-                        {
-                            id: 'm1',
-                            time: 1,
-                            creator: Users.Owner,
-                            text: 'words the owner never wrote',
-                        },
-                    ],
-                }),
-        );
     });
 
     it('the project owner can delete the chat, which is how deleting a project works', async () => {
@@ -668,6 +617,15 @@ describe('chats: started by someone who may take part, about something that exis
             chat.set({ ...good, moderation: { m1: 'approved' } }),
         );
         await assertFails(chat.set({ ...good, project: Chat }));
+        // Messages are documents of their own from the first one.
+        await assertFails(
+            chat.set({
+                ...good,
+                messages: [
+                    { id: 'm1', time: 1, creator: Users.Owner, text: 'hi' },
+                ],
+            }),
+        );
         await assertFails(
             chat.set({ ...good, participants: [Users.Collaborator] }),
         );

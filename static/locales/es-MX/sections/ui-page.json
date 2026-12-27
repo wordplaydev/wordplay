@@ -707,7 +707,36 @@
                     "Nuestros costos actuales, asumiendo 5 estudiantes universitarios a $$20 USD//hora, 10 horas//semana durante el año académico (36 semanas) y 2 estudiantes universitarios durante el verano (12 semanas), más servicios en la nube, son aproximadamente $$60,000 USD por año.",
                     "Si 2,400 personas donaran $$25 USD al año, eso cubriría nuestros costos actuales, y cualquier excedente se destinaría a compensar a más estudiantes y profesores.",
                     "¿Puedes ser una de esas 2,400 personas? Si es así, aquí está nuestro enlace de donación de la Universidad de Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Cuánto cuesta mantener Wordplay en marcha",
+                    "explanation": "$~Esto calcula lo que cobran Google y nuestros otros servicios cada mes para mantener @wordplay funcionando. No incluye a las personas que lo construyen. Parte de cuántas personas usaron @wordplay en los últimos 30 días; mueve los controles deslizantes para ver cuánto costaría tener más. Issy Chen y Siran Luo, dos estudiantes de la Universidad de Washington, diseñaron el modelo que usa.",
+                    "classes": "$~Clases",
+                    "students": "$~Estudiantes en cada clase",
+                    "lessons": "$~Lecciones por semana",
+                    "minutes": "$~Minutos en cada lección",
+                    "creators": "$~Personas que crean por su cuenta",
+                    "hours": "$~Horas que crea cada una en una semana",
+                    "total": "$~Unos $cost al mes",
+                    "gift": "$~Un donativo de $gift paga unas $#hours[$hours hora|$hours horas|$hours horas] de clase.",
+                    "breakdown": "$~A dónde va el dinero",
+                    "service": "$~Servicio",
+                    "cost": "$~Cada mes",
+                    "services": {
+                        "reads": "$~Leer trabajo guardado",
+                        "writes": "$~Guardar trabajo",
+                        "deletes": "$~Borrar trabajo viejo",
+                        "storage": "$~Almacenar trabajo",
+                        "functions": "$~Código en nuestros servidores",
+                        "hosting": "$~Enviar el sitio web",
+                        "mail": "$~Correo electrónico",
+                        "checks": "$~Detectar bots",
+                        "translation": "$~Traducción",
+                        "fixed": "$~Servicios que siempre están encendidos"
+                    },
+                    "actual": "$~En los últimos 30 días, nuestra base de datos leyó $reads documentos y guardó $writes.",
+                    "checked": "$~Precios revisados por última vez el $date."
+                }
             },
             "teach": {
                 "header": "$~Enseñar",

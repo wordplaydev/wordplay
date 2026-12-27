@@ -1239,7 +1239,36 @@
                     "Ang aming kasalukuyang mga gastos, sa pag-aakalang 5 undergraduate na nasa $$20 USD//oras, 10 oras//linggo sa panahon ng akademikong taon (36 na linggo) at 2 undergraduate sa panahon ng tag-araw (12 linggo), kasama ang mga serbisyo sa cloud, ay humigit-kumulang $$60K USD bawat taon.",
                     "Kung 2,400 katao ang magbibigay ng $$25 USD kada taon, masasagot na nito ang kasalukuyan nating mga gastusin, at ang anumang sobra ay magagamit na sa mas maraming estudyante at guro.",
                     "Maaari ka bang maging isa sa 2,400 taong iyon? Kung gayon, narito ang aming link sa pagbibigay mula sa University of Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Magkano ang gastos sa pagpapatakbo ng Wordplay",
+                    "explanation": "$~Tinatantya nito kung magkano ang singil ng Google at ng iba pa naming serbisyo bawat buwan para manatiling tumatakbo ang @wordplay. Hindi kasama rito ang mga taong gumagawa nito. Nagsisimula ito sa dami ng taong gumamit ng @wordplay sa nakaraang 30 araw. Ilipat ang mga slider para makita kung magkano ang magiging gastos kung mas marami pa. Sina Issy Chen at Siran Luo, dalawang estudyante ng University of Washington, ang nagdisenyo ng modelong ginagamit nito.",
+                    "classes": "$~Mga klase",
+                    "students": "$~Mga estudyante sa bawat klase",
+                    "lessons": "$~Mga aralin bawat linggo",
+                    "minutes": "$~Minuto sa bawat aralin",
+                    "creators": "$~Mga taong gumagawa nang mag-isa",
+                    "hours": "$~Oras na ginugugol ng bawat isa sa paggawa sa isang linggo",
+                    "total": "$~Mga $cost bawat buwan",
+                    "gift": "$~Ang regalong $gift ay sapat para sa humigit-kumulang $#hours[$hours oras|$hours oras] ng klase.",
+                    "breakdown": "$~Saan napupunta ang pera",
+                    "service": "$~Serbisyo",
+                    "cost": "$~Bawat buwan",
+                    "services": {
+                        "reads": "$~Pagbabasa ng mga naka-save na gawa",
+                        "writes": "$~Pag-save ng gawa",
+                        "deletes": "$~Pagbura ng lumang gawa",
+                        "storage": "$~Pag-iimbak ng gawa",
+                        "functions": "$~Kodigo sa aming mga server",
+                        "hosting": "$~Pagpapadala ng website",
+                        "mail": "$~Email",
+                        "checks": "$~Pagsuri para sa mga bot",
+                        "translation": "$~Pagsasalin",
+                        "fixed": "$~Mga serbisyong laging bukas"
+                    },
+                    "actual": "$~Sa nakaraang 30 araw, nagbasa ang aming database ng $reads dokumento at nag-save ng $writes.",
+                    "checked": "$~Huling sinuri ang mga presyo noong $date."
+                }
             },
             "design": {
                 "header": "$~Disenyo",

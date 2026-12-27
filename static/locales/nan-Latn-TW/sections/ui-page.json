@@ -1359,7 +1359,36 @@
                     "Guán tsit-má ê khai-siáu, sǹg 5 ê tāi-ha̍k-seng, múi sió-sî $$20 bí-kim, ha̍k-nî tiong múi lé-pài 10 ê tsîng-thâu (36 lé-pài), 7-gue̍h tiong ū 2 ê tāi-ha̍k-seng (12 lé-pài), tsiāu-tshiūnn hûn-tuān hok-bū, tsóng-kiōng múi nî iok $$60K bí-kim.",
                     "Ná ū 2,400 ê lâng múi nî hō $$25 bí-kim, tō ē-sái kè-tshái guán tsit-má ê khai-siáu, tshun-lòh-lâi ê tō hō khah-tsē ha̍k-seng kap lāu-su.",
                     "Lí ē-sái sī tsit 2,400 ê lâng tiong-kan ê tsi̍t-ê bô? Nā ē-sái, tsia sī guán Uá-sîn-tùn Tāi-ha̍k ê pòo-tsō liân-kiat:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Wordplay uann-tsînn jīn-ūi kuí khoo",
+                    "explanation": "$~Tse sǹg-ták-á Google kap lán ê pa̍t-khuán hok-bū múi-kò-gue̍h tio̍h tsīn lōo-tsînn, lâi hōo @wordplay kè-sio̍k ūn-tsó. Bô sǹg tsiah-ê kiàn-tsō ê lâng. Sǹg-ták ê khai-sí, sī tsa̍p-gue̍h 30 ji̍t lāi ū guā-tsē lâng tī @wordplay iōng-kuè; lí ē-tàng thè-tōng uānn-tōng-tiâu, khuànn koh-khah-tsē ê lâng ē tsīn guā-tsē tsînn. Tsit-ê mô-hîng sī Issy Chen kap Siran Luo, nn̄g-ê Washington Tāi-ha̍k ê ha̍k-sing, siat-kè--ê.",
+                    "classes": "$~Pan",
+                    "students": "$~Múi-pan ê ha̍k-sing",
+                    "lessons": "$~Múi-lé-pài ê khò-tsheng",
+                    "minutes": "$~Múi-tsi̍t-tsiah khò ê hun-tsíng",
+                    "creators": "$~Tsū-kí tsàu-tsok ê lâng",
+                    "hours": "$~In múi-ê lâng tsi̍t-lé-pài tsàu-tsok ê tsióng-tàu",
+                    "total": "$~Múi-gue̍h ū-iok $cost",
+                    "gift": "$~Tsi̍t-ê $gift ê sià-lé, ē-tàng hōo iok $#hours[$hours tsiónɡ-tàu|$hours tsiónɡ-tàu] ê khò-tsheng sî-kan.",
+                    "breakdown": "$~Tsînn khì tó-uī",
+                    "service": "$~Hok-bū",
+                    "cost": "$~Múi-gue̍h",
+                    "services": {
+                        "reads": "$~Thak khí-lâi ê tsok-phín",
+                        "writes": "$~Khǹg tsok-phín",
+                        "deletes": "$~Thâi-tiāu lāu ê tsok-phín",
+                        "storage": "$~Tsîn-khǹg tsok-phín",
+                        "functions": "$~Tī lán ê hok-bū-khì téng ê code",
+                        "hosting": "$~Sàng bāng-tsām",
+                        "mail": "$~Tiān-tsú-phoe",
+                        "checks": "$~Kiám-tsa ū-bô ki-khì-lâng",
+                        "translation": "$~Huan-ik",
+                        "fixed": "$~Tsāi-sî khui-leh ê hok-bū"
+                    },
+                    "actual": "$~Tsa̍p-gue̍h 30 ji̍t lāi, lán ê tsu-liāu-khòo thak $reads ê bûn-kiānn, khǹg $writes ê.",
+                    "checked": "$~Kè-tsînn tsòng-liāu $date siūnn-tsa̍p-kuè."
+                }
             },
             "design": {
                 "header": "$~Siat-kè",

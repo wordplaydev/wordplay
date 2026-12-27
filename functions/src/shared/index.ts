@@ -1015,3 +1015,22 @@ export type StartProxyOutput = {
     /** When the session should stop, in epoch milliseconds. */
     until: number;
 };
+
+/**
+ * What `stats/public` says about how much Wordplay is used, written once a day
+ * by `publishUsageStats` and read by the donate page's cost calculator. Only
+ * counts, never anything about a person.
+ */
+export type PublicUsageStats = {
+    /** Every account. */
+    accounts: number;
+    /** Accounts that used Wordplay in the last 30 days. */
+    activeAccounts: number;
+    classes: number;
+    /** Students across every class, counted once per class they are in. */
+    students: number;
+    /** What Firestore served in the last 30 days, or null when Monitoring could not be read. */
+    firestore: { reads: number; writes: number; deletes: number } | null;
+    /** When this was written, in milliseconds since the epoch. */
+    updated: number;
+};

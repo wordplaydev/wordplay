@@ -1351,7 +1351,36 @@
                     "Biaya kami saat ini, dengan asumsi 5 mahasiswa S1 dengan tarif $20 USD/jam, 10 jam/minggu selama tahun akademik (36 minggu) dan 2 mahasiswa S1 selama musim panas (12 minggu), ditambah layanan cloud, adalah sekitar $60K.000 USD per tahun.",
                     "Jika 2.400 orang memberikan sumbangan sebesar $25 USD per tahun, itu akan menutupi biaya operasional kami saat ini, dan kelebihan dana akan digunakan untuk memberikan kompensasi kepada lebih banyak siswa dan guru.",
                     "Apakah Anda bisa menjadi salah satu dari 2.400 orang tersebut? Jika ya, berikut tautan donasi kami di Universitas Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$~Biaya menjalankan Wordplay",
+                    "explanation": "$~Ini memperkirakan biaya yang dikenakan Google dan layanan kami yang lain setiap bulan agar @wordplay tetap berjalan. Biaya ini tidak termasuk orang-orang yang membuatnya. Perkiraan dimulai dari jumlah orang yang memakai @wordplay dalam 30 hari terakhir. Geser penggeser untuk melihat biaya jika pemakainya lebih banyak. Issy Chen dan Siran Luo, dua mahasiswa University of Washington, merancang model yang dipakai di sini.",
+                    "classes": "$~Kelas",
+                    "students": "$~Siswa di setiap kelas",
+                    "lessons": "$~Pelajaran setiap minggu",
+                    "minutes": "$~Menit di setiap pelajaran",
+                    "creators": "$~Orang yang berkreasi sendiri",
+                    "hours": "$~Jam berkreasi setiap orang dalam seminggu",
+                    "total": "$~Sekitar $cost sebulan",
+                    "gift": "$~Sumbangan sebesar $gift membiayai sekitar $#hours[$hours jam] waktu kelas.",
+                    "breakdown": "$~Ke mana uang itu pergi",
+                    "service": "$~Layanan",
+                    "cost": "$~Setiap bulan",
+                    "services": {
+                        "reads": "$~Membaca karya yang tersimpan",
+                        "writes": "$~Menyimpan karya",
+                        "deletes": "$~Menghapus karya lama",
+                        "storage": "$~Menyimpan karya dalam penyimpanan",
+                        "functions": "$~Kode di server kami",
+                        "hosting": "$~Mengirim situs web",
+                        "mail": "$~Email",
+                        "checks": "$~Memeriksa bot",
+                        "translation": "$~Terjemahan",
+                        "fixed": "$~Layanan yang selalu menyala"
+                    },
+                    "actual": "$~Dalam 30 hari terakhir, basis data kami membaca $reads dokumen dan menyimpan $writes dokumen.",
+                    "checked": "$~Harga terakhir diperiksa pada $date."
+                }
             },
             "design": {
                 "header": "$~Desain",

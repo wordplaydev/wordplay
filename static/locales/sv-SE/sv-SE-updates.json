@@ -1150,6 +1150,8 @@
         "e1ed51d4fb73e": "$~Vi har rättat ett fel där en delad länk till ett exempelprojekt visade projektets namn på alla språk samtidigt, med citattecken och språkkoder.",
         "e8aa5a5adba51": "$~Vi har rättat ett fel där ett nytt försök, efter att skapandet av en klass hade avbrutits, sa att dina egna elevers användarnamn var upptagna.",
         "e33aa8b176cc6": "$~Vi har rättat ett fel i Safari där det kunde hända att dina projekt inte sparades på din enhet om du öppnade en annan sida direkt efter att du loggat in.",
-        "e69358457a346": "$~Vi har fixat ett problem där en sida som stod öppen under en hel lektion långsamt blev långsammare."
+        "e69358457a346": "$~Vi har fixat ett problem där en sida som stod öppen under en hel lektion långsamt blev långsammare.",
+        "e058fc7f042a0": "$~Sidan <Donera@https://wordplay.dev/donate> visar nu en uppskattning av vad det kostar varje månad att hålla Wordplay igång. Med reglage kan du se vad fler klasser skulle kosta.",
+        "e99994093b652": "$~Vi har åtgärdat ett fel. En chatt utan meddelanden ännu gick inte att nå med tangentbordet."
     }
 }
