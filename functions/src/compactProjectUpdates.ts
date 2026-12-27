@@ -1,5 +1,4 @@
 import { FieldPath, getFirestore } from 'firebase-admin/firestore';
-import * as Y from 'yjs';
 import {
     chunked,
     nextCursor,
@@ -172,6 +171,9 @@ async function compactChunk(
     bytes: ReadonlyMap<string, unknown>,
 ): Promise<{ merged: number; orphaned: number }> {
     const projectRef = db.collection('projects').doc(projectID);
+    // Loaded on use: every function's cold start runs index.ts, and only
+    // this sweep merges updates.
+    const Y = await import('yjs');
     return db.runTransaction(async (transaction) => {
         const project = await transaction.get(projectRef);
         if (!project.exists) {

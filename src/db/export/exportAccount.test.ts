@@ -199,7 +199,7 @@ describe('exportAccount', () => {
         // Four project queries, two galleries, two characters, two how-tos,
         // one chat, one kit, one kit version, two classes, one feedback.
         expect(reads.docs).toBe(16);
-        // The five documents keyed by the creator's own uid.
-        expect(reads.doc).toBe(5);
+        // The six documents keyed by the creator's own uid.
+        expect(reads.doc).toBe(6);
     });
 });

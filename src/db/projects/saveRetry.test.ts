@@ -7,22 +7,47 @@ import nextSaveRetryDelay, {
     MaxSaveWaitMs,
     nextPublishRetryDelay,
     nextSaveDelay,
+    reconnectDelay,
+    ReconnectSpreadMs,
     SaveQuietMs,
 } from './saveRetry';
 
+/** The longest a roll can make a delay. */
+const top = () => 1;
+
 test('the first retry waits the base delay', () => {
-    expect(nextSaveRetryDelay(0)).toBe(FirstSaveRetryMs);
+    expect(nextSaveRetryDelay(0, top)).toBe(FirstSaveRetryMs);
 });
 
 test('each attempt waits twice as long, up to the ceiling', () => {
-    expect(nextSaveRetryDelay(1)).toBe(FirstSaveRetryMs * 2);
-    expect(nextSaveRetryDelay(2)).toBe(FirstSaveRetryMs * 4);
-    expect(nextSaveRetryDelay(3)).toBe(FirstSaveRetryMs * 8);
+    expect(nextSaveRetryDelay(1, top)).toBe(FirstSaveRetryMs * 2);
+    expect(nextSaveRetryDelay(2, top)).toBe(FirstSaveRetryMs * 4);
+    expect(nextSaveRetryDelay(3, top)).toBe(FirstSaveRetryMs * 8);
 });
 
 test('a long outage settles at the ceiling rather than growing', () => {
     for (const attempt of [4, 10, 100, 1000])
-        expect(nextSaveRetryDelay(attempt)).toBe(MaxSaveRetryMs);
+        expect(nextSaveRetryDelay(attempt, top)).toBe(MaxSaveRetryMs);
+});
+
+test('devices that failed together do not all retry together', () => {
+    // A backend that is unreachable fails a whole school in one second.
+    expect(nextSaveRetryDelay(2, () => 0.1)).not.toBe(
+        nextSaveRetryDelay(2, () => 0.9),
+    );
+    for (const roll of [0, 0.5, 1, Number.NaN, -3, 7]) {
+        const delay = nextSaveRetryDelay(2, () => roll);
+        expect(delay).toBeGreaterThanOrEqual(FirstSaveRetryMs * 2);
+        expect(delay).toBeLessThanOrEqual(FirstSaveRetryMs * 4);
+    }
+});
+
+test('what waited on a connection is sent over a few seconds, not at once', () => {
+    expect(reconnectDelay(() => 0)).toBe(SaveQuietMs);
+    expect(reconnectDelay(top)).toBe(SaveQuietMs + ReconnectSpreadMs);
+    expect(reconnectDelay(() => Number.NaN)).toBe(
+        SaveQuietMs + ReconnectSpreadMs,
+    );
 });
 
 test('the schedule never returns something unusable', () => {
@@ -31,7 +56,7 @@ test('the schedule never returns something unusable', () => {
     for (const attempt of [-1, Number.NaN, Number.POSITIVE_INFINITY]) {
         const delay = nextSaveRetryDelay(attempt);
         expect(Number.isFinite(delay)).toBe(true);
-        expect(delay).toBeGreaterThanOrEqual(FirstSaveRetryMs);
+        expect(delay).toBeGreaterThanOrEqual(FirstSaveRetryMs / 2);
         expect(delay).toBeLessThanOrEqual(MaxSaveRetryMs);
     }
 });
@@ -50,7 +75,6 @@ test('continuous typing is saved by the maximum wait', () => {
 });
 
 test('a failed publish backs off, doubling to a ceiling', () => {
-    const top = () => 1;
     expect(nextPublishRetryDelay(0, top)).toBe(FirstPublishRetryMs);
     expect(nextPublishRetryDelay(1, top)).toBe(FirstPublishRetryMs * 2);
     expect(nextPublishRetryDelay(3, top)).toBe(FirstPublishRetryMs * 8);

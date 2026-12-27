@@ -3,6 +3,8 @@ import path from 'path';
 import { expect, test } from 'vitest';
 import {
     buildSitemapXml,
+    everyPage,
+    MaxSitemapURLs,
     injectPreviewHead,
     parsePreviewPath,
     parseWpProjectName,
@@ -81,6 +83,24 @@ test('parsePreviewPath handles locale prefixes and rejects other routes', () => 
     expect(parsePreviewPath('/project/%E0%A4%A')).toBeUndefined();
 });
 
+test('parsePreviewPath accepts only locale codes as a prefix', () => {
+    expect(parsePreviewPath('/ur-Latn-PK/project/abc')?.locales).toEqual([
+        'ur-Latn-PK',
+    ]);
+    expect(parsePreviewPath('/yue/gallery/Games')?.locales).toEqual(['yue']);
+    // The hosting rewrite sends any word in that place to the function.
+    expect(parsePreviewPath('/anything/project/abc')).toBeUndefined();
+    expect(parsePreviewPath('/en-US+x/project/abc')).toBeUndefined();
+    expect(parsePreviewPath('/_/gallery/Games')).toBeUndefined();
+});
+
+test('resolveMultilingualName reads a tag that names a region', () => {
+    const name = '"Adventure"/en"冒险游戏"/zh-CN"冒險遊戲"/zh-TW';
+    expect(resolveMultilingualName(name, ['en'])).toBe('Adventure');
+    expect(resolveMultilingualName(name, ['zh'])).toBe('冒险游戏');
+    expect(resolveMultilingualName(name, ['fr'])).toBe('Adventure');
+});
+
 test('resolveMultilingualName picks the preferred translation', () => {
     expect(resolveMultilingualName('"Heart Attack"/en', ['en'])).toBe(
         'Heart Attack',
@@ -131,4 +151,40 @@ test('buildSitemapXml escapes URLs', () => {
     const xml = buildSitemapXml(['https://wordplay.dev/project/a&b']);
     expect(xml).toContain('<loc>https://wordplay.dev/project/a&amp;b</loc>');
     expect(xml).toContain('<urlset');
+});
+
+test('everyPage reads until a short page, handing each page the last item before it', async () => {
+    const asked: (number | undefined)[] = [];
+    const pages = [[1, 2], [3, 4], [5]];
+    const all = await everyPage(
+        async (after: number | undefined) => {
+            asked.push(after);
+            return pages[asked.length - 1];
+        },
+        2,
+        100,
+    );
+    expect(all).toEqual([1, 2, 3, 4, 5]);
+    expect(asked).toEqual([undefined, 2, 4]);
+});
+
+test('everyPage stops at the most it may return, and keeps what it has when a later page fails', async () => {
+    expect(await everyPage(async () => [1, 2], 2, 3)).toEqual([1, 2, 1]);
+    let calls = 0;
+    expect(
+        await everyPage(
+            async () => (++calls === 1 ? [1, 2] : undefined),
+            2,
+            100,
+        ),
+    ).toEqual([1, 2]);
+    expect(await everyPage(async () => undefined, 2, 100)).toBeUndefined();
+});
+
+test('buildSitemapXml lists no more than one file may hold', () => {
+    const urls = Array.from(
+        { length: MaxSitemapURLs + 5 },
+        (_, index) => `https://wordplay.dev/project/${index}`,
+    );
+    expect(buildSitemapXml(urls).match(/<url>/g)?.length).toBe(MaxSitemapURLs);
 });

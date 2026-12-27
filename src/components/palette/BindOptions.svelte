@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { type Face } from '#basis/faces/Fonts.ts';
+    import type { Face } from '#basis/faces/Fonts.ts';
     import FaceName from '#components/settings/FaceName.svelte';
     import type OutputProperty from '#edit/output/OutputProperty.ts';
     import OutputPropertyOptions from '#edit/output/OutputPropertyOptions.ts';

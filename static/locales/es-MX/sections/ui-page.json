@@ -718,11 +718,24 @@
                 "error": {
                     "offline": "$~No pudimos verificar tu estatus de maestra. ¿Iniciaste sesión?",
                     "login": "$~Necesitas <haber iniciado sesión@://login> para administrar clases.",
-                    "teacher": "$~Necesitas privilegios de maestra para crear y administrar clases. ¡Llena este formulario y conozcámonos!"
+                    "teacher": "$~Necesitas privilegios de docente para crear y administrar clases. Cuéntanos dónde enseñas y quiénes son tus estudiantes, y te enviaremos un correo electrónico cuando te aprobemos."
                 },
                 "link": {
-                    "request": "$~Solicitar privilegios de maestra",
                     "new": "$~Crear una clase"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Dónde enseñas y quiénes son tus estudiantes",
+                        "placeholder": "$~tu escuela o programa, qué enseñas y qué edad tienen tus estudiantes"
+                    },
+                    "submit": {
+                        "label": "$~Pedir ser docente",
+                        "tip": "$~Enviar tu solicitud para ser docente"
+                    },
+                    "pending": "$~¡Gracias! Recibimos tu solicitud y te enviaremos un correo electrónico cuando la aprobemos. Esta página cambiará cuando eso pase.",
+                    "denied": "$~No aprobamos tu solicitud para enseñar. Si crees que nos equivocamos, escríbenos a hi@wordplay.dev.",
+                    "ineligible": "$~Una docente necesita una cuenta con correo electrónico, y esta no tiene uno. <Únete@://join> primero con tu correo electrónico y luego regresa aquí para pedirlo.",
+                    "failed": "$~No pudimos enviar tu solicitud. ¿Intentas de nuevo?"
                 }
             },
             "newclass": {
@@ -826,14 +839,17 @@
                     "students": "$~Estudiantes",
                     "galleries": "$~Galerías",
                     "existing": "$~Agregar una cuenta existente",
-                    "new": "$~Crear una cuenta nueva"
+                    "new": "$~Crear una cuenta nueva",
+                    "password": "$~Cambiar una contraseña"
                 },
                 "prompt": {
                     "gallery": "$~Crea una galería para tu clase y organiza una tarea o un proyecto. Todas las maestras del proyecto serán curadoras de la galería y todas las estudiantes serán creadoras.",
                     "delete": "$~Borrar esta clase eliminará de forma permanente la información sobre la clase, pero no sus proyectos, galerías ni cuentas de las estudiantes.",
                     "newstudent": "$~¿Aún no tiene cuenta? Elige un nombre de usuaria y una contraseña, y luego entrégaselos al estudiante. Los nombres de usuaria no deben incluir el nombre del estudiante ni otra información que lo identifique.",
                     "created": "$~*$username* está lista y en esta clase. Anota ahora el nombre de usuaria y la contraseña, y entrégaselos al estudiante: no hay forma de ver ni recuperar esta contraseña después.",
-                    "existing": "$~Un estudiante que ya tiene una cuenta de Wordplay se puede agregar con el nombre de usuaria con el que inicia sesión, o con su correo electrónico si inicia sesión con uno."
+                    "existing": "$~Un estudiante que ya tiene una cuenta de Wordplay se puede agregar con el nombre de usuaria con el que inicia sesión, o con su correo electrónico si inicia sesión con uno.",
+                    "password": "$~¿Olvidó su contraseña? Elige al estudiante y una contraseña nueva, y luego se la das. Esto funciona con las cuentas que creaste para esta clase.",
+                    "changed": "$~*$username* tiene una contraseña nueva. Anótala ahora y dásela al estudiante: no hay forma de verla después."
                 },
                 "field": {
                     "name": {
@@ -851,13 +867,20 @@
                     "create": {
                         "tip": "$~crear una cuenta de estudiante nueva en esta clase",
                         "label": "$~crear cuenta"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~dar una contraseña nueva a este estudiante",
+                        "label": "$~cambiar contraseña"
+                    },
+                    "student": "$~estudiante que necesita una contraseña nueva"
                 },
                 "error": {
                     "notfound": "$~No pudimos encontrar esta clase o no tienes permiso para verla.",
                     "gallery": "$~No pudimos crear una galería para esta clase.",
                     "limit": "$~Esta clase ya tiene 50 estudiantes, el máximo que puede tener una clase.",
-                    "create": "$~No pudimos crear esa cuenta. Intenta de nuevo en un momento."
+                    "create": "$~No pudimos crear esa cuenta. Intenta de nuevo en un momento.",
+                    "password": "$~No pudimos cambiar esa contraseña. Intenta de nuevo en un momento.",
+                    "notyours": "$~Solo puedes cambiar la contraseña de una cuenta que creaste para esta clase."
                 }
             },
             "characters": {
@@ -1436,7 +1459,27 @@
                         "label": "$~Ver",
                         "tip": "$~Abrir una sesión de solo lectura como esta creadora en una pestaña nueva"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Solicitudes de docentes",
+                    "prompt": "$~Estas personas pidieron ser docentes. Si apruebas una solicitud, esa persona podrá crear clases y hacer cuentas para estudiantes, y le enviamos un correo electrónico. Si la rechazas, se lo decimos en su página para enseñar. Selecciona una dirección para escribirles.",
+                    "none": "$~Nadie está esperando.",
+                    "about": "$~Dónde enseñan",
+                    "approve": {
+                        "label": "$~aprobar",
+                        "tip": "$~permitir que esta persona enseñe"
+                    },
+                    "deny": {
+                        "label": "$~rechazar",
+                        "tip": "$~rechazar esta solicitud"
+                    },
+                    "all": {
+                        "label": "$~aprobar todas",
+                        "tip": "$~permitir que todas las personas de esta lista enseñen"
+                    },
+                    "more": "$~Hay más solicitudes esperando. Decide estas para ver el resto."
+                },
+                "moreTeachers": "$~Hay más docentes de los que muestra esta lista. Para ver o cambiar a alguien que no aparece, agrégalo con su nombre de usuaria o su correo electrónico y marca la casilla de docente."
             }
         }
     }

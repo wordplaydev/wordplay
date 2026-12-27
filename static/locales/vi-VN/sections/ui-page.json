@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Chúng tôi không thể kiểm tra trạng thái giáo viên của bạn. Bạn đã đăng nhập chưa?",
                     "login": "$~Bạn cần <đăng nhập@://login> để quản lý các lớp học.",
-                    "teacher": "$~Bạn cần có quyền giáo viên để tạo và quản lý lớp học. Hãy điền vào mẫu này và chúng ta cùng làm quen nhé!"
+                    "teacher": "$~Bạn cần có quyền giáo viên để tạo và quản lý lớp học. Hãy cho chúng tôi biết bạn dạy ở đâu và học sinh của bạn là ai, chúng tôi sẽ gửi email cho bạn khi yêu cầu được chấp thuận."
                 },
                 "link": {
-                    "request": "$~Yêu cầu quyền quản trị viên",
                     "new": "$~Tạo một lớp"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Nơi bạn dạy và học sinh của bạn là ai",
+                        "placeholder": "$~trường hoặc chương trình của bạn, môn bạn dạy và tuổi của học sinh"
+                    },
+                    "submit": {
+                        "label": "$~Xin được dạy học",
+                        "tip": "$~Gửi yêu cầu để trở thành giáo viên"
+                    },
+                    "pending": "$~Cảm ơn bạn! Chúng tôi đã nhận được yêu cầu và sẽ gửi email cho bạn khi được chấp thuận. Trang này sẽ thay đổi khi đó.",
+                    "denied": "$~Chúng tôi không chấp thuận yêu cầu dạy học của bạn. Nếu bạn nghĩ chúng tôi đã nhầm, hãy viết thư cho chúng tôi tại hi@wordplay.dev.",
+                    "ineligible": "$~Giáo viên cần có tài khoản với địa chỉ email, nhưng tài khoản này chưa có. Hãy <tham gia@://join> bằng email của bạn trước, rồi quay lại đây để gửi yêu cầu.",
+                    "failed": "$~Chúng tôi không thể gửi yêu cầu của bạn. Bạn thử lại nhé?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~Sinh viên",
                     "galleries": "$~Phòng trưng bày",
                     "existing": "$~Thêm một tài khoản đã có",
-                    "new": "$~Tạo một tài khoản mới"
+                    "new": "$~Tạo một tài khoản mới",
+                    "password": "$~Đổi mật khẩu"
                 },
                 "prompt": {
                     "gallery": "$~Hãy tạo một thư viện ảnh cho lớp học để sắp xếp bài tập hoặc dự án. Tất cả giáo viên tham gia dự án sẽ là người quản lý thư viện và tất cả học sinh sẽ là người tạo ảnh.",
                     "delete": "$~Việc xóa lớp học này sẽ xóa vĩnh viễn thông tin về lớp học, nhưng sẽ giữ lại các dự án, thư viện ảnh hoặc tài khoản học viên của lớp đó.",
                     "newstudent": "$~Chưa có tài khoản? Hãy chọn một tên người dùng và mật khẩu cho học sinh, rồi đưa cả hai cho học sinh. Tên người dùng không nên chứa tên của học sinh hoặc thông tin nhận dạng khác.",
                     "created": "$~*$username* đã sẵn sàng và đang ở trong lớp này. Hãy viết lại tên người dùng và mật khẩu ngay bây giờ rồi đưa cho học sinh: sau này không có cách nào để xem hoặc lấy lại mật khẩu này.",
-                    "existing": "$~Một học sinh đã có tài khoản Wordplay có thể được thêm bằng tên người dùng mà em ấy dùng để đăng nhập, hoặc bằng địa chỉ email nếu em ấy đăng nhập bằng email."
+                    "existing": "$~Một học sinh đã có tài khoản Wordplay có thể được thêm bằng tên người dùng mà em ấy dùng để đăng nhập, hoặc bằng địa chỉ email nếu em ấy đăng nhập bằng email.",
+                    "password": "$~Học sinh quên mật khẩu? Hãy chọn học sinh và một mật khẩu mới, rồi đưa mật khẩu đó cho em. Cách này dùng được với các tài khoản bạn đã tạo cho lớp này.",
+                    "changed": "$~*$username* đã có mật khẩu mới. Hãy ghi lại ngay bây giờ và đưa cho học sinh: sau này sẽ không có cách nào xem lại mật khẩu."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~tạo tài khoản học sinh mới trong lớp này",
                         "label": "$~tạo tài khoản"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~đặt mật khẩu mới cho học sinh này",
+                        "label": "$~đổi mật khẩu"
+                    },
+                    "student": "$~học sinh cần mật khẩu mới"
                 },
                 "error": {
                     "notfound": "$~Chúng tôi không tìm thấy lớp học này hoặc bạn không có quyền xem.",
                     "gallery": "$~Chúng tôi không thể tạo thư viện ảnh cho lớp học này.",
                     "limit": "$~Lớp này đã có 50 học sinh, là số lượng nhiều nhất mà một lớp có thể có.",
-                    "create": "$~Chúng tôi không tạo được tài khoản đó. Hãy thử lại sau một lát."
+                    "create": "$~Chúng tôi không tạo được tài khoản đó. Hãy thử lại sau một lát.",
+                    "password": "$~Chúng tôi không thể đổi mật khẩu đó. Hãy thử lại sau một lát.",
+                    "notyours": "$~Bạn chỉ có thể đổi mật khẩu của tài khoản mà bạn đã tạo cho lớp này."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Nhìn",
                         "tip": "$~Mở một phiên chỉ để xem như người tạo này trong một thẻ mới"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Yêu cầu dạy học",
+                    "prompt": "$~Những người này đã xin được dạy học. Chấp thuận một người sẽ cho họ tạo lớp học và tạo tài khoản cho học sinh, và chúng tôi sẽ gửi email cho họ. Từ chối một người sẽ báo cho họ biết trên trang Dạy học của họ. Chọn một địa chỉ để viết thư cho họ.",
+                    "none": "$~Không có ai đang chờ.",
+                    "about": "$~Nơi họ dạy",
+                    "approve": {
+                        "label": "$~Chấp thuận",
+                        "tip": "$~Cho phép người này dạy"
+                    },
+                    "deny": {
+                        "label": "$~Từ chối",
+                        "tip": "$~Từ chối yêu cầu này"
+                    },
+                    "all": {
+                        "label": "$~Chấp thuận tất cả",
+                        "tip": "$~Cho phép tất cả mọi người trong danh sách này dạy"
+                    },
+                    "more": "$~Còn nhiều yêu cầu đang chờ. Hãy quyết định những yêu cầu này để xem phần còn lại."
+                },
+                "moreTeachers": "$~Có nhiều giáo viên hơn danh sách này hiển thị. Để xem hoặc thay đổi một giáo viên không có trong danh sách, hãy thêm họ bằng tên người dùng hoặc email và đánh dấu vào ô giáo viên."
             }
         }
     }

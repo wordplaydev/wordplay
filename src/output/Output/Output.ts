@@ -1,7 +1,7 @@
 import { getBind } from '#locale/getBind.ts';
 import { TYPE_SYMBOL } from '#parser/Symbols.ts';
 import type Value from '#values/Value.ts';
-import { type SupportedFace } from '#basis/faces/Fonts.ts';
+import type { SupportedFace } from '#basis/faces/Fonts.ts';
 import toStructure from '#basis/toStructure.ts';
 import type Locales from '#locale/Locales.ts';
 import type Color from '#output/Color/Color.ts';

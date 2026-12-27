@@ -205,7 +205,7 @@
                     "indexedDBWriteFailed": "$~Browser Anda tidak dapat menyimpan proyek-proyek ini di perangkat ini.",
                     "indexedDBUnsupported": "$~Browser Anda tidak mengizinkan @wordplay untuk menyimpan proyek di perangkat ini.",
                     "firestoreBatchFailed": "$~Kami tidak dapat mengirim ini ke awan. Semuanya masih aman di perangkat ini.",
-                    "projectContainsPII": "$~Proyek-proyek ini tampaknya berisi informasi pribadi, jadi kami tidak menyimpannya secara online. Buka setiap proyek untuk memeriksa apa yang tampak bersifat pribadi.",
+                    "projectContainsPII": "$~Proyek publik ini tampaknya berisi informasi pribadi, jadi kami tidak menyimpan perubahan terbarumu secara daring. Buka setiap proyek untuk memeriksa bagian yang tampak pribadi, atau jadikan proyek itu pribadi.",
                     "localProjectStorageFailed": "$~Perangkat ini kehabisan ruang penyimpanan, dan proyek-proyek ini belum ada di cloud, jadi berisiko.<Sign in@://login> yang menyimpannya secara online, bukan hanya di perangkat ini.",
                     "projectTooLarge": "$~Proyek-proyek ini terlalu besar untuk disimpan secara daring. Proyek-proyek ini tetap aman di perangkat ini. Cobalah membuatnya lebih kecil.",
                     "noCloudTarget": "$~Proyek-proyek ini hanya ada di perangkat ini, karena @wordplay tidak punya tempat untuk menyimpannya secara daring. <Masuk@://login> untuk menyimpannya.",
@@ -3009,6 +3009,12 @@
                 "heading": "$~Obrolan baru",
                 "open": "$~Baca sekarang",
                 "body": "$~Ada pesan yang belum kamu baca di $#count[$count obrolan]."
+            },
+            "teacher": {
+                "subject": "$~Sekarang kamu bisa mengajar dengan Wordplay",
+                "heading": "$~Selamat datang, Guru",
+                "body": "$~Permintaanmu sudah disetujui. Sekarang kamu bisa membuat kelas, membuat akun untuk murid-muridmu, dan melihat proyek yang mereka bagikan ke kelasnya.",
+                "open": "$~Buat kelas"
             }
         },
         "markup": {

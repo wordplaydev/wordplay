@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~Votre navigateur n'a pas pu enregistrer ces projets sur cet appareil.",
                     "indexedDBUnsupported": "$~Votre navigateur ne permet pas à @wordplay d'enregistrer les projets sur cet appareil.",
                     "firestoreBatchFailed": "$~Nous n'avons pas pu les envoyer vers le nuage. Ils sont encore en sécurité sur cet appareil.",
-                    "projectContainsPII": "$~Ces fichiers semblent contenir des informations personnelles, nous ne les avons donc pas sauvegardés en ligne. Ouvrez-les un par un pour vérifier quelles informations semblent personnelles.",
+                    "projectContainsPII": "$~Ces projets publics semblent contenir des informations personnelles. Nous n'avons donc pas enregistré tes dernières modifications en ligne. Ouvre chaque projet pour vérifier ce qui semble personnel, ou rends-le privé.",
                     "localProjectStorageFailed": "$~Cet appareil n'a plus d'espace de stockage et ces projets ne sont pas encore dans le cloud, ils sont donc menacés.<Sign in@://login> , ce qui permet de les enregistrer en ligne et non seulement sur cet appareil.",
                     "projectTooLarge": "$~Ces projets sont trop grands pour être sauvegardés en ligne. Ils restent en sécurité sur cet appareil. Essaie de les rendre plus petits.",
                     "noCloudTarget": "$~Ces projets ne sont que sur cet appareil, parce que @wordplay n'avait aucun endroit où les sauvegarder en ligne. <Connecte-toi@://login> pour les sauvegarder.",
@@ -3017,6 +3017,12 @@
                 "heading": "$~Nouvelles discussions",
                 "open": "$~Les lire",
                 "body": "$~Il y a des messages que vous n'avez pas lus dans $#count[une discussion|$#count discussions|$count discussions]."
+            },
+            "teacher": {
+                "subject": "$~Tu peux maintenant enseigner avec Wordplay",
+                "heading": "$~Bienvenue, enseignant",
+                "body": "$~Ta demande a été approuvée. Tu peux maintenant créer des classes, créer des comptes pour tes élèves et voir les projets qu'ils partagent avec leur classe.",
+                "open": "$~Créer une classe"
             }
         },
         "markup": {

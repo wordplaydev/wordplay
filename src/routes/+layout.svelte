@@ -22,7 +22,7 @@
     import Hint, { ActiveHint } from '#components/widgets/Hint.svelte';
     import { firestore } from '#db/firebase.ts';
     import { FaceSetting } from '#db/settings/FaceSetting.ts';
-    import { type LocaleTextsAccessor } from '#locale/Locales.ts';
+    import type { LocaleTextsAccessor } from '#locale/Locales.ts';
     import { getManifestPath } from '#locale/SupportedLocales.ts';
     import { isSupportedLocale } from '#locale/SupportedLocales.ts';
     import type { User } from 'firebase/auth';

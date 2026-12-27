@@ -1,3 +1,4 @@
+import { writeClaims } from './claimIndex.js';
 import { getAuth } from 'firebase-admin/auth';
 import { fieldOf, isStringArray } from './shared/guards.js';
 import {
@@ -562,12 +563,9 @@ async function note_finding(
 async function ban(db: Firestore, owner: string): Promise<void> {
     const auth = getAuth();
     const user = await auth.getUser(owner);
-    // Spread the existing claims: setCustomUserClaims replaces the whole
-    // object, so writing { banned } alone would strip mod and teacher.
-    await auth.setCustomUserClaims(owner, {
-        ...(user.customClaims ?? {}),
-        banned: true,
-    });
+    // Spread the existing claims: the object is replaced whole, so writing
+    // { banned } alone would strip mod and teacher.
+    await writeClaims(owner, { ...(user.customClaims ?? {}), banned: true });
 
     const published = await db
         .collection(ProjectsCollection)
@@ -577,7 +575,13 @@ async function ban(db: Firestore, owner: string): Promise<void> {
     let batch = db.batch();
     let pending = 0;
     for (const doc of published.docs) {
-        await updateProjectAndCard(db, doc.id, { public: false }, batch);
+        await updateProjectAndCard(
+            db,
+            doc.id,
+            { public: false },
+            batch,
+            doc.data(),
+        );
         // Two writes a project: itself and its card.
         if ((pending += 2) >= BatchLimit) {
             await batch.commit();

@@ -321,16 +321,21 @@ export class CharactersDatabase {
 
         // The characters the user owns or collaborates on.
         this.unsubscribes.push(
-            onSnapshot(
-                query(
-                    collection(firestore, CharactersCollection),
-                    or(
-                        where('owner', '==', user.uid),
-                        where('collaborators', 'array-contains', user.uid),
+            this.db.listen((ended) =>
+                onSnapshot(
+                    query(
+                        collection(firestore, CharactersCollection),
+                        or(
+                            where('owner', '==', user.uid),
+                            where('collaborators', 'array-contains', user.uid),
+                        ),
                     ),
+                    (snapshot) => this.handleSnapshot('base', user, snapshot),
+                    (error) => {
+                        onError(error);
+                        ended(error);
+                    },
                 ),
-                (snapshot) => this.handleSnapshot('base', user, snapshot),
-                onError,
             ),
         );
 
@@ -339,14 +344,23 @@ export class CharactersDatabase {
         // classmate's drawing resolve from the cache like any other.
         chunks.forEach((chunk, index) => {
             this.unsubscribes.push(
-                onSnapshot(
-                    query(
-                        collection(firestore, CharactersCollection),
-                        where('gallery', 'in', chunk),
+                this.db.listen((ended) =>
+                    onSnapshot(
+                        query(
+                            collection(firestore, CharactersCollection),
+                            where('gallery', 'in', chunk),
+                        ),
+                        (snapshot) =>
+                            this.handleSnapshot(
+                                `gallery:${index}`,
+                                user,
+                                snapshot,
+                            ),
+                        (error) => {
+                            onError(error);
+                            ended(error);
+                        },
                     ),
-                    (snapshot) =>
-                        this.handleSnapshot(`gallery:${index}`, user, snapshot),
-                    onError,
                 ),
             );
         });

@@ -6,7 +6,7 @@
     import LocalizedText from '#components/widgets/LocalizedText.svelte';
     import { animationDuration } from '#db/Database.ts';
     import type { LocaleTextAccessor } from '#locale/Locales.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import { slide } from 'svelte/transition';
 
     interface Props {

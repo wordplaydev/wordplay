@@ -324,11 +324,24 @@
                 "error": {
                     "offline": "$~Nu am putut verifica statutul dumneavoastră de profesor. Sunteți conectat(ă)?",
                     "login": "$~Trebuie să fii<logged in@://login> să gestioneze clasele.",
-                    "teacher": "$~Ai nevoie de privilegii de profesor pentru a crea și gestiona cursuri. Completează acest formular și hai să ne cunoaștem!"
+                    "teacher": "$~Ai nevoie de privilegii de profesor ca să creezi și să gestionezi clase. Spune-ne unde predai și cine sunt elevii tăi, iar noi îți trimitem un e-mail când cererea e aprobată."
                 },
                 "link": {
-                    "request": "$~Solicitați privilegii de profesor",
                     "new": "$~Creați o clasă"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Unde predai și cine sunt elevii tăi",
+                        "placeholder": "$~școala sau programul tău, ce predai și câți ani au elevii tăi"
+                    },
+                    "submit": {
+                        "label": "$~Cere să predai",
+                        "tip": "$~Trimite cererea ta de a deveni profesor"
+                    },
+                    "pending": "$~Mulțumim! Am primit cererea ta și îți vom trimite un e-mail când este aprobată. Această pagină se va schimba atunci.",
+                    "denied": "$~Nu am aprobat cererea ta de a preda. Dacă crezi că am greșit, scrie-ne la hi@wordplay.dev.",
+                    "ineligible": "$~Un profesor are nevoie de un cont cu adresă de e-mail, iar acesta nu are una. <Înscrie-te@://join> mai întâi cu e-mailul tău, apoi revino aici să faci cererea.",
+                    "failed": "$~Nu am putut trimite cererea ta. Încerci din nou?"
                 }
             },
             "newclass": {
@@ -432,14 +445,17 @@
                     "students": "$~Studenți",
                     "galleries": "$~Galerii",
                     "existing": "$~Adaugă un cont existent",
-                    "new": "$~Creează un cont nou"
+                    "new": "$~Creează un cont nou",
+                    "password": "$~Schimbă o parolă"
                 },
                 "prompt": {
                     "gallery": "$~Creează o galerie pentru clasa ta pentru a organiza o temă sau un proiect. Toți profesorii implicați în proiect vor fi curatori de galerii, iar toți elevii vor fi creatori de galerii.",
                     "delete": "$~Ștergerea acestui curs va șterge definitiv informațiile despre el, dar nu și proiectele, galeriile sau conturile de elevi ale acestuia.",
                     "newstudent": "$~Încă nu are cont? Alege un nume de utilizator și o parolă pentru elev, apoi dă-le ambele elevului. Numele de utilizator nu trebuie să conțină numele elevului sau alte informații care îl identifică.",
                     "created": "$~*$username* este gata și face parte din această clasă. Notează acum numele de utilizator și parola și dă-le elevului: nu există nicio cale de a vedea sau recupera această parolă mai târziu.",
-                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una."
+                    "existing": "$~Un elev care are deja un cont Wordplay poate fi adăugat după numele de utilizator cu care se conectează sau după adresa de e-mail, dacă se conectează cu una.",
+                    "password": "$~Și-a uitat parola? Alege elevul și o parolă nouă, apoi dă-i-o. Aceasta funcționează pentru conturile create de tine pentru această clasă.",
+                    "changed": "$~*$username* are o parolă nouă. Notar-o acum și dă-i-o elevului: nu o mai poți vedea mai târziu."
                 },
                 "field": {
                     "name": {
@@ -457,13 +473,20 @@
                     "create": {
                         "tip": "$~creează un cont nou de elev în această clasă",
                         "label": "$~creează cont"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~dă-i acestui elev o parolă nouă",
+                        "label": "$~schimbă parola"
+                    },
+                    "student": "$~elevul care are nevoie de o parolă nouă"
                 },
                 "error": {
                     "notfound": "$~Nu am putut găsi acest curs sau nu aveți permisiunea de a-l vizualiza.",
                     "gallery": "$~Nu am putut crea o galerie pentru acest curs.",
                     "limit": "$~Această clasă are deja 50 de elevi, cel mai mare număr pe care îl poate avea o clasă.",
-                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp."
+                    "create": "$~Nu am putut crea acel cont. Încearcă din nou peste puțin timp.",
+                    "password": "$~Nu am putut schimba parola. Încearcă din nou într-un moment.",
+                    "notyours": "$~Poți schimba doar parola unui cont creat de tine pentru această clasă."
                 }
             },
             "guide": {
@@ -1433,7 +1456,27 @@
                         "label": "$~Privește",
                         "tip": "$~Deschide o sesiune doar pentru privire ca acest creator, într-o filă nouă"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Cereri de profesor",
+                    "prompt": "$~Aceste persoane au cerut să predea. Dacă aprobi o cerere, persoana poate crea clase și face conturi pentru elevi, și primește un e-mail. Dacă respingi o cerere, persoana află asta pe pagina ei Predare. Selectează o adresă ca să îi scrii.",
+                    "none": "$~Nimeni nu așteaptă.",
+                    "about": "$~Unde predau",
+                    "approve": {
+                        "label": "$~Aprobă",
+                        "tip": "$~Lasă această persoană să predea"
+                    },
+                    "deny": {
+                        "label": "$~Respinge",
+                        "tip": "$~Refuză această cerere"
+                    },
+                    "all": {
+                        "label": "$~Aprobă toate",
+                        "tip": "$~Lasă toate persoanele din listă să predea"
+                    },
+                    "more": "$~Mai așteaptă și altele. Decide-le pe acestea ca să le vezi pe celelalte."
+                },
+                "moreTeachers": "$~Sunt mai mulți profesori decât arată această listă. Ca să vezi sau să schimbi un profesor care nu apare în listă, adaugă-l după numele de utilizator sau după e-mail, cu căsuța pentru profesor bifată."
             }
         }
     }

@@ -24,6 +24,7 @@ export const MockingTests = [
     'src/db/howtos/howToAccess.test.ts',
     'src/db/projects/PresenceTracker.test.ts',
     'src/db/projects/YjsFirestoreProvider.test.ts',
+    'src/db/projects/persistStalled.test.ts',
     'src/db/teachers/TeacherDatabase.test.ts',
     'src/output/Arrangement/rowBaseline.test.ts',
     'src/output/Bubble/bubbleLayout.test.ts',

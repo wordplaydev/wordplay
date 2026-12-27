@@ -22,7 +22,7 @@ import {
     type RulesTestEnvironment,
 } from '@firebase/rules-unit-testing';
 import { readFileSync } from 'fs';
-import { afterAll, beforeAll, describe, it } from 'vitest';
+import { afterAll, beforeAll, beforeEach, describe, it } from 'vitest';
 
 const Users = {
     Creator: 'handletest-creator',
@@ -59,6 +59,12 @@ beforeAll(async () => {
             .doc('usernames/handletest-creator')
             .set({ v: 1, uid: Users.Creator, username: Users.Creator });
         await store.doc('signinThrottle/e:abc123').set({ v: 1, sent: [0] });
+        await store.doc(`teacherRequests/${Users.Creator}`).set({
+            uid: Users.Creator,
+            about: 'Grade 6',
+            status: 'pending',
+            requested: 0,
+        });
     });
 });
 
@@ -215,6 +221,135 @@ describe('an administrator', () => {
                 .firestore()
                 .doc(`handles/${Users.Creator}`)
                 .get(),
+        );
+    });
+});
+
+describe('names', () => {
+    beforeEach(async () => {
+        await env.withSecurityRulesDisabled(async (context) => {
+            await context
+                .firestore()
+                .doc(`names/${Users.Creator}`)
+                .set({ username: 'creator', character: '🐈' });
+        });
+    });
+
+    it('anyone reads one name by its account, signed in or not', async () => {
+        await assertSucceeds(db(null).doc(`names/${Users.Creator}`).get());
+        await assertSucceeds(
+            db(Users.Other).doc(`names/${Users.Creator}`).get(),
+        );
+    });
+
+    it('nobody lists names, which would be every account there is', async () => {
+        await assertFails(db(null).collection('names').get());
+        await assertFails(
+            db(Users.Creator)
+                .collection('names')
+                .where('username', '==', 'creator')
+                .get(),
+        );
+    });
+
+    it('an owner changes their character and nothing else', async () => {
+        const own = db(Users.Creator).doc(`names/${Users.Creator}`);
+        await assertSucceeds(own.set({ character: '🐕' }, { merge: true }));
+        await assertSucceeds(own.set({ character: null }, { merge: true }));
+        // The username is the server's: a name written here would be shown
+        // to everyone as who made a project.
+        await assertFails(own.set({ username: 'admin' }, { merge: true }));
+        await assertFails(
+            own.set({ character: 'x'.repeat(201) }, { merge: true }),
+        );
+        await assertFails(own.set({ character: 3 }, { merge: true }));
+        await assertFails(own.delete());
+    });
+
+    it('an owner with no document yet may leave only a character', async () => {
+        const own = db(Users.Other).doc(`names/${Users.Other}`);
+        await assertFails(own.set({ username: 'other', character: '🐕' }));
+        await assertSucceeds(own.set({ character: '🐕' }));
+    });
+
+    it('nobody changes someone else’s', async () => {
+        await assertFails(
+            db(Users.Other)
+                .doc(`names/${Users.Creator}`)
+                .set({ character: '🐕' }, { merge: true }),
+        );
+        await assertFails(
+            db(null)
+                .doc(`names/${Users.Creator}`)
+                .set({ character: '🐕' }, { merge: true }),
+        );
+    });
+});
+
+describe('claimHolders', () => {
+    it('nobody reads or writes the list of privilege holders', async () => {
+        // It names every moderator, teacher and banned creator.
+        await assertFails(
+            db(Users.Mod, true).doc(`claimHolders/${Users.Mod}`).get(),
+        );
+        await assertFails(
+            db(Users.Creator)
+                .collection('claimHolders')
+                .where('teacher', '==', true)
+                .get(),
+        );
+        await assertFails(
+            db(Users.Creator).doc(`claimHolders/${Users.Creator}`).set({
+                admin: true,
+                mod: false,
+                teacher: false,
+                banned: false,
+            }),
+        );
+    });
+});
+
+describe('teacherRequests', () => {
+    it('someone can read where their own request stands', async () => {
+        await assertSucceeds(
+            db(Users.Creator).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+    });
+
+    it('nobody else can read it, a moderator included', async () => {
+        await assertFails(
+            db(Users.Other).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+        await assertFails(
+            db(Users.Mod, true).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+        await assertFails(
+            db(null).doc(`teacherRequests/${Users.Creator}`).get(),
+        );
+    });
+
+    it('nobody can list the queue', async () => {
+        await assertFails(
+            db(Users.Mod, true)
+                .collection('teacherRequests')
+                .where('status', '==', 'pending')
+                .get(),
+        );
+    });
+
+    it('someone cannot approve themselves, or ask without the callable', async () => {
+        await assertFails(
+            db(Users.Creator)
+                .doc(`teacherRequests/${Users.Creator}`)
+                .update({ status: 'approved' }),
+        );
+        await assertFails(
+            db(Users.Other).doc(`teacherRequests/${Users.Other}`).set({
+                uid: Users.Other,
+                about: 'x',
+                status: 'approved',
+                requested: 0,
+            }),
         );
     });
 });

@@ -100,7 +100,7 @@ import {
     FOLD_GLYPH,
     FOLD_GLYPH_ROTATION,
 } from '#components/editor/util/folding.ts';
-import { type ProjectMode } from '#components/project/ProjectMode.ts';
+import type { ProjectMode } from '#components/project/ProjectMode.ts';
 import { TileKind } from '#components/project/TileKind.ts';
 import { TouchSupported } from '#components/util/TouchSupported.ts';
 import { Settings, type Database } from '#db/Database.ts';

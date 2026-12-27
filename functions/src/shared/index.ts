@@ -718,6 +718,69 @@ export type AddClassStudentError =
 export type AddClassStudentOutput =
     { username: string; error?: undefined } | { error: AddClassStudentError };
 
+// FUNCTION resetStudentPassword
+/** Give a student a new password, for the teacher who made their account. */
+export type ResetStudentPasswordInputs = {
+    classid: string;
+    uid: string;
+    password: string;
+};
+export type ResetStudentPasswordError =
+    | 'not-teacher'
+    /** Not an account this teacher made for the class, or one with a mailbox. */
+    | 'not-yours'
+    /** The teacher has changed as many passwords as a day allows. */
+    | 'daily'
+    | 'invalid'
+    | 'failed'
+    /** The client's own reading of a refused App Check token. */
+    | 'unverified';
+export type ResetStudentPasswordOutput = { error?: ResetStudentPasswordError };
+
+// FUNCTION requestTeacher, getTeacherRequests, decideTeacherRequests
+/** Where a request to teach stands. */
+export type TeacherRequestStatus = 'pending' | 'approved' | 'denied';
+/** `teacherRequests/{uid}`: one per account, written only by the server and
+ *  readable only by that account. It holds no address; those stay in Auth. */
+export type TeacherRequest = {
+    uid: string;
+    /** Where and whom they teach, in their own words. */
+    about: string;
+    status: TeacherRequestStatus;
+    /** When it was last asked, in milliseconds. */
+    requested: number;
+};
+export type RequestTeacherInputs = { about: string };
+export type RequestTeacherError =
+    /** No verified mailbox, or not yet old enough to hold one. */
+    | 'ineligible'
+    /** Nothing written, or too much. */
+    | 'invalid'
+    | 'daily'
+    | 'failed'
+    /** The client's own reading of a refused App Check token. */
+    | 'unverified';
+export type RequestTeacherOutput = {
+    status?: TeacherRequestStatus;
+    error?: RequestTeacherError;
+};
+/** One waiting request, as a superuser sees it. */
+export type PendingTeacherRequest = {
+    uid: string;
+    username: string | null;
+    email: string | null;
+    about: string;
+    requested: number;
+};
+export type GetTeacherRequestsOutput = {
+    requests: PendingTeacherRequest[];
+    /** Whether more are waiting than this page holds. */
+    more: boolean;
+};
+export type DecideTeacherRequestsInputs = { uids: string[]; approve: boolean };
+/** Whose requests were decided; one already decided is left out. */
+export type DecideTeacherRequestsOutput = { decided: string[] };
+
 // FUNCTION sendSigninLink
 /** Email a sign-in link to an existing account (#628). */
 export type SendSigninLinkInputs = { email: string; locale?: string };
@@ -915,7 +978,12 @@ export type ClaimHolder = {
     claims: ClaimSet;
 };
 
-export type GetClaimHoldersOutput = { holders: ClaimHolder[] };
+export type GetClaimHoldersOutput = {
+    holders: ClaimHolder[];
+    /** Whether more teachers hold the claim than this list shows. Absent from
+     *  a server on an earlier release. */
+    moreTeachers?: boolean;
+};
 
 export type SetClaimsInputs = {
     uid: string;

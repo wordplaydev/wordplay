@@ -718,11 +718,24 @@
                 "error": {
                     "offline": "$~Nous ne sommes pas en mesure de vérifier votre statut d'enseignant.",
                     "login": "$~Tu dois être <connecté@://login> pour gérer les classes.",
-                    "teacher": "$~Vous devez disposer des privilèges d'enseignant pour créer et gérer des classes. Remplissez ce formulaire et faisons connaissance !"
+                    "teacher": "$~Tu as besoin des privilèges d'enseignant pour créer et gérer des classes. Dis-nous où tu enseignes et qui sont tes élèves, et nous t'enverrons un e-mail quand ta demande sera approuvée."
                 },
                 "link": {
-                    "request": "$~Demander des privilèges d'enseignant",
                     "new": "$~Créer une classe"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Où tu enseignes et qui sont tes élèves",
+                        "placeholder": "$~ton école ou ton programme, ce que tu enseignes et l'âge de tes élèves"
+                    },
+                    "submit": {
+                        "label": "$~Demander à enseigner",
+                        "tip": "$~Envoie ta demande pour devenir enseignant"
+                    },
+                    "pending": "$~Merci ! Nous avons reçu ta demande et nous t'enverrons un e-mail quand elle sera approuvée. Cette page changera à ce moment-là.",
+                    "denied": "$~Nous n'avons pas approuvé ta demande pour enseigner. Si tu penses que nous nous sommes trompés, écris-nous à hi@wordplay.dev.",
+                    "ineligible": "$~Un enseignant a besoin d'un compte avec une adresse e-mail, et celui-ci n'en a pas. <Inscris-toi@://join> d'abord avec ton e-mail, puis reviens ici pour faire ta demande.",
+                    "failed": "$~Nous n'avons pas pu envoyer ta demande. Veux-tu réessayer ?"
                 }
             },
             "newclass": {
@@ -826,14 +839,17 @@
                     "students": "$~Étudiants",
                     "galleries": "$~Galeries",
                     "existing": "$~Ajouter un compte existant",
-                    "new": "$~Créer un nouveau compte"
+                    "new": "$~Créer un nouveau compte",
+                    "password": "$~Changer un mot de passe"
                 },
                 "prompt": {
                     "gallery": "$~Créez une galerie pour votre classe afin d'organiser un devoir ou un projet. Tous les enseignants du projet seront les conservateurs de la galerie et tous les élèves les créateurs de la galerie.",
                     "delete": "$~La suppression de cette classe supprimera définitivement les informations sur la classe, mais ses projets, ses galeries ou ses comptes étudiants.",
                     "newstudent": "$~Pas encore de compte ? Choisis un nom d'utilisateur et un mot de passe pour l'élève, puis donne les deux à l'élève. Les noms d'utilisateur ne doivent pas contenir le nom de l'élève ni d'autres informations qui permettent de l'identifier.",
                     "created": "$~*$username* est prêt et fait partie de cette classe. Note tout de suite le nom d'utilisateur et le mot de passe, et donne-les à l'élève : il n'existe aucun moyen de voir ou de retrouver ce mot de passe plus tard.",
-                    "existing": "$~Un élève qui a déjà un compte Wordplay peut être ajouté avec le nom d'utilisateur qu'il utilise pour se connecter, ou avec son adresse e-mail s'il se connecte avec une adresse e-mail."
+                    "existing": "$~Un élève qui a déjà un compte Wordplay peut être ajouté avec le nom d'utilisateur qu'il utilise pour se connecter, ou avec son adresse e-mail s'il se connecte avec une adresse e-mail.",
+                    "password": "$~Un élève a oublié son mot de passe ? Choisis l'élève et un nouveau mot de passe, puis donne-le-lui. Cela fonctionne pour les comptes que tu as créés pour cette classe.",
+                    "changed": "$~*$username* a un nouveau mot de passe. Note-le maintenant et donne-le à l'élève : il sera impossible de le revoir plus tard."
                 },
                 "field": {
                     "name": {
@@ -851,13 +867,20 @@
                     "create": {
                         "tip": "$~créer un nouveau compte d'élève dans cette classe",
                         "label": "$~créer le compte"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~donner un nouveau mot de passe à cet élève",
+                        "label": "$~changer le mot de passe"
+                    },
+                    "student": "$~élève qui a besoin d'un nouveau mot de passe"
                 },
                 "error": {
                     "notfound": "$~Nous n'avons pas pu trouver ce cours ou vous n'avez pas la permission de le consulter.",
                     "gallery": "$~Nous n'avons pas pu créer de galerie pour cette classe.",
                     "limit": "$~Cette classe compte déjà 50 élèves, ce qui est le maximum pour une classe.",
-                    "create": "$~Nous n'avons pas pu créer ce compte. Réessaie dans un instant."
+                    "create": "$~Nous n'avons pas pu créer ce compte. Réessaie dans un instant.",
+                    "password": "$~Nous n'avons pas pu changer ce mot de passe. Réessaie dans un instant.",
+                    "notyours": "$~Tu peux seulement changer le mot de passe d'un compte que tu as créé pour cette classe."
                 }
             },
             "characters": {
@@ -1436,7 +1459,27 @@
                         "label": "$~Regarder",
                         "tip": "$~Ouvrir une session en lecture seule en tant que ce créateur dans un nouvel onglet"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Demandes d'enseignants",
+                    "prompt": "$~Ces personnes ont demandé à enseigner. En approuver une lui permet de créer des classes et des comptes pour des élèves, et lui envoie un e-mail. En refuser une le lui indique sur sa page Enseigner. Choisis une adresse pour lui écrire.",
+                    "none": "$~Personne n'attend.",
+                    "about": "$~Où ils enseignent",
+                    "approve": {
+                        "label": "$~Approuver",
+                        "tip": "$~Permettre à cette personne d'enseigner"
+                    },
+                    "deny": {
+                        "label": "$~Refuser",
+                        "tip": "$~Refuser cette demande"
+                    },
+                    "all": {
+                        "label": "$~Tout approuver",
+                        "tip": "$~Permettre à toutes les personnes de cette liste d'enseigner"
+                    },
+                    "more": "$~D'autres demandes attendent. Réponds à celles-ci pour voir les autres."
+                },
+                "moreTeachers": "$~Il y a plus d'enseignants que cette liste n'en montre. Pour voir ou modifier un enseignant qui n'est pas dans la liste, ajoute-le avec son nom d'utilisateur ou son e-mail, en cochant la case enseignant."
             }
         }
     }

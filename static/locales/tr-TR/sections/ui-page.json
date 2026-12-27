@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Öğretmen durumunuzu kontrol edemedik. Giriş yaptınız mı?",
                     "login": "$~Sınıfları yönetmek için <giriş yapmış@://login> olmalısın.",
-                    "teacher": "$~Sınıfları oluşturmak ve yönetmek için öğretmen ayrıcalıklarına ihtiyacınız var. Bu formu doldurun ve birbirimizi tanıyalım!"
+                    "teacher": "$~Sınıf oluşturmak ve yönetmek için öğretmen yetkisine ihtiyacın var. Nerede ders verdiğini ve öğrencilerinin kim olduğunu bize anlat. Onaylandığında sana e-posta göndeririz."
                 },
                 "link": {
-                    "request": "$~Öğretmen ayrıcalıkları talep edin",
                     "new": "$~Bir sınıf oluştur"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Nerede ders veriyorsun ve öğrencilerin kim",
+                        "placeholder": "$~okulun ya da programın, verdiğin ders ve öğrencilerinin yaşı"
+                    },
+                    "submit": {
+                        "label": "$~Öğretmen olmak için başvur",
+                        "tip": "$~Öğretmen olma isteğini gönder"
+                    },
+                    "pending": "$~Teşekkürler! İsteğini aldık ve onaylandığında sana e-posta göndereceğiz. Onaylandığında bu sayfa değişecek.",
+                    "denied": "$~Öğretmenlik isteğini onaylamadık. Bunun bir hata olduğunu düşünüyorsan bize hi@wordplay.dev adresinden yaz.",
+                    "ineligible": "$~Öğretmenin e-posta adresi olan bir hesabı olmalı, bu hesapta ise e-posta adresi yok. Önce e-postanla <Katıl@://join>, sonra buraya dönüp başvur.",
+                    "failed": "$~İsteğini gönderemedik. Tekrar dener misin?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~Öğrenciler",
                     "galleries": "$~Galeriler",
                     "existing": "$~Var olan bir hesabı ekle",
-                    "new": "$~Yeni bir hesap oluştur"
+                    "new": "$~Yeni bir hesap oluştur",
+                    "password": "$~Şifre değiştir"
                 },
                 "prompt": {
                     "gallery": "$~Sınıfınız için bir ödev veya proje düzenlemek üzere bir galeri oluşturun. Projedeki tüm öğretmenler galeri küratörleri ve tüm öğrenciler galeri yaratıcıları olacak.",
                     "delete": "$~Bu dersi silmek, dersle ilgili bilgilerin yanı sıra, projelerin, galerilerin veya öğrenci hesaplarının kalıcı olarak silinmesine neden olur.",
                     "newstudent": "$~Henüz hesabı yok mu? Öğrenci için bir kullanıcı adı ve parola seç, sonra ikisini de öğrenciye ver. Kullanıcı adları öğrencinin adını veya kimliğini belli eden başka bilgiler içermemelidir.",
                     "created": "$~*$username* hazır ve bu sınıfta. Kullanıcı adını ve parolayı şimdi yaz ve öğrenciye ver: Bu parolayı daha sonra görmenin veya geri almanın hiçbir yolu yok.",
-                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir."
+                    "existing": "$~Zaten bir Wordplay hesabı olan öğrenci, giriş yaparken kullandığı kullanıcı adıyla eklenebilir. E-posta adresiyle giriş yapıyorsa e-posta adresiyle de eklenebilir.",
+                    "password": "$~Şifresini mi unuttu? Öğrenciyi ve yeni bir şifre seç, sonra şifreyi öğrenciye ver. Bu, bu sınıf için senin oluşturduğun hesaplarda çalışır.",
+                    "changed": "$~*$username* için yeni bir şifre belirlendi. Şifreyi şimdi yaz ve öğrenciye ver: sonradan görmenin bir yolu yok."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~bu sınıfta yeni bir öğrenci hesabı oluştur",
                         "label": "$~hesap oluştur"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~bu öğrenciye yeni bir şifre ver",
+                        "label": "$~şifreyi değiştir"
+                    },
+                    "student": "$~yeni şifreye ihtiyacı olan öğrenci"
                 },
                 "error": {
                     "notfound": "$~Bu dersi bulamadık veya görüntüleme yetkiniz yok.",
                     "gallery": "$~Bu ders için bir galeri oluşturamadık.",
                     "limit": "$~Bu sınıfta zaten 50 öğrenci var. Bir sınıfta olabilecek en fazla sayı bu.",
-                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene."
+                    "create": "$~Bu hesabı oluşturamadık. Biraz sonra tekrar dene.",
+                    "password": "$~Bu şifreyi değiştiremedik. Biraz sonra tekrar dene.",
+                    "notyours": "$~Yalnızca bu sınıf için oluşturduğun bir hesabın şifresini değiştirebilirsin."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Bak",
                         "tip": "$~Bu yaratıcı gibi yeni bir sekmede salt okunur bir oturum aç"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Öğretmenlik istekleri",
+                    "prompt": "$~Bu kişiler öğretmen olmak istedi. Birini onaylarsan sınıf oluşturabilir ve öğrenciler için hesap açabilir, ayrıca ona e-posta gönderilir. Birini reddedersen bunu Öğret sayfasında görür. Onlara yazmak için bir adres seç.",
+                    "none": "$~Bekleyen kimse yok.",
+                    "about": "$~Nerede ders veriyorlar",
+                    "approve": {
+                        "label": "$~Onayla",
+                        "tip": "$~Bu kişinin öğretmen olmasına izin ver"
+                    },
+                    "deny": {
+                        "label": "$~Reddet",
+                        "tip": "$~Bu isteği geri çevir"
+                    },
+                    "all": {
+                        "label": "$~Hepsini onayla",
+                        "tip": "$~Burada listelenen herkesin öğretmen olmasına izin ver"
+                    },
+                    "more": "$~Daha fazlası bekliyor. Geri kalanları görmek için bunlara karar ver."
+                },
+                "moreTeachers": "$~Bu listede gösterilenden daha fazla öğretmen var. Listede olmayan birini görmek veya değiştirmek için onu kullanıcı adı veya e-posta ile ekle ve öğretmen kutusunu işaretle."
             }
         }
     }

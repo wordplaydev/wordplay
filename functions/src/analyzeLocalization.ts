@@ -1,4 +1,3 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { isRecord } from './shared/guards.js';
 import { HttpsError, type CallableRequest } from 'firebase-functions/v2/https';
 import { countAgainstDailyLimit } from './dailyLimitError.js';
@@ -187,6 +186,9 @@ export async function analyze(
     if (!Array.isArray(strings) || strings.length === 0) return [];
 
     try {
+        // Loaded on use: every function's cold start runs index.ts, and this
+        // package is a large share of it that only this handler needs.
+        const { default: Anthropic } = await import('@anthropic-ai/sdk');
         const client = new Anthropic();
         const system = buildSystem(
             locale,

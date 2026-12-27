@@ -331,11 +331,24 @@
                 "error": {
                     "offline": "$~Guán bô-hoat-tōo khuànn lí sī-m̄-sī lāu-su. Lí ū teng-ji̍p--bô?",
                     "login": "$~Lí tio̍h-ài <teng-ji̍p@://login>, tsiah ē-tàng kuán-lí pan.",
-                    "teacher": "$~Lí tio̍h-ài ū lāu-su ê khuân-lī, tsiah ē-tàng khí pan kap kuán-lí pan. Tshiánn thiâm tsit-tiunn piáu, lán lâi sio-tsiah-sik!"
+                    "teacher": "$~Lí tio̍h-ài ū lāu-su ê khuân-lī tsiah ē-sái khai kap kuán-lí pan-kip. Kā guán kóng lí tī tá-uī kà-sik, ha̍k-sing sī siáng, guán tsún-ún liáu ē sàng email hōo lí."
                 },
                 "link": {
-                    "request": "$~Sin-tshiánn lāu-su khuân-lī",
                     "new": "$~Khí tsi̍t-ê pan"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Lí tī tá-uī kà-sik, ha̍k-sing sī siáng",
+                        "placeholder": "$~lí ê ha̍k-hāu a-sī kè-ōe, lí kà siánn-mih, ha̍k-sing kúi-huè"
+                    },
+                    "submit": {
+                        "label": "$~Sin-tshíng kà-sik",
+                        "tip": "$~Sàng lí ê sin-tshíng, sǹg-tsò lāu-su"
+                    },
+                    "pending": "$~Siā-siā! Guán siūnn-tio̍h lí ê sin-tshíng, tsún-ún liáu ē sàng email hōo lí. Tsún-ún ê sî, tsit-ia̍h ē piàn.",
+                    "denied": "$~Guán bô tsún-ún lí kà-sik ê sin-tshíng. Nā lí siūnn guán tsò m̄-tio̍h, ē-sái siá-phoe kàu hi@wordplay.dev kā guán kóng.",
+                    "ineligible": "$~Lāu-su tio̍h-ài ū email ê tsiàu-hō, tsit-ê tsiàu-hō bô. Seng iōng lí ê email <Ka-ji̍p@://join>, jiân-āu koh tńg-lâi tsia sin-tshíng.",
+                    "failed": "$~Guán bē-tàng sàng-tshut lí ê sin-tshíng. Koh tshì-khuànn mài?"
                 }
             },
             "newclass": {
@@ -439,14 +452,17 @@
                     "students": "$~Ha̍k-sing",
                     "galleries": "$~Tián-lám-kuán",
                     "existing": "$~Thiam tsi̍t ê í-king ū ê tsiòng-hōo",
-                    "new": "$~Khui tsi̍t ê sin ê tsiòng-hōo"
+                    "new": "$~Khui tsi̍t ê sin ê tsiòng-hōo",
+                    "password": "$~Kái bi̍t-bé"
                 },
                 "prompt": {
                     "gallery": "$~Ūi lí ê pān-kip tshòng-tshú tsi̍t-ê tián-lám-kuán, lâi tsíng-lí tsok-gia̍p á-sī tsuan-àn. Tsuan-àn lāi-té ê lóng-sī lāu-su ē tsò tián-lám-kuán ê kuán-lí-lâng, lóng-sī ha̍k-sing ē tsò tián-lám-kuán ê tsòe-tsiá.",
                     "delete": "$~Kā tsit-ê pān-kip thâi-tiāu ē éng-oán sái-tiāu pān-kip ê sìn-sik, m̄-koh pān-kip ê tsuan-àn, tián-lám-kuán, ha̍k-sing ê tiāu-hō bē tsiu-tiāu.",
                     "newstudent": "$~Iáu-bē ū tsiòng-hōo? Tuì in kéng tsi̍t ê īng-hōo-miâ kap bi̍t-bé, ánn-ni sòng hō hak-sing. Īng-hōo-miâ m̄-thang ū hak-sing ê miâ iah-sī pa̍t-hāng ē tsāi-tsi̍t-tsūn ta̍k-ê ê tsu-sìn.",
                     "created": "$~*$username* í-king chún-pī hó-sè, mā tī tsit pan lāi-té. Tshiánn tsit-má kā īng-hōo-miâ kap bi̍t-bé siá--lo̍h-lâi, sòng hō hak-sing: liáu-āu bô-hoat-tōo koh khuànn tio̍h iah-sī tshuē tńg-lâi tsit ê bi̍t-bé.",
-                    "existing": "$~Í-king ū Wordplay tsiòng-hōo ê hak-sing, ē-sái iōng in tng-teh tsāi-ji̍p ê īng-hōo-miâ lâi thiam; nā-sī in iōng email tsāi-ji̍p, mā ē-sái iōng in ê email tsū-tsí lâi thiam."
+                    "existing": "$~Í-king ū Wordplay tsiòng-hōo ê hak-sing, ē-sái iōng in tng-teh tsāi-ji̍p ê īng-hōo-miâ lâi thiam; nā-sī in iōng email tsāi-ji̍p, mā ē-sái iōng in ê email tsū-tsí lâi thiam.",
+                    "password": "$~Bē-kì-tit in ê bi̍t-bé? Kéng ha̍k-sing, koh siá sin bi̍t-bé, jiân-āu kā in kóng. Tsit-ê kan-nā ē-sái iōng tī lí ūi tsit-ê pan-kip tsò ê tsiàu-hō.",
+                    "changed": "$~*$username* ū sin ê bi̍t-bé. Tan tō siá--lo̍h-lâi, kā ha̍k-sing kóng: āu-pái bô-hoat-tōo koh khuànn."
                 },
                 "field": {
                     "name": {
@@ -464,13 +480,20 @@
                     "create": {
                         "tip": "$~tī tsit pan khui tsi̍t ê sin ê hak-sing tsiòng-hōo",
                         "label": "$~khui tsiòng-hōo"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~hōo tsit-ê ha̍k-sing sin ê bi̍t-bé",
+                        "label": "$~kái bi̍t-bé"
+                    },
+                    "student": "$~ài sin bi̍t-bé ê ha̍k-sing"
                 },
                 "error": {
                     "notfound": "$~Guá tshē bô tsit-ê pān-kip, á-sī lí bô-khuànn--tio̍h ê khuân-hān.",
                     "gallery": "$~Guá bô-hāin ūi tsit-ê pān-kip tshòng-tshú tián-lám-kuán.",
                     "limit": "$~Tsit pan í-king ū 50 ê hak-sing, tsit-sī tsi̍t pan siōng-tsē ē-sái ū ê.",
-                    "create": "$~Guán khui bô tsit ê tsiòng-hōo. Tán tsi̍t-ē koh tshì khuànn-māi."
+                    "create": "$~Guán khui bô tsit ê tsiòng-hōo. Tán tsi̍t-ē koh tshì khuànn-māi.",
+                    "password": "$~Guán bē-tàng kái hit-ê bi̍t-bé. Tán tsi̍t-ē koh tshì-khuànn.",
+                    "notyours": "$~Lí kan-nā ē-sái kái lí ūi tsit-ê pan-kip tsò ê tsiàu-hō ê bi̍t-bé."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                     "offline": "$~Bô-hoat-tō kā ū khuân-lī ê lâng tsàu-tio̍h. Lí ū liân-sòa-ing-uân bô?",
                     "save": "$~Bô-hoat-tō kā tsit-ê kái-piàn khǹg-khí-lâi. Koh tshìn-khuànn-māi?",
                     "none": "$~Ti̍h-ài sian-tsú tsi̍t-ê khuân-lī tsiah thang ka-ji̍p lâng."
-                }
+                },
+                "requests": {
+                    "header": "$~Lāu-su ê sin-tshíng",
+                    "prompt": "$~Tsiah-ê lâng sin-tshíng beh kà-sik. Tsún-ún in, in tō ē-sái khai pan-kip, kap ūi ha̍k-sing tsò tsiàu-hō, mā ē sàng email hōo in. Put-tsún-ún, ē tī in ê Teach ia̍h kā in kóng. Kéng tsi̍t-ê email tē-tsí, tō ē-sái siá-phoe hōo in.",
+                    "none": "$~Bô lâng teh tán.",
+                    "about": "$~In-tsāi tsit-ê lâng tī tá-uī kà-ha̍k",
+                    "approve": {
+                        "label": "$~Tông-ì",
+                        "tip": "$~Hōo tsit-ê lâng kà-ha̍k"
+                    },
+                    "deny": {
+                        "label": "$~Put-tông-ì",
+                        "tip": "$~Khú-tsuat tsit-ê tshíng-kiû"
+                    },
+                    "all": {
+                        "label": "$~Lóng tông-ì",
+                        "tip": "$~Hōo tsia kóng ê múi-ê lâng lóng thang kà-ha̍k"
+                    },
+                    "more": "$~Iáu-ū koh khah-tsiok teh tán. Kā tsia ê kuat-tīng suah, tsiah khuànn-ē tio̍h ê."
+                },
+                "moreTeachers": "$~Lāu-su ê sòo-liōng pí tsit-tiunn ê miâ-tān khah-tsiok. Nā-sī beh khuànn iah-sī kái bô tī miâ-tān ê lâng, tio̍h iōng īng-hōo-miâ iah-sī email thiam--ji̍p-khì, koh kā lāu-su ê khuànn-kha-á tshiat-tiòh."
             }
         }
     }

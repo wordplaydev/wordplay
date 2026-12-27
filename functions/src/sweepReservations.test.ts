@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { isReservation, type Reservation } from './handles.js';
-import { isUserNotFound, reservationAction } from './sweepReservations.js';
+import { batchesOf, reservationAction } from './sweepReservations.js';
 
 const Hour = 60 * 60 * 1000;
 const NOW = Date.parse('2026-09-04T00:00:00Z');
@@ -121,17 +121,9 @@ describe('refusing a reservation the sweep cannot read', () => {
     });
 });
 
-describe('deciding whether an account is gone', () => {
-    test('only the account not existing says so', () => {
-        expect(isUserNotFound({ code: 'auth/user-not-found' })).toBe(true);
-    });
-
-    test('a question that went unanswered does not', () => {
-        // Retiring a name on any error took a live creator's username away
-        // whenever Auth was slow or over quota.
-        expect(isUserNotFound({ code: 'auth/quota-exceeded' })).toBe(false);
-        expect(isUserNotFound({ code: 'auth/internal-error' })).toBe(false);
-        expect(isUserNotFound(new Error('socket hang up'))).toBe(false);
-        expect(isUserNotFound(undefined)).toBe(false);
+describe('asking Auth about many accounts at once', () => {
+    test('every item is in exactly one batch, in order', () => {
+        expect(batchesOf([1, 2, 3, 4, 5], 2)).toEqual([[1, 2], [3, 4], [5]]);
+        expect(batchesOf([], 2)).toEqual([]);
     });
 });

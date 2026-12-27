@@ -4,6 +4,7 @@ import { chatDigest, reviewDigest } from './messages/digest.js';
 import { feedbackMessage } from './messages/feedback.js';
 import { DefaultCopy, signinMessage } from './messages/signin.js';
 import { noticeCopy, noticeMessage } from './messages/notice.js';
+import { teacherApproved, teachersWaiting } from './messages/teacher.js';
 
 /**
  * Every email Wordplay sends, with a sample of each.
@@ -91,6 +92,29 @@ export const Emails: EmailKind[] = [
                 },
                 'sample-feedback-id',
             ),
+    },
+    {
+        id: 'teacher-approved',
+        what: 'Your request to teach was approved.',
+        trigger: 'the decideTeacherRequests callable',
+        to: 'the teacher who asked',
+        from: From,
+        replyTo: ReplyTo,
+        localized: true,
+        optional: 'yes — "decisions about you", on the profile page',
+        sample: async () => teacherApproved('en-US'),
+    },
+    {
+        id: 'teachers-waiting',
+        what: 'How many requests to teach are waiting to be decided.',
+        trigger:
+            'the requestTeacher callable when the queue was empty, and once a day while any wait',
+        to: FeedbackTo,
+        from: From,
+        replyTo: ReplyTo,
+        localized: false,
+        optional: 'no — it goes to us, not to a creator',
+        sample: async () => teachersWaiting(3),
     },
     {
         id: 'notice-reported',

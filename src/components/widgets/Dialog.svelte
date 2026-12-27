@@ -82,6 +82,16 @@
 
     let view: HTMLDialogElement | undefined = $state(undefined);
 
+    /** Whether the dialog has been opened on this page. Its contents are built
+     *  only then, since every page carries closed settings and notification
+     *  dialogs and building them on each navigation was a measurable share of
+     *  a teacher's page; once built they are kept, so what was typed survives
+     *  closing and reopening. */
+    let opened = $state(false);
+    $effect.pre(() => {
+        if (show) opened = true;
+    });
+
     /** True when the element is mounted and not inside an `inert` subtree —
      *  OverflowToolbar renders an inert measurement clone of each item, and if
      *  that clone also reacted to the URL a single id would open two modals at
@@ -189,30 +199,32 @@
         ? (event) => (event.key === 'Escape' ? (show = false) : undefined)
         : undefined}
 >
-    <div class="container">
-        {#if closeable}
-            <div class="close">
-                <Button
-                    tip={(l) => l.ui.widget.dialog.close}
-                    action={() => (show = false)}
-                    background
-                    icon="❌"
-                ></Button>
-            </div>
-        {/if}
-
-        <div class="content">
-            {#if header || headerControls}
-                <div class="heading">
-                    {#if header}<Header text={header} />{/if}
-                    {@render headerControls?.()}
+    {#if show || opened}
+        <div class="container">
+            {#if closeable}
+                <div class="close">
+                    <Button
+                        tip={(l) => l.ui.widget.dialog.close}
+                        action={() => (show = false)}
+                        background
+                        icon="❌"
+                    ></Button>
                 </div>
             {/if}
-            {#if explanation}<MarkupHTMLView markup={explanation} />{/if}
-            {@render children?.()}
+
+            <div class="content">
+                {#if header || headerControls}
+                    <div class="heading">
+                        {#if header}<Header text={header} />{/if}
+                        {@render headerControls?.()}
+                    </div>
+                {/if}
+                {#if explanation}<MarkupHTMLView markup={explanation} />{/if}
+                {@render children?.()}
+            </div>
         </div>
-    </div>
-    <Hint inDialog={true}></Hint>
+        <Hint inDialog={true}></Hint>
+    {/if}
 </dialog>
 
 <style>

@@ -483,3 +483,77 @@ test('signing out closes the kit listener', () => {
     expect(body).toBeDefined();
     expect(body).toContain('stopSync()');
 });
+
+test('a listener ended by an error that may pass is started again, later each time', () => {
+    // One ended by a backend out of capacity stayed dead until the account or
+    // its galleries changed, with the page showing whatever it last had.
+    vi.useFakeTimers();
+    vi.spyOn(Math, 'random').mockReturnValue(1);
+    let starts = 0;
+    let stops = 0;
+    let end: (error: unknown) => boolean = () => false;
+    const stop = DB.listen((ended) => {
+        starts++;
+        end = ended;
+        return () => stops++;
+    });
+    expect(starts).toBe(1);
+
+    const busy = new FirebaseError('resource-exhausted', 'busy');
+    expect(end(busy)).toBe(true);
+    vi.advanceTimersByTime(14_999);
+    expect(starts).toBe(1);
+    vi.advanceTimersByTime(1);
+    expect(starts).toBe(2);
+
+    // The second wait is twice the first.
+    expect(end(busy)).toBe(true);
+    vi.advanceTimersByTime(29_999);
+    expect(starts).toBe(2);
+    vi.advanceTimersByTime(1);
+    expect(starts).toBe(3);
+
+    // Stopped for good: nothing waiting starts it, and no later error does.
+    expect(end(busy)).toBe(true);
+    stop();
+    expect(stops).toBe(1);
+    vi.advanceTimersByTime(600_000);
+    expect(end(busy)).toBe(false);
+    expect(starts).toBe(3);
+});
+
+test('a listener that was refused is not started again', () => {
+    vi.useFakeTimers();
+    let starts = 0;
+    let end: (error: unknown) => boolean = () => false;
+    DB.listen((ended) => {
+        starts++;
+        end = ended;
+        return () => undefined;
+    });
+    expect(end(new FirebaseError('permission-denied', 'no'))).toBe(false);
+    vi.advanceTimersByTime(600_000);
+    expect(starts).toBe(1);
+});
+
+test('devices whose listeners ended together do not all start again together', () => {
+    vi.useFakeTimers();
+    const waits = [0, 1].map((roll) => {
+        vi.spyOn(Math, 'random').mockReturnValue(roll);
+        let starts = 0;
+        let end: (error: unknown) => boolean = () => false;
+        DB.listen((ended) => {
+            starts++;
+            end = ended;
+            return () => undefined;
+        });
+        end(new FirebaseError('unavailable', 'out'));
+        let waited = 0;
+        while (starts < 2 && waited < 60_000) {
+            vi.advanceTimersByTime(500);
+            waited += 500;
+        }
+        return waited;
+    });
+    expect(waits).toEqual([7_500, 15_000]);
+});

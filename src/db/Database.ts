@@ -1,7 +1,7 @@
 import { ensureAppCheck, ensureAuth, firestore } from '#db/firebase.ts';
 import { FirebaseError } from 'firebase/app';
 import concretize from '#locale/concretize.ts';
-import { type LocaleTextAccessor } from '#locale/Locales.ts';
+import type { LocaleTextAccessor } from '#locale/Locales.ts';
 import { getBestSupportedLocales } from '#locale/getBestSupportedLocales.ts';
 import {
     isSupportedLocale,
@@ -10,7 +10,7 @@ import {
 import { resolveWritingLayout } from '#locale/Scripts.ts';
 // Value symbols from firebase/auth are dynamically imported at use so the auth
 // SDK stays out of the eager chunk; only the erased types are imported here.
-import { type Auth, type Unsubscribe, type User } from 'firebase/auth';
+import type { Auth, Unsubscribe, User } from 'firebase/auth';
 import {
     deleteDoc,
     doc,
@@ -31,7 +31,7 @@ import type { SeasonShown } from '#seasons/Season.ts';
 import { prefersReducedMotion } from '#db/settings/prefersReducedMotion.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
 import type LocaleText from '#locale/LocaleText.ts';
-import { type FormattedText } from '#locale/LocaleText.ts';
+import type { FormattedText } from '#locale/LocaleText.ts';
 import { CharactersDatabase } from '#db/characters/CharacterDatabase.svelte.ts';
 import { ChatDatabase } from '#db/chats/ChatDatabase.svelte.ts';
 import CreatorDatabase, {
@@ -772,15 +772,25 @@ export class Database {
         }
     }
 
+    /** The time over which devices send what they held while offline. */
+    static readonly RECONNECT_SPREAD_MS = 5_000;
+    private reconnectFlush: ReturnType<typeof setTimeout> | undefined =
+        undefined;
+
     /** Re-push every domain's unsaved edits to the cloud. Each call is a no-op
      *  when that domain has nothing unsaved, so it's safe to fire on any
      *  reconnect signal (browser `online` or Firebase reachability recovery). */
     private flushUnsavedWork() {
-        this.projects?.saveSoon();
-        void this.Galleries.flushUnsaved();
-        void this.Characters.flushUnsaved();
-        void this.HowTos.flushUnsaved();
-        void this.Chats.flushUnsaved();
+        // Every device in a school hears that the cloud is back in the same
+        // second, so each waits a few seconds by a roll of its own.
+        this.projects?.saveOnceReconnected();
+        clearTimeout(this.reconnectFlush);
+        this.reconnectFlush = setTimeout(() => {
+            void this.Galleries.flushUnsaved();
+            void this.Characters.flushUnsaved();
+            void this.HowTos.flushUnsaved();
+            void this.Chats.flushUnsaved();
+        }, Math.random() * Database.RECONNECT_SPREAD_MS);
     }
 
     /** Per-domain cloud-sync status, surfaced in the save-status dialog as
@@ -822,6 +832,54 @@ export class Database {
             ].includes(error.code);
         // Our timeout rejection, or any non-Firebase network error.
         return error instanceof Error;
+    }
+
+    /** The first wait before starting a listener again, and the longest. */
+    static readonly LISTEN_RETRY_MS = 15_000;
+    static readonly LISTEN_RETRY_MAX_MS = 300_000;
+
+    /**
+     * Start a listener, and start it again after a wait when it ends in an
+     * error that may pass. A listener that errors is over, and one ended by a
+     * backend briefly out of capacity stayed dead until the account or its
+     * galleries changed, with the page showing whatever it last had. `start`
+     * is handed what to call with the error, which answers whether the
+     * listener will be started again; a refusal is not. The waits double and
+     * are spread, since a whole school's listeners end in the same second.
+     * Returns how to stop it for good.
+     */
+    listen(
+        start: (ended: (error: unknown) => boolean) => () => void,
+    ): () => void {
+        let stop: () => void = () => undefined;
+        let timer: ReturnType<typeof setTimeout> | undefined;
+        let stopped = false;
+        let failures = 0;
+        let startedAt = 0;
+        const ended = (error: unknown): boolean => {
+            if (stopped || !this.isConnectivityError(error)) return false;
+            // One that ran a good while first is a new failure, not the last
+            // one going on.
+            if (Date.now() - startedAt > Database.LISTEN_RETRY_MAX_MS)
+                failures = 0;
+            const ceiling = Math.min(
+                Database.LISTEN_RETRY_MS * Math.pow(2, failures++),
+                Database.LISTEN_RETRY_MAX_MS,
+            );
+            clearTimeout(timer);
+            timer = setTimeout(begin, ceiling * (0.5 + Math.random() / 2));
+            return true;
+        };
+        const begin = () => {
+            startedAt = Date.now();
+            stop = start(ended);
+        };
+        begin();
+        return () => {
+            stopped = true;
+            clearTimeout(timer);
+            stop();
+        };
     }
 
     /** Shared handler for realtime listener (`onSnapshot`) errors. Always
@@ -1195,6 +1253,10 @@ export class Database {
             this.resetSync();
             return;
         }
+
+        // What others are shown of this account's character, which only its own
+        // session can copy out of Auth.
+        void this.Creators.publishCharacter(user);
 
         // Signed in: bring each domain online serially, in priority order.
         this.startSync(remove, previous);

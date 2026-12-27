@@ -189,6 +189,9 @@ export type PreviewTarget = {
  * shell untouched — the hosting rewrite regex should make that unreachable,
  * but the function must not trust it.
  */
+/** A language, then optional script and region subtags: `es`, `es-MX`, `ur-Latn-PK`. */
+const LocaleShape = /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/;
+
 export function parsePreviewPath(path: string): PreviewTarget | undefined {
     let segments;
     try {
@@ -205,6 +208,9 @@ export function parsePreviewPath(path: string): PreviewTarget | undefined {
         segments.length === 3
             ? (segments[0]?.split('+').filter(Boolean) ?? [])
             : [];
+    // The rewrite sends any word in that place here; one that is not shaped
+    // like locale codes gets the plain shell, not a preview at a made-up URL.
+    if (!locales.every((locale) => LocaleShape.test(locale))) return undefined;
     const rest = segments.length === 3 ? segments.slice(1) : segments;
     const [kind, id] = rest;
     if (rest.length !== 2 || id === undefined) return undefined;
@@ -256,10 +262,15 @@ export function resolveMultilingualName(
         position = end + 1;
         if (raw[position] !== '/') return raw;
         position++;
-        const language = /^[a-zA-Z]+/.exec(raw.substring(position))?.[0];
-        if (language === undefined || language.length === 0) return raw;
-        position += language.length;
-        translations.push({ text, language });
+        // A tag may name a region or script (`/zh-CN`). Read to the letters
+        // alone, the rest of the tag stopped the parse and the whole literal,
+        // quotes and all, became the page's title.
+        const tag = /^[a-zA-Z]+(?:-[a-zA-Z0-9]+)*/.exec(
+            raw.substring(position),
+        )?.[0];
+        if (tag === undefined || tag.length === 0) return raw;
+        position += tag.length;
+        translations.push({ text, language: tag.split('-')[0] ?? tag });
     }
     if (translations.length === 0) return raw;
     const preferred = translations.find((translation) =>
@@ -441,7 +452,38 @@ export const StaticSitemapPaths = [
     '/rights',
 ];
 
-export function buildSitemapXml(urls: string[]): string {
+/** The most addresses one sitemap file may list, by the sitemap protocol. */
+export const MaxSitemapURLs = 50_000;
+
+/**
+ * Every page of a paged read, up to `most` items, or undefined when not even
+ * the first page could be read.
+ *
+ * `page` is given the last item of the page before. A page that fails after
+ * the first ends the read with what there is: a sitemap missing its tail is
+ * better than one missing everything.
+ */
+export async function everyPage<T>(
+    page: (after: T | undefined) => Promise<T[] | undefined>,
+    size: number,
+    most: number,
+): Promise<T[] | undefined> {
+    const all: T[] = [];
+    let after: T | undefined = undefined;
+    while (all.length < most) {
+        const next: T[] | undefined = await page(after);
+        if (next === undefined) return all.length === 0 ? undefined : all;
+        all.push(...next);
+        after = next[next.length - 1];
+        // A short page is the last one.
+        if (next.length < size || after === undefined) break;
+    }
+    return all.slice(0, most);
+}
+
+export function buildSitemapXml(all: string[]): string {
+    // A file over the protocol's limit is refused whole, so the tail goes.
+    const urls = all.slice(0, MaxSitemapURLs);
     const entries = urls
         .map((url) => `    <url><loc>${escapeHtml(url)}</loc></url>`)
         .join('\n');

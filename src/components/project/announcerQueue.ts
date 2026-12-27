@@ -82,6 +82,8 @@ const Lanes = {
     export: 'queued',
     // A teacher made a student account; varies by the username.
     'class-student': 'queued',
+    // Someone asked to teach; said once, when the request is sent.
+    'teacher-request': 'queued',
     'project-mode': 'queued',
     'tutorial-dialog': 'queued',
     // Music that can't be heard — no audio context, or the viewer muted it —

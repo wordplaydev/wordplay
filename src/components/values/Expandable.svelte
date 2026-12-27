@@ -1,7 +1,7 @@
 <script lang="ts">
     import { getInteractive } from '#components/project/Contexts.ts';
     import Button from '#components/widgets/Button.svelte';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
 
     interface Props {
         /** Total number of units that exist; caps growth and drives the "…N" remaining count. */

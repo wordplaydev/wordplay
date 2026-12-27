@@ -204,7 +204,7 @@
                     "indexedDBWriteFailed": "$~Trình duyệt của bạn không thể lưu các dự án này trên thiết bị này.",
                     "indexedDBUnsupported": "$~Trình duyệt của bạn không cho phép @wordplay lưu dự án trên thiết bị này.",
                     "firestoreBatchFailed": "$~Chúng tôi không thể gửi những thứ này lên đám mây. Chúng vẫn an toàn trên thiết bị này.",
-                    "projectContainsPII": "$~Những dự án này có vẻ chứa thông tin cá nhân, vì vậy chúng tôi không lưu chúng trực tuyến. Hãy mở từng dự án để kiểm tra xem thông tin nào có vẻ là thông tin cá nhân.",
+                    "projectContainsPII": "$~Những dự án công khai này có vẻ chứa thông tin cá nhân, nên chúng tôi không lưu các thay đổi mới nhất của bạn lên mạng. Hãy mở từng dự án để kiểm tra phần nào có vẻ là thông tin cá nhân, hoặc đặt dự án ở chế độ riêng tư.",
                     "localProjectStorageFailed": "$~Thiết bị này đã hết dung lượng lưu trữ, và các dự án này chưa được lưu lên đám mây, vì vậy chúng đang gặp rủi ro.<Sign in@://login> , giúp lưu trữ chúng trực tuyến thay vì chỉ trên thiết bị này.",
                     "projectTooLarge": "$~Những dự án này quá lớn để lưu trực tuyến. Chúng vẫn an toàn trên thiết bị này. Hãy thử làm cho chúng nhỏ hơn.",
                     "noCloudTarget": "$~Những dự án này chỉ có trên thiết bị này, vì @wordplay không có nơi để lưu chúng trực tuyến. <Đăng nhập@://login> để lưu chúng.",
@@ -3011,6 +3011,12 @@
                 "heading": "$~Cuộc trò chuyện mới",
                 "open": "$~Đọc chúng",
                 "body": "$~Có những tin nhắn bạn chưa đọc trong $#count[$count đoạn chat]."
+            },
+            "teacher": {
+                "subject": "$~Giờ đây bạn có thể dạy học với Wordplay",
+                "heading": "$~Chào mừng thầy cô",
+                "body": "$~Yêu cầu của bạn đã được chấp thuận. Giờ đây bạn có thể tạo lớp học, tạo tài khoản cho học sinh và xem các dự án mà họ chia sẻ với lớp.",
+                "open": "$~Tạo lớp học"
             }
         },
         "markup": {

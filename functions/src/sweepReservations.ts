@@ -1,5 +1,5 @@
 import { getAuth } from 'firebase-admin/auth';
-import { getFirestore } from 'firebase-admin/firestore';
+import { FieldPath, getFirestore } from 'firebase-admin/firestore';
 import {
     ClassCreationCollection,
     RecordKeptMs,
@@ -12,6 +12,7 @@ import {
     type Reservation,
     isReservation,
 } from './handles.js';
+import { PublicNamesCollection } from './publicName.js';
 
 /**
  * Tidy username reservations whose accounts are gone, and holds that were never
@@ -44,9 +45,24 @@ import {
  *  than any account creation, so a slow one is never swept out from under. */
 const PendingGraceMs = 60 * 60 * 1000;
 
-/** Cap each run so a large backlog can't load everything into one invocation;
- *  successive ticks drain the rest, exactly as purgeArchivedProjects does. */
-const SweepPerRun = 300;
+/** Cap each run so the whole collection is never loaded into one invocation.
+ *  A run starts after the last name the one before read, so every name is
+ *  looked at in turn; reading the same first few left the rest unswept. */
+const SweepPerRun = 1000;
+
+/** How many accounts Auth answers for in one request. */
+const AccountsPerAsk = 100;
+
+/** Where the last run stopped, by the name it read last. */
+const Place = 'meta/sweeps';
+
+/** The slices of `items` that are each asked about in one request. */
+export function batchesOf<T>(items: readonly T[], size: number): T[][] {
+    const batches: T[][] = [];
+    for (let start = 0; start < items.length; start += size)
+        batches.push(items.slice(start, start + size));
+    return batches;
+}
 
 export type SweepReport = {
     released: number;
@@ -90,10 +106,25 @@ export function reservationAction(
 
 export default async function sweepReservations(): Promise<SweepReport> {
     const db = getFirestore();
-    const reservations = await db
+    const place = (await db.doc(Place).get()).get('reservations');
+    const names = db
         .collection(UsernameCollection)
+        .orderBy(FieldPath.documentId());
+    const reservations = await (
+        typeof place === 'string' ? names.startAfter(place) : names
+    )
         .limit(SweepPerRun)
         .get();
+    // A short page is the end, so the next run starts over from the top.
+    await db.doc(Place).set(
+        {
+            reservations:
+                reservations.size < SweepPerRun
+                    ? null
+                    : (reservations.docs[reservations.size - 1]?.id ?? null),
+        },
+        { merge: true },
+    );
 
     const report: SweepReport = {
         released: 0,
@@ -107,6 +138,10 @@ export default async function sweepReservations(): Promise<SweepReport> {
     // `npm ci` does not install functions/node_modules, and a top-level import
     // fails every unit run in CI.
     const { PromisePool } = await import('@supercharge/promise-pool');
+
+    /** Reservations that name an account, which has to be asked about. */
+    const claimed: { ref: FirebaseFirestore.DocumentReference; uid: string }[] =
+        [];
     await PromisePool.for(reservations.docs)
         .withConcurrency(3)
         .process(async (doc) => {
@@ -116,43 +151,61 @@ export default async function sweepReservations(): Promise<SweepReport> {
             const action = isReservation(held)
                 ? reservationAction(held, now)
                 : 'keep';
-            if (action === 'keep') {
-                report.kept++;
-                return;
-            }
             if (action === 'release') {
                 await doc.ref.delete();
                 report.released++;
-                return;
-            }
-            if (held.uid === null) return;
+            } else if (action === 'check' && typeof held.uid === 'string')
+                claimed.push({ ref: doc.ref, uid: held.uid });
+            else report.kept++;
+        });
 
-            // Only "there is no such account" retires a name. Any other
-            // failure to ask (a quota, a timeout) used to count as the account
-            // being gone, which took a live creator's username away.
-            const exists = await getAuth()
-                .getUser(held.uid)
-                .then(() => true)
-                .catch((error: unknown) => !isUserNotFound(error));
-            if (exists) {
-                report.kept++;
-                return;
+    // Asked a hundred at a time: one request per name was most of the run.
+    await PromisePool.for(batchesOf(claimed, AccountsPerAsk))
+        .withConcurrency(2)
+        .process(async (batch) => {
+            // Only Auth saying "there is no such account" retires a name. A
+            // request that fails (a quota, a timeout) answers nothing, and
+            // counting it as the account being gone took live creators'
+            // usernames away.
+            const gone = await getAuth()
+                .getUsers(batch.map(({ uid }) => ({ uid })))
+                .then(
+                    (answer) =>
+                        new Set(
+                            answer.notFound.map((missing) =>
+                                'uid' in missing ? missing.uid : undefined,
+                            ),
+                        ),
+                )
+                .catch(() => new Set<string | undefined>());
+            for (const { ref, uid } of batch) {
+                if (!gone.has(uid)) {
+                    report.kept++;
+                    continue;
+                }
+                await ref.update({ uid: null, retiredAt: now });
+                // The handle is what the rest of the app reads, so it goes; the
+                // tombstone is what keeps the name from being re-issued.
+                await db
+                    .collection(HandleCollection)
+                    .doc(uid)
+                    .delete()
+                    .catch(() => undefined);
+                await db
+                    .collection(PublicNamesCollection)
+                    .doc(uid)
+                    .delete()
+                    .catch(() => undefined);
+                report.retired++;
             }
-
-            await doc.ref.update({ uid: null, retiredAt: now });
-            // The handle is what the rest of the app reads, so it goes; the
-            // tombstone is what keeps the name from being re-issued.
-            await db
-                .collection(HandleCollection)
-                .doc(held.uid)
-                .delete()
-                .catch(() => undefined);
-            report.retired++;
         });
 
     // Class-creation records, in the same pass and under the same per-run cap.
+    // Only the ones old enough to go are asked for: taking the first so many
+    // of all of them would wait behind this week's.
     const attempts = await db
         .collection(ClassCreationCollection)
+        .where('started', '<', now - RecordKeptMs)
         .limit(SweepPerRun)
         .get();
     await PromisePool.for(attempts.docs)
@@ -167,15 +220,4 @@ export default async function sweepReservations(): Promise<SweepReport> {
 
     console.log('Username reservation sweep:', JSON.stringify(report));
     return report;
-}
-
-/** Whether an Auth error says the account does not exist, as opposed to the
- *  question not having been answered. */
-export function isUserNotFound(error: unknown): boolean {
-    return (
-        typeof error === 'object' &&
-        error !== null &&
-        'code' in error &&
-        error.code === 'auth/user-not-found'
-    );
 }

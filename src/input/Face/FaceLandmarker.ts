@@ -1,4 +1,5 @@
 import type { FaceLandmarker } from '@mediapipe/tasks-vision';
+import { visionFileset } from '#input/visionFileset.ts';
 import createLandmarkerRuntime, {
     fetchModel,
     isWebKit,
@@ -18,7 +19,7 @@ const runtime = createLandmarkerRuntime<FaceLandmarker>(async (onProgress) => {
     const { FaceLandmarker, FilesetResolver } =
         await import('@mediapipe/tasks-vision');
     const [fileset, modelAssetBuffer] = await Promise.all([
-        FilesetResolver.forVisionTasks('/wasm'),
+        visionFileset(FilesetResolver),
         fetchModel(MODEL_URL, onProgress),
     ]);
     return FaceLandmarker.createFromOptions(fileset, {

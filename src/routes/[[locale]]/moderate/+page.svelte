@@ -35,6 +35,7 @@
     import { firestore } from '#db/firebase.ts';
     import type { ModerationState } from '#db/projects/Moderation.ts';
     import { Flags, isModerator, withFlag } from '#db/projects/Moderation.ts';
+    import { awaitsReview } from './awaitsReview';
     import type Project from '#db/projects/Project.ts';
     import { ProjectsCollection } from '#db/projects/ProjectsDatabase.svelte.ts';
     import moderate from '#db/moderation/moderate.ts';
@@ -78,6 +79,9 @@
     /** How many unresolved reports to look at when finding the next one, so a
      *  moderator can pass on several in a row. */
     const ReportsPerLook = 20;
+    /** How many unmoderated projects one read brings back. The rest of a batch
+     *  comes up without a wait, which is most of what a moderator waited on. */
+    const ProjectsPerLook = 10;
 
     /** A fresh decision id. Matches Database.getWriterID()'s guarded approach
      *  rather than pulling `uuid` into a route: `crypto.randomUUID` is missing
@@ -178,6 +182,11 @@
 
     let moderatedCount = $state(0);
     let unmoderatedCount = $state(0);
+    /** Projects already read and not yet shown, oldest first. */
+    let waiting: QueryDocumentSnapshot<DocumentData>[] = [];
+    /** True while a project read earlier is checked against the cloud, so a
+     *  decision can't be sent about one somebody else has since decided. */
+    let confirming = $state(false);
     // True while a flag write is in flight, to disable the controls so a
     // moderator can't double-submit or skip past an unsaved decision.
     let saving = $state(false);
@@ -267,6 +276,8 @@
         // comes up for review again gets a new one, which is right: it was
         // published again, so breaking the rules again is a second warning.
         decision = newDecisionID();
+        // A check still in flight is about the project this one replaces.
+        confirming = false;
         try {
             await findNext();
         } finally {
@@ -321,6 +332,19 @@
             skipped.add(reportedID);
         }
 
+        // A project read with an earlier batch comes up at once.
+        const held = waiting.shift();
+        if (held !== undefined) {
+            unmoderatedCount = waiting.length + 1;
+            project = await Projects.parseProject(held.data());
+            if (project) {
+                newFlags = project.getFlags();
+                void confirm(held, decision);
+                await loadOwnerStrikes();
+            }
+            return;
+        }
+
         const unmoderated = query(
             collection(firestore, ProjectsCollection),
             // Construct a query for each flag to find any project that has a null flag.
@@ -334,7 +358,7 @@
             ),
             orderBy('timestamp'),
             ...(lastBatch ? [startAfter(lastBatch)] : []),
-            limit(1),
+            limit(ProjectsPerLook),
         );
         // Wrap in read() so an unreachable backend fails fast (and trips the
         // connection banner) instead of hanging the moderation queue.
@@ -349,29 +373,48 @@
             return;
         }
 
-        if (!lastBatch) {
-            //add to total projects if there was not a last batch detected
-            unmoderatedCount += documentSnapshots.docs.length;
-        }
-
         // Remember the last document. Nothing left means the queue is empty.
         lastBatch = documentSnapshots.docs[documentSnapshots.docs.length - 1];
-        if (lastBatch === undefined) {
+        const [first, ...rest] = documentSnapshots.docs;
+        if (first === undefined) {
             done = true;
             project = undefined;
             return;
         }
+        waiting = rest;
+        unmoderatedCount = documentSnapshots.docs.length;
 
-        // Convert the docs to galleries
-        const projectData = documentSnapshots.docs.map((snap) =>
-            snap.data(),
-        )[0];
-
-        project = await Projects.parseProject(projectData);
+        project = await Projects.parseProject(first.data());
 
         if (project) {
             newFlags = project.getFlags();
             await loadOwnerStrikes();
+        }
+    }
+
+    /**
+     * Read again a project that was read with an earlier batch, and pass over
+     * it if it no longer needs a decision. Two moderators are handed the same
+     * oldest projects, and each decision that finds fault is a warning.
+     */
+    async function confirm(
+        held: QueryDocumentSnapshot<DocumentData>,
+        showing: string,
+    ) {
+        confirming = true;
+        try {
+            const current = await DB.read(getDoc(held.ref));
+            // Something else came up while this was being read.
+            if (decision !== showing) return;
+            if (!awaitsReview(current.data())) {
+                confirming = false;
+                await nextBatch();
+            }
+        } catch {
+            // Not knowing is no reason to hold the project back: the read that
+            // found it said it was waiting.
+        } finally {
+            if (decision === showing) confirming = false;
         }
     }
 
@@ -563,7 +606,9 @@
                     <div class="controls">
                         {#if violates && warnCreator}
                             <ConfirmButton
-                                enabled={!$disconnected && !saving}
+                                enabled={!$disconnected &&
+                                    !saving &&
+                                    !confirming}
                                 tip={(l) =>
                                     l.moderation.strike.confirm.description}
                                 prompt={(l) =>
@@ -575,7 +620,9 @@
                         {:else}
                             <Button
                                 background
-                                active={!$disconnected && !saving}
+                                active={!$disconnected &&
+                                    !saving &&
+                                    !confirming}
                                 tip={(l) => l.moderation.button.submit.tip}
                                 action={save}
                                 testid="moderate-submit"

@@ -22,10 +22,10 @@ export const ThrottleCollection = 'signinThrottle';
  *  far short of enough to bother someone with. */
 const PerAddressHour = 3;
 const PerAddressDay = 10;
-/** Per caller: a classroom shares an IP, so this is deliberately loose. It
- *  bounds spraying many different addresses, which the per-address caps can't
- *  see. */
-const PerIpHour = 30;
+/** Per caller: a school, or a whole district, is one IP, and thirty links an
+ *  hour was one class signing in once. It bounds spraying many different
+ *  addresses, which the per-address caps can't see. */
+const PerIpHour = 300;
 
 /** Password accounts made from one address. A school, or a whole district,
  *  is one IP, and a class joins in the same ten minutes, so this allows some
@@ -108,11 +108,14 @@ async function bump(
     return getFirestore().runTransaction(async (transaction) => {
         const snapshot = await transaction.get(document);
         const stored = snapshot.data();
-        // Trimmed to a day on every write, so the array can't grow without
-        // bound for an address someone keeps hammering. A record that can't
-        // be read starts over, which only ever loosens the throttle by a day.
+        // Trimmed to the longest window asked about on every write, so the
+        // array can't grow without bound for an address someone keeps
+        // hammering, and a school's record holds an hour of links, not a day.
+        // A record that can't be read starts over, which only ever loosens
+        // the throttle.
+        const longest = Math.max(...caps.map(([window]) => window));
         const sent = (isThrottleRecord(stored) ? stored.sent : []).filter(
-            (at) => now - at < Day,
+            (at) => now - at < longest,
         );
         for (const [window, limit] of caps)
             if (within(sent, now, window) >= limit) return false;

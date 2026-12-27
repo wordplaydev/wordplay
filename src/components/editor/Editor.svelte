@@ -181,7 +181,7 @@
     import Locales from '#locale/Locales.ts';
     import DefaultLocale from '#locale/DefaultLocale.ts';
     import concretize from '#locale/concretize.ts';
-    import { type LocaleTextAccessor } from '#locale/Locales.ts';
+    import type { LocaleTextAccessor } from '#locale/Locales.ts';
     import Block from '#nodes/Block.ts';
     import Evaluate from '#nodes/Evaluate.ts';
     import Expression from '#nodes/Expression.ts';

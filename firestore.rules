@@ -468,6 +468,31 @@ service cloud.firestore {
       allow read: if request.auth != null && request.auth.uid == uid;
       allow write: if false;
     }
+    // What anyone may know about an account: its username and the character
+    // its owner chose, so a visitor who is not signed in can name a project's
+    // owner without a function call. Read one at a time by uid and never
+    // listed, which would hand over every account there is. The server writes
+    // the username; the owner may change only the character.
+    match /names/{uid} {
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if request.auth != null
+        && request.auth.uid == uid
+        && request.resource.data.diff(resource == null ? {} : resource.data).affectedKeys().hasOnly(['character'])
+        && (request.resource.data.character == null
+          || (request.resource.data.character is string
+            && request.resource.data.character.size() <= 200))
+        && notProxying();
+      allow delete: if false;
+    }
+    // A request to teach: written only by the requestTeacher and
+    // decideTeacherRequests callables, and read by its own account so the
+    // Teach page can say where it stands. A superuser reads the queue through
+    // a callable, since deciding needs addresses that only Auth holds.
+    match /teacherRequests/{uid} {
+      allow read: if request.auth != null && request.auth.uid == uid;
+      allow write: if false;
+    }
     // The uniqueness index for usernames (#628), keyed by the case- and
     // width-folded name so `Alice` and `alice` cannot both exist. Firestore has
     // no unique-column constraint, so the only way to make "check, then claim"
@@ -495,6 +520,13 @@ service cloud.firestore {
     // included. Resolution never needs it — a visitor following a vanity link
     // queries `galleries` by `path`, where the ordinary read rule applies.
     match /gallerypaths/{folded} {
+      allow read, write: if false;
+    }
+    // The server's copy of who holds a privilege, since a custom claim is not
+    // a field any query reaches. Unreadable as well as unwritable: it names
+    // every moderator, teacher and banned creator. A superuser sees it through
+    // the getClaimHolders callable.
+    match /claimHolders/{uid} {
       allow read, write: if false;
     }
     // Claims on localization submissions (#1586), keyed by a hash of who sent

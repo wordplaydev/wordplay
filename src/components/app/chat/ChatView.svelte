@@ -77,9 +77,9 @@
     } from '#db/moderation/visibility.ts';
     import type Chat from '#db/chats/ChatDatabase.svelte.ts';
     import { MaxMessageLength } from '#db/chats/ChatDatabase.svelte.ts';
-    import {
-        type SerializedCodeReference,
-        type SerializedMessage,
+    import type {
+        SerializedCodeReference,
+        SerializedMessage,
     } from '#db/chats/ChatDatabase.svelte.ts';
     import type { Creator } from '#db/creators/CreatorDatabase.ts';
     import {

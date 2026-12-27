@@ -1138,6 +1138,18 @@
         "e36260a2e839e": "$~Gdy zmienisz nazwę użytkownika, utworzysz klasy, dodasz konta uczniów albo wyślesz tłumaczenia tyle razy, ile pozwala jeden dzień, teraz o tym poinformujemy i poprosimy, abyś spróbował ponownie jutro.",
         "e49209028097f": "$~Naprawiliśmy nazwę zremiksowanego projektu. Mogła ona pokazywać cudzysłowy i kod języka, na przykład \"Band\"//en, zamiast samego Band.",
         "e252fe34bf196": "$~Naprawiliśmy reakcje i zakładki w poradniku, które mogły znikać, gdy ktoś inny w tym samym czasie dodał reakcję lub zakładkę. Naprawiliśmy też wyświetlenia, które czasem nie były liczone.",
-        "e8e256ec00de8": "$~Naprawiliśmy błąd, przez który to, co piszesz, czasem nie docierało do osób edytujących z tobą projekt, dopóki nie odświeżyły strony."
+        "e8e256ec00de8": "$~Naprawiliśmy błąd, przez który to, co piszesz, czasem nie docierało do osób edytujących z tobą projekt, dopóki nie odświeżyły strony.",
+        "e120d98026e08": "$~Nauczyciel może teraz nadać uczniowi nowe hasło na stronie klasy. Dotyczy to kont, które nauczyciel sam tam utworzył.",
+        "e33c5936c2aed": "$~Możesz teraz poprosić o status nauczyciela na stronie <Uczyć@https://wordplay.dev/teach>. Strona otworzy się dla Ciebie od razu po zatwierdzeniu.",
+        "edd0223fe6a97": "$~Prywatny projekt, który wygląda na zawierający dane osobowe, jest teraz zapisywany online. Tylko projekt publiczny czeka, aż go sprawdzisz.",
+        "e6bbe0b2bac8e": "$~Poradnik, który jest publikowany ponownie po wycofaniu, nie wysyła już drugi raz e-maili do wszystkich w jego galerii.",
+        "e62c5c22a0774": "$~Tworzenie klasy z wieloma uczniami jest teraz szybsze.",
+        "ea92446000d16": "$~Galeria, która została właśnie zatwierdzona, może pojawić się na stronie <Galerie@https://wordplay.dev/galleries> nawet po dziesięciu minutach.",
+        "e58e007900b54": "$~Naprawiliśmy błąd, przez który projekt ustawiony jako prywatny przez moderatora mógł znów stać się publiczny przy następnym zapisie przez jego właściciela.",
+        "e141a861be8e8": "$~Naprawiliśmy błąd, przez który oznaczenie tekstu jako niebędącego danymi osobowymi nic nie zmieniało, dopóki nie zmieniłeś kodu projektu.",
+        "e1ed51d4fb73e": "$~Naprawiliśmy błąd, przez który udostępniony link do przykładowego projektu pokazywał jego nazwę we wszystkich językach naraz, z cudzysłowami i kodami języków.",
+        "e8aa5a5adba51": "$~Naprawiliśmy błąd, przez który ponowna próba po przerwanym tworzeniu klasy pokazywała, że nazwy użytkowników Twoich własnych uczniów są zajęte.",
+        "e33aa8b176cc6": "$~Naprawiliśmy błąd w przeglądarce Safari, przez który otwarcie innej strony zaraz po zalogowaniu mogło zatrzymać zapisywanie Twoich projektów na urządzeniu.",
+        "e69358457a346": "$~Naprawiliśmy problem, przez który strona otwarta przez całą lekcję stopniowo zaczynała działać coraz wolniej."
     }
 }

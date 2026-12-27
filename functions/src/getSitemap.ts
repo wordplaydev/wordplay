@@ -4,6 +4,8 @@ import type { Request } from 'firebase-functions/v2/https';
 import { canonicalOrigin } from './origin.js';
 import {
     buildSitemapXml,
+    everyPage,
+    MaxSitemapURLs,
     documentIdFromName,
     getStringField,
     ExampleGalleries,
@@ -23,19 +25,27 @@ import {
  * with `listed`/`archived` narrowed in code afterward.
  */
 
-const QUERY_LIMIT = 5000;
+/** How many documents one request asks for. */
+const PageSize = 5000;
 
-/** Public documents of a collection, with only the fields we need. Undefined on
- *  failure, which keeps the static half of the sitemap shippable. */
+/** Public documents of a collection, with only the fields we need, read a page
+ *  at a time: one request of five thousand silently left out the rest.
+ *  Undefined on failure, which keeps the static half of the sitemap shippable. */
 async function queryPublicDocs(
     collection: 'projects' | 'galleries',
     fields: string[],
 ): Promise<FirestoreRestDocument[] | undefined> {
-    return runQuery(collection, {
-        filters: [equals('public', true)],
-        select: fields,
-        limit: QUERY_LIMIT,
-    });
+    return everyPage(
+        (after) =>
+            runQuery(collection, {
+                filters: [equals('public', true)],
+                select: fields,
+                limit: PageSize,
+                paged: { after: after?.name },
+            }),
+        PageSize,
+        MaxSitemapURLs,
+    );
 }
 
 export default async function getSitemap(
@@ -82,5 +92,9 @@ export default async function getSitemap(
 
     response.set('Content-Type', 'application/xml; charset=utf-8');
     response.set('Cache-Control', 'public, max-age=3600, s-maxage=86400');
+    if (urls.length > MaxSitemapURLs)
+        console.error(
+            `The sitemap has ${urls.length} addresses and lists only the first ${MaxSitemapURLs}.`,
+        );
     response.status(200).send(buildSitemapXml(urls));
 }

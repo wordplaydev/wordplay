@@ -1,4 +1,5 @@
 import { browser } from '$app/env';
+import { endTransactionsOnLeave } from '#db/endTransactionsOnLeave.ts';
 import Dexie, { type Table } from 'dexie';
 import { get, writable, type Writable } from 'svelte/store';
 import {
@@ -33,12 +34,13 @@ interface LocaleReview {
     text: string;
 }
 
-class LocalizationDexie extends Dexie {
+export class LocalizationDexie extends Dexie {
     edits!: Table<LocaleEdit, [string, string]>;
     reviews!: Table<LocaleReview, [string, string]>;
 
     constructor() {
         super('wordplay-localization');
+        endTransactionsOnLeave(this);
         // v1 used `path` as the primary key, with no locale dimension.
         this.version(1).stores({ edits: 'path' });
         // Dexie doesn't allow changing a table's primary key in-place, so we

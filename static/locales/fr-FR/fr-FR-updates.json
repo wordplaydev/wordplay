@@ -1138,6 +1138,18 @@
         "e36260a2e839e": "$~Quand tu as changé ton nom d'utilisateur, créé des classes, ajouté des comptes d'élèves ou envoyé des traductions autant de fois qu'un jour le permet, nous te le disons maintenant et te demandons de réessayer demain.",
         "e49209028097f": "$~Nous avons corrigé le nom d'un projet remixé, qui pouvait afficher des guillemets et un code de langue, comme \"Band\"//en, au lieu de simplement Band.",
         "e252fe34bf196": "$~Nous avons corrigé les réactions et les signets sur un comment faire, qui pouvaient disparaître quand quelqu'un d'autre réagissait ou ajoutait un signet en même temps, ainsi que les vues qui n'étaient parfois pas comptées.",
-        "e8e256ec00de8": "$~Nous avons corrigé un problème : ce que tu tapais n'arrivait parfois pas aux personnes qui modifiaient un projet avec toi, jusqu'à ce que tu recharges la page."
+        "e8e256ec00de8": "$~Nous avons corrigé un problème : ce que tu tapais n'arrivait parfois pas aux personnes qui modifiaient un projet avec toi, jusqu'à ce que tu recharges la page.",
+        "e120d98026e08": "$~Un enseignant peut maintenant donner un nouveau mot de passe à un élève depuis la page de la classe, pour les comptes que l'enseignant y a créés.",
+        "e33c5936c2aed": "$~Tu peux maintenant demander à devenir enseignant sur la page <Enseigner@https://wordplay.dev/teach>, et elle s'ouvre pour toi dès que ta demande est acceptée.",
+        "edd0223fe6a97": "$~Un projet privé qui semble contenir des informations personnelles est maintenant enregistré en ligne, et seul un projet public attend que tu le vérifies.",
+        "e6bbe0b2bac8e": "$~Un comment faire publié de nouveau après avoir été retiré n'envoie plus un deuxième e-mail à tous les membres de sa galerie.",
+        "e62c5c22a0774": "$~Créer une classe avec beaucoup d'élèves est maintenant plus rapide.",
+        "ea92446000d16": "$~Une galerie qui vient d'être approuvée peut mettre jusqu'à dix minutes pour apparaître sur la page <Galeries@https://wordplay.dev/galleries>.",
+        "e58e007900b54": "$~Nous avons corrigé un problème : un projet rendu privé par un modérateur pouvait redevenir public la fois suivante où son propriétaire l'enregistrait.",
+        "e141a861be8e8": "$~Nous avons corrigé un problème : marquer un texte comme n'étant pas une information personnelle ne faisait rien tant que tu ne modifiais pas le code du projet.",
+        "e1ed51d4fb73e": "$~Nous avons corrigé un problème : un lien partagé vers un projet d'exemple affichait son nom dans toutes les langues à la fois, avec des guillemets et des codes de langue.",
+        "e8aa5a5adba51": "$~Nous avons corrigé un problème : réessayer après l'interruption de la création d'une classe indiquait que les noms d'utilisateur de tes propres élèves étaient déjà pris.",
+        "e33aa8b176cc6": "$~Nous avons corrigé un problème dans Safari : ouvrir une autre page juste après la connexion pouvait empêcher l'enregistrement de tes projets sur ton appareil.",
+        "e69358457a346": "$~Nous avons réglé un problème : une page laissée ouverte pendant toute une leçon devenait peu à peu plus lente."
     }
 }

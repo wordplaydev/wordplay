@@ -33,6 +33,9 @@ import { canonicalOrigin } from './origin.js';
 const FETCH_TIMEOUT_MS = 5000;
 const SHELL_TTL_MS = 60_000;
 const LOCALE_TTL_MS = 60 * 60_000;
+/** As long as the CDN keeps an answer, so the two never disagree for longer. */
+const META_TTL_MS = 5 * 60_000;
+const META_CACHE_SIZE = 500;
 
 async function fetchText(url: string): Promise<string | undefined> {
     try {
@@ -159,6 +162,42 @@ async function fetchGalleryByPath(
     return undefined;
 }
 
+/**
+ * What was last found for a target. The CDN keys its copy on the whole URL, so
+ * a link carrying a tracking parameter (`fbclid` differs on every click) always
+ * reaches this function; the answer never depends on the query, so it is kept
+ * here by path and such a visit costs no read.
+ */
+const metaCache = new Map<string, { meta: PreviewMeta; fetched: number }>();
+
+async function getMeta(
+    target: PreviewTarget,
+    origin: string,
+): Promise<PreviewMeta | undefined> {
+    const key = `${target.kind}/${target.id}/${target.locales.join('+')}`;
+    const held = metaCache.get(key);
+    if (held !== undefined && Date.now() - held.fetched < META_TTL_MS)
+        return held.meta;
+    let meta: PreviewMeta | undefined;
+    try {
+        meta = await resolveMeta(target, origin);
+    } catch (error) {
+        // A link must open whatever went wrong finding its title.
+        console.error(`No preview for ${key}`, error);
+        return undefined;
+    }
+    metaCache.delete(key);
+    // Only a found title is kept: a miss may be a lookup that failed.
+    if (meta !== undefined) {
+        metaCache.set(key, { meta, fetched: Date.now() });
+        // A Map keeps insertion order, so the first key is the oldest.
+        const oldest = metaCache.keys().next().value;
+        if (metaCache.size > META_CACHE_SIZE && oldest !== undefined)
+            metaCache.delete(oldest);
+    }
+    return meta;
+}
+
 /** The preview metadata for a target, or undefined to serve the plain shell. */
 async function resolveMeta(
     target: PreviewTarget,
@@ -254,19 +293,17 @@ export default async function getPagePreview(
 
     const target = parsePreviewPath(request.path);
     const meta =
-        target === undefined ? undefined : await resolveMeta(target, origin);
+        target === undefined ? undefined : await getMeta(target, origin);
 
     response.set('Content-Type', 'text/html; charset=utf-8');
-    // Successful previews cache longer at the CDN; misses (private, missing,
-    // or Firestore trouble) cache briefly so a newly-published doc appears
-    // promptly. Tradeoff: a project made private can keep its cached *title*
-    // (nothing more) at the CDN for up to five minutes.
-    response.set(
-        'Cache-Control',
-        meta !== undefined
-            ? 'public, max-age=0, s-maxage=300'
-            : 'public, max-age=0, s-maxage=60',
-    );
+    // Five minutes at the CDN, so a link many people open costs one run.
+    // Tradeoffs: a project made private can keep its cached *title* (nothing
+    // more) for that long, and one just made public can go that long without
+    // one. Misses used to be kept for one minute, but Hosting's own header for
+    // this route replaces whatever is set here (firebase.json states the same
+    // value; hostingCacheConvention.test.ts holds the two together), so there
+    // is one value.
+    response.set('Cache-Control', 'public, max-age=0, s-maxage=300');
     response
         .status(200)
         .send(meta === undefined ? shell : injectPreviewHead(shell, meta));

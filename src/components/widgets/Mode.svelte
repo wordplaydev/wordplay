@@ -13,7 +13,7 @@
     } from '#components/widgets/optionNavigation.ts';
     import { locales } from '#db/Database.ts';
     import type LocaleText from '#locale/LocaleText.ts';
-    import { type MultilingualEntry } from '#locale/Locales.ts';
+    import type { MultilingualEntry } from '#locale/Locales.ts';
     import type { ModeText } from '#locale/UITexts.ts';
     import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
     import { withDefaultMonoEmoji } from '#unicode/emoji.ts';

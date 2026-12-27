@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { LocaleTextAccessor } from '#locale/Locales.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import LocalizedText from '#components/widgets/LocalizedText.svelte';
 
     const {

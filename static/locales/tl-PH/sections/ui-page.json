@@ -211,11 +211,24 @@
                 "error": {
                     "offline": "$~Hindi namin nasuri ang katayuan ng iyong guro. Naka-log in ka na ba?",
                     "login": "$~Kailangan mong <login@://login> para mapamahalaan ang mga klase.",
-                    "teacher": "$~Kailangan mo ng mga pribilehiyo bilang guro para makagawa at makapamahalaan ang mga klase. Punan ang form na ito at kilalanin natin ang isa't isa!"
+                    "teacher": "$~Kailangan mo ng karapatan ng guro para gumawa at mamahala ng mga klase. Sabihin sa amin kung saan ka nagtuturo at kung sino ang iyong mga estudyante, at padadalhan ka namin ng email kapag naaprubahan ka na."
                 },
                 "link": {
-                    "request": "$~Humingi ng mga pribilehiyo ng guro",
                     "new": "$~Gumawa ng klase"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Kung saan ka nagtuturo at kung sino ang iyong mga estudyante",
+                        "placeholder": "$~ang iyong paaralan o programa, ang itinuturo mo, at ang edad ng iyong mga estudyante"
+                    },
+                    "submit": {
+                        "label": "$~Humiling na magturo",
+                        "tip": "$~Ipadala ang iyong kahilingan na maging guro"
+                    },
+                    "pending": "$~Salamat! Natanggap namin ang iyong kahilingan at padadalhan ka namin ng email kapag naaprubahan ito. Magbabago ang pahinang ito kapag naaprubahan na.",
+                    "denied": "$~Hindi namin inaprubahan ang iyong kahilingang magturo. Kung sa tingin mo ay mali kami, sumulat sa amin sa hi@wordplay.dev.",
+                    "ineligible": "$~Kailangan ng guro ng account na may email address, at walang email ang account na ito. <Sumali@://join> muna gamit ang iyong email, pagkatapos ay bumalik dito para humiling.",
+                    "failed": "$~Hindi namin naipadala ang iyong kahilingan. Subukan ulit?"
                 }
             },
             "newclass": {
@@ -319,14 +332,17 @@
                     "students": "$~mga Mag-aaral",
                     "galleries": "$~Mga Galeriya",
                     "existing": "$~Magdagdag ng umiiral na account",
-                    "new": "$~Gumawa ng bagong account"
+                    "new": "$~Gumawa ng bagong account",
+                    "password": "$~Palitan ang password"
                 },
                 "prompt": {
                     "gallery": "$~Gumawa ng gallery para sa iyong klase upang isaayos ang isang takdang-aralin o proyekto. Lahat ng guro sa proyekto ay magiging mga tagapangasiwa ng gallery at lahat ng estudyante ay magiging mga tagalikha ng gallery.",
                     "delete": "$~Ang pagbura sa klaseng ito ay permanenteng magbubura ng impormasyon tungkol sa klase, ngunit ang mga proyekto, gallery, o student account nito.",
                     "newstudent": "$~Wala pang account? Pumili ng username at password para sa kanila, at ibigay ang dalawa sa mag-aaral. Hindi dapat nasa username ang pangalan ng mag-aaral o iba pang impormasyong nakakakilala sa kanya.",
                     "created": "$~Handa na ang *$username* at nasa klaseng ito. Isulat na ngayon ang username at password at ibigay sa mag-aaral: walang paraan para makita o mabawi ang password na ito sa susunod.",
-                    "existing": "$~Ang mag-aaral na may Wordplay account na ay maaaring idagdag gamit ang username na ginagamit niya sa pag-sign in, o ang kanyang email address kung email ang ginagamit niya sa pag-sign in."
+                    "existing": "$~Ang mag-aaral na may Wordplay account na ay maaaring idagdag gamit ang username na ginagamit niya sa pag-sign in, o ang kanyang email address kung email ang ginagamit niya sa pag-sign in.",
+                    "password": "$~Nakalimutan ng estudyante ang kanyang password? Piliin ang estudyante at isang bagong password, pagkatapos ay ibigay ito sa kanya. Gumagana ito sa mga account na ginawa mo para sa klaseng ito.",
+                    "changed": "$~May bagong password na si *$username*. Isulat ito ngayon at ibigay sa estudyante: hindi na ito makikita sa ibang pagkakataon."
                 },
                 "field": {
                     "name": {
@@ -344,13 +360,20 @@
                     "create": {
                         "tip": "$~gumawa ng bagong account ng mag-aaral sa klaseng ito",
                         "label": "$~gumawa ng account"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~bigyan ang estudyanteng ito ng bagong password",
+                        "label": "$~palitan ang password"
+                    },
+                    "student": "$~estudyanteng nangangailangan ng bagong password"
                 },
                 "error": {
                     "notfound": "$~Hindi namin mahanap ang klaseng ito o wala kang pahintulot na tingnan ito.",
                     "gallery": "$~Hindi kami makagawa ng gallery para sa klaseng ito.",
                     "limit": "$~May 50 mag-aaral na ang klaseng ito, ang pinakamarami na puwedeng mapasok sa isang klase.",
-                    "create": "$~Hindi namin nagawa ang account na iyon. Subukan ulit sa ilang sandali."
+                    "create": "$~Hindi namin nagawa ang account na iyon. Subukan ulit sa ilang sandali.",
+                    "password": "$~Hindi namin napalitan ang password na iyon. Subukan ulit pagkalipas ng ilang sandali.",
+                    "notyours": "$~Maaari mo lang palitan ang password ng account na ginawa mo para sa klaseng ito."
                 }
             },
             "guide": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Tumingin",
                         "tip": "$~Magbukas ng read-only na session bilang creator na ito sa bagong tab"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Mga kahilingan ng guro",
+                    "prompt": "$~Humiling na magturo ang mga taong ito. Kapag inaprubahan ang isa, makakagawa siya ng mga klase at account para sa mga estudyante, at padadalhan siya ng email. Kapag tinanggihan ang isa, sasabihin ito sa kanya sa kanyang pahina ng Pagtuturo. Piliin ang isang address para sulatan siya.",
+                    "none": "$~Walang naghihintay.",
+                    "about": "$~Kung saan sila nagtuturo",
+                    "approve": {
+                        "label": "$~Aprubahan",
+                        "tip": "$~Payagang magturo ang taong ito"
+                    },
+                    "deny": {
+                        "label": "$~Tanggihan",
+                        "tip": "$~Tanggihan ang hiling na ito"
+                    },
+                    "all": {
+                        "label": "$~Aprubahan lahat",
+                        "tip": "$~Payagang magturo ang lahat ng nakalista rito"
+                    },
+                    "more": "$~May iba pang naghihintay. Magpasya sa mga ito para makita ang iba."
+                },
+                "moreTeachers": "$~Mas marami ang guro kaysa sa ipinapakita ng listahang ito. Para makita o mabago ang isang hindi nakalista, idagdag sila gamit ang username o email, at lagyan ng tsek ang kahon ng guro."
             }
         }
     }

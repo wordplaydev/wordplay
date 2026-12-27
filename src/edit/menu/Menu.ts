@@ -18,7 +18,7 @@ import StructureDefinition from '#nodes/StructureDefinition.ts';
 import StructureType from '#nodes/StructureType.ts';
 import type LocaleText from '#locale/LocaleText.ts';
 import type Project from '#db/projects/Project.ts';
-import { type CaretPosition } from '#edit/caret/Caret.ts';
+import type { CaretPosition } from '#edit/caret/Caret.ts';
 import type Locales from '#locale/Locales.ts';
 import Node, { isFieldPosition, type FieldPosition } from '#nodes/Node.ts';
 import Reference from '#nodes/Reference.ts';

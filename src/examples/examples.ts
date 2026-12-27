@@ -1,4 +1,5 @@
 import Gallery, { GallerySchemaLatestVersion } from '#db/galleries/Gallery.ts';
+import versioned from '#db/locales/versioned.ts';
 import type { ExampleGalleryID } from './exampleGalleryIDs';
 import { moderatedFlags } from '#db/projects/Moderation.ts';
 import {
@@ -162,7 +163,7 @@ export function parseSerializedProject(
 
 /** Fetch one `.wp` file, or undefined if it doesn't exist or isn't one. */
 async function fetchExampleFile(url: string): Promise<string | undefined> {
-    const response = await fetch(url);
+    const response = await fetch(versioned(url));
     if (!response.ok) return undefined;
     const text = await response.text();
     // A hosting SPA fallback can serve HTML with a 200; never parse markup as a project.

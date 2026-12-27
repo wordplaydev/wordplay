@@ -183,6 +183,17 @@ type UITexts = {
             /** [plain] The label on the button that opens the review queue */
             open: string;
         };
+        /** Told to someone whose request to teach was approved. */
+        teacher: {
+            /** [plain] The subject line */
+            subject: string;
+            /** [plain] A few words at the top. Short: the sentence below explains it. */
+            heading: string;
+            /** [plain] The sentence under the heading saying what a teacher can now do */
+            body: string;
+            /** [plain] The label on the button that opens the page where classes are made */
+            open: string;
+        };
         /** The summary of unread conversations. */
         chat: {
             /** [plain] The subject line. Deliberately carries no count: the number of conversations belongs in the message, and a subject that changes with it reads as a different email each time. */

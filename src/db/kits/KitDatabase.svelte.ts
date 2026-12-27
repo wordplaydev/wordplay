@@ -1,8 +1,4 @@
-import {
-    type Database,
-    type SaveCounts,
-    type SaveError,
-} from '#db/Database.ts';
+import type { Database, SaveCounts, SaveError } from '#db/Database.ts';
 import { Domain } from '#db/Domains.ts';
 import { firestore } from '#db/firebase.ts';
 import SaveTracker, { type RePush } from '#db/SaveTracker.svelte.ts';

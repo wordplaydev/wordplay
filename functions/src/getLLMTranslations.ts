@@ -1,4 +1,3 @@
-import Anthropic from '@anthropic-ai/sdk';
 import { HttpsError } from 'firebase-functions/v2/https';
 import type { CallableRequest } from 'firebase-functions/v2/https';
 import type { GetLLMTranslationsInputs } from 'shared-types';
@@ -102,6 +101,9 @@ export default async function getLLMTranslations(
     const uid = request.auth.uid;
 
     try {
+        // Loaded on use: every function's cold start runs index.ts, and this
+        // package is a large share of it that only this handler needs.
+        const { default: Anthropic } = await import('@anthropic-ai/sdk');
         const client = new Anthropic();
         const response = await client.messages.create({
             model: MODEL,

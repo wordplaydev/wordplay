@@ -201,7 +201,7 @@
                     "indexedDBWriteFailed": "$~Twoja przeglądarka nie mogła zapisać tych projektów na tym urządzeniu.",
                     "indexedDBUnsupported": "$~Twoja przeglądarka nie pozwoli aplikacji @wordplay na zapisywanie projektów na tym urządzeniu.",
                     "firestoreBatchFailed": "$~Nie mogliśmy ich wysłać do chmury. Nadal są bezpieczne na tym urządzeniu.",
-                    "projectContainsPII": "$~Te projekty wyglądają, jakby zawierały dane osobowe, więc nie zapisaliśmy ich online. Otwórz każdy z nich, aby sprawdzić, co wygląda na osobiste.",
+                    "projectContainsPII": "$~Te publiczne projekty wyglądają, jakby zawierały dane osobiste, więc nie zapisaliśmy online twoich ostatnich zmian. Otwórz każdy z nich, aby sprawdzić, co wygląda na osobiste, albo ustaw go jako prywatny.",
                     "localProjectStorageFailed": "$~Na tym urządzeniu zabrakło miejsca do zapisania, a te projekty nie znajdują się jeszcze w chmurze, więc są zagrożone.<Sign in@://login> , co pozwala na ich zapisywanie online, a nie tylko na tym urządzeniu.",
                     "projectTooLarge": "$~Te projekty są za duże, aby zapisać je online. Nadal są bezpieczne na tym urządzeniu. Spróbuj je zmniejszyć.",
                     "noCloudTarget": "$~Te projekty są tylko na tym urządzeniu, ponieważ @wordplay nie miał gdzie zapisać ich online. <Zaloguj się@://login>, aby je zapisać.",
@@ -3008,6 +3008,12 @@
                 "heading": "$~Nowe czaty",
                 "open": "$~Przeczytaj je",
                 "body": "$~Są wiadomości, których nie przeczytałeś w $#count[jednym czacie|$count czatach|$count czatach|$count czata]."
+            },
+            "teacher": {
+                "subject": "$~Teraz możesz uczyć z Wordplay",
+                "heading": "$~Witaj, nauczycielu",
+                "body": "$~Twoja prośba została zatwierdzona. Teraz możesz tworzyć klasy, zakładać konta dla uczniów i oglądać projekty, które udostępniają swojej klasie.",
+                "open": "$~Utwórz klasę"
             }
         },
         "markup": {

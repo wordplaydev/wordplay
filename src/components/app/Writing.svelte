@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import Page from '#components/app/Page.svelte';
     import { seasonShown } from '#db/Database.ts';
 

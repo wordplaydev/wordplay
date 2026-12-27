@@ -32,8 +32,10 @@ import { expect, test } from 'vitest';
  */
 const VERSIONED = 'src/db/locales/versioned.ts';
 
-/** A path under /locales/, or the changelog bundle the updates page reads. */
-const LocaleAsset = /\/locales\/|\/updates\.json/;
+/** A path under /locales/, the changelog bundle the updates page reads, or one
+ *  of the other folders firebase.json serves `immutable`. */
+const LocaleAsset =
+    /\/locales\/|\/updates\.json|\/examples\/|\/unicode\/|\/wasm\//;
 
 /** Build-time Node tooling writes these files rather than fetching them over
  *  the network, so the browser cache rule does not reach it. */

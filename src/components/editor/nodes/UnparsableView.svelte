@@ -3,7 +3,7 @@
     import type UnparsableType from '#nodes/UnparsableType.ts';
     import MissingView from '#components/editor/nodes/MissingView.svelte';
     import NodeSequenceView from '#components/editor/nodes/NodeSequenceView.svelte';
-    import { type Format } from '#components/editor/nodes/NodeView.svelte';
+    import type { Format } from '#components/editor/nodes/NodeView.svelte';
 
     interface Props {
         node: UnparsableExpression | UnparsableType;

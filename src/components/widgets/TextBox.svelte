@@ -27,6 +27,9 @@
         /** Cap the visible height at this many lines, scrolling beyond it,
          *  so a growing value can't stretch its surrounding layout. */
         maxrows?: number | undefined;
+        /** Show at least this many lines, so an empty box looks like room for a
+         *  few sentences and not for one word. */
+        minrows?: number | undefined;
         /** Hard cap on input length, in UTF-16 code units, wired to the
          *  underlying `<textarea maxlength>` so the browser blocks further
          *  keystrokes and truncates pastes. */
@@ -49,6 +52,7 @@
         id,
         view = $bindable(undefined),
         maxrows = undefined,
+        minrows = 1,
         maxlength = undefined,
         onkeydown = undefined,
         noTipBadge = false,
@@ -172,7 +176,7 @@
             bind:this={view}
             aria-disabled={!active}
             {maxlength}
-            rows={text.split('\n').length}
+            rows={Math.max(minrows, text.split('\n').length)}
             disabled={!active}
             onblur={async () => {
                 if (done) {
@@ -274,8 +278,14 @@
         font-family: var(--wordplay-app-font);
     }
 
+    /* Inactive the way a button and a text field are: faded, with a dotted
+       edge, and the placeholder still readable. It was a solid block of the
+       inactive color, which hid the placeholder and read as an error. */
     textarea[aria-disabled='true'] {
-        background: var(--wordplay-inactive-color);
+        color: var(--wordplay-inactive-color);
+        border-inline-start-style: dotted;
+        opacity: 0.55;
+        cursor: default;
     }
 
     .error {

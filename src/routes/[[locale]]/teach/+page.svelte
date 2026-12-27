@@ -7,7 +7,7 @@
     import MarkupHTMLView from '#components/concepts/MarkupHTMLView.svelte';
     import Title from '#components/widgets/Title.svelte';
     import { getTeachData } from '#db/teachers/TeachData.svelte.ts';
-    import { type Class } from '#db/teachers/TeacherDatabase.svelte.ts';
+    import type { Class } from '#db/teachers/TeacherDatabase.svelte.ts';
     import TeachersOnly from './TeachersOnly.svelte';
 
     let teach = getTeachData();

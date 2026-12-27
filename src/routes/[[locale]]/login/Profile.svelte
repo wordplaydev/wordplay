@@ -9,7 +9,7 @@
     import EmojiChooser from '#components/widgets/GlyphChooser.svelte';
     import { Creator } from '#db/creators/CreatorDatabase.ts';
     import { getUsername } from '#db/creators/handle.svelte.ts';
-    import { DB } from '#db/Database.ts';
+    import { Creators, DB } from '#db/Database.ts';
     import { localeGoto } from '#util/localeGoto.ts';
     import { updateProfile, type User } from 'firebase/auth';
     import { onMount } from 'svelte';
@@ -64,7 +64,11 @@
         // update to subscribers (Profile, Header avatar, etc.).
         updateProfile(user, {
             displayName: name,
-        }).then(() => userStore?.set(user));
+        }).then(() => {
+            userStore?.set(user);
+            // What everyone else is shown, which only this session can update.
+            void Creators.publishCharacter(user, true);
+        });
     }
 
     async function logout() {

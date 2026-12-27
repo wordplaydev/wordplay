@@ -9,7 +9,7 @@
 <script lang="ts">
     import Button from '#components/widgets/Button.svelte';
     import { animationDuration } from '#db/Database.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import { slide } from 'svelte/transition';
 
     interface Props {

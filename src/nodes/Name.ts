@@ -4,7 +4,7 @@ import type LanguageCode from '#locale/LanguageCode.ts';
 import type Locale from '#locale/Locale.ts';
 import type LocaleText from '#locale/LocaleText.ts';
 import type { NodeDescriptor } from '#locale/NodeTexts.ts';
-import { type SymType } from '#nodes/Sym.ts';
+import type { SymType } from '#nodes/Sym.ts';
 import { ExpressionStartKeywordSyms } from '#parser/Keywords.ts';
 import {
     BasisTypeSymbols,

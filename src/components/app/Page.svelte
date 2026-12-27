@@ -38,7 +38,7 @@
     } from '#components/app/scrollKeys.ts';
     import { animationFactor, Settings as SettingsDB } from '#db/Database.ts';
     import { localeGoto } from '#util/localeGoto.ts';
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import { writable } from 'svelte/store';
     import { slide } from 'svelte/transition';
 

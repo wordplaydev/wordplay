@@ -77,9 +77,16 @@
     let editing = $state(false);
 
     // Prefix internal paths with the current locale segment. Downloads point
-    // at static assets, which live outside the locale tree.
+    // at static assets, which live outside the locale tree, and an address to
+    // write to is not a path at all.
     let href = $derived.by(() => {
-        if (download || external || to.startsWith('http')) return to;
+        if (
+            download ||
+            external ||
+            to.startsWith('http') ||
+            to.startsWith('mailto:')
+        )
+            return to;
         const locale = page.params.locale;
         if (!locale) return to;
         return `/${locale}${to === '/' ? '' : to}`;

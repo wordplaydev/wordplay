@@ -1011,6 +1011,9 @@ describe('watching a gallery (#1375)', () => {
             ),
             read: vi.fn(<T>(p: Promise<T>) => p),
             isConnectivityError: vi.fn(() => connectivity),
+            // Started once; nothing here ends a listener.
+            listen: (start: (ended: () => boolean) => () => void) =>
+                start(() => false),
             markSyncing: vi.fn((d: string) => marks.push(`syncing:${d}`)),
             markSynced: vi.fn((d: string) => marks.push(`synced:${d}`)),
             markSyncFailed: vi.fn((d: string) => marks.push(`failed:${d}`)),

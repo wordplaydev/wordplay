@@ -51,6 +51,12 @@
                 "body": "$~Sign in karne ke liye neeche diye gaye button ko chunein. Yeh link sirf ek baar chalta hai, aur sirf thodi der ke liye.",
                 "button": "$~Sign in karein",
                 "disclaimer": "$~Agar aapne sign in karne ko nahin kaha tha, to aap is email ko nazarandaaz kar sakte hain. Is link ke baghair koi bhi aapke account mein daakhil nahin ho sakta."
+            },
+            "teacher": {
+                "subject": "$~Ab aap Wordplay ke saath parha sakte hain",
+                "heading": "$~Khush aamdeed, ustaad",
+                "body": "$~Aap ki darkhwaast manzoor ho gayi hai. Ab aap jamaatein bana sakte hain, apne talibilmon ke account bana sakte hain, aur woh mansoobe dekh sakte hain jo woh apni jamaat ke saath baantte hain.",
+                "open": "$~Jamaat banayein"
             }
         },
         "font": {
@@ -262,7 +268,7 @@
                     "indexedDBUnsupported": "$~Aap ka browser @wordplay ko is device par mansoobay save karne nahin deta.",
                     "firestoreBatchFailed": "$~Hum in ko cloud mein nahin bhej sake. Yeh abhi bhi is device par mehfooz hain.",
                     "cloudWriteRefused": "$~Cloud ne in tabdeeliyon ko qubool nahin kiya, is liye hum ne online wali copy istemaal ki. Agar aap samajhte hain ke aap ko in mein tabdeeli ki ijaazat honi chahiye, to jis ne yeh aap ke saath baanta hai us se poochhein.",
-                    "projectContainsPII": "$~In mansooboon mein zaati maloomaat lagti hain, is liye hum ne unhein online save nahin kiya. Har ek ko khol kar dekhein ke kya cheez zaati lagti hai.",
+                    "projectContainsPII": "$~In public mansoobon mein shaayad zaati maloomaat hain, is liye humne aap ki aakhri tabdeeliyan online mehfooz nahin keen. Har mansooba kholein aur dekhein ke kya cheez zaati lagti hai, ya usay nijji bana dein.",
                     "projectTooLarge": "$~Yeh mansoobay online save karne ke liye bohat bade hain. Yeh abhi bhi is device par mehfooz hain. Unhein chhota karne ki koshish karein.",
                     "noCloudTarget": "$~Yeh mansoobay sirf is device par hain, kyunke @wordplay ke paas unhein online save karne ki jagah nahin thi. Unhein save karne ke liye <Sign in karein@://login>."
                 }

@@ -1,3 +1,4 @@
+import versioned from '#db/locales/versioned.ts';
 import type LanguageCode from '#locale/LanguageCode.ts';
 import type { RegionCode } from '#locale/Regions.ts';
 import { getCLDRCandidates } from '#locale/LanguageCode.ts';
@@ -19,7 +20,7 @@ let exemplars: Promise<Map<string, string[]>> | undefined = undefined;
 
 export function getExemplars(): Promise<Map<string, string[]>> {
     if (exemplars === undefined)
-        exemplars = fetch('/unicode/exemplars.json')
+        exemplars = fetch(versioned('/unicode/exemplars.json'))
             .then((response) => response.json())
             .then((json: unknown) => {
                 const map = new Map<string, string[]>();

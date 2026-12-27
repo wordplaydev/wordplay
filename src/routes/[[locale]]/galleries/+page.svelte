@@ -31,6 +31,7 @@
     import { firestore } from '#db/firebase.ts';
     import type Gallery from '#db/galleries/Gallery.ts';
     import { parseGallery } from '#db/galleries/Gallery.ts';
+    import { fetchPublicGalleries } from '#db/galleries/publicGalleries.ts';
     import { isDefined } from '#util/nullable.ts';
     import { GalleriesCollection } from '#db/galleries/GalleryDatabase.svelte.ts';
     import type Project from '#db/projects/Project.ts';
@@ -161,6 +162,13 @@
     });
 
     async function loadPublicGalleries() {
+        // The list is the same for everyone, so it is asked of the copy the
+        // CDN keeps; reading it here cost every visit two hundred documents.
+        const kept = await fetchPublicGalleries();
+        if (kept !== undefined) {
+            loadedGalleries = kept.map(parseGallery).filter(isDefined);
+            return;
+        }
         // Settle the list either way on a dead end, so the loading feedback
         // gives way to an empty list rather than showing forever.
         if (firestore === undefined) {
@@ -272,6 +280,11 @@
      */
     let publicProjects: Project[] = $state([]);
     let loadingPublic = $state(false);
+    /** The most galleries one search opens, and the most projects it reads from
+     *  each group of them. A short term matches most galleries' word index, and
+     *  with no bound that read every project in every one of them. */
+    const GalleriesPerSearch = GALLERY_CHUNK_SIZE * 2;
+    const ProjectsPerChunk = 60;
     /** Which galleries `publicProjects` was loaded for, so a refined term that
      *  selects the same galleries doesn't re-fetch them. */
     let loadedFor: string = $state('');
@@ -284,7 +297,8 @@
             $locales,
         )
             // Built-in galleries are already covered by `exampleProjects`.
-            .filter((gallery) => !gallery.isBuiltIn());
+            .filter((gallery) => !gallery.isBuiltIn())
+            .slice(0, GalleriesPerSearch);
         const key = wanted
             .map((gallery) => gallery.getID())
             .sort()
@@ -326,6 +340,7 @@
                                 ids.slice(i, i + GALLERY_CHUNK_SIZE),
                             ),
                             where('public', '==', true),
+                            limit(ProjectsPerChunk),
                         ),
                     ),
                 );

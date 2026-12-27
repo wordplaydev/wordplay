@@ -1,5 +1,5 @@
 <script lang="ts">
-    import { type Snippet } from 'svelte';
+    import type { Snippet } from 'svelte';
     import { disconnected, locales } from '#db/Database.ts';
     import type Project from '#db/projects/Project.ts';
     import sortProjects from '#db/projects/sortProjects.ts';

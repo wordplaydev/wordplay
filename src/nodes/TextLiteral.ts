@@ -22,7 +22,7 @@ import type Context from '#nodes/Context.ts';
 import ConceptLink, { codepointOfConceptRef } from '#nodes/ConceptLink.ts';
 import Example from '#nodes/Example.ts';
 import type Expression from '#nodes/Expression.ts';
-import { type GuardContext } from '#nodes/Expression.ts';
+import type { GuardContext } from '#nodes/Expression.ts';
 import FormattedLiteral from '#nodes/FormattedLiteral.ts';
 import type Language from '#nodes/Language.ts';
 import Node from '#nodes/Node.ts';

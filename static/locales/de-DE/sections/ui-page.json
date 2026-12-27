@@ -718,11 +718,24 @@
                 "error": {
                     "offline": "$~Wir können Ihren Lehrerstatus nicht überprüfen.",
                     "login": "$~Du musst <angemeldet@://login> sein, um Klassen zu verwalten.",
-                    "teacher": "$~Zum Erstellen und Verwalten von Klassen benötigen Sie Lehrerrechte. Füllen Sie dieses Formular aus und lernen Sie uns kennen!"
+                    "teacher": "$~Du brauchst Lehrerrechte, um Klassen zu erstellen und zu verwalten. Erzähle uns, wo du unterrichtest und wer deine Schülerinnen und Schüler sind. Wir schreiben dir eine E-Mail, sobald du genehmigt bist."
                 },
                 "link": {
-                    "request": "$~Lehrerberechtigungen anfordern",
                     "new": "$~Erstellen einer Klasse"
+                },
+                "request": {
+                    "about": {
+                        "description": "$~Wo du unterrichtest und wer deine Schülerinnen und Schüler sind",
+                        "placeholder": "$~deine Schule oder dein Programm, was du unterrichtest und wie alt deine Schülerinnen und Schüler sind"
+                    },
+                    "submit": {
+                        "label": "$~Um Unterrichtsrechte bitten",
+                        "tip": "$~Sende deine Anfrage, um Lehrkraft zu werden"
+                    },
+                    "pending": "$~Danke! Wir haben deine Anfrage erhalten und schreiben dir eine E-Mail, sobald sie genehmigt ist. Diese Seite ändert sich dann.",
+                    "denied": "$~Wir haben deine Anfrage zum Unterrichten nicht genehmigt. Wenn du denkst, dass das ein Fehler war, schreibe uns an hi@wordplay.dev.",
+                    "ineligible": "$~Eine Lehrkraft braucht ein Konto mit E-Mail-Adresse. Dieses Konto hat keine. <Melde dich zuerst mit deiner E-Mail an@://join> und komm dann hierher zurück, um deine Anfrage zu senden.",
+                    "failed": "$~Wir konnten deine Anfrage nicht senden. Versuche es noch einmal?"
                 }
             },
             "newclass": {
@@ -826,14 +839,17 @@
                     "students": "$~Studenten",
                     "galleries": "$~Galerien",
                     "existing": "$~Ein vorhandenes Konto hinzufügen",
-                    "new": "$~Ein neues Konto erstellen"
+                    "new": "$~Ein neues Konto erstellen",
+                    "password": "$~Ein Passwort ändern"
                 },
                 "prompt": {
                     "gallery": "$~Erstellen Sie für Ihre Klasse eine Galerie, um eine Aufgabe oder ein Projekt zu organisieren. Alle am Projekt beteiligten Lehrer sind Kuratoren der Galerie und alle Schüler sind Galerie-Ersteller.",
                     "delete": "$~Durch das Löschen dieses Kurses werden die Informationen zum Kurs, aber seine Projekte, Galerien oder Schülerkonten dauerhaft gelöscht.",
                     "newstudent": "$~Noch kein Konto? Wähle einen Benutzernamen und ein Passwort aus und gib beides dem Schüler. Der Benutzername sollte nicht den Namen des Schülers oder andere persönliche Angaben enthalten.",
                     "created": "$~*$username* ist bereit und in dieser Klasse. Schreibe den Benutzernamen und das Passwort jetzt auf und gib sie dem Schüler: Das Passwort kann später nicht mehr angezeigt oder wiederhergestellt werden.",
-                    "existing": "$~Ein Schüler, der schon ein Wordplay-Konto hat, kann über den Benutzernamen hinzugefügt werden, mit dem er sich anmeldet, oder über seine E-Mail-Adresse, wenn er sich damit anmeldet."
+                    "existing": "$~Ein Schüler, der schon ein Wordplay-Konto hat, kann über den Benutzernamen hinzugefügt werden, mit dem er sich anmeldet, oder über seine E-Mail-Adresse, wenn er sich damit anmeldet.",
+                    "password": "$~Passwort vergessen? Wähle die Schülerin oder den Schüler und ein neues Passwort aus. Gib es dann weiter. Das funktioniert für Konten, die du für diese Klasse erstellt hast.",
+                    "changed": "$~*$username* hat ein neues Passwort. Schreibe es jetzt auf und gib es der Schülerin oder dem Schüler. Du kannst es später nicht mehr ansehen."
                 },
                 "field": {
                     "name": {
@@ -851,13 +867,20 @@
                     "create": {
                         "tip": "$~ein neues Schülerkonto in dieser Klasse erstellen",
                         "label": "$~Konto erstellen"
-                    }
+                    },
+                    "password": {
+                        "tip": "$~diesem Schüler ein neues Passwort geben",
+                        "label": "$~Passwort ändern"
+                    },
+                    "student": "$~Schüler, der ein neues Passwort braucht"
                 },
                 "error": {
                     "notfound": "$~Wir konnten diesen Kurs nicht finden oder Sie haben keine Berechtigung, ihn anzuzeigen.",
                     "gallery": "$~Wir konnten für diese Klasse keine Galerie erstellen.",
                     "limit": "$~Diese Klasse hat schon 50 Schüler. Mehr sind in einer Klasse nicht möglich.",
-                    "create": "$~Wir konnten dieses Konto nicht erstellen. Versuche es gleich noch einmal."
+                    "create": "$~Wir konnten dieses Konto nicht erstellen. Versuche es gleich noch einmal.",
+                    "password": "$~Wir konnten das Passwort nicht ändern. Versuche es in einem Moment noch einmal.",
+                    "notyours": "$~Du kannst nur das Passwort eines Kontos ändern, das du für diese Klasse erstellt hast."
                 }
             },
             "characters": {
@@ -1440,7 +1463,27 @@
                         "label": "$~Ansehen",
                         "tip": "$~Öffne eine schreibgeschützte Sitzung als diese Person in einem neuen Tab"
                     }
-                }
+                },
+                "requests": {
+                    "header": "$~Anfragen von Lehrkräften",
+                    "prompt": "$~Diese Personen möchten unterrichten. Wenn du eine Anfrage genehmigst, kann die Person Klassen erstellen und Konten für Schülerinnen und Schüler anlegen. Sie bekommt dazu eine E-Mail. Wenn du eine Anfrage ablehnst, sieht die Person das auf ihrer Seite zum Unterrichten. Wähle eine Adresse aus, um der Person zu schreiben.",
+                    "none": "$~Niemand wartet.",
+                    "about": "$~Wo sie unterrichten",
+                    "approve": {
+                        "label": "$~Genehmigen",
+                        "tip": "$~Dieser Person das Unterrichten erlauben"
+                    },
+                    "deny": {
+                        "label": "$~Ablehnen",
+                        "tip": "$~Diese Anfrage ablehnen"
+                    },
+                    "all": {
+                        "label": "$~Alle genehmigen",
+                        "tip": "$~Allen hier aufgelisteten Personen das Unterrichten erlauben"
+                    },
+                    "more": "$~Weitere warten noch. Entscheide über diese, um den Rest zu sehen."
+                },
+                "moreTeachers": "$~Es gibt mehr Lehrkräfte, als diese Liste zeigt. Um eine Lehrkraft zu sehen oder zu ändern, die nicht aufgelistet ist, füge sie mit Benutzername oder E-Mail hinzu und setze das Häkchen im Feld für Lehrkräfte."
             }
         }
     }
