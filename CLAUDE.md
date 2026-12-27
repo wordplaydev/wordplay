@@ -617,6 +617,8 @@ Two general bugs fell out: `p.toWordplay()` with no `Spaces` stripped every spac
 
 **The spacing scale is the only scale chrome uses.** `--wordplay-spacing-quarter|half|(base)|double|triple|quad` in [app.html](src/app.html). A distance that is not one of these steps does not need a new name — it needs to be one of them, or a `/* scale: */` comment saying which other scale it belongs to (the type's, the output coordinate space's, the creator's editor font).
 
+**The cost model's numbers say where they came from (src/costs/).** Every rate in `rates.ts` is `measured` (naming the load-test run) or `estimated` (naming why), and every price in `prices.ts` names its source and the date it was checked; `costModel.test.ts` refuses one that doesn't, and holds the rates against two load-test runs they were not taken from. Production's database is `nam5`, which costs twice a regional location, so a price copied from Firestore's default pricing table is half the real one. Re-measure the rates after any change to listeners, saves, presence or chat (`tests/load/README.md`).
+
 ### Immutability convention
 
 Immutable data structures and pure functions are the norm everywhere except: Svelte components (internal state + global context), `Evaluator` (stack-based state), `Database` (persistence). Most bugs will be there.

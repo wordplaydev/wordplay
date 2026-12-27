@@ -18,7 +18,8 @@
         "#db/*": "./src/db/*",
         "#unicode/*": "./src/unicode/*",
         "#seasons/*": "./src/seasons/*",
-        "#util/*": "./src/util/*"
+        "#util/*": "./src/util/*",
+        "#costs/*": "./src/costs/*"
     },
     "scripts": {
         "sync": "svelte-kit sync",

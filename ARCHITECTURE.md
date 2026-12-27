@@ -770,6 +770,10 @@ Every tutorial line and every explanation in the guide can be **read aloud** ([#
 
 The cast of characters is defined in [src/lore/](https://github.com/wordplaydev/wordplay/tree/main/src/lore). [BasisCharacters.ts](https://github.com/wordplaydev/wordplay/blob/main/src/lore/BasisCharacters.ts) maps language construct names (parentheses, keywords, operators, types, …) to `BasisCharacter` records, each with the symbol the character uses on stage. [Emotion.ts](https://github.com/wordplaydev/wordplay/blob/main/src/lore/Emotion.ts) enumerates the emotional states a character can be in. The components in [src/components/lore/](https://github.com/wordplaydev/wordplay/tree/main/src/components/lore) — chiefly `Speech.svelte` and `Eyes.svelte` — render a character speaking, animating the eyes to match the supplied `Emotion`. The "conflict" terminology used earlier is part of this same metaphor: language constructs are the cast, and disagreements between them are dramatic conflicts.
 
+### Costs
+
+[src/costs/](src/costs/) estimates what a month of Wordplay costs, after Chen and Luo's Math 381 model: a sum of price × (use − free allowance)₊, with Firestore's daily allowance applied to a school day and a quiet day separately. [rates.ts](src/costs/rates.ts) holds how much each unit of activity uses, measured by the load tests in [tests/load/](tests/load/) or marked as estimated, and [prices.ts](src/costs/prices.ts) holds each service's published price; every entry names its source and date. Re-measure the rates after a change to listeners, saves, presence or chat.
+
 ## Immutability
 
 Wherever possible, Wordplay uses immutable data structures and pure functions. That means that we generally do not define state and mutate it in place, but rather take existing state, and make a clone with modified values. This drastically reduces the number of places where state lives, simplifying debugging, reducing defects, and making testing easier.
