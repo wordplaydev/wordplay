@@ -178,6 +178,9 @@ const Lanes = {
     drag: 'coalesce',
     value: 'coalesce',
     color: 'coalesce',
+    // The donate page's cost estimate as a slider moves: only the latest
+    // total matters, and it names the amount, so it varies as the value does.
+    'cost-estimate': 'coalesce',
     'stage-entered': 'coalesce',
     'stage-changed': 'coalesce',
     'stage-moved': 'coalesce',

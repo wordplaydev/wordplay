@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Added
+
+- 💰 The [Donate](https://wordplay.dev/donate) page now estimates what it costs each month to keep Wordplay running, with sliders to see what more classes would cost.
+
 ### Fixed
 
 - ⌨️ We fixed a problem where a chat with no messages yet could not be reached with the keyboard.

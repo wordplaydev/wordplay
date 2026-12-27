@@ -1219,7 +1219,36 @@
                     "మా ప్రస్తుత ఖర్చులు ఇలా లెక్కించాం: విద్యా సంవత్సరంలో (36 వారాలు) 5 మంది విద్యార్థులకు గంటకు $$20 USD చొప్పున వారానికి 10 గంటలు, వేసవిలో (12 వారాలు) 2 మంది విద్యార్థులు, అలాగే క్లౌడ్ సేవలు. ఇవన్నీ కలిపి సంవత్సరానికి సుమారు $$60K USD అవుతుంది.",
                     "2,400 మంది సంవత్సరానికి $$25 USD ఇస్తే, మా ప్రస్తుత ఖర్చులు తీరిపోతాయి. మిగిలిన డబ్బుతో మరింత మంది విద్యార్థులకు, ఉపాధ్యాయులకు వేతనం ఇవ్వగలం.",
                     "ఆ 2,400 మందిలో మీరు ఒకరు కాగలరా? అయితే, ఇదిగో మా వాషింగ్టన్ విశ్వవిద్యాలయ విరాళ లింక్:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "updates": {
                 "header": "$~నవీకరణలు",

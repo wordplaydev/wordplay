@@ -703,7 +703,36 @@
                     "Unsere derzeitigen Kosten betragen ca. 60.000 USD pro Jahr, ausgehend von 5 Studenten zu je 20 USD/Stunde, 10 Stunden/Woche während des akademischen Jahres (36 Wochen) und 2 Studenten im Sommer (12 Wochen) plus Cloud-Dienste.",
                     "Wenn 2.400 Menschen 25 US-Dollar pro Jahr spenden würden, wären damit unsere laufenden Kosten gedeckt. Der darüber hinausgehende Betrag würde zur Vergütung weiterer Schüler und Lehrer verwendet.",
                     "Können Sie einer dieser 2.400 Menschen sein? Wenn ja, hier ist unser Spendenlink für die University of Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "guide": {
                 "header": "$~Führung",

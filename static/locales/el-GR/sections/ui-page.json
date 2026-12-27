@@ -1219,7 +1219,36 @@
                     "Το τρέχον κόστος μας, υποθέτοντας 5 προπτυχιακούς φοιτητές στα 20 δολάρια ΗΠΑ/ώρα, 10 ώρες/εβδομάδα κατά τη διάρκεια του ακαδημαϊκού έτους (36 εβδομάδες) και 2 προπτυχιακούς φοιτητές κατά τη διάρκεια του καλοκαιριού (12 εβδομάδες), συν τις υπηρεσίες cloud, είναι περίπου 60.000 δολάρια ΗΠΑ ετησίως.",
                     "Αν 2.400 άτομα έδιναν 25 δολάρια ΗΠΑ ετησίως, αυτό θα κάλυπτε τα τρέχοντα έξοδά μας, ενώ οποιοδήποτε επιπλέον ποσό θα πηγαίνει για την αποζημίωση περισσότερων μαθητών και εκπαιδευτικών.",
                     "Μπορείτε να είστε ένα από αυτά τα 2.400 άτομα; Αν ναι, ορίστε ο σύνδεσμος του Πανεπιστημίου της Ουάσινγκτον:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "updates": {
                 "header": "$~Ενημερώσεις",

@@ -1363,7 +1363,36 @@
                     "Hamare maujooda akhraajaat, yeh maan kar ke tadreesi saal (36 hafte) mein 5 undergraduate talba $$20 USD//ghanta ke hisaab se hafte mein 10 ghante kaam karein, aur garmiyon (12 hafte) mein 2 talba, aur saath mein cloud khidmaat, saalana takreeban $$60K USD hain.",
                     "Agar 2,400 log har saal $$25 USD dein, to yeh hamare maujooda akhraajaat poore kar dega, aur jo baqi bachega woh mazeed talba aur ustaadon ko muaavza dene mein lagega.",
                     "Kya aap un 2,400 logon mein se ek ban sakte hain? Agar haan, to yeh hamara University of Washington ka atiya dene ka link hai:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "design": {
                 "header": "$~Naqsha",

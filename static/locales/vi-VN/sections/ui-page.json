@@ -1239,7 +1239,36 @@
                     "Chi phí hiện tại của chúng tôi, giả sử có 5 sinh viên đại học với mức phí 20 USD/giờ, 10 giờ/tuần trong năm học (36 tuần) và 2 sinh viên đại học trong mùa hè (12 tuần), cộng thêm phí dịch vụ điện toán đám mây, vào khoảng 60.000 USD mỗi năm.",
                     "Nếu 2.400 người quyên góp 25 đô la Mỹ mỗi năm, số tiền đó sẽ đủ trang trải chi phí hiện tại của chúng tôi, và phần dư sẽ được dùng để trả lương cho thêm học sinh và giáo viên.",
                     "Bạn có thể là một trong số 2.400 người đó không? Nếu có, đây là liên kết quyên góp của Đại học Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "design": {
                 "header": "$~Thiết kế",

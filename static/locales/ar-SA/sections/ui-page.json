@@ -1219,7 +1219,36 @@
                     "تكاليفنا الحالية، بافتراض 5 طلاب بكالوريوس بأجر 20$ دولار أمريكي//ساعة، 10 ساعات//أسبوع خلال العام الدراسي (36 أسبوعًا) وطالبَين خلال الصيف (12 أسبوعًا)، إضافة إلى الخدمات السحابية، تبلغ حوالي 60$ ألف دولار أمريكي سنويًا.",
                     "إذا تبرع 2,400 شخص بمبلغ 25$ دولار أمريكي سنويًا، فسيغطي ذلك تكاليفنا الحالية، وأي فائض يذهب لمكافأة المزيد من الطلاب والمعلمين.",
                     "هل يمكنك أن تكون أحد هؤلاء الأشخاص الـ 2,400؟ إذا كان الأمر كذلك، فإليك رابط التبرع الخاص بجامعة واشنطن:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "updates": {
                 "header": "$~التحديثات",

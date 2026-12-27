@@ -881,7 +881,36 @@
                     "शैक्षणिक वर्षादरम्यान (36 आठवडे) 5 पदवीपूर्व विद्यार्थी $$20 USD//तास दराने, आठवड्याला 10 तास, आणि उन्हाळ्यात (12 आठवडे) 2 पदवीपूर्व विद्यार्थी, तसेच ढग सेवा गृहित धरल्यास, आमचे सध्याचे खर्च दरवर्षी सुमारे $$60K USD आहेत.",
                     "जर 2,400 लोकांनी दरवर्षी $$25 USD दिले, तर ते आमचे सध्याचे खर्च भागवेल, आणि उरलेले पैसे अधिक विद्यार्थी आणि शिक्षकांना मोबदला देण्यासाठी जातील.",
                     "तुम्ही त्या 2,400 लोकांपैकी एक होऊ शकता का? असल्यास, आमची वॉशिंग्टन विद्यापीठाची देणगी लिंक येथे आहे:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "characters": {
                 "header": "$~अक्षरे",

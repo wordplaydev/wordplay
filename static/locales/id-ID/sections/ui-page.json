@@ -1351,7 +1351,36 @@
                     "Biaya kami saat ini, dengan asumsi 5 mahasiswa S1 dengan tarif $20 USD/jam, 10 jam/minggu selama tahun akademik (36 minggu) dan 2 mahasiswa S1 selama musim panas (12 minggu), ditambah layanan cloud, adalah sekitar $60K.000 USD per tahun.",
                     "Jika 2.400 orang memberikan sumbangan sebesar $25 USD per tahun, itu akan menutupi biaya operasional kami saat ini, dan kelebihan dana akan digunakan untuk memberikan kompensasi kepada lebih banyak siswa dan guru.",
                     "Apakah Anda bisa menjadi salah satu dari 2.400 orang tersebut? Jika ya, berikut tautan donasi kami di Universitas Washington:"
-                ]
+                ],
+                "calculator": {
+                    "header": "$?What running Wordplay costs",
+                    "explanation": "$?This estimates what Google and our other services charge each month to keep @wordplay running. It doesn't include the people who build it. It starts from how many people used @wordplay in the last 30 days; move the sliders to see what more would cost. Issy Chen and Siran Luo, two University of Washington students, designed the model it uses.",
+                    "classes": "$?Classes",
+                    "students": "$?Students in each class",
+                    "lessons": "$?Lessons each week",
+                    "minutes": "$?Minutes in each lesson",
+                    "creators": "$?People creating on their own",
+                    "hours": "$?Hours each of them creates in a week",
+                    "total": "$?About $cost a month",
+                    "gift": "$?A gift of $gift pays for about $#hours[$hours hour|$hours hours] of class time.",
+                    "breakdown": "$?Where the money goes",
+                    "service": "$?Service",
+                    "cost": "$?Each month",
+                    "services": {
+                        "reads": "$?Reading saved work",
+                        "writes": "$?Saving work",
+                        "deletes": "$?Deleting old work",
+                        "storage": "$?Storing work",
+                        "functions": "$?Code on our servers",
+                        "hosting": "$?Sending the website",
+                        "mail": "$?Email",
+                        "checks": "$?Checking for bots",
+                        "translation": "$?Translation",
+                        "fixed": "$?Services that are always on"
+                    },
+                    "actual": "$?In the last 30 days, our database read $reads documents and saved $writes.",
+                    "checked": "$?Prices last checked $date."
+                }
             },
             "design": {
                 "header": "$~Desain",
