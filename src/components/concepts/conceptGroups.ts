@@ -249,6 +249,7 @@ export function getConceptGroups(
                     inputs.MicroBitTilt,
                     outputs.Acceleration,
                     inputs.MicroBitGesture,
+                    outputs.MicroBitLights,
                 ),
             },
             {

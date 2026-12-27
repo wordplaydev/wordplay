@@ -191,6 +191,7 @@ test('inputs are grouped by what they sense, each stream just before the values 
         'MicroBitTilt',
         'Acceleration',
         'MicroBitGesture',
+        'MicroBitLights',
     ]);
     expect(names(docs.scenes)).toEqual(['Scene', 'Spotlight', 'Slate']);
     for (const concept of index.getPrimaryConceptsWithPurpose(Purpose.Inputs))

@@ -1412,6 +1412,7 @@ export default class Project {
             input.MicroBitButton,
             input.MicroBitTilt,
             input.MicroBitGesture,
+            this.shares.output.MicroBitLights,
         ].some((definition) => this.getReferences(definition).length > 0);
     }
 

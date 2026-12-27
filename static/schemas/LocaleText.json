@@ -15006,6 +15006,35 @@
                             ],
                             "type": "object"
                         },
+                        "MicroBitLights": {
+                            "additionalProperties": false,
+                            "description": "The BBC micro:bit's 5×5 display of lights",
+                            "properties": {
+                                "defaultDescription": {
+                                    "$ref": "#/definitions/Template%3C%5B%22%23count%22%2C%22rows%22%5D%3E",
+                                    "description": "[formatted] A description of the lights for screen readers. $count: how many are on; $rows: the lit columns in each row"
+                                },
+                                "doc": {
+                                    "$ref": "#/definitions/DocText",
+                                    "description": "[formatted] Documentation for this definition, to appear in the documentation browser."
+                                },
+                                "names": {
+                                    "$ref": "#/definitions/NameText",
+                                    "description": "[name] One or more names for this definition. Be careful not to introduce duplicates."
+                                },
+                                "rows": {
+                                    "$ref": "#/definitions/NameAndDoc",
+                                    "description": "Five rows of five lights, each on or off"
+                                }
+                            },
+                            "required": [
+                                "defaultDescription",
+                                "doc",
+                                "names",
+                                "rows"
+                            ],
+                            "type": "object"
+                        },
                         "Music": {
                             "additionalProperties": false,
                             "description": "A musical score: one or more tracks played together at a tempo, in a key, against a scale",
@@ -17105,6 +17134,7 @@
                         "Shape",
                         "Image",
                         "Say",
+                        "MicroBitLights",
                         "Music",
                         "Track",
                         "Note",
@@ -33195,6 +33225,9 @@
             "type": "string"
         },
         "Template<[\"#count\",\"place\"]>": {
+            "type": "string"
+        },
+        "Template<[\"#count\",\"rows\"]>": {
             "type": "string"
         },
         "Template<[\"#count\",\"scale\",\"semitones\"]>": {

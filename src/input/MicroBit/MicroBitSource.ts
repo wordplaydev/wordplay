@@ -22,6 +22,8 @@ export type MicroBitConnectResult =
 export interface MicroBitBoard {
     connect(): Promise<MicroBitConnectResult>;
     disconnect(): Promise<void>;
+    /** Show five rows of five lights on the board's display. */
+    showLights(matrix: boolean[][]): Promise<void>;
 }
 
 /** Makes a board that reports what it senses and when it connects or drops. */
@@ -73,11 +75,53 @@ export function declineMicroBit(): void {
     declined.set(true);
 }
 
+/** The lights the page last asked for, sent again whenever a board connects. */
+let wantedLights: { matrix: boolean[][]; signature: string } | undefined =
+    undefined;
+/** What the board last showed, and whether a write is on its way, so a burst of
+ *  changes sends only the newest: a write takes about 60ms (#1515). */
+let shownLights: string | undefined = undefined;
+let sendingLights = false;
+
+async function sendLights(): Promise<void> {
+    if (sendingLights || board === undefined) return;
+    sendingLights = true;
+    try {
+        while (
+            wantedLights !== undefined &&
+            wantedLights.signature !== shownLights &&
+            get(status) === 'connected'
+        ) {
+            const { matrix, signature } = wantedLights;
+            await (await board).showLights(matrix);
+            shownLights = signature;
+        }
+    } catch {
+        // A board that dropped mid-write shows them again when it reconnects.
+        shownLights = undefined;
+    } finally {
+        sendingLights = false;
+    }
+}
+
+/** Show these lights on the board, now if one is connected, or once one is. */
+export function showMicroBitLights(matrix: boolean[][]): void {
+    const signature = matrix
+        .map((row) => row.map((on) => (on ? '1' : '0')).join(''))
+        .join('/');
+    if (wantedLights?.signature === signature) return;
+    wantedLights = { matrix, signature };
+    void sendLights();
+}
+
 function setStatus(next: MicroBitStatus) {
     status.update((previous) => {
         if (next === 'connected') {
             declined.set(false);
             dropped.set(false);
+            // A board that just connected shows whatever it was last asked to.
+            shownLights = undefined;
+            queueMicrotask(() => void sendLights());
         } else if (previous === 'connected' && next === 'disconnected')
             dropped.set(true);
         return next;
@@ -154,6 +198,9 @@ export function setMicroBitBoardFactory(
     board = undefined;
     listeners.clear();
     asked.set(false);
+    wantedLights = undefined;
+    shownLights = undefined;
+    sendingLights = false;
     declined.set(false);
     dropped.set(false);
     status.set(supported ? 'disconnected' : 'unsupported');

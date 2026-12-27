@@ -628,6 +628,7 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'output.Grid.description': ['rows', 'columns'],
     'output.Group.defaultDescription': ['name', 'layout', 'pose', 'color'],
     'output.Image.defaultDescription': ['description', 'columns', 'rows'],
+    'output.MicroBitLights.defaultDescription': ['#count', 'rows'],
     'output.Music.defaultDescription': ['#tracks', 'tempo'],
     'output.Phrase.defaultDescription': [
         'text',

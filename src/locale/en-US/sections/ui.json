@@ -1380,7 +1380,7 @@
                 "unsupported": "a BBC micro:bit, which this browser can't connect to, so the project will run without one",
                 "missing": {
                     "header": "No micro:bit connected",
-                    "explanation": "This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "explanation": "This project uses a BBC micro:bit. Until one is connected, it acts as if a board were lying flat and untouched, and shows the board's lights on stage."
                 },
                 "dropped": {
                     "header": "Your micro:bit disconnected",

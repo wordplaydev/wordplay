@@ -80,5 +80,8 @@ export function createBluetoothBoard(
         async disconnect() {
             await connection.disconnect();
         },
+        async showLights(matrix) {
+            await connection.setLedMatrix(matrix);
+        },
     };
 }

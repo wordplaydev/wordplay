@@ -194,6 +194,9 @@ export function getOutputConcepts(
         types.Thing,
         types.Expression,
         types.Acceleration,
+        // Not reported by a stream, but documented with the micro:bit's streams so
+        // the board's parts are in one place.
+        types.MicroBitLights,
     ];
     return [
         ...Object.values(types).map((def) =>

@@ -10,6 +10,7 @@
     } from '#components/output/editHandles.ts';
     import type { GateBlock, GateWarning } from '#components/output/gate.ts';
     import SensorMonitor from '#components/output/SensorMonitor.svelte';
+    import MicroBitLightsView from '#components/output/MicroBitLightsView.svelte';
     import { SensorPanelStack } from '#components/output/SensorPanelStack.svelte.ts';
     import StageView from '#components/output/StageView.svelte';
     import StartGate from '#components/output/StartGate.svelte';
@@ -99,6 +100,7 @@
         MicroBitDroppedStore,
         MicroBitStatusStore,
         prepareMicroBit,
+        showMicroBitLights,
     } from '#input/MicroBit/MicroBitSource.ts';
     import Pitch from '#input/Pitch/Pitch.ts';
     import Placement from '#input/Placement/Placement.ts';
@@ -2628,6 +2630,14 @@
         }
     });
 
+    // The board shows the first display the stage holds, but only while playing:
+    // a paused stage being scrubbed through its past is a preview, as with speech.
+    let microBitLights = $derived(stageValue?.getMicroBitLights()[0]);
+    $effect(() => {
+        if (interactive && playing && microBitLights !== undefined)
+            showMicroBitLights(microBitLights.matrix);
+    });
+
     // Collect all Say outputs from the stage each evaluation, ignoring blank
     // text so a conditional that evaluates to Say('') stays silent. A `Say` a
     // `Phrase`'s speech bubble carries is spoken alongside them, on the same
@@ -3433,8 +3443,13 @@
             </div>
         {/if}
         <!-- Stage controls dock: stream status chips (Hand/Face loading, sensors) + keyboard input -->
-        {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys)}
+        {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys) || (interactive && microBitLights !== undefined)}
             <div class="stage-controls-dock">
+                <!-- In the dock rather than the stage, so it stacks above the corner's
+                     chips and monitors instead of drawing over them. -->
+                {#if interactive && microBitLights !== undefined}
+                    <MicroBitLightsView lights={microBitLights} />
+                {/if}
                 <!-- Corner status chips: Hand/Face loading indicators, sensor monitors -->
                 {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream}
                     <div class="stage-controls-row">

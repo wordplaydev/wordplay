@@ -13,6 +13,7 @@ import {
 import {
     connectMicroBit,
     declineMicroBit,
+    showMicroBitLights,
     MicroBitDeclinedStore,
     MicroBitDroppedStore,
     MicroBitStatusStore,
@@ -20,7 +21,10 @@ import {
     type MicroBitConnectResult,
 } from '#input/MicroBit/MicroBitSource.ts';
 import DefaultLocale from '#locale/DefaultLocale.ts';
+import DefaultLocales from '#locale/DefaultLocales.ts';
 import Source from '#nodes/Source.ts';
+import { toStage } from '#output/Output/Stage.ts';
+import { describeRows, countLit } from '#output/MicroBit/MicroBitLights.ts';
 import Evaluator, { Mode } from '#runtime/Evaluator.ts';
 import { must } from '#util/nullable.ts';
 import { get } from 'svelte/store';
@@ -51,13 +55,17 @@ function fakeBoard(result: MicroBitConnectResult = 'connected') {
     const board: {
         emit: (event: MicroBitEvent) => void;
         connected: (connected: boolean) => void;
-    } = { emit: () => undefined, connected: () => undefined };
+        shown: boolean[][][];
+    } = { emit: () => undefined, connected: () => undefined, shown: [] };
     setMicroBitBoardFactory(async (emit, connected) => {
         board.emit = emit;
         board.connected = connected;
         return {
             connect: async () => result,
             disconnect: async () => undefined,
+            showLights: async (matrix: boolean[][]) => {
+                board.shown.push(matrix);
+            },
         };
     });
     return board;
@@ -292,4 +300,55 @@ test('closing the picker or running without holds until a board connects, and a 
     expect(get(MicroBitDeclinedStore)).toBe(true);
     board.connected(true);
     expect(get(MicroBitDroppedStore)).toBe(false);
+});
+
+test('lights are five rows of five, with anything missing off and anything extra dropped', () => {
+    const { evaluator, value } = start(
+        'MicroBitLights([[⊤ ⊥ ⊤ ⊤ ⊤ ⊤] [⊥ ⊤] [] [] [] [⊤ ⊤ ⊤ ⊤ ⊤]])',
+    );
+    expect(value()).toBeDefined();
+    const result = must(
+        evaluator.getLatestSourceValue(evaluator.project.getMain()),
+        'a value',
+    );
+    const stage = toStage(evaluator, result);
+    const lights = must(stage?.getMicroBitLights()[0], 'a MicroBitLights');
+    expect(lights.matrix).toEqual([
+        [true, false, true, true, true],
+        [false, true, false, false, false],
+        [false, false, false, false, false],
+        [false, false, false, false, false],
+        [false, false, false, false, false],
+    ]);
+    expect(countLit(lights.matrix)).toBe(5);
+    expect(describeRows(lights.matrix)).toBe('1 3 4 5, 2, –, –, –');
+    expect(lights.getDescription(DefaultLocales)).toContain('5 lights on');
+    // Lights take no place on stage, like Music and Say.
+    expect(lights.occupiesSpace()).toBe(false);
+});
+
+test('a program that lights the display asks for a board', () => {
+    const { evaluator } = start('MicroBitLights([[⊤]])');
+    expect(evaluator.project.usesMicroBit()).toBe(true);
+});
+
+test('the board shows only the newest lights, and shows them again when it reconnects', async () => {
+    const board = fakeBoard();
+    const on = [[true, false, false, false, false]];
+    const off = [[false, false, false, false, false]];
+    // Asked before any board connects: nothing is sent yet.
+    showMicroBitLights(on);
+    expect(board.shown).toHaveLength(0);
+    await connectMicroBit();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(board.shown).toEqual([on]);
+    // The same lights again send nothing.
+    showMicroBitLights([[true, false, false, false, false]]);
+    showMicroBitLights(off);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(board.shown).toEqual([on, off]);
+    board.connected(false);
+    board.connected(true);
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(board.shown).toEqual([on, off, off]);
 });

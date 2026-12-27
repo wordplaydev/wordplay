@@ -76,6 +76,7 @@ import { createSequenceType } from '#output/animation/Sequence.ts';
 import { createImageType } from '#output/Output/Image.ts';
 import { createShapeType } from '#output/Output/Shape/Shape.ts';
 import { createSayType } from '#output/Output/Say.ts';
+import { createMicroBitLightsType } from '#output/MicroBit/MicroBitLights.ts';
 import { createResultType } from '#output/Result/Result.ts';
 import { createStackType } from '#output/Arrangement/Stack.ts';
 import { createStageType } from '#output/Output/Stage.ts';
@@ -172,6 +173,7 @@ export default function createDefaultShares(locales: Locales) {
         Formation: createFormationType(locales),
         Data: createSourceType(locales),
         Say: createSayType(locales),
+        MicroBitLights: createMicroBitLightsType(locales),
         Music: createMusicType(locales),
         Track: createTrackType(locales),
         Note: createNoteType(locales),
