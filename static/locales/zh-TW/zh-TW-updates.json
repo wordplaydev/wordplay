@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~我們修好了一個問題：整堂課都開著同一個頁面時，頁面會慢慢變得越來越慢。",
         "e058fc7f042a0": "$~<捐贈@https://wordplay.dev/donate> 頁面現在會估算每個月維持 Wordplay 運作需要多少費用，還有滑桿可以看看增加更多班級會需要多少費用。",
         "e99994093b652": "$~我們修正了一個問題：還沒有任何訊息的聊天室，無法用鍵盤操作到。",
-        "e512be7fb5620": "$~程式現在可以透過藍牙使用 BBC micro:bit 的按鈕、傾斜、手勢和燈光，還有新的 micro:bit 作品集，裡面有許多範例，另外在<指導@https://wordplay.dev/guide>中也有 \\MicroBitButton\\、\\MicroBitTilt\\、\\MicroBitGesture\\ 和 \\MicroBitLights\\。（<1515@https://github.com/wordplaydev/wordplay/issues/1515>）"
+        "e512be7fb5620": "$~程式現在可以透過藍牙使用 BBC micro:bit 的按鈕、傾斜、手勢和燈光，還有新的 micro:bit 作品集，裡面有許多範例，另外在<指導@https://wordplay.dev/guide>中也有 \\MicroBitButton\\、\\MicroBitTilt\\、\\MicroBitGesture\\ 和 \\MicroBitLights\\。（<1515@https://github.com/wordplaydev/wordplay/issues/1515>）",
+        "e85bc193f792d": "$~我們讓你可以在程式執行的同時修改程式碼，這樣每次編輯後，你都能馬上聽到或看到結果，還讓除錯模式變成真正的唯讀。",
+        "e4b5844c8ad26": "$~我們修正了一個問題：當你的郵件應用程式使用深色模式時，Wordplay 寄出的電子郵件周圍會出現白色外框。"
     }
 }

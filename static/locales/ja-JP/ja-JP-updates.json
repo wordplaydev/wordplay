@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~授業のあいだずっと開いたままのページが、だんだん遅くなってしまう問題を直しました。",
         "e058fc7f042a0": "$~<寄付する@https://wordplay.dev/donate>に、Wordplayを動かし続けるために毎月かかる費用の目安が表示されるようになりました。スライダーを動かすと、クラスが増えたときの費用も見られます。",
         "e99994093b652": "$~まだメッセージがないチャットに、キーボードで移動できない問題を直しました。",
-        "e512be7fb5620": "$~プログラムで、BBC micro:bit のボタン、かたむき、ジェスチャー、ライトを Bluetooth で使えるようになりました。新しい micro:bit のギャラリーに例があります。<ガイド@https://wordplay.dev/guide>には \\MicroBitButton\\、\\MicroBitTilt\\、\\MicroBitGesture\\、\\MicroBitLights\\ もあります。(<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~プログラムで、BBC micro:bit のボタン、かたむき、ジェスチャー、ライトを Bluetooth で使えるようになりました。新しい micro:bit のギャラリーに例があります。<ガイド@https://wordplay.dev/guide>には \\MicroBitButton\\、\\MicroBitTilt\\、\\MicroBitGesture\\、\\MicroBitLights\\ もあります。(<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~プログラムが動いている間にコードを変更できるようになりました。変更した内容がすぐに聞こえたり見えたりします。また、デバッグモードは、本当に読み取り専用になりました。",
+        "e4b5844c8ad26": "$~メールアプリがダークモードのとき、Wordplayから届くメールのまわりに白いわくが出てしまう問題を直しました。"
     }
 }
