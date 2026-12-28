@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~Zapalam wyświetlacz 5×5 na <BBC micro:bit@https://microbit.org> i pokazuję te same światełka na @Stage, więc możesz je zobaczyć z płytką lub bez niej.",
                 "Podaj mi pięć rzędów po pięć @Boolean, ⊤ dla światełka włączonego i ⊥ dla wyłączonego:",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\ŚwiatłaMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Rzędy lub światełka, których nie dostanę, są wyłączone. Zmieniam światełka na płytce za każdym razem, gdy zmienią się podane rzędy, więc @MicroBitButton może przełączać się między obrazkami:",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\ŚwiatłaMicroBit(\n\tPrzyciskMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~ŚwiatłaMicroBit"],
             "rows": {

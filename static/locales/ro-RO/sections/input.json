@@ -939,7 +939,7 @@
             "doc": [
                 "$~Îți spun dacă un buton de pe un <BBC micro:bit@https://microbit.org> este ținut apăsat, ca un @stream de @Boolean.",
                 "Dă-mi \\'A'\\ sau \\'B'\\ pentru cele două butoane din față, sau \\'sigla'\\ pentru logoul auriu de deasupra luminilor, pe care îl ții atingându-l.",
-                "\\Fraza(MicroBitButton('B') → '')\\",
+                "\\Fraza(ButonMicroBit('B') → '')\\",
                 "Am nevoie de un micro:bit conectat prin Bluetooth, pe care @wordplay îl cere când pornește programul tău. Fără el rămân \\⊥\\, așa că programul tău tot rulează."
             ],
             "button": {
@@ -951,9 +951,9 @@
             "names": "$~ÎnclinareMicroBit",
             "doc": [
                 "$~Îți spun cum este înclinat un <BBC micro:bit@https://microbit.org>, ca un @stream de @Acceleration.",
-                "Gravitația trage placa tot timpul. Când placa stă întinsă cu fața în sus, tragerea merge drept în jos prin ea, așa că sunt \\Acceleration(0 0 -1)\\. Înclin-o într-o parte și o parte din tragere trece la /x/; înclin-o înainte sau înapoi și o parte trece la /y/.",
+                "Gravitația trage placa tot timpul. Când placa stă întinsă cu fața în sus, tragerea merge drept în jos prin ea, așa că sunt \\Accelerație(0 0 -1)\\. Înclin-o într-o parte și o parte din tragere trece la /x/; înclin-o înainte sau înapoi și o parte trece la /y/.",
                 "Încearcă să muți un @Phrase înclinând placa:",
-                "\\înclinare2: MicroBitTilt()\nFraza('🐟' loc: Loc(înclinare2.x · 5m înclinare2.y · 5m))\\",
+                "\\înclinare2: ÎnclinareMicroBit()\nFraza('🐟' loc: Loc(înclinare2.x · 5m înclinare2.y · 5m))\\",
                 "Scutură placa și pot depăși \\1\\ sau \\-1\\, pentru că scuturarea se adaugă la tragerea gravitației.",
                 "Am nevoie de un micro:bit conectat prin Bluetooth, pe care @wordplay îl cere când pornește programul tău. Fără el rămân întins, așa că programul tău tot rulează."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Îți spun ultimul gest observat de un <BBC micro:bit@https://microbit.org>, ca un @stream de @Text.",
                 "Gesturile sunt \\'scuturare'\\, \\'cu fața în sus'\\, \\'cu fața în jos'\\, \\'înclinare spre stânga'\\, \\'înclinare spre dreapta'\\, \\'înclinare în sus'\\, \\'înclinare în jos'\\, \\'cădere liberă'\\ și \\'2g'\\, \\'3g'\\, \\'6g'\\ și \\'8g'\\ pentru izbituri bruște de putere tot mai mare. Rămân în engleză indiferent în ce @language scrii, ca un program să le poată compara.",
-                "\\Fraza(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Fraza(GestMicroBit() = 'shake' ? '🎉' '🙂')\\",
                 "Am nevoie de un micro:bit conectat prin Bluetooth, pe care @wordplay îl cere când pornește programul tău. Fără el rămân \\'cu fața în sus'\\, așa că programul tău tot rulează."
             ]
         },
         "Acceleration": {
             "names": "$~Accelerație",
-            "doc": "$~Vin de la @MicroBitTilt și spun cât de tare este tras un micro:bit pe fiecare dintre cele trei direcții ale sale, în gravități. O placă întinsă cu fața în sus este \\Acceleration(0 0 -1)\\.",
+            "doc": "$~Vin de la @MicroBitTilt și spun cât de tare este tras un micro:bit pe fiecare dintre cele trei direcții ale sale, în gravități. O placă întinsă cu fața în sus este \\Accelerație(0 0 -1)\\.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Tragerea dintr-o parte în alta: spre marginea dreaptă este pozitivă."

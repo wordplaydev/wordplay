@@ -2256,9 +2256,9 @@
             "doc": [
                 "$~我會點亮 <BBC micro:bit@https://microbit.org> 上的 5×5 顯示幕，也會在 @Stage 上顯示同樣的燈光，所以有沒有板子你都能看到。",
                 "請給我五排，每排五個 @Boolean，⊤ 代表亮著的燈，⊥ 代表熄滅的燈：",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\MicroBit燈光(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "沒有給我的排或燈都會熄滅。只要你給我的排改變了，我就會改變板子上的燈，所以 @MicroBitButton 可以在不同的圖案之間切換：",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\MicroBit燈光(\n\tMicroBit按鈕('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~MicroBit燈光"],
             "rows": {

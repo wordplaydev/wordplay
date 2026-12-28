@@ -948,7 +948,7 @@
             "doc": [
                 "$~Aku memberi tahu apakah sebuah tombol pada <BBC micro:bit@https://microbit.org> sedang ditekan, sebagai @stream dari @Boolean.",
                 "Berikan aku \\'A'\\ atau \\'B'\\ untuk dua tombol di bagian depan, atau \\'logo'\\ untuk logo emas di atas lampu-lampu, yang kamu tahan dengan menyentuhnya.",
-                "\\Frasa(MicroBitButton('B') → '')\\",
+                "\\Frasa(TombolMicroBit('B') → '')\\",
                 "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap \\⊥\\, jadi programmu tetap berjalan."
             ],
             "button": {
@@ -960,9 +960,9 @@
             "names": "$~KemiringanMicroBit",
             "doc": [
                 "$~Aku memberi tahu seberapa miring sebuah <BBC micro:bit@https://microbit.org>, sebagai @stream dari @Acceleration.",
-                "Gravitasi menarik papan setiap saat. Saat papan terbaring datar menghadap atas, tarikan itu lurus ke bawah menembusnya, jadi aku \\Acceleration(0 0 -1)\\. Miringkan ke samping, dan sebagian tarikan pindah ke /x/; miringkan ke depan atau belakang, dan sebagian pindah ke /y/.",
+                "Gravitasi menarik papan setiap saat. Saat papan terbaring datar menghadap atas, tarikan itu lurus ke bawah menembusnya, jadi aku \\Percepatan(0 0 -1)\\. Miringkan ke samping, dan sebagian tarikan pindah ke /x/; miringkan ke depan atau belakang, dan sebagian pindah ke /y/.",
                 "Coba gerakkan @Phrase dengan memiringkan papan:",
-                "\\miring2: MicroBitTilt()\nFrasa('🐟' tempat: Tempat(miring2.x · 5m miring2.y · 5m))\\",
+                "\\miring2: KemiringanMicroBit()\nFrasa('🐟' tempat: Tempat(miring2.x · 5m miring2.y · 5m))\\",
                 "Goyangkan papan dan aku bisa melewati \\1\\ atau \\-1\\, karena goyangan menambah tarikan gravitasi.",
                 "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap terbaring datar, jadi programmu tetap berjalan."
             ]
@@ -972,13 +972,13 @@
             "doc": [
                 "$~Aku memberi tahu gestur terakhir yang dikenali sebuah <BBC micro:bit@https://microbit.org>, sebagai @stream dari @Text.",
                 "Gestur-gesturnya adalah \\'goyang'\\, \\'menghadap atas'\\, \\'menghadap bawah'\\, \\'miring ke kiri'\\, \\'miring ke kanan'\\, \\'miring ke atas'\\, \\'miring ke bawah'\\, \\'jatuh bebas'\\, dan \\'2g'\\, \\'3g'\\, \\'6g'\\ dan \\'8g'\\ untuk dorongan mendadak dengan kekuatan yang makin besar. Nama-nama ini tetap dalam bahasa Inggris, apa pun @language yang kamu pakai untuk menulis, jadi sebuah program bisa membandingkannya.",
-                "\\Frasa(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Frasa(GerakanMicroBit() = 'shake' ? '🎉' '🙂')\\",
                 "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap \\'menghadap atas'\\, jadi programmu tetap berjalan."
             ]
         },
         "Acceleration": {
             "names": "$~Percepatan",
-            "doc": "$~Aku berasal dari @MicroBitTilt dan menyatakan seberapa kuat micro:bit ditarik di setiap dari tiga arahnya, dalam satuan gravitasi. Papan yang terbaring datar menghadap atas adalah \\Acceleration(0 0 -1)\\.",
+            "doc": "$~Aku berasal dari @MicroBitTilt dan menyatakan seberapa kuat micro:bit ditarik di setiap dari tiga arahnya, dalam satuan gravitasi. Papan yang terbaring datar menghadap atas adalah \\Percepatan(0 0 -1)\\.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Tarikan dari sisi ke sisi: ke arah tepi kanan bernilai positif."

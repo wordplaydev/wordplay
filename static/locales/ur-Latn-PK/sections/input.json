@@ -951,9 +951,9 @@
             "names": "$~MicroBitJhukao",
             "doc": [
                 "$~Main aapko batata hoon ke <BBC micro:bit@https://microbit.org> kitna jhuka hua hai, @stream ki shakal mein jo @Acceleration ka hai.",
-                "Kashish board ko hamesha kheenchti rehti hai. Jab board seedha leta ho aur uska rukh upar ho, to yeh kheench seedhi neeche jaati hai, is liye main \\Acceleration(0 0 -1)\\ hoon. Board ko side mein jhukayein to kuch kheench /x/ mein chali jaati hai; aage ya peeche jhukayein to kuch /y/ mein chali jaati hai.",
+                "Kashish board ko hamesha kheenchti rehti hai. Jab board seedha leta ho aur uska rukh upar ho, to yeh kheench seedhi neeche jaati hai, is liye main \\Tezi(0 0 -1)\\ hoon. Board ko side mein jhukayein to kuch kheench /x/ mein chali jaati hai; aage ya peeche jhukayein to kuch /y/ mein chali jaati hai.",
                 "Board ko jhuka kar @Phrase ko hilane ki koshish karein:",
-                "\\jhukaao: MicroBitTilt()\nJumla('🐟' jagah: Jagah(jhukaao.x · 5m jhukaao.y · 5m))\\",
+                "\\jhukaao: MicroBitJhukao()\nJumla('🐟' jagah: Jagah(jhukaao.x · 5m jhukaao.y · 5m))\\",
                 "Board ko hilayein to main \\1\\ ya \\-1\\ se aage bhi ja sakta hoon, kyun ke hilane se kashish mein izafa hota hai.",
                 "Mujhe Bluetooth se juda hua micro:bit chahiye, jo @wordplay aapka program shuru hone par maangta hai. Iske baghair main seedha leta rehta hoon, is liye aapka program phir bhi chalta hai."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Main aapko batata hoon ke <BBC micro:bit@https://microbit.org> ne aakhri ishara kaun sa dekha, @stream ki shakal mein jo @Text ka hai.",
                 "Ishaare yeh hain: \\'hilaao'\\, \\'munh upar'\\, \\'munh neeche'\\, \\'baayein jhukaao'\\, \\'daayein jhukaao'\\, \\'upar jhukaao'\\, \\'neeche jhukaao'\\, \\'aazaad giraawat'\\, aur \\'2g'\\, \\'3g'\\, \\'6g'\\ aur \\'8g'\\ jo badhti hui taaqat ke achanak dhakkon ke liye hain. Yeh angrezi mein hi rehte hain chahe aap koi bhi @language mein likhein, taake program inhein aapas mein mila sake.",
-                "\\Jumla(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Jumla(MicroBitIshaara() = 'shake' ? '🎉' '🙂')\\",
                 "Mujhe Bluetooth se juda hua micro:bit chahiye, jo @wordplay aapka program shuru hone par maangta hai. Iske baghair main \\'munh upar'\\ rehta hoon, is liye aapka program phir bhi chalta hai."
             ]
         },
         "Acceleration": {
             "names": "$~Tezi",
-            "doc": "$~Main @MicroBitTilt se aata hoon aur batata hoon ke micro:bit ko uski teeno simton mein kitni taaqat se kheencha ja raha hai, gravity ki ikai mein. Seedha leta hua board, jiska rukh upar ho, \\Acceleration(0 0 -1)\\ hota hai.",
+            "doc": "$~Main @MicroBitTilt se aata hoon aur batata hoon ke micro:bit ko uski teeno simton mein kitni taaqat se kheencha ja raha hai, gravity ki ikai mein. Seedha leta hua board, jiska rukh upar ho, \\Tezi(0 0 -1)\\ hota hai.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Ek side se doosri side ki kheench: daayein kinaare ki taraf musbat hai."

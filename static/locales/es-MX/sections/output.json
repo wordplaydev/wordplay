@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~Enciendo la pantalla de 5×5 de una <BBC micro:bit@https://microbit.org> y muestro las mismas luces en @Stage, para que las veas con o sin placa.",
                 "Dame cinco filas de cinco @Boolean, ⊤ para una luz encendida y ⊥ para una apagada:",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\LucesMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Las filas o luces que no me des quedan apagadas. Cambio las luces de la placa cada vez que cambian las filas que me das, así que un @MicroBitButton puede cambiar entre imágenes:",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\LucesMicroBit(\n\tBotónMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~LucesMicroBit"],
             "rows": {

@@ -939,7 +939,7 @@
             "doc": [
                 "$~Sinasabi ko sa iyo kung pinipindot ang isang button sa isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Boolean.",
                 "Bigyan mo ako ng \\'A'\\ o \\'B'\\ para sa dalawang button sa harap, o \\'logo'\\ para sa gintong logo sa ibabaw ng mga ilaw, na hahawakan mo sa pamamagitan ng paghipo.",
-                "\\Parirala(MicroBitButton('B') → '')\\",
+                "\\Parirala(MicroBitPindutan('B') → '')\\",
                 "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong \\⊥\\, kaya tumatakbo pa rin ang iyong programa."
             ],
             "button": {
@@ -951,9 +951,9 @@
             "names": "$~MicroBitHilig",
             "doc": [
                 "$~Sinasabi ko sa iyo kung paano nakakiling ang isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Acceleration.",
-                "Palaging hinihila ng grabidad ang board. Kapag nakahiga ito nang patag at nakaharap pataas, ang hilang iyon ay diretsong pababa sa board, kaya ako ay \\Acceleration(0 0 -1)\\. Kung ikiling mo ito patagilid, may bahagi ng hila na lilipat sa /x/; kung ikiling mo ito pasulong o paatras, may bahaging lilipat sa /y/.",
+                "Palaging hinihila ng grabidad ang board. Kapag nakahiga ito nang patag at nakaharap pataas, ang hilang iyon ay diretsong pababa sa board, kaya ako ay \\Pagbilis(0 0 -1)\\. Kung ikiling mo ito patagilid, may bahagi ng hila na lilipat sa /x/; kung ikiling mo ito pasulong o paatras, may bahaging lilipat sa /y/.",
                 "Subukang igalaw ang isang @Phrase sa pamamagitan ng pagkiling sa board:",
-                "\\ikiling: MicroBitTilt()\nParirala('🐟' lugar: Lugar(ikiling.x · 5m ikiling.y · 5m))\\",
+                "\\ikiling: MicroBitHilig()\nParirala('🐟' lugar: Lugar(ikiling.x · 5m ikiling.y · 5m))\\",
                 "Kung uugain mo ang board, maaari akong lumampas sa \\1\\ o \\-1\\, dahil dinaragdagan ng pag-ugoy ang hila ng grabidad.",
                 "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong nakahiga nang patag, kaya tumatakbo pa rin ang iyong programa."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Sinasabi ko sa iyo ang huling galaw na napansin ng isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Text.",
                 "Ang mga galaw ay \\'alugin'\\, \\'nakaharap pataas'\\, \\'nakaharap pababa'\\, \\'ikiling pakaliwa'\\, \\'ikiling pakanan'\\, \\'ikiling pataas'\\, \\'ikiling pababa'\\, \\'malayang pagbagsak'\\, at \\'2g'\\, \\'3g'\\, \\'6g'\\ at \\'8g'\\ para sa biglaang pagtulak na palakas nang palakas. Mananatili ang mga ito sa Ingles anuman ang @language na isinusulat mo, kaya maihahambing sila ng isang programa.",
-                "\\Parirala(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Parirala(MicroBitKumpas() = 'shake' ? '🎉' '🙂')\\",
                 "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong \\'nakaharap pataas'\\, kaya tumatakbo pa rin ang iyong programa."
             ]
         },
         "Acceleration": {
             "names": "$~Pagbilis",
-            "doc": "$~Nanggaling ako sa @MicroBitTilt at sinasabi ko kung gaano kalakas hinihila ang isang micro:bit sa bawat isa sa tatlong direksyon nito, sa mga grabidad. Ang board na nakahiga nang patag at nakaharap pataas ay \\Acceleration(0 0 -1)\\.",
+            "doc": "$~Nanggaling ako sa @MicroBitTilt at sinasabi ko kung gaano kalakas hinihila ang isang micro:bit sa bawat isa sa tatlong direksyon nito, sa mga grabidad. Ang board na nakahiga nang patag at nakaharap pataas ay \\Pagbilis(0 0 -1)\\.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Ang hila mula gilid hanggang gilid: positibo ito kapag papunta sa kanang gilid."

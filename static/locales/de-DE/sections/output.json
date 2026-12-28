@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~Ich lasse das 5×5-Display auf einem <BBC micro:bit@https://microbit.org> leuchten und zeige dieselben Lichter auf @Stage, damit du sie mit oder ohne Platine sehen kannst.",
                 "Gib mir fünf Reihen mit je fünf @Boolean, ⊤ für ein Licht, das an ist, und ⊥ für eins, das aus ist:",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\MicroBitLichter(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Reihen oder Lichter, die ich nicht bekomme, sind aus. Ich ändere die Lichter der Platine immer dann, wenn sich die Reihen ändern, die ich bekomme, damit ein @MicroBitButton zwischen Bildern wechseln kann:",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\MicroBitLichter(\n\tMicroBitTaste('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~MicroBitLichter"],
             "rows": {

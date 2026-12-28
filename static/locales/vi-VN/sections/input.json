@@ -939,7 +939,7 @@
             "doc": [
                 "$~Mình cho bạn biết một nút trên <BBC micro:bit@https://microbit.org> có đang được giữ hay không, dưới dạng @stream của @Boolean.",
                 "Hãy đưa cho mình \\'A'\\ hoặc \\'B'\\ cho hai nút ở mặt trước, hoặc \\'logo'\\ cho logo vàng phía trên các đèn, mà bạn giữ bằng cách chạm vào nó.",
-                "\\Cụmtừ(MicroBitButton('B') → '')\\",
+                "\\Cụmtừ(NútMicroBit('B') → '')\\",
                 "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn ở \\⊥\\, nên chương trình của bạn vẫn chạy."
             ],
             "button": {
@@ -951,9 +951,9 @@
             "names": "$~NghiêngMicroBit",
             "doc": [
                 "$~Mình cho bạn biết <BBC micro:bit@https://microbit.org> đang nghiêng thế nào, dưới dạng @stream của @Acceleration.",
-                "Trọng lực luôn kéo bo mạch. Khi bo nằm phẳng và úp mặt lên trên, lực kéo đó đi thẳng xuống qua nó, nên mình là \\Acceleration(0 0 -1)\\. Nghiêng sang bên thì một phần lực kéo chuyển sang /x/; nghiêng về trước hoặc sau thì một phần chuyển sang /y/.",
+                "Trọng lực luôn kéo bo mạch. Khi bo nằm phẳng và úp mặt lên trên, lực kéo đó đi thẳng xuống qua nó, nên mình là \\GiaTốc(0 0 -1)\\. Nghiêng sang bên thì một phần lực kéo chuyển sang /x/; nghiêng về trước hoặc sau thì một phần chuyển sang /y/.",
                 "Hãy thử di chuyển một @Phrase bằng cách nghiêng bo mạch:",
-                "\\nghiêng2: MicroBitTilt()\nCụmtừ('🐟' vịTrí: VịTrí(nghiêng2.x · 5m nghiêng2.y · 5m))\\",
+                "\\nghiêng2: NghiêngMicroBit()\nCụmtừ('🐟' vịTrí: VịTrí(nghiêng2.x · 5m nghiêng2.y · 5m))\\",
                 "Nếu bạn lắc bo mạch, mình có thể vượt quá \\1\\ hoặc \\-1\\, vì lắc làm tăng thêm lực kéo của trọng lực.",
                 "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn nằm phẳng, nên chương trình của bạn vẫn chạy."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Mình cho bạn biết cử chỉ cuối cùng mà một <BBC micro:bit@https://microbit.org> nhận ra, dưới dạng @stream của @Text.",
                 "Các cử chỉ là \\'lắc'\\, \\'ngửa mặt lên'\\, \\'úp mặt xuống'\\, \\'nghiêng trái'\\, \\'nghiêng phải'\\, \\'nghiêng lên'\\, \\'nghiêng xuống'\\, \\'rơi tự do'\\ và \\'2g'\\, \\'3g'\\, \\'6g'\\ và \\'8g'\\ cho những cú đẩy bất ngờ có sức mạnh tăng dần. Chúng luôn giữ bằng tiếng Anh, dù bạn viết bằng @language nào, để chương trình có thể so sánh chúng.",
-                "\\Cụmtừ(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Cụmtừ(CửChỉMicroBit() = 'shake' ? '🎉' '🙂')\\",
                 "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn ở \\'ngửa mặt lên'\\, nên chương trình của bạn vẫn chạy."
             ]
         },
         "Acceleration": {
             "names": "$~GiaTốc",
-            "doc": "$~Mình đến từ @MicroBitTilt và cho biết micro:bit đang bị kéo mạnh thế nào theo mỗi hướng trong ba hướng của nó, tính bằng đơn vị trọng lực. Một bo mạch nằm phẳng và úp mặt lên trên là \\Acceleration(0 0 -1)\\.",
+            "doc": "$~Mình đến từ @MicroBitTilt và cho biết micro:bit đang bị kéo mạnh thế nào theo mỗi hướng trong ba hướng của nó, tính bằng đơn vị trọng lực. Một bo mạch nằm phẳng và úp mặt lên trên là \\GiaTốc(0 0 -1)\\.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Lực kéo từ bên này sang bên kia: hướng về cạnh phải là số dương."

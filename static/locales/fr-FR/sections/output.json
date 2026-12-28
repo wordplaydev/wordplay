@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~J'allume l'écran 5×5 d'une <BBC micro:bit@https://microbit.org>, et je montre les mêmes lumières sur @Stage, pour que tu puisses les voir avec ou sans carte.",
                 "Donne-moi cinq rangées de cinq @Boolean, ⊤ pour une lumière allumée et ⊥ pour une lumière éteinte :",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\LumièresMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Les rangées ou les lumières que je ne reçois pas sont éteintes. Je change les lumières de la carte chaque fois que les rangées reçues changent, donc une @MicroBitButton peut passer d'une image à l'autre :",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\LumièresMicroBit(\n\tBoutonMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~LumièresMicroBit"],
             "rows": {

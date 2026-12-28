@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~Pinapailaw ko ang 5×5 na display sa isang <BBC micro:bit@https://microbit.org>, at ipinapakita ko ang parehong mga ilaw sa @Stage, para makita mo ang mga ito mayroon man o walang board.",
                 "Bigyan mo ako ng limang hanay na may tig-limang @Boolean, ⊤ para sa ilaw na bukas at ⊥ para sa ilaw na patay:",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\MicroBitIlaw(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Patay ang mga hanay o ilaw na hindi ibinigay sa akin. Binabago ko ang mga ilaw ng board tuwing nagbabago ang mga hanay na ibinibigay sa akin, kaya ang isang @MicroBitButton ay maaaring magpalit-palit ng mga larawan:",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\MicroBitIlaw(\n\tMicroBitPindutan('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~MicroBitIlaw"],
             "rows": {

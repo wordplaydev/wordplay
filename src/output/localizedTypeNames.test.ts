@@ -35,7 +35,7 @@ function stageContentType(locale: LocaleText) {
 
 test('Stage declares its content in the project language', () => {
     expect(stageContentType(es)).toBe(
-        '[Frase|Figura|Imagen|Grupo|decir|Música|MicroBitLights]',
+        '[Frase|Figura|Imagen|Grupo|decir|Música|LucesMicroBit]',
     );
 });
 

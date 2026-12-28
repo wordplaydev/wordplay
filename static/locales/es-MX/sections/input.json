@@ -939,7 +939,7 @@
             "doc": [
                 "$~Te digo si un botón de una <BBC micro:bit@https://microbit.org> está presionado, como un @stream de @Boolean.",
                 "Dame \\'A'\\ o \\'B'\\ para los dos botones del frente, o \\'logotipo'\\ para el logo dorado arriba de las luces, que se mantiene presionado al tocarlo.",
-                "\\Frase(MicroBitButton('B') → '')\\",
+                "\\Frase(BotónMicroBit('B') → '')\\",
                 "Necesito una micro:bit conectada por Bluetooth, que @wordplay pide cuando tu programa comienza. Si no hay una, me quedo en \\⊥\\, así que tu programa sigue funcionando."
             ],
             "button": {
@@ -951,9 +951,9 @@
             "names": "$~InclinaciónMicroBit",
             "doc": [
                 "$~Te digo cómo está inclinada una <BBC micro:bit@https://microbit.org>, como un @stream de @Acceleration.",
-                "La gravedad jala la placa todo el tiempo. Si está plana y boca arriba, ese jalón la atraviesa hacia abajo, así que soy \\Acceleration(0 0 -1)\\. Si la inclinas de lado, parte del jalón pasa a /x/; si la inclinas hacia adelante o hacia atrás, parte pasa a /y/.",
+                "La gravedad jala la placa todo el tiempo. Si está plana y boca arriba, ese jalón la atraviesa hacia abajo, así que soy \\Aceleración(0 0 -1)\\. Si la inclinas de lado, parte del jalón pasa a /x/; si la inclinas hacia adelante o hacia atrás, parte pasa a /y/.",
                 "Prueba a mover un @Phrase inclinando la placa:",
-                "\\inclinar2: MicroBitTilt()\nFrase('🐟' lugar: Lugar(inclinar2.x · 5m inclinar2.y · 5m))\\",
+                "\\inclinar2: InclinaciónMicroBit()\nFrase('🐟' lugar: Lugar(inclinar2.x · 5m inclinar2.y · 5m))\\",
                 "Si sacudes la placa, puedo pasar de \\1\\ o de \\-1\\, porque sacudir suma al jalón de la gravedad.",
                 "Necesito una micro:bit conectada por Bluetooth, que @wordplay pide cuando tu programa comienza. Si no hay una, me quedo plana, así que tu programa sigue funcionando."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Te digo el último gesto que notó una <BBC micro:bit@https://microbit.org>, como un @stream de @Text.",
                 "Los gestos son \\'sacudir'\\, \\'boca arriba'\\, \\'boca abajo'\\, \\'inclinar a la izquierda'\\, \\'inclinar a la derecha'\\, \\'inclinar hacia arriba'\\, \\'inclinar hacia abajo'\\, \\'caída libre'\\ y \\'2g'\\, \\'3g'\\, \\'6g'\\ y \\'8g'\\ para empujones repentinos cada vez más fuertes. Se quedan en inglés sin importar en qué @language escribas, para que un programa pueda compararlos.",
-                "\\Frase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Frase(GestoMicroBit() = 'shake' ? '🎉' '🙂')\\",
                 "Necesito una micro:bit conectada por Bluetooth, que @wordplay pide cuando tu programa comienza. Si no hay una, me quedo en \\'boca arriba'\\, así que tu programa sigue funcionando."
             ]
         },
         "Acceleration": {
             "names": "$~Aceleración",
-            "doc": "$~Vengo de @MicroBitTilt y digo con cuánta fuerza jalan a una micro:bit en cada una de sus tres direcciones, en gravedades. Una placa plana y boca arriba es \\Acceleration(0 0 -1)\\.",
+            "doc": "$~Vengo de @MicroBitTilt y digo con cuánta fuerza jalan a una micro:bit en cada una de sus tres direcciones, en gravedades. Una placa plana y boca arriba es \\Aceleración(0 0 -1)\\.",
             "x": {
                 "names": "$~x",
                 "doc": "$~El jalón de lado a lado: hacia el borde derecho es positivo."

@@ -2262,9 +2262,9 @@
             "doc": [
                 "$~Jag tänder det 5×5 stora displayen på en <BBC micro:bit@https://microbit.org> och visar samma lampor på @Stage, så att du kan se dem med eller utan ett kort.",
                 "Ge mig fem rader med fem @Boolean, ⊤ för en lampa som är tänd och ⊥ för en som är släckt:",
-                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "\\MicroBitLampor(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
                 "Rader eller lampor som jag inte får är släckta. Jag ändrar kortets lampor varje gång raderna jag får ändras, så en @MicroBitButton kan växla mellan bilder:",
-                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+                "\\MicroBitLampor(\n\tMicroBitKnapp('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
             "names": ["$~MicroBitLampor"],
             "rows": {

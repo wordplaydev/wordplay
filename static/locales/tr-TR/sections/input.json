@@ -939,7 +939,7 @@
             "doc": [
                 "$~Bir <BBC micro:bit@https://microbit.org> üzerindeki bir düğmeye basılı tutulup tutulmadığını, @Boolean türünde bir @stream olarak söylerim.",
                 "Ön yüzdeki iki düğme için bana \\'A'\\ ya da \\'B'\\ ver. Işıkların üstündeki altın renkli logo için \\'logo'\\ ver. Logoya dokunarak onu basılı tutarsın.",
-                "\\Yazı(MicroBitButton('B') → '')\\",
+                "\\Yazı(MicroBitDüğmesi('B') → '')\\",
                 "Bluetooth ile bağlı bir micro:bit'e ihtiyacım var. Programın başladığında @wordplay bunu ister. Bağlı bir micro:bit yoksa \\⊥\\ kalırım, yani programın yine de çalışır."
             ],
             "button": {
@@ -951,9 +951,9 @@
             "names": "$~MicroBitEğimi",
             "doc": [
                 "$~Bir <BBC micro:bit@https://microbit.org> kartının ne kadar eğik olduğunu, @Acceleration türünde bir @stream olarak söylerim.",
-                "Yerçekimi karta her zaman çeker. Kart yüzü yukarı bakarak düz durduğunda bu çekim kartın içinden dümdüz aşağı gider, yani ben \\Acceleration(0 0 -1)\\ olurum. Kartı yana yatırırsan çekimin bir kısmı /x/'e geçer. Öne ya da arkaya yatırırsan bir kısmı /y/'ye geçer.",
+                "Yerçekimi karta her zaman çeker. Kart yüzü yukarı bakarak düz durduğunda bu çekim kartın içinden dümdüz aşağı gider, yani ben \\İvme(0 0 -1)\\ olurum. Kartı yana yatırırsan çekimin bir kısmı /x/'e geçer. Öne ya da arkaya yatırırsan bir kısmı /y/'ye geçer.",
                 "Kartı eğerek bir @Phrase hareket ettirmeyi dene:",
-                "\\eğ2: MicroBitTilt()\nYazı('🐟' yer: Yer(eğ2.x · 5m eğ2.y · 5m))\\",
+                "\\eğ2: MicroBitEğimi()\nYazı('🐟' yer: Yer(eğ2.x · 5m eğ2.y · 5m))\\",
                 "Kartı sallarsan \\1\\ ya da \\-1\\ değerini aşabilirim, çünkü sallamak yerçekiminin çekimine ekleme yapar.",
                 "Bluetooth ile bağlı bir micro:bit'e ihtiyacım var. Programın başladığında @wordplay bunu ister. Bağlı bir micro:bit yoksa düz yatık kalırım, yani programın yine de çalışır."
             ]
@@ -963,13 +963,13 @@
             "doc": [
                 "$~Bir <BBC micro:bit@https://microbit.org> kartının fark ettiği son hareketi, @Text türünde bir @stream olarak söylerim.",
                 "Hareketler şunlardır: \\'salla'\\, \\'yüzü yukarı'\\, \\'yüzü aşağı'\\, \\'sola eğ'\\, \\'sağa eğ'\\, \\'yukarı eğ'\\, \\'aşağı eğ'\\, \\'serbest düşüş'\\ ve \\'2g'\\. Ayrıca gücü giderek artan ani itmeler için \\'3g'\\, \\'6g'\\ ve \\'8g'\\ vardır. Hangi @language yazarsan yaz bunlar İngilizce kalır, böylece bir program onları karşılaştırabilir.",
-                "\\Yazı(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "\\Yazı(MicroBitHareketi() = 'shake' ? '🎉' '🙂')\\",
                 "Bluetooth ile bağlı bir micro:bit'e ihtiyacım var. Programın başladığında @wordplay bunu ister. Bağlı bir micro:bit yoksa \\'yüzü yukarı'\\ kalırım, yani programın yine de çalışır."
             ]
         },
         "Acceleration": {
             "names": "$~İvme",
-            "doc": "$~@MicroBitTilt kaynaklıyım. Bir micro:bit'in üç yönünün her birinde ne kadar güçlü çekildiğini yerçekimi cinsinden söylerim. Yüzü yukarı bakarak düz duran bir kart \\Acceleration(0 0 -1)\\ olur.",
+            "doc": "$~@MicroBitTilt kaynaklıyım. Bir micro:bit'in üç yönünün her birinde ne kadar güçlü çekildiğini yerçekimi cinsinden söylerim. Yüzü yukarı bakarak düz duran bir kart \\İvme(0 0 -1)\\ olur.",
             "x": {
                 "names": "$~x",
                 "doc": "$~Yandan yana çekim: sağ kenara doğru olan çekim pozitiftir."
