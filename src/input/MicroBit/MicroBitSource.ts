@@ -27,10 +27,12 @@ export interface MicroBitBoard {
     showLights(matrix: boolean[][]): Promise<void>;
 }
 
-/** Makes a board that reports what it senses and when it connects or drops. */
+/** Makes a board that reports what it senses, when it connects or drops, and
+ *  when a board has been chosen in the picker and the connection is being made. */
 export type MicroBitBoardFactory = (
     emit: (event: MicroBitEvent) => void,
     connected: (connected: boolean) => void,
+    chosen?: () => void,
 ) => Promise<MicroBitBoard>;
 
 function hasBluetooth(): boolean {
@@ -38,10 +40,11 @@ function hasBluetooth(): boolean {
 }
 
 /** The library is only loaded once a page needs a board, keeping it off every page's bundle. */
-const defaultFactory: MicroBitBoardFactory = async (emit, connected) =>
+const defaultFactory: MicroBitBoardFactory = async (emit, connected, chosen) =>
     (await import('#input/MicroBit/bluetoothBoard.ts')).createBluetoothBoard(
         emit,
         connected,
+        chosen,
     );
 
 let factory: MicroBitBoardFactory = defaultFactory;
@@ -54,6 +57,12 @@ const status = writable<MicroBitStatus>(
 
 /** Whether a board is connected, for the start gate and the reconnect button. */
 export const MicroBitStatusStore: Readable<MicroBitStatus> = status;
+
+/** Whether a board has been chosen in the browser's picker and is being connected to.
+ *  That takes seconds after the picker closes, so the gate and the card say so rather
+ *  than sitting still as if the choice did nothing (#1515). */
+const linking = writable(false);
+export const MicroBitLinkingStore: Readable<boolean> = linking;
 
 /** Whether this page has already asked for a board. The start gate asks once per page,
  * not on every edit, since each edit rebuilds the evaluator. */
@@ -162,6 +171,9 @@ function getBoard(): Promise<MicroBitBoard> {
             },
             (isConnected) =>
                 setStatus(isConnected ? 'connected' : 'disconnected'),
+            () => {
+                if (get(status) === 'connecting') linking.set(true);
+            },
         );
         if (typeof window !== 'undefined')
             window.addEventListener('pagehide', () => void disconnect(), {
@@ -199,6 +211,8 @@ export async function connectMicroBit(
     } catch {
         setStatus('disconnected');
         return 'failed';
+    } finally {
+        linking.set(false);
     }
 }
 
@@ -234,5 +248,6 @@ export function setMicroBitBoardFactory(
     sendingLights = false;
     declined.set(false);
     dropped.set(false);
+    linking.set(false);
     status.set(supported ? 'disconnected' : 'unsupported');
 }

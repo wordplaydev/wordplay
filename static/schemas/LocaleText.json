@@ -23213,6 +23213,10 @@
                                             "description": "[plain] Start gate item for a project that uses a BBC micro:bit; the browser will then ask which board to connect",
                                             "type": "string"
                                         },
+                                        "connecting": {
+                                            "description": "[plain] Shown on the start gate and the card after a board is chosen in the browser's picker, while the connection is made",
+                                            "type": "string"
+                                        },
                                         "dropped": {
                                             "additionalProperties": false,
                                             "description": "The same card after a connected BBC micro:bit stops answering",
@@ -23325,6 +23329,7 @@
                                         "start",
                                         "retry",
                                         "without",
+                                        "connecting",
                                         "setup"
                                     ],
                                     "type": "object"

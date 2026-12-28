@@ -99,6 +99,7 @@
         MicroBitDeclinedStore,
         MicroBitDroppedStore,
         MicroBitStatusStore,
+        MicroBitLinkingStore,
         prepareMicroBit,
         showMicroBitLights,
     } from '#input/MicroBit/MicroBitSource.ts';
@@ -791,11 +792,28 @@
         interactive &&
             !needsGate &&
             !$MicroBitDeclinedStore &&
-            $MicroBitStatusStore === 'disconnected' &&
+            // Kept up while a chosen board connects, so the card can say so.
+            ($MicroBitStatusStore === 'disconnected' ||
+                $MicroBitLinkingStore) &&
             project.usesMicroBit()
             ? { kind: 'microbit-missing', dropped: $MicroBitDroppedStore }
             : undefined,
     );
+
+    /** Choosing a board closes the browser's picker seconds before it connects, so say it is connecting. */
+    $effect(() => {
+        if (!$MicroBitLinkingStore) return;
+        untrack(() => {
+            if (announce && $announce)
+                $announce(
+                    'microbit',
+                    $locales.getLanguages()[0],
+                    $locales.getPrimaryPlainText(
+                        (l) => l.ui.output.microbit.connecting,
+                    ),
+                );
+        });
+    });
 
     /** A board dropping out changes nothing a screen reader would otherwise hear, so say so once. */
     $effect(() => {
@@ -3291,6 +3309,7 @@
             <StartGate
                 warnings={[missingMicroBit]}
                 blocks={[]}
+                connecting={$MicroBitLinkingStore}
                 onstart={() => void connectMicroBit()}
                 start={{
                     label: (l) => l.ui.output.microbit.retry.label,
@@ -3312,6 +3331,9 @@
                 warnings={needsGate ? gateWarnings : []}
                 blocks={needsGate ? blocks : []}
                 onstart={handleStart}
+                connecting={needsGate &&
+                    pendingMicroBit &&
+                    $MicroBitLinkingStore}
                 {downloading}
                 start={needsGate && pendingMicroBit
                     ? {

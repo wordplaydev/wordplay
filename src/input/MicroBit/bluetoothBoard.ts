@@ -19,12 +19,15 @@ import type {
 export function createBluetoothBoard(
     emit: (event: MicroBitEvent) => void,
     connected: (connected: boolean) => void,
+    chosen?: () => void,
 ): MicroBitBoard {
     const connection = createBluetoothConnection();
 
-    connection.addEventListener('status', ({ status }) =>
-        connected(status === 'Connected'),
-    );
+    // The library says Connecting only once the picker has closed on a board.
+    connection.addEventListener('status', ({ status }) => {
+        if (status === 'Connecting') chosen?.();
+        else connected(status === 'Connected');
+    });
 
     const press = (button: MicroBitButtonName, down: boolean) =>
         emit({ kind: 'button', event: { button, down } });

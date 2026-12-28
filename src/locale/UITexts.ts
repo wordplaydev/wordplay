@@ -1618,6 +1618,8 @@ type UITexts = {
             retry: ButtonText;
             /** The card's button that keeps the project running without a BBC micro:bit */
             without: ButtonText;
+            /** [plain] Shown on the start gate and the card after a board is chosen in the browser's picker, while the connection is made */
+            connecting: string;
             /** Setting up a BBC micro:bit over USB: installing Wordplay's firmware and remembering the board's name */
             setup: {
                 /** The button on the card and the start gate that opens setup */

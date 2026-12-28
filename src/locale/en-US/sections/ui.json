@@ -1398,6 +1398,7 @@
                     "label": "Run without",
                     "tip": "Keep running as if a board were lying flat"
                 },
+                "connecting": "Connecting to your micro:bit…",
                 "setup": {
                     "open": {
                         "label": "Set up a board",

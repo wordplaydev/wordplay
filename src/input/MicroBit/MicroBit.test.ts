@@ -18,6 +18,7 @@ import {
     MicroBitDeclinedStore,
     MicroBitDroppedStore,
     MicroBitStatusStore,
+    MicroBitLinkingStore,
     releaseMicroBit,
     setMicroBitBoardFactory,
     type MicroBitConnectResult,
@@ -374,6 +375,36 @@ test('a board is named from its serial number as its firmware names it', () => {
     expect(getMicroBitName(-1)).toMatch(
         /^[zvgpt][uoiea][zvgpt][uoiea][zvgpt]$/,
     );
+});
+
+test('choosing a board in the picker says it is connecting until the connection settles', async () => {
+    let chosen: () => void = () => undefined;
+    let finish: (result: MicroBitConnectResult) => void = () => undefined;
+    setMicroBitBoardFactory(async (_emit, connected, onChosen) => {
+        chosen = onChosen ?? chosen;
+        return {
+            connect: () =>
+                new Promise<MicroBitConnectResult>((resolve) => {
+                    finish = (result) => {
+                        connected(result === 'connected');
+                        resolve(result);
+                    };
+                }),
+            disconnect: async () => undefined,
+            showLights: async () => undefined,
+        };
+    });
+    const connecting = connectMicroBit();
+    await Promise.resolve();
+    await Promise.resolve();
+    // The picker is open: nothing chosen yet.
+    expect(get(MicroBitLinkingStore)).toBe(false);
+    chosen();
+    expect(get(MicroBitLinkingStore)).toBe(true);
+    finish('connected');
+    await connecting;
+    expect(get(MicroBitLinkingStore)).toBe(false);
+    expect(get(MicroBitStatusStore)).toBe('connected');
 });
 
 test('connecting right after setup asks for that board, and otherwise for any', async () => {

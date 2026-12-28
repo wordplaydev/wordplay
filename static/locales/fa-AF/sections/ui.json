@@ -1279,7 +1279,8 @@
                 "start": {
                     "label": "$?Connect and start",
                     "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
-                }
+                },
+                "connecting": "$?Connecting to your micro:bit…"
             }
         },
         "timeline": {

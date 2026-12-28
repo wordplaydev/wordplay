@@ -40,6 +40,9 @@
                   testid: string;
               }
             | undefined;
+        /** A board was chosen in the browser's picker and is being connected to, which
+         *  takes seconds, so the buttons give way to saying so. */
+        connecting?: boolean;
         /** Other ways out of the gate, after the primary button. */
         others?: {
             label: LocaleTextAccessor;
@@ -55,6 +58,7 @@
         onstart,
         downloading,
         start,
+        connecting = false,
         others = [],
     }: Props = $props();
 
@@ -249,7 +253,24 @@
 
         <!-- Pinned below the scroll, so the way out of the gate is reachable at
              any output size. -->
-        {#if hasItems && !blocked}
+        {#if hasItems && !blocked && connecting}
+            <div class="actions">
+                <p class="note">
+                    <LocalizedText
+                        path={(l) => l.ui.output.microbit.connecting}
+                    />
+                </p>
+                <div
+                    class="progress"
+                    role="progressbar"
+                    aria-label={$locales.getPrimaryPlainText(
+                        (l) => l.ui.output.microbit.connecting,
+                    )}
+                >
+                    <div class="bar indeterminate" style:width="100%"></div>
+                </div>
+            </div>
+        {:else if hasItems && !blocked}
             <div class="actions">
                 <div class="control-row buttons">
                     <Button
