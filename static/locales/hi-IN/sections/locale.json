@@ -400,6 +400,10 @@
         "music": {
             "name": "$~संगीत",
             "description": "$~गाने, वाद्य, और टाइपोग्राफी जो ताल पर चलती है।"
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

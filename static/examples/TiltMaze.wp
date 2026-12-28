@@ -1,0 +1,37 @@
+🐞
+"Tilt Maze"/en
+=== start/en
+¶Tilt your micro:bit to roll the ladybug onto the leaf. Each time it gets
+there, a new leaf grows somewhere else.
+
+@MicroBitTilt says how far the board leans in each direction. Every few
+moments the ladybug takes a step that way, so holding the board tipped keeps it
+rolling, and laying it flat stops it.¶
+
+tilt: MicroBitTilt()
+
+¶A tick of time, so the ladybug keeps moving while the board stays tipped.¶
+tick: Time(30ms)
+
+¶Each tick, step in the direction the board leans, staying on the stage.¶
+bug: Place(0m 0m) … ∆ tick … Place(
+	(bug.x + (tilt.x · 0.2m)).limit(-4m 4m)
+	(bug.y + (tilt.y · 0.2m)).limit(-4m 4m)
+)
+
+¶Close enough to eat a leaf here?¶
+ƒ near(spot•Place) ((bug.x - spot.x).positive() < 0.6m) & ((bug.y - spot.y).positive() < 0.6m)
+
+¶Where the leaf is and how many have been eaten, kept together so they change
+together: once the ladybug reaches the leaf, it moves somewhere new and the count
+goes up.¶
+•Garden(leaf•Place eaten•#)
+garden: Garden(Place(2m 2m) 0) … ∆ tick … near(garden.leaf) ? Garden(Place(Random(-3m 3m) Random(-3m 3m)) garden.eaten + 1) garden
+
+Stage(
+	[
+		Phrase('🍃' place: garden.leaf size: 1.5m)
+		Phrase('🐞' place: bug size: 1.5m)
+		Phrase('\garden.eaten\' place: Place(0m 4m) size: 1m)
+	]
+)

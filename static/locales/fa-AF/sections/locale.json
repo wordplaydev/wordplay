@@ -453,6 +453,10 @@
         "stories": {
             "name": "$~داستان‌ها",
             "description": "$~داستان‌ها و روایت‌های تعاملی."
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

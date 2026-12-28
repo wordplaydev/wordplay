@@ -447,6 +447,10 @@
             "name": "Audio/Video",
             "description": "Using volume, pitch, and video as input, and speech as output."
         },
+        "microbit": {
+            "name": "micro:bit",
+            "description": "Projects that use a BBC micro:bit's buttons, tilt, and lights."
+        },
         "tools": {
             "name": "Tools",
             "description": "Simple utilities and applications."

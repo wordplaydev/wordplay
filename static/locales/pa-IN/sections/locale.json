@@ -387,6 +387,10 @@
         "music": {
             "name": "$~ਸੰਗੀਤ",
             "description": "$~ਗੀਤ, ਸਾਜ਼, ਅਤੇ ਟਾਈਪੋਗ੍ਰਾਫੀ ਜੋ ਤਾਲ ਨਾਲ ਹਿਲਦੀ ਹੈ।"
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

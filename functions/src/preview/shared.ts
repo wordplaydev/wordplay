@@ -126,6 +126,24 @@ export const ExampleGalleries: Record<string, ExampleGalleryInfo> = {
             'FaceTalk',
         ],
     },
+    MicroBit: {
+        localeKey: 'microbit',
+        name: 'micro:bit',
+        description:
+            "Projects that use a BBC micro:bit's buttons, tilt, and lights.",
+        projects: [
+            'TiltMaze',
+            'ShakeDice',
+            'RockPaperScissors',
+            'Clicker',
+            'SpiritLevel',
+            'PixelPet',
+            'QuickDraw',
+            'SteadyHand',
+            'TiltTones',
+            'LightPainter',
+        ],
+    },
     Stories: {
         localeKey: 'stories',
         name: 'Stories',

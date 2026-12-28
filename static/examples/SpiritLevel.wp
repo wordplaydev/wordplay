@@ -1,0 +1,22 @@
+🫧
+"Spirit Level"/en
+=== start/en
+¶Lay your micro:bit on a table or a shelf to see whether it's level, like the
+bubble in a carpenter's level.
+
+A bubble floats away from gravity, so it moves the opposite way to the board's
+tilt: tip the board right and the bubble drifts left. Multiplying by a negative
+number is what turns it around.¶
+
+tilt: MicroBitTilt()
+
+¶Level when the board barely leans either way.¶
+level: (tilt.x.positive() < 0.03) & (tilt.y.positive() < 0.03)
+
+Stage(
+	[
+		Shape(Circle(2m 0m 0m) filled: ⊥)
+		Shape(Circle(0.6m tilt.x · -1.5m tilt.y · -1.5m) color: Color(75% 60 200°))
+		Phrase(level ? 'Level!' '↔ \tilt.x\  ↕ \tilt.y\' size: 0.8m place: Place(-1.5m -3.5m))
+	]
+)

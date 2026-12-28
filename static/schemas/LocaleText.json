@@ -1271,6 +1271,10 @@
                     "$ref": "#/definitions/GalleryText",
                     "description": "Interactive games with words and symbols"
                 },
+                "microbit": {
+                    "$ref": "#/definitions/GalleryText",
+                    "description": "Projects that use a BBC micro:bit's buttons, tilt, gestures, and lights"
+                },
                 "motion": {
                     "$ref": "#/definitions/GalleryText",
                     "description": "Examples of movement and collisions"
@@ -1298,6 +1302,7 @@
                 "motion",
                 "music",
                 "av",
+                "microbit",
                 "tools",
                 "stories"
             ],

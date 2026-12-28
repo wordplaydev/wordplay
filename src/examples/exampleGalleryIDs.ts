@@ -15,6 +15,7 @@ export const ExampleGalleryIDs = [
     'Motion',
     'Music',
     'AV',
+    'MicroBit',
     'Stories',
     'Tools',
 ] as const;

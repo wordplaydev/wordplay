@@ -1,0 +1,23 @@
+🔢
+"Clicker"/en
+=== start/en
+¶Count things with your micro:bit: button A adds one, button B takes one away,
+and touching the logo starts over.
+
+Each button is its own @MicroBitButton stream. The count changes only on the
+evaluation a button caused, and only while that button is down, so letting go
+changes nothing.¶
+
+a: MicroBitButton('A')
+b: MicroBitButton('B')
+logo: MicroBitButton('logo')
+count: 0 … (∆ a) | (∆ b) | (∆ logo) … logo ? 0 (a ? (count + 1).limit(0 31) (b ? (count - 1).limit(0 31) count))
+
+¶The board's middle row shows the count in binary: each light stands for 16, 8,
+4, 2 or 1, and the lit ones add up to the count.¶
+bits: [16 8 4 2 1].translate(ƒ(place•#) ((count % (place · 2)) ?? 0) ≥ place)
+
+[
+	Phrase('\count\' size: 8m)
+	MicroBitLights([[] [] bits [] []])
+]

@@ -461,6 +461,10 @@
         "stories": {
             "name": "$~Kó-tsāi",
             "description": "$~Ē-sái hù-tāi-tong ê kó-tsāi kap kó-sū."
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

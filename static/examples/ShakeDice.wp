@@ -1,0 +1,29 @@
+🎲
+"Shake Dice"/en
+=== start/en
+¶Shake your micro:bit to roll a die. The roll shows on the stage and on the
+board's own lights.
+
+@MicroBitGesture tells you the last gesture the board noticed. Rolling only
+when that changes to \'shake'\ keeps the die still until the next shake, rather
+than rolling again on every frame.¶
+
+gesture: MicroBitGesture()
+roll: 6 … ∆ gesture … (gesture = 'shake') ? Random(1 6) roll
+
+¶Each face as five rows of five lights, ⊤ for on.¶
+x: ⊤
+o: ⊥
+faces: [
+	[[o o o o o] [o o o o o] [o o x o o] [o o o o o] [o o o o o]]
+	[[x o o o o] [o o o o o] [o o o o o] [o o o o o] [o o o o x]]
+	[[x o o o o] [o o o o o] [o o x o o] [o o o o o] [o o o o x]]
+	[[x o o o x] [o o o o o] [o o o o o] [o o o o o] [x o o o x]]
+	[[x o o o x] [o o o o o] [o o x o o] [o o o o o] [x o o o x]]
+	[[x o o o x] [o o o o o] [x o o o x] [o o o o o] [x o o o x]]
+]
+
+[
+	Phrase(['⚀' '⚁' '⚂' '⚃' '⚄' '⚅'][roll] size: 8m)
+	MicroBitLights(faces[roll])
+]

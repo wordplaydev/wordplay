@@ -71,6 +71,7 @@ export const ReservedGalleryPaths: readonly string[] = [
     'motion',
     'music',
     'av',
+    'microbit',
     'stories',
     'tools',
     // Child routes of /gallery/[galleryid]/.

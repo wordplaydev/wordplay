@@ -1,0 +1,32 @@
+⚡
+"Quick Draw"/en
+=== start/en
+¶Test how fast you are. Press button B, wait for the lights to flash, then press
+button A as quickly as you can.
+
+The moment the lights flash is chosen at random when a round starts, and kept in
+a reaction so it holds still until the next round. @Time keeps counting, so
+subtracting the two says how long you took.¶
+
+a: MicroBitButton('A')
+b: MicroBitButton('B')
+now: Time(20ms)
+
+¶A new round starts at load and whenever B is pressed, flashing two to five
+seconds later.¶
+flashAt: now + Random(2000ms 5000ms) … ∆ b … b ? now + Random(2000ms 5000ms) flashAt
+flashed: now ≥ flashAt
+
+¶The first press of A in a round decides it.¶
+result: '' … (∆ a) | (∆ b) … b ? '' ((a & (result = '')) ? (flashed ? '\now - flashAt\' 'Too soon!') result)
+
+x: ⊤
+o: ⊥
+[
+	Phrase(result = '' ? (flashed ? '⚡' '👀') result size: result = '' ? 8m 2m)
+	MicroBitLights(
+		flashed & (result = '')
+			? [[x x x x x] [x x x x x] [x x x x x] [x x x x x] [x x x x x]]
+			[[o o o o o] [o o o o o] [o o x o o] [o o o o o] [o o o o o]]
+	)
+]

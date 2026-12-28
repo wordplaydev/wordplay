@@ -393,6 +393,10 @@
         "music": {
             "name": "$~सङ्गीत",
             "description": "$~गीतहरू, बाजाहरू, र ताल अनुसार चल्ने टाइपोग्राफी।"
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

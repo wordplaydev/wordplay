@@ -1,0 +1,22 @@
+✊
+"Rock Paper Scissors"/en
+=== start/en
+¶Play rock, paper, scissors with a friend who has a micro:bit too. Count to
+three, shake, and see whose hand wins.
+
+A list can hold anything, even pictures made of lights. Picking a random
+position in the list picks the hand and its picture together.¶
+
+gesture: MicroBitGesture()
+hand: 1 … ∆ gesture … (gesture = 'shake') ? Random(1 3) hand
+
+x: ⊤
+o: ⊥
+names: ['✊' '✋' '✌️']
+pictures: [
+	[[o o o o o] [o x x x o] [o x x x o] [o x x x o] [o o o o o]]
+	[[x x x x x] [x o o o x] [x o o o x] [x o o o x] [x x x x x]]
+	[[x o o o x] [o x o x o] [o o x o o] [o x o x o] [x o o o x]]
+]
+
+[Phrase(names[hand] size: 8m) MicroBitLights(pictures[hand])]
