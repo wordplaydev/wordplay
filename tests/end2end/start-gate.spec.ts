@@ -59,6 +59,26 @@ test('the gate fits a small guide preview and its Start button is reachable', as
 test('a micro:bit example says no board is connected only where Bluetooth exists', async ({
     page,
 }) => {
+    // Chromium on Linux, where CI runs, has no Web Bluetooth unless a flag enables it, so
+    // stand one in that can only be asked and refuse; the card is the same on any platform.
+    await page.addInitScript(() => {
+        if ('bluetooth' in navigator) return;
+        Object.defineProperty(Navigator.prototype, 'bluetooth', {
+            configurable: true,
+            get: () => ({
+                getAvailability: async () => true,
+                getDevices: async () => [],
+                requestDevice: async () => {
+                    throw new DOMException(
+                        'No device selected',
+                        'NotFoundError',
+                    );
+                },
+                addEventListener: () => undefined,
+                removeEventListener: () => undefined,
+            }),
+        });
+    });
     await page.goto('/en-US/guide/code/inputs/MicroBitButton');
     const card = page.locator('[data-uiid="start-gate"]').first();
     // Hydration can be slow; matches the accessibility sweep's budget.
