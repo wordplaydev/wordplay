@@ -395,8 +395,8 @@
             "description": "$~Bài hát, nhạc cụ, và chữ nghệ thuật chuyển động theo nhịp."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Các dự án dùng nút bấm, độ nghiêng và đèn của BBC micro:bit."
         }
     },
     "system": {

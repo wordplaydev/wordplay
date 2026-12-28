@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Arreglamos un problema en Safari por el que abrir otra página justo después de iniciar sesión podía impedir que tus proyectos se guardaran en tu dispositivo.",
         "e69358457a346": "$~Arreglamos un problema por el que una página que se quedaba abierta durante toda una lección se ponía cada vez más lenta.",
         "e058fc7f042a0": "$~La página <Donar@https://wordplay.dev/donate> ahora calcula cuánto cuesta cada mes mantener Wordplay en funcionamiento, con controles deslizantes para ver cuánto costarían más clases.",
-        "e99994093b652": "$~Arreglamos un problema por el que no se podía llegar con el teclado a un chat que aún no tenía mensajes."
+        "e99994093b652": "$~Arreglamos un problema por el que no se podía llegar con el teclado a un chat que aún no tenía mensajes.",
+        "e512be7fb5620": "$~Ahora los programas pueden usar los botones, la inclinación, los gestos y las luces de un BBC micro:bit por Bluetooth, con una nueva galería de ejemplos de micro:bit y \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ y \\MicroBitLights\\ en la <Guía@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~मी <BBC micro:bit@https://microbit.org> वरील 5×5 डिस्प्ले उजळवतो, आणि तेच दिवे @Stage वरही दाखवतो, म्हणजे बोर्ड असो वा नसो, तुम्हाला ते दिसतात.",
+                "मला पाच ओळी द्या, प्रत्येकात पाच @Boolean, चालू दिव्यासाठी ⊤ आणि बंद दिव्यासाठी ⊥:",
+                "\\मायक्रोबिटदिवे(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "जे ओळी किंवा दिवे मला दिलेले नसतात ते बंद असतात. मला दिलेल्या ओळी बदलल्या की मी बोर्डचे दिवे बदलतो, म्हणून एक @MicroBitButton चित्रे बदलू शकतो:",
+                "\\मायक्रोबिटदिवे(\n\tमायक्रोबिटबटण('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~मायक्रोबिटदिवे"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~पाच ओळी, प्रत्येकात पाच दिवे, चालूसाठी ⊤ आणि बंदसाठी ⊥.",
+                "names": "$~ओळी"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit चे दिवे, ओळीनुसार $#count[$count दिवा|$count दिवे] चालू: $rows"
         }
     }
 }

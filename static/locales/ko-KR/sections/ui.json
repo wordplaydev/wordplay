@@ -912,45 +912,45 @@
                 "boxes": "$~글자 모양을 내려받지 못해서, 이 단어들이 상자처럼 물체에 부딪힙니다."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~BBC 마이크로비트입니다. 브라우저가 어떤 보드를 쓸지 고르라고 안내합니다",
+                "unsupported": "$~BBC 마이크로비트입니다. 이 브라우저는 연결할 수 없으므로 프로젝트는 보드 없이 실행됩니다",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~연결된 마이크로비트가 없습니다",
+                    "explanation": "$~이 프로젝트는 BBC 마이크로비트를 사용합니다. 보드가 연결되기 전에는 보드가 평평하게 놓여 있고 아무도 만지지 않은 것처럼 동작하며, 무대에 보드의 불빛을 보여 줍니다."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~마이크로비트 연결이 끊어졌습니다",
+                    "explanation": "$~배터리가 다 되었거나 거리가 너무 멀어졌을 수 있습니다. 보드가 다시 연결될 때까지 프로젝트는 보드가 마지막으로 보낸 정보를 유지합니다."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~연결",
+                    "tip": "$~블루투스로 연결할 마이크로비트를 고르세요"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~보드 없이 실행",
+                    "tip": "$~보드가 평평하게 놓여 있는 것처럼 계속 실행합니다"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~보드 설정",
+                        "tip": "$~USB로 마이크로비트에 Wordplay를 설치해서 연결할 수 있게 합니다"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~마이크로비트 설정",
+                    "explanation": "$~USB 케이블로 마이크로비트를 이 컴퓨터에 꽂은 다음 보드를 고르세요. Wordplay가 블루투스로 대화하는 데 필요한 것을 설치합니다. 약 15초가 걸립니다. 그런 다음 보드의 이름을 알려 주니, 연결할 때 보드를 찾는 데 쓰세요.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~보드 선택",
+                        "tip": "$~USB로 꽂은 마이크로비트를 고르세요"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~설치하고 있습니다. 보드를 꽂아 둔 채로 기다려 주세요.",
+                    "installed": "$~완료되었습니다! 이 보드의 이름은 *$name*입니다. 연결할 때 *BBC micro:bit [$name]*을 고르세요. 먼저 보드를 뽑아서 배터리로 켜도 됩니다.",
+                    "failed": "$~잘 되지 않았습니다. 보드를 뽑았다가 다시 꽂은 뒤 다시 해 보세요.",
+                    "unsupported": "$~이 브라우저는 USB로 보드에 접근할 수 없습니다. 컴퓨터에서 Chrome이나 Edge를 사용해 보세요."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~연결하고 시작",
+                    "tip": "$~블루투스로 연결할 마이크로비트를 고른 다음 프로젝트를 시작합니다"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~마이크로비트에 연결하는 중…"
             }
         },
         "timeline": {
@@ -1099,8 +1099,8 @@
                     "explanation": "$~/웹에서 가져온 텍스트와 글자의 모양입니다./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~마이크로비트",
+                    "explanation": "$~/BBC micro:bit의 버튼, 기울기, 움직임이 알려 주는 것./"
                 }
             },
             "how": {

@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~أُضيء شاشة 5×5 على <BBC micro:bit@https://microbit.org>، وأعرض الأضواء نفسها على @Stage، لتراها مع وجود لوحة أو بدونها.",
+                "أعطني خمسة صفوف من خمسة @Boolean، ⊤ للضوء المضاء و⊥ للضوء المطفأ:",
+                "\\أضواءمايكروبت(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "الصفوف أو الأضواء التي لا تعطيني إياها تكون مطفأة. أغيّر أضواء اللوحة كلما تغيرت الصفوف التي أُعطاها، فيمكن لـ@MicroBitButton أن ينتقل بين الصور:",
+                "\\أضواءمايكروبت(\n\tزرمايكروبت('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~أضواءمايكروبت"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~خمسة صفوف من خمسة أضواء، ⊤ للمضاء و⊥ للمطفأ.",
+                "names": "$~صفوف"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~أضواء micro:bit، $#count[لا يوجد ضوء|ضوء واحد|ضوءان|$count أضواء|$count ضوءًا|$count ضوء] مضاء، حسب الصف: $rows"
         }
     }
 }

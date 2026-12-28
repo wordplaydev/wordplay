@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~Aku menyalakan layar 5×5 pada <BBC micro:bit@https://microbit.org>, dan menampilkan lampu yang sama di @Stage, jadi kamu bisa melihatnya dengan atau tanpa papan.",
+                "Berikan aku lima baris yang masing-masing berisi lima @Boolean, ⊤ untuk lampu yang menyala dan ⊥ untuk lampu yang mati:",
+                "\\LampuMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Baris atau lampu yang tidak kamu berikan akan mati. Aku mengubah lampu pada papan setiap kali baris yang kuterima berubah, jadi sebuah @MicroBitButton bisa berganti-ganti gambar:",
+                "\\LampuMicroBit(\n\tTombolMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~LampuMicroBit"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Lima baris yang masing-masing berisi lima lampu, ⊤ untuk menyala dan ⊥ untuk mati.",
+                "names": "$~baris"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~Lampu micro:bit, $#count[$count lampu] menyala, per baris: $rows"
         }
     }
 }

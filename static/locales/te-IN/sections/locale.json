@@ -395,8 +395,8 @@
             "description": "$~బీట్‌కు అనుగుణంగా కదిలే పాటలు, వాయిద్యాలు, మరియు టైపోగ్రఫీ."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~మైక్రో:బిట్",
+            "description": "$~BBC మైక్రో:బిట్ బటన్లు, వంపు, లైట్లను ఉపయోగించే ప్రాజెక్ట్‌లు."
         }
     },
     "system": {

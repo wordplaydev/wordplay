@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~ਮਾਈਕ੍ਰੋਬਿਟਬਟਨ",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~ਮੈਂ ਤੁਹਾਨੂੰ ਦੱਸਦਾ ਹਾਂ ਕਿ <BBC micro:bit@https://microbit.org> ਦਾ ਕੋਈ ਬਟਨ ਦਬਾਇਆ ਹੋਇਆ ਹੈ ਜਾਂ ਨਹੀਂ, @Boolean ਦੇ @stream ਵਜੋਂ।",
+                "ਸਾਹਮਣੇ ਵਾਲੇ ਦੋ ਬਟਨਾਂ ਲਈ ਮੈਨੂੰ \\'A'\\ ਜਾਂ \\'B'\\ ਦਿਓ, ਜਾਂ ਲਾਈਟਾਂ ਦੇ ਉੱਪਰ ਸੋਨੇ ਰੰਗ ਦੇ ਲੋਗੋ ਲਈ \\'ਲੋਗੋ'\\ ਦਿਓ, ਜਿਸ ਨੂੰ ਛੂਹ ਕੇ ਫੜਿਆ ਜਾਂਦਾ ਹੈ।",
+                "\\ਵਾਕੰਸ਼(ਮਾਈਕ੍ਰੋਬਿਟਬਟਨ('B') → '')\\",
+                "ਮੈਨੂੰ ਬਲੂਟੁੱਥ ਰਾਹੀਂ ਜੁੜੇ micro:bit ਦੀ ਲੋੜ ਹੈ, ਜਿਸ ਲਈ @wordplay ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਪੁੱਛਦਾ ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਮੈਂ \\⊥\\ ਰਹਿੰਦਾ ਹਾਂ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਫਿਰ ਵੀ ਚੱਲਦਾ ਹੈ।"
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~ਬਟਨ",
+                "doc": "$~ਕਿਹੜੇ ਬਟਨ ਨੂੰ ਸੁਣਨਾ ਹੈ: \\'A'\\, \\'B'\\, ਜਾਂ \\'ਲੋਗੋ'\\। ਤੁਸੀਂ ਜਿਸ ਵੀ @language ਵਿੱਚ ਲਿਖੋ, ਇਹ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੀ ਰਹਿੰਦੇ ਹਨ, ਕਿਉਂਕਿ ਇਹ ਬੋਰਡ ਉੱਤੇ ਛਪੇ ਨਾਮ ਹਨ।"
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~ਮਾਈਕ੍ਰੋਬਿਟਝੁਕਾਅ",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~ਮੈਂ ਤੁਹਾਨੂੰ ਦੱਸਦਾ ਹਾਂ ਕਿ <BBC micro:bit@https://microbit.org> ਕਿੰਨਾ ਝੁਕਿਆ ਹੋਇਆ ਹੈ, @Acceleration ਦੇ @stream ਵਜੋਂ।",
+                "ਗੁਰੂਤਾ ਬੋਰਡ ਨੂੰ ਹਰ ਵੇਲੇ ਖਿੱਚਦੀ ਰਹਿੰਦੀ ਹੈ। ਜਦੋਂ ਬੋਰਡ ਸਿੱਧਾ ਲੇਟਿਆ ਹੋਵੇ ਅਤੇ ਮੂੰਹ ਉੱਪਰ ਹੋਵੇ, ਇਹ ਖਿੱਚ ਸਿੱਧੀ ਹੇਠਾਂ ਵੱਲ ਜਾਂਦੀ ਹੈ, ਇਸ ਲਈ ਮੈਂ \\ਪ੍ਰਵੇਗ(0 0 -1)\\ ਹੁੰਦਾ ਹਾਂ। ਇਸ ਨੂੰ ਪਾਸੇ ਵੱਲ ਝੁਕਾਓ ਤਾਂ ਕੁਝ ਖਿੱਚ /x/ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ; ਅੱਗੇ ਜਾਂ ਪਿੱਛੇ ਝੁਕਾਓ ਤਾਂ ਕੁਝ ਖਿੱਚ /y/ ਵਿੱਚ ਚਲੀ ਜਾਂਦੀ ਹੈ।",
+                "ਬੋਰਡ ਨੂੰ ਝੁਕਾ ਕੇ @Phrase ਨੂੰ ਹਿਲਾ ਕੇ ਵੇਖੋ:",
+                "\\ਝੁਕਾਓ2: ਮਾਈਕ੍ਰੋਬਿਟਝੁਕਾਅ()\nਵਾਕੰਸ਼('🐟' ਸਥਾਨ: ਸਥਾਨ(ਝੁਕਾਓ2.x · 5m ਝੁਕਾਓ2.y · 5m))\\",
+                "ਬੋਰਡ ਨੂੰ ਹਿਲਾਓ ਤਾਂ ਮੈਂ \\1\\ ਜਾਂ \\-1\\ ਤੋਂ ਪਾਰ ਜਾ ਸਕਦਾ ਹਾਂ, ਕਿਉਂਕਿ ਹਿਲਾਉਣ ਨਾਲ ਗੁਰੂਤਾ ਦੀ ਖਿੱਚ ਵਿੱਚ ਵਾਧਾ ਹੁੰਦਾ ਹੈ।",
+                "ਮੈਨੂੰ ਬਲੂਟੁੱਥ ਰਾਹੀਂ ਜੁੜੇ micro:bit ਦੀ ਲੋੜ ਹੈ, ਜਿਸ ਲਈ @wordplay ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਪੁੱਛਦਾ ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਮੈਂ ਸਿੱਧਾ ਲੇਟਿਆ ਰਹਿੰਦਾ ਹਾਂ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਫਿਰ ਵੀ ਚੱਲਦਾ ਹੈ।"
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~ਮਾਈਕ੍ਰੋਬਿਟਇਸ਼ਾਰਾ",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~ਮੈਂ ਤੁਹਾਨੂੰ ਉਹ ਆਖਰੀ ਇਸ਼ਾਰਾ ਦੱਸਦਾ ਹਾਂ ਜੋ <BBC micro:bit@https://microbit.org> ਨੇ ਵੇਖਿਆ, @Text ਦੇ @stream ਵਜੋਂ।",
+                "ਇਸ਼ਾਰੇ ਹਨ \\'ਹਿਲਾਓ'\\, \\'ਮੂੰਹ ਉੱਪਰ'\\, \\'ਮੂੰਹ ਹੇਠਾਂ'\\, \\'ਖੱਬੇ ਝੁਕਾਓ'\\, \\'ਸੱਜੇ ਝੁਕਾਓ'\\, \\'ਉੱਪਰ ਝੁਕਾਓ'\\, \\'ਹੇਠਾਂ ਝੁਕਾਓ'\\, \\'ਖੁੱਲ੍ਹਾ ਡਿੱਗਣਾ'\\, ਅਤੇ \\'2g'\\, \\'3g'\\, \\'6g'\\ ਤੇ \\'8g'\\, ਜੋ ਵਧਦੀ ਤਾਕਤ ਵਾਲੇ ਅਚਾਨਕ ਧੱਕਿਆਂ ਲਈ ਹਨ। ਤੁਸੀਂ ਜਿਸ ਵੀ @language ਵਿੱਚ ਲਿਖੋ, ਇਹ ਅੰਗਰੇਜ਼ੀ ਵਿੱਚ ਹੀ ਰਹਿੰਦੇ ਹਨ, ਤਾਂ ਜੋ ਪ੍ਰੋਗਰਾਮ ਇਨ੍ਹਾਂ ਦੀ ਤੁਲਨਾ ਕਰ ਸਕੇ।",
+                "\\ਵਾਕੰਸ਼(ਮਾਈਕ੍ਰੋਬਿਟਇਸ਼ਾਰਾ() = 'shake' ? '🎉' '🙂')\\",
+                "ਮੈਨੂੰ ਬਲੂਟੁੱਥ ਰਾਹੀਂ ਜੁੜੇ micro:bit ਦੀ ਲੋੜ ਹੈ, ਜਿਸ ਲਈ @wordplay ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਸ਼ੁਰੂ ਹੋਣ ਵੇਲੇ ਪੁੱਛਦਾ ਹੈ। ਇਸ ਤੋਂ ਬਿਨਾਂ ਮੈਂ \\'ਮੂੰਹ ਉੱਪਰ'\\ ਰਹਿੰਦਾ ਹਾਂ, ਇਸ ਲਈ ਤੁਹਾਡਾ ਪ੍ਰੋਗਰਾਮ ਫਿਰ ਵੀ ਚੱਲਦਾ ਹੈ।"
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~ਪ੍ਰਵੇਗ",
+            "doc": "$~ਮੈਂ @MicroBitTilt ਤੋਂ ਆਉਂਦਾ ਹਾਂ ਅਤੇ ਦੱਸਦਾ ਹਾਂ ਕਿ micro:bit ਨੂੰ ਉਸ ਦੀਆਂ ਤਿੰਨਾਂ ਦਿਸ਼ਾਵਾਂ ਵਿੱਚ ਕਿੰਨੀ ਤਾਕਤ ਨਾਲ ਖਿੱਚਿਆ ਜਾ ਰਿਹਾ ਹੈ, ਗੁਰੂਤਾ ਦੀਆਂ ਇਕਾਈਆਂ ਵਿੱਚ। ਸਿੱਧਾ ਲੇਟਿਆ ਅਤੇ ਮੂੰਹ ਉੱਪਰ ਵਾਲਾ ਬੋਰਡ \\ਪ੍ਰਵੇਗ(0 0 -1)\\ ਹੁੰਦਾ ਹੈ।",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~ਇੱਕ ਪਾਸੇ ਤੋਂ ਦੂਜੇ ਪਾਸੇ ਦੀ ਖਿੱਚ: ਸੱਜੇ ਕਿਨਾਰੇ ਵੱਲ ਦੀ ਖਿੱਚ ਸਕਾਰਾਤਮਕ ਹੁੰਦੀ ਹੈ।"
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~ਅੱਗੇ ਤੋਂ ਪਿੱਛੇ ਦੀ ਖਿੱਚ।"
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~ਉੱਪਰ ਅਤੇ ਹੇਠਾਂ ਦੀ ਖਿੱਚ: ਜਦੋਂ ਬੋਰਡ ਦਾ ਮੂੰਹ ਉੱਪਰ ਹੋਵੇ ਤਾਂ \\-1\\, ਜਦੋਂ ਮੂੰਹ ਹੇਠਾਂ ਹੋਵੇ ਤਾਂ \\1\\।"
             }
         }
     }

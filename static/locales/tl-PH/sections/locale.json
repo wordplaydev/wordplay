@@ -395,8 +395,8 @@
             "description": "$~Mga kanta, instrumento, at typography na gumagalaw ayon sa beat."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Mga proyektong gumagamit ng mga button, pagtagilid, at mga ilaw ng BBC micro:bit."
         }
     },
     "system": {

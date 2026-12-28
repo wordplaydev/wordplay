@@ -389,8 +389,8 @@
             "description": "$~ગીતો, વાદ્યો અને ટાઇપોગ્રાફી જે તાલ સાથે ખસે છે."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~એવા પ્રોજેક્ટ જે BBC micro:bit ના બટન, ઝુકાવ અને લાઇટનો ઉપયોગ કરે છે."
         }
     },
     "system": {

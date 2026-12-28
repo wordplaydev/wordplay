@@ -389,8 +389,8 @@
             "description": "$~ਗੀਤ, ਸਾਜ਼, ਅਤੇ ਟਾਈਪੋਗ੍ਰਾਫੀ ਜੋ ਤਾਲ ਨਾਲ ਹਿਲਦੀ ਹੈ।"
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~ਮਾਈਕ੍ਰੋ:ਬਿਟ",
+            "description": "$~ਉਹ ਪ੍ਰੋਜੈਕਟ ਜੋ BBC ਮਾਈਕ੍ਰੋ:ਬਿਟ ਦੇ ਬਟਨਾਂ, ਝੁਕਾਅ ਅਤੇ ਲਾਈਟਾਂ ਦੀ ਵਰਤੋਂ ਕਰਦੇ ਹਨ।"
         }
     },
     "system": {

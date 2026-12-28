@@ -939,52 +939,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~КнопкаMicroBit",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Я сообщаю, нажата ли кнопка на <BBC micro:bit@https://microbit.org>, в виде @stream из @Boolean.",
+                "Укажи \\'A'\\ или \\'B'\\ для двух кнопок на передней стороне либо \\'логотип'\\ для золотого логотипа над лампочками: чтобы нажать его, нужно его коснуться и держать.",
+                "\\Фраза(КнопкаMicroBit('B') → '')\\",
+                "Мне нужен micro:bit, подключённый по Bluetooth. @wordplay просит об этом при запуске программы. Без него я остаюсь \\⊥\\, и программа всё равно работает."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~кнопка",
+                "doc": "$~Какую кнопку слушать: \\'A'\\, \\'B'\\ или \\'логотип'\\. Эти слова всегда остаются английскими, на каком бы @language ты ни писал, потому что именно так подписаны кнопки на плате."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~НаклонMicroBit",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Я сообщаю, как наклонена <BBC micro:bit@https://microbit.org>, в виде @stream из @Acceleration.",
+                "Гравитация тянет плату всё время. Когда плата лежит ровно лицом вверх, это притяжение идёт прямо вниз сквозь неё, и я равен \\Ускорение(0 0 -1)\\. Наклони плату вбок, и часть притяжения перейдёт в /x/. Наклони вперёд или назад, и часть перейдёт в /y/.",
+                "Попробуй двигать @Phrase, наклоняя плату:",
+                "\\наклон2: НаклонMicroBit()\nФраза('🐟' место: Место(наклон2.x · 5m наклон2.y · 5m))\\",
+                "Если встряхнуть плату, я могу выйти за \\1\\ или \\-1\\, ведь тряска добавляется к притяжению.",
+                "Мне нужен micro:bit, подключённый по Bluetooth. @wordplay просит об этом при запуске программы. Без него я остаюсь лежащим ровно, и программа всё равно работает."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~ЖестMicroBit",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Я сообщаю последний жест, который заметила <BBC micro:bit@https://microbit.org>, в виде @stream из @Text.",
+                "Вот жесты: \\'тряска'\\, \\'экраном вверх'\\, \\'экраном вниз'\\, \\'наклон влево'\\, \\'наклон вправо'\\, \\'наклон вверх'\\, \\'наклон вниз'\\, \\'свободное падение'\\ и \\'2g'\\, \\'3g'\\, \\'6g'\\ и \\'8g'\\ для внезапных толчков всё большей силы. Они всегда остаются английскими, на каком бы @language ты ни писал, чтобы программа могла их сравнивать.",
+                "\\Фраза(ЖестMicroBit() = 'shake' ? '🎉' '🙂')\\",
+                "Мне нужен micro:bit, подключённый по Bluetooth. @wordplay просит об этом при запуске программы. Без него я остаюсь \\'экраном вверх'\\, и программа всё равно работает."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Ускорение",
+            "doc": "$~Я произхожу от @MicroBitTilt и показываю, насколько сильно micro:bit тянет по каждому из трёх направлений, в единицах гравитации. Плата, лежащая ровно лицом вверх, равна \\Ускорение(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Притяжение из стороны в сторону: в сторону правого края оно положительное."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Притяжение от передней стороны к задней."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Притяжение вверх и вниз: \\-1\\, когда плата лежит лицом вверх, и \\1\\, когда лицом вниз."
             }
         }
     }

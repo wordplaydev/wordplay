@@ -395,8 +395,8 @@
             "description": "$~ತಾಳಕ್ಕೆ ತಕ್ಕಂತೆ ಚಲಿಸುವ ಹಾಡುಗಳು, ವಾದ್ಯಗಳು ಮತ್ತು ಟೈಪೋಗ್ರಫಿ."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~ಮೈಕ್ರೋ:ಬಿಟ್",
+            "description": "$~BBC ಮೈಕ್ರೋ:ಬಿಟ್‌ನ ಬಟನ್‌ಗಳು, ಓರೆ ಮತ್ತು ದೀಪಗಳನ್ನು ಬಳಸುವ ಯೋಜನೆಗಳು."
         }
     },
     "system": {

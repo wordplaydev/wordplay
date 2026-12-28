@@ -941,45 +941,45 @@
                 "boxes": "$~Harf şekilleri indirilemedi, bu yüzden bu sözcükler nesnelere kutular gibi çarpıyor."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~bir BBC micro:bit; tarayıcın bunu seçmeni isteyecek",
+                "unsupported": "$~bir BBC micro:bit; bu tarayıcı ona bağlanamaz, bu yüzden proje onsuz çalışacak",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~Bağlı micro:bit yok",
+                    "explanation": "$~Bu proje bir BBC micro:bit kullanıyor. Biri bağlanana kadar, kart düz duruyormuş ve ona dokunulmuyormuş gibi davranır ve kartın ışıklarını sahnede gösterir."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~micro:bit bağlantın koptu",
+                    "explanation": "$~Pili bitmiş olabilir ya da menzil dışına çıkmış olabilir. Kart geri gelene kadar proje, kartın söylediği son şeyi tutar."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Bağlan",
+                    "tip": "$~Bluetooth ile bağlanmak için bir micro:bit seç"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Onsuz çalıştır",
+                    "tip": "$~Kart düz duruyormuş gibi çalışmaya devam et"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Kart kur",
+                        "tip": "$~Bağlanabilmesi için Wordplay'i USB ile bir micro:bit'e yükle"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Bir micro:bit kur",
+                    "explanation": "$~micro:bit'ini USB kablosuyla bu bilgisayara tak, sonra onu seç. Wordplay, kartın Bluetooth ile konuşması için gereken şeyleri yükler. Bu yaklaşık 15 saniye sürer. Sonra sana kartın adını söyler, böylece bağlanırken onu bulabilirsin.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Kart seç",
+                        "tip": "$~USB ile takılı olan micro:bit'i seç"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Yükleniyor. Kartı takılı bırak.",
+                    "installed": "$~Tamam! Bu kartın adı *$name*. Bağlanırken *BBC micro:bit [$name]* seçeneğini seç. Önce kartı çıkarıp pille çalıştırabilirsin.",
+                    "failed": "$~Bu işe yaramadı. Kartı çıkar, tekrar tak ve yeniden dene.",
+                    "unsupported": "$~Bu tarayıcı USB ile bir karta ulaşamaz. Bilgisayarda Chrome ya da Edge dene."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Bağlan ve başlat",
+                    "tip": "$~Bluetooth ile bağlanmak için bir micro:bit seç, sonra projeyi başlat"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~micro:bit'ine bağlanılıyor…"
             }
         },
         "timeline": {
@@ -1128,8 +1128,8 @@
                     "explanation": "$~/Webden gelen metin ve harflerin şekilleri./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Bir BBC micro:bit'in düğmeleri, eğimi ve hareketleri neler söylüyor./"
                 }
             },
             "how": {

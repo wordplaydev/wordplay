@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~J'allume l'écran 5×5 d'une <BBC micro:bit@https://microbit.org>, et je montre les mêmes lumières sur @Stage, pour que tu puisses les voir avec ou sans carte.",
+                "Donne-moi cinq rangées de cinq @Boolean, ⊤ pour une lumière allumée et ⊥ pour une lumière éteinte :",
+                "\\LumièresMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Les rangées ou les lumières que je ne reçois pas sont éteintes. Je change les lumières de la carte chaque fois que les rangées reçues changent, donc une @MicroBitButton peut passer d'une image à l'autre :",
+                "\\LumièresMicroBit(\n\tBoutonMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~LumièresMicroBit"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Cinq rangées de cinq lumières, ⊤ pour allumé et ⊥ pour éteint.",
+                "names": "$~lignes"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~Lumières de la micro:bit, $#count[$count lumière allumée|$count lumières allumées|$count lumières allumées], par rangée : $rows"
         }
     }
 }

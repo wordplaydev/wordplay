@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~माइक्रोबिटबटन",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which Wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~मैं बताता हूँ कि <BBC micro:bit@https://microbit.org> का कोई बटन दबा हुआ है या नहीं, @Boolean के एक @stream के रूप में।",
+                "सामने के दो बटनों के लिए मुझे \\'A'\\ या \\'B'\\ दें, या लाइटों के ऊपर सुनहरे लोगो के लिए \\'लोगो'\\ दें, जिसे आप छूकर दबाए रखते हैं।",
+                "\\वाक्यांश(माइक्रोबिटबटन('B') → '')\\",
+                "मुझे ब्लूटूथ से जुड़ा एक micro:bit चाहिए, जिसके लिए @wordplay आपका कार्यक्रम शुरू होते समय पूछता है। इसके बिना मैं \\⊥\\ रहता हूँ, इसलिए आपका कार्यक्रम फिर भी चलता है।"
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~बटन",
+                "doc": "$~किस बटन को सुनना है: \\'A'\\, \\'B'\\ या \\'लोगो'\\। आप जिस @language में लिखें, ये अंग्रेज़ी में ही रहते हैं, क्योंकि ये बोर्ड पर छपे नाम हैं।"
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~माइक्रोबिटझुकाव",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which Wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~मैं बताता हूँ कि <BBC micro:bit@https://microbit.org> कितना झुका हुआ है, @Acceleration के एक @stream के रूप में।",
+                "गुरुत्वाकर्षण हर समय बोर्ड को खींचता है। जब बोर्ड सीधा और ऊपर की ओर मुँह करके लेटा हो, तो यह खिंचाव सीधा नीचे जाता है, इसलिए मैं \\त्वरण(0 0 -1)\\ होता हूँ। इसे बगल की ओर झुकाएँ तो कुछ खिंचाव /x/ में चला जाता है; आगे या पीछे झुकाएँ तो कुछ /y/ में चला जाता है।",
+                "बोर्ड को झुकाकर एक @Phrase को हिलाकर देखें:",
+                "\\झुकाओ: माइक्रोबिटझुकाव()\nवाक्यांश('🐟' स्थल: स्थल(झुकाओ.x · 5m झुकाओ.y · 5m))\\",
+                "बोर्ड को हिलाएँ तो मैं \\1\\ या \\-1\\ के पार जा सकता हूँ, क्योंकि हिलाने से गुरुत्वाकर्षण के खिंचाव में और जुड़ जाता है।",
+                "मुझे ब्लूटूथ से जुड़ा एक micro:bit चाहिए, जिसके लिए @wordplay आपका कार्यक्रम शुरू होते समय पूछता है। इसके बिना मैं सीधा लेटा रहता हूँ, इसलिए आपका कार्यक्रम फिर भी चलता है।"
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~माइक्रोबिटइशारा",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which Wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~मैं बताता हूँ कि <BBC micro:bit@https://microbit.org> ने आखिरी बार कौन-सा इशारा पहचाना, @Text के एक @stream के रूप में।",
+                "इशारे हैं: \\'हिलाओ'\\, \\'मुँह ऊपर'\\, \\'मुँह नीचे'\\, \\'बाएँ झुकाओ'\\, \\'दाएँ झुकाओ'\\, \\'ऊपर झुकाओ'\\, \\'नीचे झुकाओ'\\, \\'मुक्त पतन'\\ और \\'2g'\\, \\'3g'\\, \\'6g'\\ और \\'8g'\\, जो बढ़ती ताकत के अचानक धक्कों के लिए हैं। आप जिस @language में लिखें, ये अंग्रेज़ी में ही रहते हैं, ताकि कार्यक्रम इनकी तुलना कर सके।",
+                "\\वाक्यांश(माइक्रोबिटइशारा() = 'shake' ? '🎉' '🙂')\\",
+                "मुझे ब्लूटूथ से जुड़ा एक micro:bit चाहिए, जिसके लिए @wordplay आपका कार्यक्रम शुरू होते समय पूछता है। इसके बिना मैं \\'मुँह ऊपर'\\ रहता हूँ, इसलिए आपका कार्यक्रम फिर भी चलता है।"
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~त्वरण",
+            "doc": "$~मैं @MicroBitTilt से आता हूँ और बताता हूँ कि micro:bit को उसकी तीनों दिशाओं में कितनी ताकत से खींचा जा रहा है, गुरुत्वाकर्षण की इकाई में। जो बोर्ड सीधा और ऊपर की ओर मुँह करके लेटा हो, वह \\त्वरण(0 0 -1)\\ होता है।",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~एक तरफ़ से दूसरी तरफ़ का खिंचाव: दाएँ किनारे की ओर का खिंचाव धनात्मक होता है।"
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~आगे से पीछे का खिंचाव।"
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~ऊपर और नीचे का खिंचाव: बोर्ड ऊपर मुँह करके लेटा हो तो \\-1\\, नीचे मुँह करके लेटा हो तो \\1\\।"
             }
         }
     }

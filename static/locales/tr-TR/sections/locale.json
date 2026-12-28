@@ -395,8 +395,8 @@
             "description": "$~Ritme göre hareket eden şarkılar, enstrümanlar ve tipografi."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~BBC micro:bit'in düğmelerini, eğimini ve ışıklarını kullanan projeler."
         }
     },
     "system": {

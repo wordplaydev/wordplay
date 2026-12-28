@@ -395,8 +395,8 @@
             "description": "$~שירים, כלי נגינה, וטיפוגרפיה שזזה לפי הקצב."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~פרויקטים שמשתמשים בכפתורים, בהטיה ובנורות של BBC micro:bit."
         }
     },
     "system": {

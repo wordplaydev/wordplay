@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Guán siu-hù Safari ê tsi̍t-ê būn-tê: teng-ji̍p liáu liâm-mi khui pa̍t-ê ia̍h-bīn, ē hōo lí ê tsuan-àn bē-tàng tshûn tī lí ê tsāi-tsì-ki-ê.",
         "e69358457a346": "$~Guán í-king kái-hó tsi̍t-ê būn-tê: tsi̍t-ê ia̍h khui kah tsit-tsiah tsi̍t-tsūn ke-khuànn, ná-lâi ná-bān.",
         "e058fc7f042a0": "$~<Kuān-tsìn@https://wordplay.dev/donate> ê hiàn-bīn tan ū kì-sǹg Wordplay múi-ê guéh tio̍h-ài kuí-tsînn tsiah khéng iōng, koh ū siông-tsua̍h-kuánn thang khuànn koh ke kuí-ê pang-kip ê huê-tshiúnn tio̍h-ài kuí-tsînn.",
-        "e99994093b652": "$~Guán í-king siu-lí tsi̍t-ê būn-tê: iáu-bē ū siau-sit ê liâu-thian-sik, ēng khí-póo-tah bē-tàng thàu-kàu."
+        "e99994093b652": "$~Guán í-king siu-lí tsi̍t-ê būn-tê: iáu-bē ū siau-sit ê liâu-thian-sik, ēng khí-póo-tah bē-tàng thàu-kàu.",
+        "e512be7fb5620": "$~Tsit-má Program ē-sái iōng Bluetooth lâi iōng BBC micro:bit ê button, khi-sin, tōng-tsok, kap teng, mā ū sin ê micro:bit tián-lám-kuán, kap \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, kap \\MicroBitLights\\ tī <Tsí-lâm@https://wordplay.dev/guide> lāi-té. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

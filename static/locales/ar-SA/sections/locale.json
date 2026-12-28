@@ -395,8 +395,8 @@
             "description": "$~أغانٍ وآلات وطباعة تتحرّك مع الإيقاع."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~مشاريع تستخدم أزرار BBC micro:bit وميلانه وأضواءه."
         }
     },
     "system": {

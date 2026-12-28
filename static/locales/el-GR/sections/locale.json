@@ -396,8 +396,8 @@
             "description": "$~Τραγούδια, όργανα και τυπογραφία που κινείται στον ρυθμό."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Σχέδια που χρησιμοποιούν τα κουμπιά, την κλίση και τα φώτα ενός BBC micro:bit."
         }
     },
     "system": {

@@ -935,52 +935,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~МикроБитДугме",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Кажем ти да ли се дугме на <BBC micro:bit-у@https://microbit.org> држи притиснуто, као @stream од @Boolean.",
+                "Дај ми \\'А'\\ или \\'Б'\\ за два дугмета на предњој страни, или \\'лого'\\ за златни лого изнад светала, који држиш тако што га додирнеш.",
+                "\\Фраза(МикроБитДугме('Б') → '')\\",
+                "Требам micro:bit повезан преко Блутута, који @wordplay тражи када твој програм почне. Без њега остајем \\⊥\\, па твој програм ипак ради."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~дугме",
+                "doc": "$~Које дугме да слушам: \\'А'\\, \\'Б'\\ или \\'лого'\\. Ова имена остају на енглеском без обзира на то којим @language пишеш, јер су то имена одштампана на плочици."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~МикроБитНагиб",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Кажем ти како је <BBC micro:bit@https://microbit.org> нагнут, као @stream од @Acceleration.",
+                "Гравитација стално вуче плочицу. Када лежи равно и окренута нагоре, то повлачење иде право надоле кроз њу, па сам \\Убрзање(0 0 -1)\\. Нагни је у страну и део повлачења прелази на /x/; нагни је напред или назад и део прелази на /y/.",
+                "Покушај да померш @Phrase нагињањем плочице:",
+                "\\нагиб2: МикроБитНагиб()\nФраза('🐟' место: Место(нагиб2.x · 5m нагиб2.y · 5m))\\",
+                "Потресеш ли плочицу, могу да пређем \\1\\ или \\-1\\, јер тресење додаје гравитационом повлачењу.",
+                "Требам micro:bit повезан преко Блутута, који @wordplay тражи када твој програм почне. Без њега остајем да лежим равно, па твој програм ипак ради."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~МикроБитПокрет",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Кажем ти последњи покрет који је <BBC micro:bit@https://microbit.org> приметио, као @stream од @Text.",
+                "Покрети су \\'тресање'\\, \\'лицем нагоре'\\, \\'лицем надоле'\\, \\'нагиб улево'\\, \\'нагиб удесно'\\, \\'нагиб нагоре'\\, \\'нагиб надоле'\\, \\'слободан пад'\\ и \\'2g'\\, \\'3g'\\, \\'6g'\\ и \\'8g'\\ за изненадне ударце све веће снаге. Остају на енглеском без обзира на то којим @language пишеш, да би их програм могао поредити.",
+                "\\Фраза(МикроБитПокрет() = 'shake' ? '🎉' '🙂')\\",
+                "Требам micro:bit повезан преко Блутута, који @wordplay тражи када твој програм почне. Без њега остајем \\'лицем нагоре'\\, па твој програм ипак ради."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Убрзање",
+            "doc": "$~Долазим из @MicroBitTilt и кажем колико снажно се micro:bit вуче дуж сваког од своја три правца, у гравитацијама. Плочица која лежи равно и окренута нагоре је \\Убрзање(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Повлачење са стране на страну: ка десној ивици је позитивно."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Повлачење од напред ка назад."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Повлачење горе-доле: \\-1\\ када плочица лежи окренута нагоре, \\1\\ када лежи окренута надоле."
             }
         }
     }

@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~<BBC micro:bit@https://microbit.org>-இல் உள்ள 5×5 திரையை நான் ஒளிரச் செய்கிறேன்; அதே விளக்குகளை @Stage-இலும் காட்டுகிறேன். அதனால் பலகை இருந்தாலும் இல்லாவிட்டாலும் நீ அவற்றைப் பார்க்கலாம்.",
+                "ஐந்து வரிசைகள், ஒவ்வொன்றிலும் ஐந்து @Boolean தா. எரியும் விளக்குக்கு ⊤, அணைந்த விளக்குக்கு ⊥:",
+                "\\மைக்ரோபிட்விளக்குகள்(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "எனக்குத் தராத வரிசைகளும் விளக்குகளும் அணைந்திருக்கும். நீ தரும் வரிசைகள் மாறும் ஒவ்வொரு முறையும் பலகையின் விளக்குகளை மாற்றுகிறேன்; அதனால் ஒரு @MicroBitButton படங்களுக்கு இடையே மாற முடியும்:",
+                "\\மைக்ரோபிட்விளக்குகள்(\n\tமைக்ரோபிட்பொத்தான்('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~மைக்ரோபிட்விளக்குகள்"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~ஐந்து வரிசைகள், ஒவ்வொன்றிலும் ஐந்து விளக்குகள்; எரிவதற்கு ⊤, அணைவதற்கு ⊥.",
+                "names": "$~வரிசைகள்"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit விளக்குகள், வரிசைவாரியாக $#count[$count விளக்கு|$count விளக்குகள்] எரிகின்றன: $rows"
         }
     }
 }

@@ -921,45 +921,45 @@
                 "boxes": "$~Die Buchstabenformen konnten nicht geladen werden. Darum stoßen diese Wörter wie Kästen an andere Dinge."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~ein BBC micro:bit, das dein Browser dich auswählen lässt",
+                "unsupported": "$~ein BBC micro:bit, mit dem sich dieser Browser nicht verbinden kann, deshalb läuft das Projekt ohne eins",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~Kein micro:bit verbunden",
+                    "explanation": "$~Dieses Projekt nutzt ein BBC micro:bit. Solange keins verbunden ist, tut es so, als läge ein Board flach und unberührt da, und zeigt die Lichter des Boards auf der Bühne."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~Dein micro:bit wurde getrennt",
+                    "explanation": "$~Vielleicht ist die Batterie leer oder das Board ist zu weit weg. Das Projekt behält das Letzte, was das Board gesendet hat, bis es wieder da ist."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Verbinden",
+                    "tip": "$~Wähle ein micro:bit zum Verbinden über Bluetooth"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Ohne fortfahren",
+                    "tip": "$~Weiterlaufen, als läge ein Board flach da"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Ein Board einrichten",
+                        "tip": "$~Wordplay über USB auf einem micro:bit installieren, damit es sich verbinden kann"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Ein micro:bit einrichten",
+                    "explanation": "$~Stecke dein micro:bit mit einem USB-Kabel an diesen Computer an und wähle es dann aus. Wordplay installiert, was das Board für die Verbindung über Bluetooth braucht. Das dauert etwa 15 Sekunden. Danach nennt Wordplay dir den Namen des Boards, damit du es beim Verbinden findest.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Board auswählen",
+                        "tip": "$~Wähle das micro:bit, das per USB angeschlossen ist"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Installation läuft. Lass das Board angeschlossen.",
+                    "installed": "$~Fertig! Dieses Board heißt *$name*. Wähle beim Verbinden *BBC micro:bit [$name]*. Du kannst es zuerst abstecken und mit einer Batterie betreiben.",
+                    "failed": "$~Das hat nicht geklappt. Stecke das Board ab, stecke es wieder an und versuche es noch einmal.",
+                    "unsupported": "$~Dieser Browser kann ein Board nicht über USB erreichen. Probiere Chrome oder Edge auf einem Computer."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Verbinden und starten",
+                    "tip": "$~Wähle ein micro:bit zum Verbinden über Bluetooth und starte dann das Projekt"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~Verbindung zu deinem micro:bit wird hergestellt…"
             }
         },
         "timeline": {
@@ -1108,8 +1108,8 @@
                     "explanation": "$~/Text aus dem Web und die Formen von Buchstaben./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Was die Tasten, die Neigung und die Bewegungen eines BBC micro:bit sagen./"
                 }
             },
             "how": {

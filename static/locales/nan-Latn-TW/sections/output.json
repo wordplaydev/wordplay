@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~Guá hōo <BBC micro:bit@https://microbit.org> téng-bīn 5×5 ê hián-sī tín-tōng tiám-liāng, mā tī @Stage téng-bīn hián-sī kāng-khuán ê tiān-tn̂g, án-ne bô-lūn ū-ná-bô pan-á lóng khuànn ē-tio̍h.",
+                "Kā guá gō͘-hâng, múi-hâng gō͘ ê @Boolean, ⊤ sī liâng ê tiān-tn̂g, ⊥ sī bô liâng ê:",
+                "\\MicroBitTing(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Guá bô tit-tio̍h ê hâng á-sī tiān-tn̂g tō bô liâng. Kan-ta tsit-ê pan-á ê tiān-tn̂g tī lí hōo guá ê hâng piàn ê sî tō ē piàn, tsú-iàu @MicroBitButton ē-tàng tī tô-tshiūnn tsi-kan tshiân-huann:",
+                "\\MicroBitTing(\n\tMicroBitÀnniú('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~MicroBitTing"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Gō͘-hâng, múi-hâng gō͘ ê tiān-tn̂g, ⊤ sī liâng, ⊥ sī bô liâng.",
+                "names": "$~tsuā"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit tiān-tn̂g, $#count[$count ê tiān-tn̂g|$count ê tiān-tn̂g] liâng, tak-hâng: $rows"
         }
     }
 }

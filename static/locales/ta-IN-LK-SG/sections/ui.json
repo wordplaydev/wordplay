@@ -941,45 +941,45 @@
                 "boxes": "$~எழுத்து வடிவங்கள் பதிவிறக்கம் ஆகவில்லை, அதனால் இந்த வார்த்தைகள் பெட்டிகளைப் போல பொருட்களில் மோதுகின்றன."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~ஒரு BBC micro:bit, அதை உங்கள் உலாவி தேர்ந்தெடுக்கச் சொல்லும்",
+                "unsupported": "$~ஒரு BBC micro:bit, இந்த உலாவியால் அதனுடன் இணைய முடியாது, எனவே திட்டம் அது இல்லாமல் இயங்கும்",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~micro:bit இணைக்கப்படவில்லை",
+                    "explanation": "$~இந்தத் திட்டம் ஒரு BBC micro:bit-ஐப் பயன்படுத்துகிறது. ஒன்று இணைக்கப்படும் வரை, பலகை தட்டையாகக் கிடப்பதாகவும் யாரும் தொடாததாகவும் நினைத்துச் செயல்படும், மேலும் பலகையின் விளக்குகளை மேடையில் காட்டும்."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~உங்கள் micro:bit இணைப்பு துண்டிக்கப்பட்டது",
+                    "explanation": "$~அதன் மின்கலம் தீர்ந்திருக்கலாம் அல்லது எல்லைக்கு வெளியே சென்றிருக்கலாம். பலகை திரும்பும் வரை, அது கடைசியாகச் சொன்னதை திட்டம் வைத்திருக்கும்."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~இணை",
+                    "tip": "$~புளூடூத் வழியாக இணைக்க ஒரு micro:bit-ஐத் தேர்ந்தெடுக்கவும்"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~இல்லாமல் இயக்கு",
+                    "tip": "$~பலகை தட்டையாகக் கிடப்பது போல் தொடர்ந்து இயக்கு"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~ஒரு பலகையை அமை",
+                        "tip": "$~இணைக்க முடியும்படி, USB வழியாக ஒரு micro:bit-இல் Wordplay-ஐ நிறுவு"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~ஒரு micro:bit-ஐ அமை",
+                    "explanation": "$~உங்கள் micro:bit-ஐ USB கேபிளால் இந்தக் கணினியில் செருகி, பிறகு அதைத் தேர்ந்தெடுக்கவும். புளூடூத் வழியாகப் பேச பலகைக்குத் தேவையானதை Wordplay நிறுவும். இதற்கு சுமார் 15 வினாடிகள் ஆகும். பிறகு பலகையின் பெயரைச் சொல்லும், இணைக்கும்போது அதைக் கண்டுபிடிக்கலாம்.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~பலகையைத் தேர்ந்தெடு",
+                        "tip": "$~USB மூலம் செருகப்பட்ட micro:bit-ஐத் தேர்ந்தெடுக்கவும்"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~நிறுவுகிறது. பலகையைச் செருகியபடியே வைத்திருங்கள்.",
+                    "installed": "$~முடிந்தது! இந்தப் பலகையின் பெயர் *$name*. இணைக்கும்போது, *BBC micro:bit [$name]* என்பதைத் தேர்ந்தெடுக்கவும். முதலில் அதைக் கழற்றி, மின்கலத்தால் இயக்கலாம்.",
+                    "failed": "$~அது வேலை செய்யவில்லை. பலகையைக் கழற்றி, மீண்டும் செருகி, மறுபடியும் முயலுங்கள்.",
+                    "unsupported": "$~இந்த உலாவியால் USB வழியாகப் பலகையை அடைய முடியாது. கணினியில் Chrome அல்லது Edge-ஐ முயலுங்கள்."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~இணைத்துத் தொடங்கு",
+                    "tip": "$~புளூடூத் வழியாக இணைக்க ஒரு micro:bit-ஐத் தேர்ந்தெடுத்து, பிறகு திட்டத்தைத் தொடங்கு"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~உங்கள் micro:bit-உடன் இணைக்கிறது…"
             }
         },
         "timeline": {
@@ -1128,8 +1128,8 @@
                     "explanation": "$~/இணையத்திலிருந்து உரையும், எழுத்துகளின் வடிவங்களும்./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bit-இன் பொத்தான்கள், சாய்வு, அசைவுகள் சொல்வது./"
                 }
             },
             "how": {

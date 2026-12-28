@@ -936,45 +936,45 @@
                 "boxes": "$~文字の形をダウンロードできなかったので、これらの言葉は箱のようなものとしてぶつかります。"
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~BBC micro:bit（ブラウザーが選ぶように聞いてきます）",
+                "unsupported": "$~BBC micro:bit（このブラウザーでは接続できないので、プロジェクトはボードなしで動きます）",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~micro:bit がつながっていません",
+                    "explanation": "$~このプロジェクトは BBC micro:bit を使います。つながるまでは、ボードが平らな場所に置かれて、さわられていないものとして動きます。ボードのライトはステージに表示されます。"
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~micro:bit の接続が切れました",
+                    "explanation": "$~電池が切れたか、はなれすぎたのかもしれません。ボードがもどるまで、プロジェクトはボードが最後に伝えた内容を使い続けます。"
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~接続",
+                    "tip": "$~Bluetooth で接続する micro:bit を選びます"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~ボードなしで実行",
+                    "tip": "$~ボードが平らに置かれているものとして動かし続けます"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~ボードをセットアップ",
+                        "tip": "$~USB で micro:bit に Wordplay をインストールして、接続できるようにします"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~micro:bit をセットアップ",
+                    "explanation": "$~USB ケーブルで micro:bit をこのコンピューターにつなぎ、選んでください。Wordplay が、ボードが Bluetooth で通信するために必要なものをインストールします。約15秒かかります。そのあと、ボードの名前をお知らせします。接続するときの目印になります。",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~ボードを選ぶ",
+                        "tip": "$~USB でつないだ micro:bit を選びます"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~インストール中です。ボードをつないだままにしてください。",
+                    "installed": "$~できました！このボードの名前は *$name* です。接続するときは *BBC micro:bit [$name]* を選んでください。USB をぬいて、電池で動かしてもかまいません。",
+                    "failed": "$~うまくいきませんでした。ボードを一度ぬいて、もう一度つないで、やり直してください。",
+                    "unsupported": "$~このブラウザーでは USB でボードに接続できません。コンピューターの Chrome か Edge を使ってみてください。"
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~接続して開始",
+                    "tip": "$~Bluetooth で接続する micro:bit を選んで、プロジェクトを開始します"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~micro:bit に接続しています…"
             }
         },
         "timeline": {
@@ -1123,8 +1123,8 @@
                     "explanation": "$~/ウェブのテキストと、文字のかたち/"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bitのボタン、かたむき、動きがつたえること。/"
                 }
             },
             "how": {

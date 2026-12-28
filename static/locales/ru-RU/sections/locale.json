@@ -462,8 +462,8 @@
             "description": "$~Интерактивные истории и рассказы."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Проекты, которые используют кнопки, наклон и лампочки платы BBC micro:bit."
         }
     },
     "system": {

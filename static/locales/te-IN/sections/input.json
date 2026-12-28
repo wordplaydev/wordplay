@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~మైక్రోబిట్‌బటన్",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~<BBC micro:bit@https://microbit.org>లోని బటన్ నొక్కి ఉంచారా లేదా అని నేను @Boolean యొక్క @streamగా చెబుతాను.",
+                "ముందు ఉన్న రెండు బటన్లకు \\'A'\\ లేదా \\'B'\\ ఇవ్వండి. లైట్ల పైన ఉన్న బంగారు లోగోకు \\'లోగో'\\ ఇవ్వండి. దాన్ని తాకి ఉంచాలి.",
+                "\\పదబంధం(మైక్రోబిట్‌బటన్('B') → '')\\",
+                "నాకు బ్లూటూత్ ద్వారా కనెక్ట్ చేసిన micro:bit కావాలి. మీ ప్రోగ్రామ్ ప్రారంభమైనప్పుడు @wordplay దాన్ని అడుగుతుంది. అది లేకపోతే నేను \\⊥\\ గానే ఉంటాను, కాబట్టి మీ ప్రోగ్రామ్ ఇంకా నడుస్తుంది."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~బటన్",
+                "doc": "$~ఏ బటన్‌ను వినాలి: \\'A'\\, \\'B'\\, లేదా \\'లోగో'\\. మీరు ఏ @languageలో రాసినా ఇవి ఆంగ్లంలోనే ఉంటాయి, ఎందుకంటే ఇవి బోర్డుపై ముద్రించిన పేర్లు."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~మైక్రోబిట్‌వంపు",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~<BBC micro:bit@https://microbit.org> ఎంత వంగి ఉందో నేను @Acceleration యొక్క @streamగా చెబుతాను.",
+                "గురుత్వాకర్షణ బోర్డును ఎల్లప్పుడూ లాగుతుంది. బోర్డు సమతలంగా, ముఖం పైకి ఉంటే, ఆ లాగుడు నేరుగా కిందికి ఉంటుంది, కాబట్టి నేను \\త్వరణం(0 0 -1)\\ అవుతాను. బోర్డును పక్కకు వంచితే కొంత లాగుడు /x/కు వెళ్తుంది. ముందుకు లేదా వెనక్కి వంచితే కొంత /y/కు వెళ్తుంది.",
+                "బోర్డును వంచి @Phraseను కదిలించి చూడండి:",
+                "\\వంచు: మైక్రోబిట్‌వంపు()\nపదబంధం('🐟' స్థానం: స్థానం(వంచు.x · 5m వంచు.y · 5m))\\",
+                "బోర్డును ఊపితే నేను \\1\\ లేదా \\-1\\ దాటవచ్చు, ఎందుకంటే ఊపడం గురుత్వాకర్షణ లాగుడుకు కలుస్తుంది.",
+                "నాకు బ్లూటూత్ ద్వారా కనెక్ట్ చేసిన micro:bit కావాలి. మీ ప్రోగ్రామ్ ప్రారంభమైనప్పుడు @wordplay దాన్ని అడుగుతుంది. అది లేకపోతే నేను సమతలంగా పడుకున్నట్లే ఉంటాను, కాబట్టి మీ ప్రోగ్రామ్ ఇంకా నడుస్తుంది."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~మైక్రోబిట్‌సంజ్ఞ",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~<BBC micro:bit@https://microbit.org> గమనించిన చివరి సంజ్ఞను నేను @Text యొక్క @streamగా చెబుతాను.",
+                "సంజ్ఞలు: \\'ఊపు'\\, \\'ముఖం పైకి'\\, \\'ముఖం కిందకి'\\, \\'ఎడమకు వంచు'\\, \\'కుడికి వంచు'\\, \\'పైకి వంచు'\\, \\'కిందకి వంచు'\\, \\'స్వేచ్ఛాపతనం'\\, \\'2g'\\. అలాగే \\'3g'\\, \\'6g'\\, \\'8g'\\ అనేవి పెరుగుతున్న బలంతో ఆకస్మిక తోపులకు. మీరు ఏ @languageలో రాసినా ఇవి ఆంగ్లంలోనే ఉంటాయి, కాబట్టి ప్రోగ్రామ్ వాటిని పోల్చగలదు.",
+                "\\పదబంధం(మైక్రోబిట్‌సంజ్ఞ() = 'shake' ? '🎉' '🙂')\\",
+                "నాకు బ్లూటూత్ ద్వారా కనెక్ట్ చేసిన micro:bit కావాలి. మీ ప్రోగ్రామ్ ప్రారంభమైనప్పుడు @wordplay దాన్ని అడుగుతుంది. అది లేకపోతే నేను \\'ముఖం పైకి'\\ గానే ఉంటాను, కాబట్టి మీ ప్రోగ్రామ్ ఇంకా నడుస్తుంది."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~త్వరణం",
+            "doc": "$~నేను @MicroBitTilt నుండి వస్తాను. micro:bit మూడు దిశల్లో ప్రతిదానిలో ఎంత బలంగా లాగబడుతోందో గురుత్వాల్లో చెబుతాను. సమతలంగా, ముఖం పైకి ఉన్న బోర్డు \\త్వరణం(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~పక్క నుండి పక్కకు లాగుడు: కుడి అంచు వైపు ఉంటే ధనాత్మకం."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~ముందు నుండి వెనక్కి లాగుడు."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~పైకి కిందికి లాగుడు: బోర్డు ముఖం పైకి ఉన్నప్పుడు \\-1\\, ముఖం కిందికి ఉన్నప్పుడు \\1\\."
             }
         }
     }

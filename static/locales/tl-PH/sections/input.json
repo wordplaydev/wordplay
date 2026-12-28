@@ -935,52 +935,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~MicroBitPindutan",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Sinasabi ko sa iyo kung pinipindot ang isang button sa isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Boolean.",
+                "Bigyan mo ako ng \\'A'\\ o \\'B'\\ para sa dalawang button sa harap, o \\'logo'\\ para sa gintong logo sa ibabaw ng mga ilaw, na hahawakan mo sa pamamagitan ng paghipo.",
+                "\\Parirala(MicroBitPindutan('B') → '')\\",
+                "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong \\⊥\\, kaya tumatakbo pa rin ang iyong programa."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~pindutan",
+                "doc": "$~Kung aling button ang pakikinggan: \\'A'\\, \\'B'\\, o \\'logo'\\. Mananatili ang mga ito sa Ingles anuman ang @language na isinusulat mo, dahil ito ang mga pangalang nakalimbag sa board."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~MicroBitHilig",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Sinasabi ko sa iyo kung paano nakakiling ang isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Acceleration.",
+                "Palaging hinihila ng grabidad ang board. Kapag nakahiga ito nang patag at nakaharap pataas, ang hilang iyon ay diretsong pababa sa board, kaya ako ay \\Pagbilis(0 0 -1)\\. Kung ikiling mo ito patagilid, may bahagi ng hila na lilipat sa /x/; kung ikiling mo ito pasulong o paatras, may bahaging lilipat sa /y/.",
+                "Subukang igalaw ang isang @Phrase sa pamamagitan ng pagkiling sa board:",
+                "\\ikiling: MicroBitHilig()\nParirala('🐟' lugar: Lugar(ikiling.x · 5m ikiling.y · 5m))\\",
+                "Kung uugain mo ang board, maaari akong lumampas sa \\1\\ o \\-1\\, dahil dinaragdagan ng pag-ugoy ang hila ng grabidad.",
+                "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong nakahiga nang patag, kaya tumatakbo pa rin ang iyong programa."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~MicroBitKumpas",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Sinasabi ko sa iyo ang huling galaw na napansin ng isang <BBC micro:bit@https://microbit.org>, bilang isang @stream ng @Text.",
+                "Ang mga galaw ay \\'alugin'\\, \\'nakaharap pataas'\\, \\'nakaharap pababa'\\, \\'ikiling pakaliwa'\\, \\'ikiling pakanan'\\, \\'ikiling pataas'\\, \\'ikiling pababa'\\, \\'malayang pagbagsak'\\, at \\'2g'\\, \\'3g'\\, \\'6g'\\ at \\'8g'\\ para sa biglaang pagtulak na palakas nang palakas. Mananatili ang mga ito sa Ingles anuman ang @language na isinusulat mo, kaya maihahambing sila ng isang programa.",
+                "\\Parirala(MicroBitKumpas() = 'shake' ? '🎉' '🙂')\\",
+                "Kailangan ko ng micro:bit na nakakonekta sa pamamagitan ng Bluetooth, na hinihingi ng @wordplay kapag nagsimula ang iyong programa. Kung wala nito, mananatili akong \\'nakaharap pataas'\\, kaya tumatakbo pa rin ang iyong programa."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Pagbilis",
+            "doc": "$~Nanggaling ako sa @MicroBitTilt at sinasabi ko kung gaano kalakas hinihila ang isang micro:bit sa bawat isa sa tatlong direksyon nito, sa mga grabidad. Ang board na nakahiga nang patag at nakaharap pataas ay \\Pagbilis(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Ang hila mula gilid hanggang gilid: positibo ito kapag papunta sa kanang gilid."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Ang hila mula harap hanggang likod."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Ang hila pataas at pababa: \\-1\\ kapag nakaharap pataas ang board, \\1\\ kapag nakaharap pababa."
             }
         }
     }

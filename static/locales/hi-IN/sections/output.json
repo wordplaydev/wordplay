@@ -2256,18 +2256,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~मैं <BBC micro:bit@https://microbit.org> की 5×5 स्क्रीन की लाइटें जलाता हूँ, और वही लाइटें @Stage पर भी दिखाता हूँ, ताकि आप बोर्ड के साथ या बिना बोर्ड के उन्हें देख सकें।",
+                "मुझे पाँच पंक्तियाँ दें, हर पंक्ति में पाँच @Boolean, जलती लाइट के लिए ⊤ और बुझी लाइट के लिए ⊥:",
+                "\\माइक्रोबिटबत्तियाँ(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "जो पंक्तियाँ या लाइटें मुझे नहीं दी जातीं, वे बुझी रहती हैं। जब भी मुझे दी गई पंक्तियाँ बदलती हैं, मैं बोर्ड की लाइटें बदल देता हूँ, इसलिए एक @MicroBitButton चित्रों के बीच बदल सकता है:",
+                "\\माइक्रोबिटबत्तियाँ(\n\tमाइक्रोबिटबटन('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~माइक्रोबिटबत्तियाँ"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~पाँच पंक्तियाँ, हर पंक्ति में पाँच लाइटें, जलने के लिए ⊤ और बुझने के लिए ⊥।",
+                "names": "$~पंक्तियाँ"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit की लाइटें, $#count[$count लाइट|$count लाइटें] जल रही हैं, पंक्ति के अनुसार: $rows"
         }
     }
 }

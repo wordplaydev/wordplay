@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~زرمايكروبت",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~أخبرك إن كان زر على <BBC micro:bit@https://microbit.org> مضغوطًا، على شكل @stream من @Boolean.",
+                "أعطني \\'A'\\ أو \\'B'\\ للزرين في الأمام، أو \\'الشعار'\\ للشعار الذهبي فوق الأضواء، وتضغط عليه بلمسه.",
+                "\\عبارة(زرمايكروبت('B') → '')\\",
+                "أحتاج إلى micro:bit متصل عبر البلوتوث، و@wordplay يطلب ذلك عند بدء برنامجك. وبدونه أبقى \\⊥\\، فيعمل برنامجك مع ذلك."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~زر",
+                "doc": "$~أي زر تريد أن تستمع إليه: \\'A'\\ أو \\'B'\\ أو \\'الشعار'\\. تبقى هذه بالإنجليزية مهما كانت @language التي تكتب بها، لأنها الأسماء المطبوعة على اللوحة."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~إمالةمايكروبت",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~أخبرك كيف يميل <BBC micro:bit@https://microbit.org>، على شكل @stream من @Acceleration.",
+                "تجذب الجاذبية اللوحة طوال الوقت. وعندما تكون مسطحة ووجهها للأعلى، يمر هذا الجذب إلى الأسفل مباشرة، فأكون \\تسارع(0 0 -1)\\. أمِل اللوحة جانبًا فينتقل جزء من الجذب إلى /x/؛ وأمِلها للأمام أو للخلف فينتقل جزء منه إلى /y/.",
+                "جرّب تحريك @Phrase بإمالة اللوحة:",
+                "\\إمالة2: إمالةمايكروبت()\nعبارة('🐟' مكان: مكان(إمالة2.س · 5m إمالة2.ص · 5m))\\",
+                "هزّ اللوحة فقد أتجاوز \\1\\ أو \\-1\\، لأن الهز يزيد على جذب الجاذبية.",
+                "أحتاج إلى micro:bit متصل عبر البلوتوث، و@wordplay يطلب ذلك عند بدء برنامجك. وبدونه أبقى مسطحًا، فيعمل برنامجك مع ذلك."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~إيماءةمايكروبت",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~أخبرك بآخر حركة لاحظها <BBC micro:bit@https://microbit.org>، على شكل @stream من @Text.",
+                "الحركات هي \\'هز'\\ و\\'الوجه للأعلى'\\ و\\'الوجه للأسفل'\\ و\\'إمالة لليسار'\\ و\\'إمالة لليمين'\\ و\\'إمالة للأعلى'\\ و\\'إمالة للأسفل'\\ و\\'سقوط حر'\\ و\\'2g'\\، و\\'3g'\\ و\\'6g'\\ و\\'8g'\\ للدفعات المفاجئة التي تزداد قوة. تبقى بالإنجليزية مهما كانت @language التي تكتب بها، ليتمكن البرنامج من مقارنتها.",
+                "\\عبارة(إيماءةمايكروبت() = 'shake' ? '🎉' '🙂')\\",
+                "أحتاج إلى micro:bit متصل عبر البلوتوث، و@wordplay يطلب ذلك عند بدء برنامجك. وبدونه أبقى \\'الوجه للأعلى'\\، فيعمل برنامجك مع ذلك."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~تسارع",
+            "doc": "$~أنا قادم من @MicroBitTilt وأقول بأي قوة يُسحب micro:bit في كل اتجاه من اتجاهاته الثلاثة، بوحدة الجاذبية. اللوحة المسطحة ووجهها للأعلى تساوي \\تسارع(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~س",
+                "doc": "$~السحب من جانب إلى آخر: نحو الحافة اليمنى يكون موجبًا."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~ص",
+                "doc": "$~السحب من الأمام إلى الخلف."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~ع",
+                "doc": "$~السحب إلى الأعلى والأسفل: \\-1\\ عندما يكون وجه اللوحة للأعلى، و\\1\\ عندما يكون وجهها للأسفل."
             }
         }
     }

@@ -395,8 +395,8 @@
             "description": "$~Des chansons, des instruments, et une typographie qui bouge au rythme."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Des projets qui utilisent les boutons, l'inclinaison et les lumières d'une carte BBC micro:bit."
         }
     },
     "system": {

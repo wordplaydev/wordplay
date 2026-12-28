@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~Mình làm sáng màn hình 5×5 trên một <BBC micro:bit@https://microbit.org>, và hiện các đèn giống hệt trên @Stage, để bạn có thể xem chúng dù có bo mạch hay không.",
+                "Hãy đưa cho mình năm hàng, mỗi hàng năm @Boolean, ⊤ cho đèn đang bật và ⊥ cho đèn đang tắt:",
+                "\\ĐènMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Những hàng hoặc đèn mà mình không được đưa sẽ tắt. Mình đổi đèn trên bo mạch mỗi khi các hàng được đưa cho mình thay đổi, nên một @MicroBitButton có thể chuyển đổi giữa các hình:",
+                "\\ĐènMicroBit(\n\tNútMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~ĐènMicroBit"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Năm hàng, mỗi hàng năm đèn, ⊤ là bật và ⊥ là tắt.",
+                "names": "$~hàng"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~Đèn micro:bit, $#count[$count đèn] đang bật, theo từng hàng: $rows"
         }
     }
 }

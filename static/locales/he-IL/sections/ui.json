@@ -1187,45 +1187,45 @@
                 "boxes": "$~צורות האותיות לא ירדו, ולכן המילים האלה מתנגשות בדברים כמו קופסאות."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~BBC micro:bit, שהדפדפן שלכם יבקש מכם לבחור",
+                "unsupported": "$~BBC micro:bit, שהדפדפן הזה לא יכול להתחבר אליו, ולכן הפרויקט ירוץ בלעדיו",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~אין micro:bit מחובר",
+                    "explanation": "$~הפרויקט הזה משתמש ב-BBC micro:bit. עד שיחובר לוח, הפרויקט פועל כאילו הלוח מונח שטוח ואף אחד לא נוגע בו, ומציג את הנורות של הלוח על הבמה."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~ה-micro:bit שלכם התנתק",
+                    "explanation": "$~ייתכן שהסוללה נגמרה או שהלוח התרחק יותר מדי. הפרויקט שומר את הדבר האחרון שהלוח שלח עד שהוא יחזור."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~התחברות",
+                    "tip": "$~בחרו micro:bit כדי להתחבר אליו באמצעות Bluetooth"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~להריץ בלי לוח",
+                    "tip": "$~להמשיך לפעול כאילו הלוח מונח שטוח"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~הכנת לוח",
+                        "tip": "$~התקינו את Wordplay על micro:bit באמצעות USB, כדי שיהיה אפשר להתחבר אליו"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~הכנת micro:bit",
+                    "explanation": "$~חברו את ה-micro:bit למחשב הזה בכבל USB, ואז בחרו בו. Wordplay מתקינה את מה שהלוח צריך כדי לתקשר באמצעות Bluetooth. זה לוקח בערך 15 שניות. אחר כך היא מציגה את שם הלוח, כדי שתוכלו למצוא אותו כשתתחברו.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~בחירת לוח",
+                        "tip": "$~בחרו את ה-micro:bit שמחובר באמצעות USB"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~מתקינים. השאירו את הלוח מחובר.",
+                    "installed": "$~סיימנו! שם הלוח הזה הוא *$name*. כשתתחברו, בחרו *BBC micro:bit [$name]*. אפשר לנתק אותו ולהפעיל אותו באמצעות סוללה.",
+                    "failed": "$~זה לא הצליח. נתקו את הלוח, חברו אותו שוב ונסו שוב.",
+                    "unsupported": "$~הדפדפן הזה לא יכול להגיע ללוח באמצעות USB. נסו את Chrome או את Edge במחשב."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~התחברות והתחלה",
+                    "tip": "$~בחרו micro:bit כדי להתחבר אליו באמצעות Bluetooth, ואז התחילו את הפרויקט"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~מתחברים ל-micro:bit שלכם…"
             }
         },
         "timeline": {
@@ -1374,8 +1374,8 @@
                     "explanation": "$~/טקסט מהאינטרנט, וצורות של אותיות./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/מה הכפתורים, ההטיה והתנועות של BBC micro:bit אומרים./"
                 }
             },
             "mode": {

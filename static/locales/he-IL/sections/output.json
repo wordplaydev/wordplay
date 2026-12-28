@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~אני מדליק את תצוגת ה-5×5 ב<BBC micro:bit@https://microbit.org>, ומראה את אותן נורות ב@Stage, כדי שתוכלו לראות אותן עם לוח או בלעדיו.",
+                "תנו לי חמש שורות של חמישה @Boolean, ⊤ עבור נורה דולקת ו-⊥ עבור נורה כבויה:",
+                "\\אורותמיקרוביט(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "שורות או נורות שלא קיבלתי כבויות. אני משנה את הנורות בלוח בכל פעם ששורות הקלט משתנות, ולכן @MicroBitButton יכול להחליף בין תמונות:",
+                "\\אורותמיקרוביט(\n\tכפתורמיקרוביט('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~אורותמיקרוביט"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~חמש שורות של חמש נורות, ⊤ עבור דולקת ו-⊥ עבור כבויה.",
+                "names": "$~שורות"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~נורות micro:bit, $#count[נורה אחת דולקת|$count נורות דולקות|$count נורות דולקות] לפי שורה: $rows"
         }
     }
 }
