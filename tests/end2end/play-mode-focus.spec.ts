@@ -6,14 +6,12 @@ import { createTestProject } from '../helpers/createProject';
  * Switching to play mode with the editor still on screen has to hand keyboard focus
  * to the stage. It didn't: `setUIMode` surfaced the mode's subject tile but never
  * moved focus, so focus stayed in the editor's invisible full-size textarea. The
- * next keystroke matched the catch-all `InsertSymbol` command, and the editor's
- * `requestEditable` escape hatch both inserted the character AND flipped the project
- * back to edit — so a key typed "in play mode" edited the source and never reached
- * the program (#1285).
+ * next keystroke matched the catch-all `InsertSymbol` command and edited the source,
+ * so a key typed "in play mode" never reached the program (#1285).
  *
  * A fresh project is used rather than a gallery example: an example is read-only, so
- * `requestEditable` is undefined there and the source could not change either way,
- * which would make the central assertion vacuous.
+ * the source could not change either way, which would make the central assertion
+ * vacuous.
  */
 test('a key typed after switching to play reaches the stage, not the source', async ({
     page,
@@ -105,7 +103,32 @@ test('a key typed after switching to play reaches the stage, not the source', as
         })
         .toBe(before);
 
-    // ...and the project is still playing, not the edit mode the escape hatch
-    // flips to when a keystroke reaches a read-only editor.
+    // ...and the project is still playing.
     await expect(modes.nth(2)).toHaveAttribute('aria-checked', 'true');
+
+    // Code stays editable while playing: an edit reaches the running program
+    // and the project keeps playing, rather than switching to edit mode.
+    await editor.click();
+    await page.keyboard.press('ControlOrMeta+a');
+    await page.evaluate(
+        (source) => navigator.clipboard.writeText(source),
+        "Phrase('playing')",
+    );
+    await page.keyboard.press('ControlOrMeta+v');
+    await expect(page.locator('.output .value').first()).toContainText(
+        'playing',
+    );
+    await expect(modes.nth(2)).toHaveAttribute('aria-checked', 'true');
+
+    // Debug is read-only and stays so: a keystroke is refused rather than
+    // switching modes to make the edit.
+    await modes.nth(1).click();
+    await expect(modes.nth(1)).toHaveAttribute('aria-checked', 'true');
+    // The editor's whole text would also pick up the refusal it shows, so look
+    // for the typed key itself, which nothing else on it contains.
+    await expect(editor).not.toContainText('z');
+    await editor.click();
+    await page.keyboard.press('z');
+    await expect(modes.nth(1)).toHaveAttribute('aria-checked', 'true');
+    await expect(editor).not.toContainText('z');
 });

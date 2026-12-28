@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~Inayos namin ang isang problema kung saan ang isang pahinang iniwang bukas sa buong aralin ay unti-unting bumagal.",
         "e058fc7f042a0": "$~Ang pahina ng <Mag-donate@https://wordplay.dev/donate> ay may tantiya na ngayon kung magkano ang gastos bawat buwan para mapanatiling gumagana ang Wordplay, at may mga slider para makita kung magkano ang magagastos kapag dumami pa ang mga klase.",
         "e99994093b652": "$~Inayos namin ang problema kung saan hindi mapuntahan gamit ang keyboard ang isang chat na wala pang mensahe.",
-        "e512be7fb5620": "$~Magagamit na ng mga programa ang mga button, pagkiling, mga galaw, at mga ilaw ng BBC micro:bit sa pamamagitan ng Bluetooth. May bago na ring gallery ng mga halimbawa para sa micro:bit, at \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, at \\MicroBitLights\\ sa <Gabay@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~Magagamit na ng mga programa ang mga button, pagkiling, mga galaw, at mga ilaw ng BBC micro:bit sa pamamagitan ng Bluetooth. May bago na ring gallery ng mga halimbawa para sa micro:bit, at \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, at \\MicroBitLights\\ sa <Gabay@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~Ginawa naming posible na baguhin ang iyong kodigo habang tumatakbo ang iyong programa, kaya maririnig o makikita mo agad ang bawat pagbabago. Ginawa rin naming tunay na pagbasa lang ang debug mode.",
+        "e4b5844c8ad26": "$~Inayos namin ang mga email mula sa Wordplay na may puting balangkas sa paligid kapag nasa dark mode ang iyong mail app."
     }
 }

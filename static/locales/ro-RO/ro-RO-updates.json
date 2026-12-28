@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~Am rezolvat o problemă: o pagină lăsată deschisă tot timpul unei lecții devenea încet-încet tot mai lentă.",
         "e058fc7f042a0": "$~Pagina <Dona@https://wordplay.dev/donate> arată acum cât costă în fiecare lună menținerea Wordplay în funcțiune. Are și glisoare care arată cât ar costa mai multe clase.",
         "e99994093b652": "$~Am rezolvat o problemă: un chat fără mesaje nu putea fi accesat cu tastatura.",
-        "e512be7fb5620": "$~Programele pot folosi acum butoanele, înclinarea, gesturile și luminile unui BBC micro:bit prin Bluetooth. Există și o nouă galerie micro:bit cu exemple, iar \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ și \\MicroBitLights\\ se găsesc în <Ghid@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~Programele pot folosi acum butoanele, înclinarea, gesturile și luminile unui BBC micro:bit prin Bluetooth. Există și o nouă galerie micro:bit cu exemple, iar \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ și \\MicroBitLights\\ se găsesc în <Ghid@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~Am făcut posibilă schimbarea codului în timp ce programul rulează, astfel încât poți auzi sau vedea fiecare modificare imediat. Am făcut și ca modul de depanare să fie doar pentru citire.",
+        "e4b5844c8ad26": "$~Am reparat e-mailurile de la Wordplay care arătau un cadru alb în jurul lor când aplicația ta de e-mail era în modul întunecat."
     }
 }

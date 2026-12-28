@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~Naprawiliśmy problem, przez który strona otwarta przez całą lekcję stopniowo zaczynała działać coraz wolniej.",
         "e058fc7f042a0": "$~Strona <Podarować@https://wordplay.dev/donate> pokazuje teraz, ile co miesiąc kosztuje utrzymanie Wordplay, a suwaki pozwalają zobaczyć, ile kosztowałoby obsłużenie większej liczby klas.",
         "e99994093b652": "$~Naprawiliśmy błąd, przez który nie można było dotrzeć klawiaturą do czatu, w którym nie było jeszcze żadnych wiadomości.",
-        "e512be7fb5620": "$~Programy mogą teraz używać przycisków, przechylania, gestów i diod BBC micro:bit przez Bluetooth. Jest też nowa galeria przykładów micro:bit oraz \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ i \\MicroBitLights\\ w <Przewodnik@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~Programy mogą teraz używać przycisków, przechylania, gestów i diod BBC micro:bit przez Bluetooth. Jest też nowa galeria przykładów micro:bit oraz \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ i \\MicroBitLights\\ w <Przewodnik@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~Umożliwiliśmy zmienianie kodu w trakcie działania programu, więc możesz od razu usłyszeć lub zobaczyć każdą zmianę. Tryb debugowania działa teraz naprawdę tylko do odczytu.",
+        "e4b5844c8ad26": "$~Naprawiliśmy e-maile z Wordplay, które miały biała ramkę wokół treści, gdy aplikacja pocztowa działała w trybie ciemnym."
     }
 }

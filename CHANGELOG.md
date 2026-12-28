@@ -6,6 +6,16 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+## 0.49.1 - 2026-12-28
+
+### Changed
+
+- ✍️ We made it possible to change your code while your program plays, so you can hear or see each edit right away, and made debug mode truly read only.
+
+### Fixed
+
+- 🌙 We fixed emails from Wordplay showing a white frame around them when your mail app is in dark mode.
+
 ## 0.49.0 - 2026-12-27
 
 ### Added

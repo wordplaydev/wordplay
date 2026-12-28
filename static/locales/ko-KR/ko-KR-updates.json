@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~수업 내내 열어 둔 페이지가 점점 느려지는 문제를 고쳤습니다.",
         "e058fc7f042a0": "$~<기부@https://wordplay.dev/donate> 페이지에서 이제 Wordplay를 계속 운영하는 데 매달 드는 비용을 어림해서 볼 수 있습니다. 슬라이더를 움직이면 수업이 더 늘어날 때 드는 비용도 확인할 수 있습니다.",
         "e99994093b652": "$~아직 메시지가 없는 채팅을 키보드로 선택할 수 없던 문제를 고쳤습니다.",
-        "e512be7fb5620": "$~이제 프로그램에서 블루투스로 BBC micro:bit의 버튼, 기울기, 제스처, 조명을 사용할 수 있습니다. 새로운 micro:bit 예제 갤러리도 있고, \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, \\MicroBitLights\\ 항목은 <가이드@https://wordplay.dev/guide>에서 볼 수 있습니다. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~이제 프로그램에서 블루투스로 BBC micro:bit의 버튼, 기울기, 제스처, 조명을 사용할 수 있습니다. 새로운 micro:bit 예제 갤러리도 있고, \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, \\MicroBitLights\\ 항목은 <가이드@https://wordplay.dev/guide>에서 볼 수 있습니다. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~프로그램이 실행되는 동안에도 코드를 바꿀 수 있게 했습니다. 그래서 수정한 내용을 바로 듣거나 볼 수 있습니다. 또 디버그 모드는 이제 읽기만 할 수 있습니다.",
+        "e4b5844c8ad26": "$~메일 앱이 어두운 모드일 때 Wordplay에서 보낸 이메일 둘레에 흰색 테두리가 보이던 문제를 고쳤습니다."
     }
 }
