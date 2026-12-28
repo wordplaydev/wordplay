@@ -10,6 +10,7 @@ import TextValue from '#values/TextValue.ts';
 import createStreamEvaluator from '#input/createStreamEvaluator.ts';
 import {
     DefaultGesture,
+    isMomentaryGesture,
     type MicroBitGestureName,
 } from '#input/MicroBit/MicroBitEvents.ts';
 import {
@@ -36,8 +37,11 @@ export default class MicroBitGesture extends StreamValue<
     }
 
     react(gesture: MicroBitGestureName) {
-        // A board lying still repeats its gesture; only a change is news.
-        if (this.latest()?.text === gesture) return;
+        // A board lying still repeats its orientation, so only a change of one is news. A shake or
+        // a fall is an event, and the "no gesture" ignored between two shakes would make the
+        // second look like a repeat, so those always count (#1515).
+        if (!isMomentaryGesture(gesture) && this.latest()?.text === gesture)
+            return;
         this.add(new TextValue(this.creator, gesture), gesture);
     }
 

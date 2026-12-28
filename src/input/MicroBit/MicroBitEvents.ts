@@ -27,6 +27,18 @@ export const MicroBitGestures = {
 export type MicroBitGestureName =
     (typeof MicroBitGestures)[keyof typeof MicroBitGestures];
 
+/** Gestures that are events rather than how the board is lying: each one is news, even twice in a row. */
+export function isMomentaryGesture(gesture: MicroBitGestureName): boolean {
+    return !(
+        gesture === 'tilt up' ||
+        gesture === 'tilt down' ||
+        gesture === 'tilt left' ||
+        gesture === 'tilt right' ||
+        gesture === 'face up' ||
+        gesture === 'face down'
+    );
+}
+
 /** The gesture a resting board reports, and so every gesture stream's first value. */
 export const DefaultGesture: MicroBitGestureName = 'face up';
 

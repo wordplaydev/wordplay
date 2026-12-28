@@ -123,17 +123,20 @@ test('tilt starts lying flat and follows readings', () => {
     expect(value()).toBe('[0.5 -0.25 -0.8]');
 });
 
-test('a gesture starts face up and changes only when the gesture does', () => {
+test('a gesture starts face up, repeats no orientation, and counts every shake', () => {
     const { evaluator, value } = start('MicroBitGesture()');
     expect(value()).toBe('"face up"');
     const stream = must(
         evaluator.getBasisStreamsOfType(MicroBitGesture)[0],
         'a MicroBitGesture stream',
     );
+    stream.react('face up');
+    expect(stream.values).toHaveLength(1);
     stream.react('shake');
     expect(value()).toBe('"shake"');
+    // Two shakes with only "no gesture" between them arrive back to back, and each is a shake.
     stream.react('shake');
-    expect(stream.values).toHaveLength(2);
+    expect(stream.values).toHaveLength(3);
 });
 
 test('gesture code 0 is no gesture, which is what stops a still board flapping', () => {

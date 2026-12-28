@@ -2,7 +2,8 @@
 "Clicker"/en
 === start/en
 ¶Count things with your micro:bit: button A adds one, button B takes one away,
-and touching the logo starts over.
+and touching the logo starts over. The count shows on the stage and as a digit
+on the board's lights, so the board counts from zero to nine.
 
 Each button is its own @MicroBitButton stream. The count changes only on the
 evaluation a button caused, and only while that button is down, so letting go
@@ -11,13 +12,32 @@ changes nothing.¶
 a: MicroBitButton('A')
 b: MicroBitButton('B')
 logo: MicroBitButton('logo')
-count: 0 … (∆ a) | (∆ b) | (∆ logo) … logo ? 0 (a ? (count + 1).limit(0 31) (b ? (count - 1).limit(0 31) count))
+count: 0 … (∆ a) | (∆ b) | (∆ logo) … logo ? 0 (a ? (count + 1).limit(0 9) (b ? (count - 1).limit(0 9) count))
 
-¶The board's middle row shows the count in binary: each light stands for 16, 8,
-4, 2 or 1, and the lit ones add up to the count.¶
-bits: [16 8 4 2 1].translate(ƒ(place•#) ((count % (place · 2)) ?? 0) ≥ place)
+¶Each digit as five rows of five lights, ⊤ for on, in the board's own font. The
+list starts at zero, so the count's digit is one further along.¶
+x: ⊤
+o: ⊥
+digits: [
+	[[o x x o o] [x o o x o] [x o o x o] [x o o x o] [o x x o o]]
+	[[o o x o o] [o x x o o] [o o x o o] [o o x o o] [o x x x o]]
+	[[x x x o o] [o o o x o] [o x x o o] [x o o o o] [x x x x o]]
+	[[x x x x o] [o o o x o] [o o x o o] [x o o x o] [o x x o o]]
+	[[o o x x o] [o x o x o] [x o o x o] [x x x x x] [o o o x o]]
+	[[x x x x x] [x o o o o] [x x x x o] [o o o o x] [x x x x o]]
+	[[o o o x o] [o o x o o] [o x x x o] [x o o o x] [o x x x o]]
+	[[x x x x x] [o o o x o] [o o x o o] [o x o o o] [x o o o o]]
+	[[o x x x o] [x o o o x] [o x x x o] [x o o o x] [o x x x o]]
+	[[o x x x o] [x o o o x] [o x x x o] [o o x o o] [o x o o o]]
+]
 
 [
-	Phrase('\count\' size: 8m)
-	MicroBitLights([[] [] bits [] []])
+	Group(
+		Stack('|' 0.5m)
+		[
+			Phrase('\count\' size: 5m)
+			Phrase('A adds one, B takes one away, the logo starts over.' size: 0.5m wrap: 6m alignment: '|')
+		]
+	)
+	MicroBitLights(digits[count + 1])
 ]

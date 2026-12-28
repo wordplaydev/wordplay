@@ -1,22 +1,35 @@
 🎵
 "Tilt Tones"/en
 === start/en
-¶Play a tune with your micro:bit: tip it toward you or away to choose a note, and
-press button A to play it.
+¶Play a melody, by tipping your micro:bit toward you or away. A piano plays
+the note over and over, and button A, while held, is a rest.
 
-The tilt forward and back, from about -1 to 1, is stretched across thirteen
-steps of a chromatic scale, so every half step of a piano octave is a small tip
-of the board.¶
+The tilt forward and back is stretched across the thirteen notes of a
+chromatic octave. The track is one looping note, so changing it changes what
+plays. The note shows as a ladder of dots on the stage and a bar on the board.¶
 
 tilt: MicroBitTilt()
-play: MicroBitButton('A')
+rest: MicroBitButton('A')
 step: ((tilt.y + 1) · 6).round().limit(0 12) + 1
+
+x: ⊤
+o: ⊥
+ladder: [13 12 11 10 9 8 7 6 5 4 3 2 1]
+height: ((step · 5) ÷ 13).roundUp()
 
 [
 	Music(
-		Track([step] instrument: Instrument.piano loop: ⊥)
+		Track([step] instrument: Instrument.piano)
 		scale: Music.chromatic
-		replay: play
+		tempo: 160beats/min
+		pause: rest
 	)
-	Phrase('🎵' size: 3m place: Place(0m (step - 7) · 0.4m))
+	Group(
+		Stack('|' 0.5m)
+		[
+			Group(Stack('|' 0m) ladder.translate(ƒ(note•#) Phrase(note = step ? '🎵' '•' size: 0.8m)))
+			Phrase('Tip the board to change the note. Hold A for a rest.' size: 0.4m wrap: 5m alignment: '|')
+		]
+	)
+	MicroBitLights([5 4 3 2 1].translate(ƒ(level•#) level ≤ height ? [x x x x x] [o o o o o]))
 ]

@@ -132,7 +132,7 @@ export const ExampleGalleries: Record<string, ExampleGalleryInfo> = {
         description:
             "Projects that use a BBC micro:bit's buttons, tilt, and lights.",
         projects: [
-            'TiltMaze',
+            'HungryLadybug',
             'ShakeDice',
             'RockPaperScissors',
             'Clicker',

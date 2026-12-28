@@ -1,8 +1,8 @@
 🐞
-"Tilt Maze"/en
+"Hungry Ladybug"/en
 === start/en
-¶Tilt your micro:bit to roll the ladybug onto the leaf. Each time it gets
-there, a new leaf grows somewhere else.
+¶The ladybug is hungry! Tilt your micro:bit to roll it onto the leaf. Each time
+it eats one, a new leaf grows somewhere else.
 
 @MicroBitTilt says how far the board leans in each direction. Every few
 moments the ladybug takes a step that way, so holding the board tipped keeps it

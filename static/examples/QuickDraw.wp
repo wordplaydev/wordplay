@@ -1,8 +1,8 @@
 ⚡
 "Quick Draw"/en
 === start/en
-¶Test how fast you are. Press button B, wait for the lights to flash, then press
-button A as quickly as you can.
+¶Test how fast you are. Wait for the lights to flash, then press button A as
+quickly as you can. Press button B to play again.
 
 The moment the lights flash is chosen at random when a round starts, and kept in
 a reaction so it holds still until the next round. @Time keeps counting, so
@@ -23,7 +23,20 @@ result: '' … (∆ a) | (∆ b) … b ? '' ((a & (result = '')) ? (flashed ? '\
 x: ⊤
 o: ⊥
 [
-	Phrase(result = '' ? (flashed ? '⚡' '👀') result size: result = '' ? 8m 2m)
+	Group(
+		Stack('|' 0.5m)
+		[
+			Phrase(result = '' ? (flashed ? '⚡' '👀') result size: result = '' ? 4m 2m)
+			Phrase(
+				result = ''
+					? (flashed ? 'Press A now!' 'Wait for the lights to flash, then press A as fast as you can.')
+					'Press B to play again.'
+				size: 0.5m
+				wrap: 6m
+				alignment: '|'
+			)
+		]
+	)
 	MicroBitLights(
 		flashed & (result = '')
 			? [[x x x x x] [x x x x x] [x x x x x] [x x x x x] [x x x x x]]

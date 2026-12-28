@@ -421,7 +421,7 @@ export function getExampleGalleries(locales: Locales): Gallery[] {
                 locale.map((l) => [localeToString(l), l.gallery.microbit]),
             ),
             [
-                'TiltMaze',
+                'HungryLadybug',
                 'ShakeDice',
                 'RockPaperScissors',
                 'Clicker',
