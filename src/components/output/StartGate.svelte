@@ -33,22 +33,30 @@
               }
             | undefined;
         /** Relabels the primary button, for a gate that does something other than start. */
-        start?: {
-            label: LocaleTextAccessor;
-            tip: LocaleTextAccessor;
-            testid: string;
-        };
-        /** A second way out of the gate, beside the primary button. */
-        secondary?: {
+        start?:
+            | {
+                  label: LocaleTextAccessor;
+                  tip: LocaleTextAccessor;
+                  testid: string;
+              }
+            | undefined;
+        /** Other ways out of the gate, after the primary button. */
+        others?: {
             label: LocaleTextAccessor;
             tip: LocaleTextAccessor;
             action: () => void;
             testid: string;
-        };
+        }[];
     }
 
-    let { warnings, blocks, onstart, downloading, start, secondary }: Props =
-        $props();
+    let {
+        warnings,
+        blocks,
+        onstart,
+        downloading,
+        start,
+        others = [],
+    }: Props = $props();
 
     /** Names the scrolling body via the card's single heading. */
     const uid = $props.id();
@@ -255,15 +263,15 @@
                                 ((l) => l.ui.output.gate.start.label)}
                         />
                     </Button>
-                    {#if secondary}
+                    {#each others as other (other.testid)}
                         <Button
-                            tip={secondary.tip}
-                            action={() => secondary.action()}
-                            testid={secondary.testid}
+                            tip={other.tip}
+                            action={() => other.action()}
+                            testid={other.testid}
                         >
-                            <LocalizedText path={secondary.label} />
+                            <LocalizedText path={other.label} />
                         </Button>
-                    {/if}
+                    {/each}
                 </div>
                 {#if hasPermission}
                     <p class="note">

@@ -803,6 +803,7 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'ui.output.drew': ['#count'],
     'ui.output.keypad.action': ['key', 'action'],
     'ui.output.manyChanged': ['#count', 'container', 'example'],
+    'ui.output.microbit.setup.installed': ['name'],
     'ui.output.mode.announce': ['mode'],
     'ui.output.mode.performing': ['number'],
     'ui.output.mode.resuming': ['position'],

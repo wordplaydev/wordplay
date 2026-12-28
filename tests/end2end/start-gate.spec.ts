@@ -65,6 +65,15 @@ test('a micro:bit example says no board is connected only where Bluetooth exists
     await expect(card).toBeVisible({ timeout: 15000 });
     await expect(card).toContainText('No micro:bit connected');
     await expect(page.getByTestId('microbit-connect').first()).toBeVisible();
+
+    // Setup opens from the card; nothing past choosing a board can run without one.
+    await page.getByTestId('microbit-setup-open').first().click();
+    const setup = page.getByTestId('microbit-setup');
+    await expect(setup).toBeVisible();
+    await expect(page.getByTestId('microbit-setup-choose')).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(setup).toHaveCount(0);
+
     await page.getByTestId('microbit-without').first().click();
     await expect(page.getByTestId('microbit-without')).toHaveCount(0);
 

@@ -54,7 +54,9 @@ export function createBluetoothBoard(
         error instanceof DeviceError ? error.code : undefined;
 
     return {
-        async connect(): Promise<MicroBitConnectResult> {
+        async connect(name): Promise<MicroBitConnectResult> {
+            // Empty asks for any micro:bit.
+            connection.setNameFilter(name ?? '');
             try {
                 await connection.connect();
                 return 'connected';

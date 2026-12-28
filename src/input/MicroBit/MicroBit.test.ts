@@ -5,6 +5,7 @@ import MicroBitGesture from '#input/MicroBit/MicroBitGesture.ts';
 import MicroBitTilt from '#input/MicroBit/MicroBitTilt.ts';
 import {
     getGestureName,
+    getMicroBitName,
     settledTilt,
     smoothTilt,
     toGravities,
@@ -17,6 +18,7 @@ import {
     MicroBitDeclinedStore,
     MicroBitDroppedStore,
     MicroBitStatusStore,
+    releaseMicroBit,
     setMicroBitBoardFactory,
     type MicroBitConnectResult,
 } from '#input/MicroBit/MicroBitSource.ts';
@@ -56,13 +58,22 @@ function fakeBoard(result: MicroBitConnectResult = 'connected') {
         emit: (event: MicroBitEvent) => void;
         connected: (connected: boolean) => void;
         shown: boolean[][][];
-    } = { emit: () => undefined, connected: () => undefined, shown: [] };
+        names: (string | null)[];
+    } = {
+        emit: () => undefined,
+        connected: () => undefined,
+        shown: [],
+        names: [],
+    };
     setMicroBitBoardFactory(async (emit, connected) => {
         board.emit = emit;
         board.connected = connected;
         return {
-            connect: async () => result,
-            disconnect: async () => undefined,
+            connect: async (name: string | null) => {
+                board.names.push(name);
+                return result;
+            },
+            disconnect: async () => board.connected(false),
             showLights: async (matrix: boolean[][]) => {
                 board.shown.push(matrix);
             },
@@ -351,4 +362,29 @@ test('the board shows only the newest lights, and shows them again when it recon
     board.connected(true);
     await new Promise((resolve) => setTimeout(resolve, 0));
     expect(board.shown).toEqual([on, off, off]);
+});
+
+test('a board is named from its serial number as its firmware names it', () => {
+    // Amy's V2, whose Bluetooth picker showed BBC micro:bit [zotup] (#1515).
+    expect(getMicroBitName(3250893978)).toBe('zotup');
+    expect(getMicroBitName(0)).toBe('zuzuz');
+    expect(getMicroBitName(-1)).toMatch(
+        /^[zvgpt][uoiea][zvgpt][uoiea][zvgpt]$/,
+    );
+});
+
+test('connecting right after setup asks for that board, and otherwise for any', async () => {
+    const board = fakeBoard('cancelled');
+    await connectMicroBit('zotup');
+    await connectMicroBit();
+    expect(board.names).toEqual(['zotup', null]);
+});
+
+test('letting go of a board for setup is not a drop-out', async () => {
+    fakeBoard();
+    await connectMicroBit();
+    expect(get(MicroBitStatusStore)).toBe('connected');
+    await releaseMicroBit();
+    expect(get(MicroBitStatusStore)).toBe('disconnected');
+    expect(get(MicroBitDroppedStore)).toBe(false);
 });

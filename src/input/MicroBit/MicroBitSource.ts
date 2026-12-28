@@ -20,7 +20,8 @@ export type MicroBitConnectResult =
 
 /** The board itself, as the connection library presents it. An interface so tests can stand in a fake. */
 export interface MicroBitBoard {
-    connect(): Promise<MicroBitConnectResult>;
+    /** Open the browser's picker, showing only the board with this five-letter name when given one. */
+    connect(name: string | null): Promise<MicroBitConnectResult>;
     disconnect(): Promise<void>;
     /** Show five rows of five lights on the board's display. */
     showLights(matrix: boolean[][]): Promise<void>;
@@ -114,6 +115,27 @@ export function showMicroBitLights(matrix: boolean[][]): void {
     void sendLights();
 }
 
+/** Whether the page let go of the board itself, which is no drop-out. */
+let releasing = false;
+
+/**
+ * Let go of the connected board, as setup does before naming another: the
+ * picker would otherwise answer from the open connection. Not a drop-out, so
+ * the stage asks to connect rather than saying the board disconnected.
+ */
+export async function releaseMicroBit(): Promise<void> {
+    if (board === undefined || get(status) !== 'connected') return;
+    releasing = true;
+    try {
+        await (await board).disconnect();
+        setStatus('disconnected');
+    } catch {
+        // Already gone.
+    } finally {
+        releasing = false;
+    }
+}
+
 function setStatus(next: MicroBitStatus) {
     status.update((previous) => {
         if (next === 'connected') {
@@ -122,7 +144,11 @@ function setStatus(next: MicroBitStatus) {
             // A board that just connected shows whatever it was last asked to.
             shownLights = undefined;
             queueMicrotask(() => void sendLights());
-        } else if (previous === 'connected' && next === 'disconnected')
+        } else if (
+            previous === 'connected' &&
+            next === 'disconnected' &&
+            !releasing
+        )
             dropped.set(true);
         return next;
     });
@@ -152,16 +178,21 @@ export function prepareMicroBit(): void {
 
 /**
  * Ask the browser for a board. Must be called from a click: the browser only
- * shows its device picker in response to one.
+ * shows its device picker in response to one. Setup passes the name of the
+ * board it just installed, so the picker shows only that board; it is not
+ * remembered, since a shared school computer would offer the next student
+ * someone else's board.
  */
-export async function connectMicroBit(): Promise<MicroBitConnectResult> {
+export async function connectMicroBit(
+    name: string | null = null,
+): Promise<MicroBitConnectResult> {
     asked.set(true);
     if (!supported) return 'unsupported';
     // A connection already open stays open; asking again would drop it.
     if (get(status) === 'connected') return 'connected';
     setStatus('connecting');
     try {
-        const result = await (await getBoard()).connect();
+        const result = await (await getBoard()).connect(name);
         setStatus(result === 'connected' ? 'connected' : 'disconnected');
         if (result === 'cancelled') declined.set(true);
         return result;

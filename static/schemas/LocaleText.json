@@ -23250,6 +23250,59 @@
                                             "$ref": "#/definitions/ButtonText",
                                             "description": "The card's button that asks the browser for a BBC micro:bit"
                                         },
+                                        "setup": {
+                                            "additionalProperties": false,
+                                            "description": "Setting up a BBC micro:bit over USB: installing Wordplay's firmware and remembering the board's name",
+                                            "properties": {
+                                                "choose": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button that opens the browser's USB picker and installs"
+                                                },
+                                                "explanation": {
+                                                    "$ref": "#/definitions/FormattedText",
+                                                    "description": "[formatted] What setup does and what to plug in"
+                                                },
+                                                "failed": {
+                                                    "description": "[plain] Shown when installing failed",
+                                                    "type": "string"
+                                                },
+                                                "header": {
+                                                    "description": "[plain] The setup dialog's heading",
+                                                    "type": "string"
+                                                },
+                                                "installed": {
+                                                    "$ref": "#/definitions/Template%3C%5B%22name%22%5D%3E",
+                                                    "description": "[formatted] Shown once installed; $name is the board's five-letter Bluetooth name, which the browser's picker shows in brackets after \"BBC micro:bit\""
+                                                },
+                                                "installing": {
+                                                    "description": "[plain] Shown beside the progress bar while installing; the board must stay plugged in",
+                                                    "type": "string"
+                                                },
+                                                "open": {
+                                                    "$ref": "#/definitions/ButtonText",
+                                                    "description": "The button on the card and the start gate that opens setup"
+                                                },
+                                                "unsupported": {
+                                                    "description": "[plain] Shown in a browser that can't reach a board over USB",
+                                                    "type": "string"
+                                                }
+                                            },
+                                            "required": [
+                                                "open",
+                                                "header",
+                                                "explanation",
+                                                "choose",
+                                                "installing",
+                                                "installed",
+                                                "failed",
+                                                "unsupported"
+                                            ],
+                                            "type": "object"
+                                        },
+                                        "start": {
+                                            "$ref": "#/definitions/ButtonText",
+                                            "description": "The start gate's button for a project that uses a BBC micro:bit: asks the browser for a board, then starts"
+                                        },
                                         "unsupported": {
                                             "description": "[plain] Start gate item for a project that uses a BBC micro:bit, in a browser that can't connect to one",
                                             "type": "string"
@@ -23264,8 +23317,10 @@
                                         "unsupported",
                                         "missing",
                                         "dropped",
+                                        "start",
                                         "retry",
-                                        "without"
+                                        "without",
+                                        "setup"
                                     ],
                                     "type": "object"
                                 },

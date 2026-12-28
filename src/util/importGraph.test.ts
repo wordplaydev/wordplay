@@ -1177,13 +1177,17 @@ test('resolving a color needs no basis', () => {
 // text every page carries, and the projects page by another for the card a stage shows
 // while such a project runs without a board. The streams and the board connection reach
 // none of these graphs.
+//
+// micro:bit setup is **+0 files** and moves `Page` and the galleries page by a
+// hundredth, for the setup dialog's strings in the en-US text. The dialog and its USB
+// library are loaded only when a student opens setup.
 test.each([
     // Each raised by a hundredth for chatReads.ts and for a how-to's social fields
     // being sent as changes (a view, a bookmark, a reaction) rather than as the map.
     ['src/routes/+layout.svelte', 549, 4.41],
-    ['src/components/app/Page.svelte', 572, 4.66],
+    ['src/components/app/Page.svelte', 572, 4.67],
     ['src/routes/[[locale]]/+page.svelte', 587, 4.76],
-    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.77],
+    ['src/routes/[[locale]]/galleries/+page.svelte', 593, 4.78],
     ['src/routes/[[locale]]/projects/+page.svelte', 601, 4.81],
 ])('%s stays within its import budget', (entry, maxFiles, maxMB) => {
     const reach = reachFrom(entry, Root);

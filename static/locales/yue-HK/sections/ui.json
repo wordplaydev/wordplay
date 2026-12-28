@@ -1400,6 +1400,26 @@
                 "without": {
                     "label": "$?Run without",
                     "tip": "$?Keep running as if a board were lying flat"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$?Set up a board",
+                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                    },
+                    "header": "$?Set up a micro:bit",
+                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "choose": {
+                        "label": "$?Choose board",
+                        "tip": "$?Choose the micro:bit plugged in by USB"
+                    },
+                    "installing": "$?Installing. Keep the board plugged in.",
+                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
+                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
+                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                },
+                "start": {
+                    "label": "$?Connect and start",
+                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
                 }
             }
         },

@@ -104,3 +104,32 @@ export function settledTilt(
         z: hundredths(smoothed.z),
     };
 }
+
+/** The letters the board's firmware spells its name from, least significant last. */
+const NameCodebook = [
+    ['z', 'v', 'g', 'p', 't'],
+    ['u', 'o', 'i', 'e', 'a'],
+    ['z', 'v', 'g', 'p', 't'],
+    ['u', 'o', 'i', 'e', 'a'],
+    ['z', 'v', 'g', 'p', 't'],
+] as const;
+
+/**
+ * The five-letter name a board advertises over Bluetooth (`zotup`), derived from
+ * the serial number USB reports, as the firmware's microbit_friendly_name does.
+ */
+export function getMicroBitName(serial: number): string {
+    // Held unsigned, as the firmware holds it.
+    let n = serial >>> 0;
+    let place = 1;
+    let next = 5;
+    const letters: string[] = [];
+    for (const row of NameCodebook) {
+        const digit = Math.trunc((n % next) / place);
+        n -= digit;
+        place = next;
+        next *= 5;
+        letters.unshift(row[digit] ?? '');
+    }
+    return letters.join('');
+}

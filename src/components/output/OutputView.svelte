@@ -976,6 +976,15 @@
             : undefined,
     );
 
+    /** Whether the micro:bit setup dialog is open; it is loaded only once asked for. */
+    let settingUpMicroBit = $state(false);
+    const setUpBoard = {
+        label: (l: LocaleText) => l.ui.output.microbit.setup.open.label,
+        tip: (l: LocaleText) => l.ui.output.microbit.setup.open.tip,
+        action: () => (settingUpMicroBit = true),
+        testid: 'microbit-setup-open',
+    };
+
     /** Ask the browser while the click is still a user gesture, since the
      *  stream's own request comes later and WebKit may refuse it unprompted. */
     function handleStart() {
@@ -3288,12 +3297,15 @@
                     tip: (l) => l.ui.output.microbit.retry.tip,
                     testid: 'microbit-connect',
                 }}
-                secondary={{
-                    label: (l) => l.ui.output.microbit.without.label,
-                    tip: (l) => l.ui.output.microbit.without.tip,
-                    action: declineMicroBit,
-                    testid: 'microbit-without',
-                }}
+                others={[
+                    {
+                        label: (l) => l.ui.output.microbit.without.label,
+                        tip: (l) => l.ui.output.microbit.without.tip,
+                        action: declineMicroBit,
+                        testid: 'microbit-without',
+                    },
+                    setUpBoard,
+                ]}
             />
         {:else if needsGate || downloading !== undefined}
             <StartGate
@@ -3301,6 +3313,14 @@
                 blocks={needsGate ? blocks : []}
                 onstart={handleStart}
                 {downloading}
+                start={needsGate && pendingMicroBit
+                    ? {
+                          label: (l) => l.ui.output.microbit.start.label,
+                          tip: (l) => l.ui.output.microbit.start.tip,
+                          testid: 'start-gate-start',
+                      }
+                    : undefined}
+                others={needsGate && pendingMicroBit ? [setUpBoard] : []}
             />
             <!-- If there's an exception, show that. -->
         {:else if exception !== undefined}
@@ -3587,6 +3607,16 @@
         </form>
     {/if}
 </section>
+
+<!-- Loaded only once asked for, so its USB library reaches no page that never sets up a board. -->
+{#if settingUpMicroBit}
+    {#await import('#components/output/MicroBitSetup.svelte') then { default: MicroBitSetup }}
+        <MicroBitSetup
+            bind:show={settingUpMicroBit}
+            onconnect={(name) => void connectMicroBit(name)}
+        />
+    {/await}
+{/if}
 
 <style>
     /* Sits over the stage so it's reachable however the stage is laid out,
