@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Safari'de giriş yaptıktan hemen sonra başka bir sayfa açmanın, projelerinin cihazına kaydedilmesini durdurabilmesi sorununu düzelttik.",
         "e69358457a346": "$~Bir ders boyunca açık bırakılan bir sayfanın yavaş yavaş yavaşlaması sorununu düzelttik.",
         "e058fc7f042a0": "$~<Bağış yapmak@https://wordplay.dev/donate> sayfası artık Wordplay'in çalışmaya devam etmesinin her ay ne kadara mal olduğunu tahmin ediyor. Daha fazla sınıfın ne kadar tutacağını görmek için kaydırıcılar da var.",
-        "e99994093b652": "$~Henüz mesajı olmayan bir sohbete klavyeyle ulaşılamaması sorununu düzelttik."
+        "e99994093b652": "$~Henüz mesajı olmayan bir sohbete klavyeyle ulaşılamaması sorununu düzelttik.",
+        "e512be7fb5620": "$~Programlar artık Bluetooth üzerinden bir BBC micro:bit'in düğmelerini, eğimini, hareketlerini ve ışıklarını kullanabilir. Ayrıca yeni bir micro:bit galerisinde örnekler var. <Rehber@https://wordplay.dev/guide> içinde \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ ve \\MicroBitLights\\ de yer alıyor. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

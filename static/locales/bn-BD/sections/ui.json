@@ -1194,45 +1194,45 @@
                 "boxes": "$~অক্ষরের আকার ডাউনলোড হয়নি, তাই এই শব্দগুলো বাক্সের মতো করে জিনিসে ধাক্কা খায়।"
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~একটি BBC মাইক্রো:বিট, যেটি বেছে নিতে তোমার ব্রাউজার তোমাকে বলবে",
+                "unsupported": "$~একটি BBC মাইক্রো:বিট, যার সাথে এই ব্রাউজার যুক্ত হতে পারে না, তাই প্রকল্পটি সেটি ছাড়াই চলবে",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~কোনো মাইক্রো:বিট যুক্ত নেই",
+                    "explanation": "$~এই প্রকল্প একটি BBC মাইক্রো:বিট ব্যবহার করে। একটি যুক্ত না হওয়া পর্যন্ত এটি এমনভাবে চলে যেন বোর্ডটি সমতলভাবে পড়ে আছে আর কেউ ছোঁয়নি। আর মঞ্চে বোর্ডের আলোগুলো দেখায়।"
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~তোমার মাইক্রো:বিট বিচ্ছিন্ন হয়ে গেছে",
+                    "explanation": "$~হয়তো এর ব্যাটারি শেষ হয়ে গেছে বা এটি পরিসরের বাইরে চলে গেছে। বোর্ড ফিরে না আসা পর্যন্ত প্রকল্প বোর্ডের শেষ পাঠানো তথ্য ধরে রাখে।"
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~যুক্ত করো",
+                    "tip": "$~ব্লুটুথে যুক্ত করার জন্য একটি মাইক্রো:বিট বেছে নাও"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~ছাড়াই চালাও",
+                    "tip": "$~বোর্ড সমতলভাবে পড়ে আছে ধরে নিয়ে চলতে থাকো"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~একটি বোর্ড প্রস্তুত করো",
+                        "tip": "$~USB দিয়ে একটি মাইক্রো:বিটে Wordplay ইনস্টল করো, যাতে এটি যুক্ত হতে পারে"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~একটি মাইক্রো:বিট প্রস্তুত করো",
+                    "explanation": "$~USB তার দিয়ে তোমার মাইক্রো:বিট এই কম্পিউটারে লাগাও, তারপর সেটি বেছে নাও। ব্লুটুথে কথা বলার জন্য বোর্ডের যা দরকার, Wordplay তা ইনস্টল করে। এতে প্রায় ১৫ সেকেন্ড লাগে। তারপর বোর্ডের নাম জানিয়ে দেয়, যাতে যুক্ত করার সময় তুমি সেটি খুঁজে পাও।",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~বোর্ড বেছে নাও",
+                        "tip": "$~USB দিয়ে লাগানো মাইক্রো:বিটটি বেছে নাও"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~ইনস্টল হচ্ছে। বোর্ডটি লাগানো রাখো।",
+                    "installed": "$~হয়ে গেছে! এই বোর্ডের নাম *$name*। যুক্ত করার সময় *BBC micro:bit [$name]* বেছে নাও। আগে এটি খুলে ব্যাটারি দিয়ে চালাতে পারো।",
+                    "failed": "$~কাজ হয়নি। বোর্ডটি খুলে আবার লাগাও এবং আবার চেষ্টা করো।",
+                    "unsupported": "$~এই ব্রাউজার USB দিয়ে বোর্ডের কাছে পৌঁছাতে পারে না। কম্পিউটারে Chrome বা Edge চেষ্টা করো।"
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~যুক্ত করো এবং শুরু করো",
+                    "tip": "$~ব্লুটুথে যুক্ত করার জন্য একটি মাইক্রো:বিট বেছে নাও, তারপর প্রকল্প শুরু করো"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~তোমার মাইক্রো:বিটের সাথে যুক্ত হচ্ছে…"
             }
         },
         "timeline": {
@@ -1389,8 +1389,8 @@
                     "explanation": "$~/ওয়েব থেকে আসা টেক্সট এবং অক্ষরের আকার।/"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~মাইক্রো:বিট",
+                    "explanation": "$~/BBC micro:bit-এর বোতাম, হেলানো আর নড়াচড়া কী বলে।/"
                 }
             },
             "mode": {

@@ -935,52 +935,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~MicroBitButton",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Main aapko batata hoon ke <BBC micro:bit@https://microbit.org> ka button dabaya hua hai ya nahin, @stream ki shakal mein jo @Boolean ka hai.",
+                "Mujhe samne ke do buttons ke liye \\'A'\\ ya \\'B'\\ dein, ya roshniyon ke upar sunehri logo ke liye \\'logo'\\ dein, jise aap chhoo kar dabate hain.",
+                "\\Jumla(MicroBitButton('B') → '')\\",
+                "Mujhe Bluetooth se juda hua micro:bit chahiye, jo @wordplay aapka program shuru hone par maangta hai. Iske baghair main \\⊥\\ rehta hoon, is liye aapka program phir bhi chalta hai."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~button",
+                "doc": "$~Kaun sa button sunna hai: \\'A'\\, \\'B'\\, ya \\'logo'\\. Yeh angrezi mein hi rehte hain chahe aap koi bhi @language mein likhein, kyun ke yeh board par chhape hue naam hain."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~MicroBitJhukao",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Main aapko batata hoon ke <BBC micro:bit@https://microbit.org> kitna jhuka hua hai, @stream ki shakal mein jo @Acceleration ka hai.",
+                "Kashish board ko hamesha kheenchti rehti hai. Jab board seedha leta ho aur uska rukh upar ho, to yeh kheench seedhi neeche jaati hai, is liye main \\Acceleration(0 0 -1)\\ hoon. Board ko side mein jhukayein to kuch kheench /x/ mein chali jaati hai; aage ya peeche jhukayein to kuch /y/ mein chali jaati hai.",
+                "Board ko jhuka kar @Phrase ko hilane ki koshish karein:",
+                "\\jhukaao: MicroBitTilt()\nJumla('🐟' jagah: Jagah(jhukaao.x · 5m jhukaao.y · 5m))\\",
+                "Board ko hilayein to main \\1\\ ya \\-1\\ se aage bhi ja sakta hoon, kyun ke hilane se kashish mein izafa hota hai.",
+                "Mujhe Bluetooth se juda hua micro:bit chahiye, jo @wordplay aapka program shuru hone par maangta hai. Iske baghair main seedha leta rehta hoon, is liye aapka program phir bhi chalta hai."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~MicroBitIshaara",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Main aapko batata hoon ke <BBC micro:bit@https://microbit.org> ne aakhri ishara kaun sa dekha, @stream ki shakal mein jo @Text ka hai.",
+                "Ishaare yeh hain: \\'hilaao'\\, \\'munh upar'\\, \\'munh neeche'\\, \\'baayein jhukaao'\\, \\'daayein jhukaao'\\, \\'upar jhukaao'\\, \\'neeche jhukaao'\\, \\'aazaad giraawat'\\, aur \\'2g'\\, \\'3g'\\, \\'6g'\\ aur \\'8g'\\ jo badhti hui taaqat ke achanak dhakkon ke liye hain. Yeh angrezi mein hi rehte hain chahe aap koi bhi @language mein likhein, taake program inhein aapas mein mila sake.",
+                "\\Jumla(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "Mujhe Bluetooth se juda hua micro:bit chahiye, jo @wordplay aapka program shuru hone par maangta hai. Iske baghair main \\'munh upar'\\ rehta hoon, is liye aapka program phir bhi chalta hai."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Tezi",
+            "doc": "$~Main @MicroBitTilt se aata hoon aur batata hoon ke micro:bit ko uski teeno simton mein kitni taaqat se kheencha ja raha hai, gravity ki ikai mein. Seedha leta hua board, jiska rukh upar ho, \\Acceleration(0 0 -1)\\ hota hai.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Ek side se doosri side ki kheench: daayein kinaare ki taraf musbat hai."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Aage se peeche ki kheench."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Upar neeche ki kheench: \\-1\\ jab board ka rukh upar ho, \\1\\ jab board ka rukh neeche ho."
             }
         }
     }

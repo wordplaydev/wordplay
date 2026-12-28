@@ -944,52 +944,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~TombolMicroBit",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Aku memberi tahu apakah sebuah tombol pada <BBC micro:bit@https://microbit.org> sedang ditekan, sebagai @stream dari @Boolean.",
+                "Berikan aku \\'A'\\ atau \\'B'\\ untuk dua tombol di bagian depan, atau \\'logo'\\ untuk logo emas di atas lampu-lampu, yang kamu tahan dengan menyentuhnya.",
+                "\\Frasa(MicroBitButton('B') → '')\\",
+                "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap \\⊥\\, jadi programmu tetap berjalan."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~tombol",
+                "doc": "$~Tombol mana yang didengarkan: \\'A'\\, \\'B'\\, atau \\'logo'\\. Nama-nama ini tetap dalam bahasa Inggris, apa pun @language yang kamu pakai untuk menulis, karena itulah nama yang tercetak pada papan."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~KemiringanMicroBit",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Aku memberi tahu seberapa miring sebuah <BBC micro:bit@https://microbit.org>, sebagai @stream dari @Acceleration.",
+                "Gravitasi menarik papan setiap saat. Saat papan terbaring datar menghadap atas, tarikan itu lurus ke bawah menembusnya, jadi aku \\Acceleration(0 0 -1)\\. Miringkan ke samping, dan sebagian tarikan pindah ke /x/; miringkan ke depan atau belakang, dan sebagian pindah ke /y/.",
+                "Coba gerakkan @Phrase dengan memiringkan papan:",
+                "\\miring2: MicroBitTilt()\nFrasa('🐟' tempat: Tempat(miring2.x · 5m miring2.y · 5m))\\",
+                "Goyangkan papan dan aku bisa melewati \\1\\ atau \\-1\\, karena goyangan menambah tarikan gravitasi.",
+                "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap terbaring datar, jadi programmu tetap berjalan."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~GerakanMicroBit",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Aku memberi tahu gestur terakhir yang dikenali sebuah <BBC micro:bit@https://microbit.org>, sebagai @stream dari @Text.",
+                "Gestur-gesturnya adalah \\'goyang'\\, \\'menghadap atas'\\, \\'menghadap bawah'\\, \\'miring ke kiri'\\, \\'miring ke kanan'\\, \\'miring ke atas'\\, \\'miring ke bawah'\\, \\'jatuh bebas'\\, dan \\'2g'\\, \\'3g'\\, \\'6g'\\ dan \\'8g'\\ untuk dorongan mendadak dengan kekuatan yang makin besar. Nama-nama ini tetap dalam bahasa Inggris, apa pun @language yang kamu pakai untuk menulis, jadi sebuah program bisa membandingkannya.",
+                "\\Frasa(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "Aku butuh micro:bit yang terhubung lewat Bluetooth, yang diminta oleh @wordplay saat programmu mulai. Tanpa micro:bit, aku tetap \\'menghadap atas'\\, jadi programmu tetap berjalan."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Percepatan",
+            "doc": "$~Aku berasal dari @MicroBitTilt dan menyatakan seberapa kuat micro:bit ditarik di setiap dari tiga arahnya, dalam satuan gravitasi. Papan yang terbaring datar menghadap atas adalah \\Acceleration(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Tarikan dari sisi ke sisi: ke arah tepi kanan bernilai positif."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Tarikan dari depan ke belakang."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Tarikan ke atas dan bawah: \\-1\\ saat papan menghadap atas, \\1\\ saat papan menghadap bawah."
             }
         }
     }

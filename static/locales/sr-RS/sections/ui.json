@@ -936,45 +936,45 @@
                 "boxes": "$~Облици слова нису преузети, па се ове речи сударају као да су кутије."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~BBC micro:bit, који ће вас претраживач замолити да изаберете",
+                "unsupported": "$~BBC micro:bit, са којим се овај претраживач не може повезати, па ће се пројекат покренути без њега",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~Ниједан micro:bit није повезан",
+                    "explanation": "$~Овај пројекат користи BBC micro:bit. Док се плочица не повеже, пројекат ради као да плочица мирно лежи равно, и приказује светла плочице на позорници."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~Ваш micro:bit је прекинуо везу",
+                    "explanation": "$~Можда му се испразнила батерија или је изашао из домета. Пројекат памти последње што је плочица послала док се она не врати."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Повежи",
+                    "tip": "$~Изаберите micro:bit за повезивање преко Блутута"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Покрени без плочице",
+                    "tip": "$~Настави као да плочица мирно лежи равно"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Подеси плочицу",
+                        "tip": "$~Инсталирајте Wordplay на micro:bit преко USB-а, да би могао да се повеже"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Подеси micro:bit",
+                    "explanation": "$~Прикључите micro:bit на овај рачунар USB каблом, па га изаберите. Wordplay инсталира оно што плочици треба за комуникацију преко Блутута. То траје око 15 секунди. Затим вам каже име плочице, да бисте је нашли кад се повезујете.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Изабери плочицу",
+                        "tip": "$~Изаберите micro:bit прикључен преко USB-а"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Инсталирање у току. Не искључујте плочицу.",
+                    "installed": "$~Готово! Ова плочица се зове *$name*. Када се повезујете, изаберите *BBC micro:bit [$name]*. Можете је прво искључити и напајати батеријом.",
+                    "failed": "$~То није успело. Искључите плочицу, поново је прикључите и покушајте опет.",
+                    "unsupported": "$~Овај претраживач не може да приступи плочици преко USB-а. Пробајте Chrome или Edge на рачунару."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Повежи и почни",
+                    "tip": "$~Изаберите micro:bit за повезивање преко Блутута, па покрените пројекат"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~Повезивање са вашим micro:bit-ом…"
             }
         },
         "timeline": {
@@ -1123,8 +1123,8 @@
                     "explanation": "$~/Текст са веба и облици слова./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Шта кажу дугмад, нагиб и покрети BBC micro:bit-а./"
                 }
             },
             "how": {

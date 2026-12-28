@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~Pinapailaw ko ang 5×5 na display sa isang <BBC micro:bit@https://microbit.org>, at ipinapakita ko ang parehong mga ilaw sa @Stage, para makita mo ang mga ito mayroon man o walang board.",
+                "Bigyan mo ako ng limang hanay na may tig-limang @Boolean, ⊤ para sa ilaw na bukas at ⊥ para sa ilaw na patay:",
+                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Patay ang mga hanay o ilaw na hindi ibinigay sa akin. Binabago ko ang mga ilaw ng board tuwing nagbabago ang mga hanay na ibinibigay sa akin, kaya ang isang @MicroBitButton ay maaaring magpalit-palit ng mga larawan:",
+                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~MicroBitIlaw"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Limang hanay na may tig-limang ilaw, ⊤ para sa bukas at ⊥ para sa patay.",
+                "names": "$~hanay"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~mga ilaw ng micro:bit, $#count[$count ilaw|$count mga ilaw] ang bukas, ayon sa hanay: $rows"
         }
     }
 }

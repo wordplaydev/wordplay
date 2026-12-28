@@ -2256,18 +2256,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~わたしは <BBC micro:bit@https://microbit.org> の 5×5 の画面を光らせます。そして、同じ光を @Stage にも表示します。だから、ボードがあってもなくても、光を見ることができます。",
+                "5つの @Boolean を5列ぶん、わたしにください。光がついているときは ⊤、消えているときは ⊥ を使います：",
+                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "わたしにわたされていない行や光は、消えたままです。わたされた行が変わるたびに、わたしはボードの光を変えます。だから、@MicroBitButton を使うと絵を切りかえられます：",
+                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~マイクロビットライト"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~5つのライトが5行。ついているものは⊤、きえているものは⊥です。",
+                "names": "$~行"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bitのライト、$#count[$count個]ついています。行ごと：$rows"
         }
     }
 }

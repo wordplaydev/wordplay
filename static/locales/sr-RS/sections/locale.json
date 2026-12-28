@@ -395,8 +395,8 @@
             "description": "$~Песме, инструменти, и типографија која се креће у ритму."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~Пројекти који користе дугмад, нагиб и светла на BBC micro:bit плочици."
         }
     },
     "system": {

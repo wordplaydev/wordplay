@@ -395,8 +395,8 @@
             "description": "$~노래, 악기, 그리고 박자에 맞춰 움직이는 타이포그래피."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~마이크로비트",
+            "description": "$~BBC 마이크로비트의 버튼, 기울기, 불빛을 사용하는 프로젝트입니다."
         }
     },
     "system": {

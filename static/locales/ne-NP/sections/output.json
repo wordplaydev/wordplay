@@ -2256,18 +2256,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~म <BBC micro:bit@https://microbit.org> को ५×५ डिस्प्लेमा बत्ती बाल्छु, र @Stage मा पनि उही बत्तीहरू देखाउँछु, ताकि बोर्ड भए पनि नभए पनि तिमीले तिनलाई देख्न सक।",
+                "मलाई @Boolean का पाँच पङ्क्ति देऊ, हरेकमा पाँचवटा, बलेको बत्तीका लागि ⊤ र निभेको बत्तीका लागि ⊥:",
+                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "मलाई नदिइएका पङ्क्ति वा बत्तीहरू निभेका हुन्छन्। म दिइएका पङ्क्तिहरू बदलिँदा बोर्डका बत्तीहरू पनि बदल्छु, त्यसैले @MicroBitButton ले चित्रहरू बदल्न सक्छ:",
+                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~माइक्रोबिटबत्तीहरू"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~पाँच पङ्क्ति, हरेकमा पाँच बत्ती, बलेकोका लागि ⊤ र निभेकोका लागि ⊥।",
+                "names": "$~पङ्क्तिहरू"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit का बत्ती, पङ्क्ति अनुसार $#count[$count बत्ती|$count बत्ती] बलेको: $rows"
         }
     }
 }

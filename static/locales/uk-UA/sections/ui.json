@@ -1399,45 +1399,45 @@
                 "boxes": "$~Форми літер не завантажилися, тому ці слова стикаються з речами, як коробки."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~BBC micro:bit, який твій браузер попросить тебе вибрати",
+                "unsupported": "$~BBC micro:bit, до якого цей браузер не може підключитися, тож проєкт працюватиме без нього",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~micro:bit не підключено",
+                    "explanation": "$~Цей проєкт використовує BBC micro:bit. Поки плату не підключено, проєкт поводиться так, ніби плата лежить рівно й до неї ніхто не торкається, а світлодіоди плати показує на сцені."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~Твій micro:bit відключився",
+                    "explanation": "$~Можливо, розрядилася батарея або плата опинилася надто далеко. Проєкт зберігає останнє, що сказала плата, доки вона не повернеться."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Підключити",
+                    "tip": "$~Вибрати micro:bit для підключення через Bluetooth"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Працювати без плати",
+                    "tip": "$~Працювати далі так, ніби плата лежить рівно"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Налаштувати плату",
+                        "tip": "$~Установити Wordplay на micro:bit через USB, щоб плату можна було підключити"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Налаштувати micro:bit",
+                    "explanation": "$~Підключи micro:bit до цього комп’ютера USB-кабелем, а потім вибери його. Wordplay установить усе, що потрібно платі для зв’язку через Bluetooth. Це займає близько 15 секунд. Потім ти побачиш імʼя плати, щоб знайти її під час підключення.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Вибрати плату",
+                        "tip": "$~Вибрати micro:bit, підключений через USB"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Установлення. Не відключай плату.",
+                    "installed": "$~Готово! Цю плату звати *$name*. Коли підключатимеш, вибери *BBC micro:bit [$name]*. Спершу можеш відключити її й живити від батареї.",
+                    "failed": "$~Не вийшло. Відключи плату, підключи знову й спробуй ще раз.",
+                    "unsupported": "$~Цей браузер не може зв’язатися з платою через USB. Спробуй Chrome або Edge на комп’ютері."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Підключити й почати",
+                    "tip": "$~Вибрати micro:bit для підключення через Bluetooth, а потім запустити проєкт"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~Підключення до твого micro:bit…"
             }
         },
         "timeline": {
@@ -1599,8 +1599,8 @@
                     "explanation": "$~/Способи реагувати на потік вхідних даних або аналізувати його./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Що кнопки, нахил і рухи BBC micro:bit повідомляють програмі./"
                 }
             },
             "mode": {

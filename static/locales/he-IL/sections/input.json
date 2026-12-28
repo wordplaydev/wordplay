@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~כפתורמיקרוביט",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~אני אומר לך אם כפתור ב<BBC micro:bit@https://microbit.org> לחוץ, כ@stream של @Boolean.",
+                "תנו לי \\'A'\\ או \\'B'\\ עבור שני הכפתורים שבחזית, או \\'לוגו'\\ עבור הלוגו הזהוב מעל הנורות, שאותו לוחצים בנגיעה.",
+                "\\משפט(MicroBitButton('B') → '')\\",
+                "אני צריך micro:bit שמחובר דרך Bluetooth, ש@wordplay מבקש כשהתוכנית שלכם מתחילה. בלי לוח כזה אני נשאר \\⊥\\, וכך התוכנית שלכם עדיין רצה."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~כפתור",
+                "doc": "$~לאיזה כפתור להאזין: \\'A'\\, \\'B'\\ או \\'לוגו'\\. השמות האלה נשארים באנגלית בכל @language שבה אתם כותבים, כי הם השמות שמודפסים על הלוח."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~הטייתמיקרוביט",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~אני אומר לך איך <BBC micro:bit@https://microbit.org> מוטה, כ@stream של @Acceleration.",
+                "כוח המשיכה מושך את הלוח כל הזמן. כשהלוח שוכב שטוח עם הפנים כלפי מעלה, המשיכה עוברת ישר דרכו כלפי מטה, ולכן אני \\Acceleration(0 0 -1)\\. אם מטים אותו הצידה, חלק מהמשיכה עובר ל-/x/. אם מטים אותו קדימה או אחורה, חלק עובר ל-/y/.",
+                "נסו להזיז @Phrase בעזרת הטיית הלוח:",
+                "\\הטיה2: MicroBitTilt()\nמשפט('🐟' מקום: מקום(הטיה2.x · 5m הטיה2.y · 5m))\\",
+                "אם מנערים את הלוח, אני יכול לעבור את \\1\\ או את \\-1\\, כי הנערור מוסיף למשיכת כוח המשיכה.",
+                "אני צריך micro:bit שמחובר דרך Bluetooth, ש@wordplay מבקש כשהתוכנית שלכם מתחילה. בלי לוח כזה אני נשאר שוכב שטוח, וכך התוכנית שלכם עדיין רצה."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~תנועתמיקרוביט",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~אני אומר לך מהי התנועה האחרונה ש<BBC micro:bit@https://microbit.org> זיהה, כ@stream של @Text.",
+                "התנועות הן \\'ניעור'\\, \\'פנים למעלה'\\, \\'פנים למטה'\\, \\'הטיה שמאלה'\\, \\'הטיה ימינה'\\, \\'הטיה למעלה'\\, \\'הטיה למטה'\\, \\'נפילה חופשית'\\ ו-\\'2g'\\, ו-\\'3g'\\, \\'6g'\\ ו-\\'8g'\\ עבור דחיפות פתאומיות שהולכות וגדלות בעוצמתן. הן נשארות באנגלית בכל @language שבה אתם כותבים, כדי שתוכנית תוכל להשוות ביניהן.",
+                "\\משפט(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "אני צריך micro:bit שמחובר דרך Bluetooth, ש@wordplay מבקש כשהתוכנית שלכם מתחילה. בלי לוח כזה אני נשאר \\'פנים למעלה'\\, וכך התוכנית שלכם עדיין רצה."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~תאוצה",
+            "doc": "$~אני בא מ@MicroBitTilt ואומר כמה חזק micro:bit נמשך לאורך כל אחד משלושת הכיוונים שלו, ביחידות של כוח משיכה. לוח ששוכב שטוח עם הפנים כלפי מעלה הוא \\Acceleration(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~המשיכה מצד לצד: לכיוון הקצה הימני היא חיובית."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~המשיכה מהחזית לאחור."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~המשיכה למעלה ולמטה: \\-1\\ כשהלוח שוכב עם הפנים כלפי מעלה, \\1\\ כשהוא שוכב עם הפנים כלפי מטה."
             }
         }
     }

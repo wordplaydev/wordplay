@@ -1194,45 +1194,45 @@
                 "boxes": "$~Formele literelor nu s-au descărcat, așa că aceste cuvinte se lovesc de lucruri ca niște cutii."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~un BBC micro:bit, pe care browserul îți va cere să îl alegi",
+                "unsupported": "$~un BBC micro:bit, la care acest browser nu se poate conecta, așa că proiectul va rula fără el",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~Niciun micro:bit conectat",
+                    "explanation": "$~Acest proiect folosește un BBC micro:bit. Până când se conectează unul, proiectul se poartă ca și cum placa ar sta culcată și neatinsă, și arată luminile plăcii pe scenă."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~Micro:bit-ul tău s-a deconectat",
+                    "explanation": "$~Poate că i s-a terminat bateria sau a ieșit din raza de acțiune. Proiectul păstrează ultimul lucru transmis de placă până când revine."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Conectează",
+                    "tip": "$~Alege un micro:bit la care să te conectezi prin Bluetooth"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Rulează fără",
+                    "tip": "$~Continuă să rulezi ca și cum placa ar sta culcată"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Pregătește o placă",
+                        "tip": "$~Instalează Wordplay pe un micro:bit prin USB, ca să se poată conecta"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Pregătește un micro:bit",
+                    "explanation": "$~Conectează micro:bit-ul la acest calculator cu un cablu USB, apoi alege-l. Wordplay instalează ce are nevoie placa pentru a comunica prin Bluetooth, ceea ce durează cam 15 secunde, apoi îți spune numele plăcii, ca să o poți găsi când te conectezi.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Alege placa",
+                        "tip": "$~Alege micro:bit-ul conectat prin USB"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Se instalează. Lasă placa conectată.",
+                    "installed": "$~Gata! Această placă se numește *$name*. Când te conectezi, alege *BBC micro:bit [$name]*. O poți deconecta și o poți alimenta mai întâi cu o baterie.",
+                    "failed": "$~Nu a mers. Deconectează placa, conecteaz-o la loc și încearcă din nou.",
+                    "unsupported": "$~Acest browser nu poate ajunge la o placă prin USB. Încearcă Chrome sau Edge pe un calculator."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Conectează și pornește",
+                    "tip": "$~Alege un micro:bit la care să te conectezi prin Bluetooth, apoi pornește proiectul"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~Se conectează la micro:bit-ul tău…"
             }
         },
         "timeline": {
@@ -1389,8 +1389,8 @@
                     "explanation": "$~/Text de pe internet și formele literelor./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Ce spun butoanele, înclinarea și mișcările unui BBC micro:bit./"
                 }
             },
             "mode": {

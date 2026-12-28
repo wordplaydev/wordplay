@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Nous avons corrigé un problème dans Safari : ouvrir une autre page juste après la connexion pouvait empêcher l'enregistrement de tes projets sur ton appareil.",
         "e69358457a346": "$~Nous avons réglé un problème : une page laissée ouverte pendant toute une leçon devenait peu à peu plus lente.",
         "e058fc7f042a0": "$~La page <Faire un don@https://wordplay.dev/donate> estime maintenant ce que coûte chaque mois le fonctionnement de Wordplay. Elle propose des curseurs pour voir ce que coûteraient d'autres classes.",
-        "e99994093b652": "$~Nous avons corrigé un problème : une discussion sans aucun message ne pouvait pas être atteinte avec le clavier."
+        "e99994093b652": "$~Nous avons corrigé un problème : une discussion sans aucun message ne pouvait pas être atteinte avec le clavier.",
+        "e512be7fb5620": "$~Les programmes peuvent maintenant utiliser les boutons, l'inclinaison, les gestes et les lumières d'une BBC micro:bit par Bluetooth. Il y a aussi une nouvelle galerie d'exemples micro:bit, ainsi que \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ et \\MicroBitLights\\ dans le <Guide@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~আমি একটি <BBC micro:bit@https://microbit.org>-এর ৫×৫ ডিসপ্লে জ্বালাই, আর একই আলো @Stage-এও দেখাই, যাতে বোর্ড থাকুক বা না থাকুক, তুমি সেগুলো দেখতে পারো।",
+                "আমাকে পাঁচ সারি দাও, প্রতি সারিতে পাঁচটি @Boolean, জ্বলন্ত আলোর জন্য ⊤ আর নেভা আলোর জন্য ⊥:",
+                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "যে সারি বা আলো আমাকে দেওয়া হয় না, সেগুলো নেভা থাকে। আমাকে দেওয়া সারিগুলো বদলালেই আমি বোর্ডের আলো বদলে দিই, তাই একটি @MicroBitButton ছবির মধ্যে বদলাতে পারে:",
+                "\\MicroBitLights(\n\tMicroBitButton('এ') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~মাইক্রোবিটবাতি"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~পাঁচ সারি, প্রতি সারিতে পাঁচটি আলো, জ্বললে ⊤ আর নিভলে ⊥।",
+                "names": "$~সারি"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit-এর আলো, $#count[$countটি আলো|$countটি আলো] জ্বলছে, সারি অনুযায়ী: $rows"
         }
     }
 }

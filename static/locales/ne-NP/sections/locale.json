@@ -395,8 +395,8 @@
             "description": "$~गीतहरू, बाजाहरू, र ताल अनुसार चल्ने टाइपोग्राफी।"
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~माइक्रो:बिट",
+            "description": "$~BBC माइक्रो:बिटका बटन, झुकाव र बत्तीहरू प्रयोग गर्ने परियोजनाहरू।"
         }
     },
     "system": {

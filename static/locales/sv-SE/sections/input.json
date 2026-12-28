@@ -931,52 +931,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~MicroBitKnapp",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Jag talar om om en knapp på en <BBC micro:bit@https://microbit.org> hålls ner, som ett @stream av @Boolean.",
+                "Ge mig \\'A'\\ eller \\'B'\\ för de två knapparna på framsidan, eller \\'logotyp'\\ för den gyllene logotypen ovanför lamporna, som du håller genom att röra vid den.",
+                "\\Fras(MicroBitButton('B') → '')\\",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag \\⊥\\, så ditt program fortsätter ändå att köras."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~knapp",
+                "doc": "$~Vilken knapp du vill lyssna på: \\'A'\\, \\'B'\\ eller \\'logotyp'\\. De skrivs alltid på engelska, oavsett vilket @language du skriver på, eftersom det är namnen som står tryckta på kortet."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~MicroBitLutning",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Jag talar om hur en <BBC micro:bit@https://microbit.org> lutar, som ett @stream av @Acceleration.",
+                "Tyngdkraften drar i kortet hela tiden. När kortet ligger platt med framsidan upp går dragningen rakt ner genom det, så jag är \\Acceleration(0 0 -1)\\. Luta det åt sidan, så flyttas en del av dragningen till /x/. Luta det framåt eller bakåt, så flyttas en del till /y/.",
+                "Prova att flytta en @Phrase genom att luta kortet:",
+                "\\luta2: MicroBitTilt()\nFras('🐟' plats: Plats(luta2.x · 5m luta2.y · 5m))\\",
+                "Skaka kortet, så kan jag gå förbi \\1\\ eller \\-1\\, eftersom skakningen lägger till något på tyngdkraftens dragning.",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag liggande platt, så ditt program fortsätter ändå att köras."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~MicroBitGest",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Jag talar om den senaste gesten som en <BBC micro:bit@https://microbit.org> märkte, som ett @stream av @Text.",
+                "Gesterna är \\'skaka'\\, \\'med framsidan uppåt'\\, \\'med framsidan nedåt'\\, \\'luta åt vänster'\\, \\'luta åt höger'\\, \\'luta uppåt'\\, \\'luta nedåt'\\, \\'fritt fall'\\ och \\'2g'\\, \\'3g'\\, \\'6g'\\ och \\'8g'\\ för plötsliga knuffar som blir allt starkare. De skrivs alltid på engelska, oavsett vilket @language du skriver på, så att ett program kan jämföra dem.",
+                "\\Fras(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag \\'med framsidan uppåt'\\, så ditt program fortsätter ändå att köras."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Acceleration",
+            "doc": "$~Jag kommer från @MicroBitTilt och berättar hur starkt en micro:bit dras längs var och en av sina tre riktningar, mätt i gravitationer. Ett kort som ligger platt med framsidan upp är \\Acceleration(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Dragningen från sida till sida: mot högerkanten är positivt."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Dragningen från fram till bak."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Dragningen uppåt och nedåt: \\-1\\ när kortet ligger med framsidan upp, \\1\\ när det ligger med framsidan ner."
             }
         }
     }

@@ -402,8 +402,8 @@
             "description": "$~गाने, वाद्य, और टाइपोग्राफी जो ताल पर चलती है।"
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~माइक्रो:बिट",
+            "description": "$~ऐसे कार्यक्रम जो BBC माइक्रो:बिट के बटन, झुकाव और लाइटों का इस्तेमाल करते हैं।"
         }
     },
     "system": {

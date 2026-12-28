@@ -462,8 +462,8 @@
             "description": "$~互動故事同敘事作品。"
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~用 BBC micro:bit 嘅按鈕、傾斜同燈嘅專案。"
         }
     },
     "system": {

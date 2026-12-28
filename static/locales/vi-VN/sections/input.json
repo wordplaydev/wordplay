@@ -935,52 +935,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~NútMicroBit",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Mình cho bạn biết một nút trên <BBC micro:bit@https://microbit.org> có đang được giữ hay không, dưới dạng @stream của @Boolean.",
+                "Hãy đưa cho mình \\'A'\\ hoặc \\'B'\\ cho hai nút ở mặt trước, hoặc \\'logo'\\ cho logo vàng phía trên các đèn, mà bạn giữ bằng cách chạm vào nó.",
+                "\\Cụmtừ(MicroBitButton('B') → '')\\",
+                "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn ở \\⊥\\, nên chương trình của bạn vẫn chạy."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~nút",
+                "doc": "$~Nút nào để lắng nghe: \\'A'\\, \\'B'\\ hoặc \\'logo'\\. Các tên này luôn giữ bằng tiếng Anh, dù bạn viết bằng @language nào, vì đó là tên in trên bo mạch."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~NghiêngMicroBit",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Mình cho bạn biết <BBC micro:bit@https://microbit.org> đang nghiêng thế nào, dưới dạng @stream của @Acceleration.",
+                "Trọng lực luôn kéo bo mạch. Khi bo nằm phẳng và úp mặt lên trên, lực kéo đó đi thẳng xuống qua nó, nên mình là \\Acceleration(0 0 -1)\\. Nghiêng sang bên thì một phần lực kéo chuyển sang /x/; nghiêng về trước hoặc sau thì một phần chuyển sang /y/.",
+                "Hãy thử di chuyển một @Phrase bằng cách nghiêng bo mạch:",
+                "\\nghiêng2: MicroBitTilt()\nCụmtừ('🐟' vịTrí: VịTrí(nghiêng2.x · 5m nghiêng2.y · 5m))\\",
+                "Nếu bạn lắc bo mạch, mình có thể vượt quá \\1\\ hoặc \\-1\\, vì lắc làm tăng thêm lực kéo của trọng lực.",
+                "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn nằm phẳng, nên chương trình của bạn vẫn chạy."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~CửChỉMicroBit",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Mình cho bạn biết cử chỉ cuối cùng mà một <BBC micro:bit@https://microbit.org> nhận ra, dưới dạng @stream của @Text.",
+                "Các cử chỉ là \\'lắc'\\, \\'ngửa mặt lên'\\, \\'úp mặt xuống'\\, \\'nghiêng trái'\\, \\'nghiêng phải'\\, \\'nghiêng lên'\\, \\'nghiêng xuống'\\, \\'rơi tự do'\\ và \\'2g'\\, \\'3g'\\, \\'6g'\\ và \\'8g'\\ cho những cú đẩy bất ngờ có sức mạnh tăng dần. Chúng luôn giữ bằng tiếng Anh, dù bạn viết bằng @language nào, để chương trình có thể so sánh chúng.",
+                "\\Cụmtừ(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "Mình cần một micro:bit được kết nối qua Bluetooth, thứ mà @wordplay sẽ hỏi khi chương trình của bạn bắt đầu. Nếu không có, mình vẫn ở \\'ngửa mặt lên'\\, nên chương trình của bạn vẫn chạy."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~GiaTốc",
+            "doc": "$~Mình đến từ @MicroBitTilt và cho biết micro:bit đang bị kéo mạnh thế nào theo mỗi hướng trong ba hướng của nó, tính bằng đơn vị trọng lực. Một bo mạch nằm phẳng và úp mặt lên trên là \\Acceleration(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Lực kéo từ bên này sang bên kia: hướng về cạnh phải là số dương."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Lực kéo từ phía trước ra phía sau."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Lực kéo lên và xuống: \\-1\\ khi bo mạch nằm úp mặt lên trên, \\1\\ khi bo nằm úp mặt xuống dưới."
             }
         }
     }

@@ -455,8 +455,8 @@
             "description": "$~داستان‌ها و روایت‌های تعاملی."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~پروژه‌هایی که از دکمه‌ها، کج‌شدن و چراغ‌های یک BBC micro:bit استفاده می‌کنند."
         }
     },
     "system": {

@@ -1398,45 +1398,45 @@
                 "boxes": "$~Jī-hîng ê hîng-tsōng bô the̍h-lâi, in-uī án-nī tsiah-ê jī tuì tiûⁿ-iūⁿ-á khah-kā."
             },
             "microbit": {
-                "connect": "$?a BBC micro:bit, which your browser will ask you to choose",
-                "unsupported": "$?a BBC micro:bit, which this browser can't connect to, so the project will run without one",
+                "connect": "$~tsi̍t-ê BBC micro:bit, lí ê liû-lám-khì ē tsiàu lí kéng",
+                "unsupported": "$~tsi̍t-ê BBC micro:bit, tsit-ê liû-lám-khì liân bē tio̍h, só-í tsuan-àn ē bô ēng i tō tsiảh-kiânn",
                 "missing": {
-                    "header": "$?No micro:bit connected",
-                    "explanation": "$?This project reads a BBC micro:bit's buttons, tilt, and gestures. Until one is connected, it acts as if a board were lying flat and untouched."
+                    "header": "$~Bô liân-kiat micro:bit",
+                    "explanation": "$~Tsit-ê tsuan-àn ē ēng tsi̍t-ê BBC micro:bit. Tī iáu-bē liân-kiat in-tsìn, i ē án-ni khòaⁿ: pān-tsú pênn-pênn thǹg tsit-pinn, bô lâng bak. Pān-tsú ê tēnn-á ē tī bú-tâi hián-sī."
                 },
                 "dropped": {
-                    "header": "$?Your micro:bit disconnected",
-                    "explanation": "$?It may have run out of battery or gone out of range. The project keeps the last thing the board said until it's back."
+                    "header": "$~Lí ê micro:bit tuàn-suànn ah",
+                    "explanation": "$~Khó-lêng tiān-tī bô-tiān, á-sī lī-tit siuⁿ-hn̂g. Tsuan-àn ē sàu-khuànn pān-tsú siāng-āu kóng ê uē, tán i tńg-lâi."
                 },
                 "retry": {
-                    "label": "$?Connect",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth"
+                    "label": "$~Liân-kiat",
+                    "tip": "$~Kéng tsi̍t-ê micro:bit, ēng Bluetooth liân-kiat"
                 },
                 "without": {
-                    "label": "$?Run without",
-                    "tip": "$?Keep running as if a board were lying flat"
+                    "label": "$~Bô i tō tsiảh-kiânn",
+                    "tip": "$~Kè-sio̍k kiânn, tshiūⁿ pān-tsú pênn-pênn thǹg"
                 },
                 "setup": {
                     "open": {
-                        "label": "$?Set up a board",
-                        "tip": "$?Install Wordplay on a micro:bit over USB, so it can connect"
+                        "label": "$~Sèng-tī pān-tsú",
+                        "tip": "$~Ēng USB tī micro:bit ê pān-tsú ǹg Wordplay, án-ni tsiah ē-sái liân-kiat"
                     },
-                    "header": "$?Set up a micro:bit",
-                    "explanation": "$?Plug your micro:bit into this computer with a USB cable, then choose it. Wordplay installs what the board needs to talk over Bluetooth, which takes about 15 seconds, and then tells you the board's name, so you can find it when you connect.",
+                    "header": "$~Sèng-tī micro:bit",
+                    "explanation": "$~Ēng USB-sòaⁿ kā lí ê micro:bit chah kàu tsit-ê tiān-náu, tsiah kéng i. Wordplay ē kā pān-tsú ǹg hó ēng Bluetooth kóng-uē ê tāi-tsì, tsit-ê tāi-tsì tsiok-kài 15 miáu, soah-lâi ē kā lí kóng pān-tsú ê miâ, lí liân-kiat ê sî tsiah tshuē ē tio̍h.",
                     "choose": {
-                        "label": "$?Choose board",
-                        "tip": "$?Choose the micro:bit plugged in by USB"
+                        "label": "$~Kéng pān-tsú",
+                        "tip": "$~Kéng ēng USB chah-tiâu ê micro:bit"
                     },
-                    "installing": "$?Installing. Keep the board plugged in.",
-                    "installed": "$?Done! This board is called *$name*. When you connect, choose *BBC micro:bit [$name]*. You can unplug it and power it with a battery first.",
-                    "failed": "$?That didn't work. Unplug the board, plug it back in, and try again.",
-                    "unsupported": "$?This browser can't reach a board over USB. Try Chrome or Edge on a computer."
+                    "installing": "$~Teh ǹg. Pān-tsú iáu-m̄-thang pàng-khui.",
+                    "installed": "$~Ǹg-hó ah! Tsit-ê pān-tsú ê miâ sī *$name*. Liân-kiat ê sî, kéng *BBC micro:bit [$name]*. Lí ē-sái seng pàng-khui USB, ēng tiān-tī kā i kiong-tiān.",
+                    "failed": "$~Bô sêng-kong. Kā pān-tsú pàng-khui, koh chah-tiâu, koh-tsi̍t-pái khòaⁿ māi.",
+                    "unsupported": "$~Tsit-ê liû-lám-khì ēng USB liân bē tio̍h pān-tsú. Tshi̍h-khòaⁿ-māi tī tiān-náu ēng Chrome á-sī Edge."
                 },
                 "start": {
-                    "label": "$?Connect and start",
-                    "tip": "$?Choose a micro:bit to connect over Bluetooth, then start the project"
+                    "label": "$~Liân-kiat, tsiah khai-sí",
+                    "tip": "$~Kéng tsi̍t-ê micro:bit, ēng Bluetooth liân-kiat, tsiah khai-sí tsuan-àn"
                 },
-                "connecting": "$?Connecting to your micro:bit…"
+                "connecting": "$~Teh liân-kiat lí ê micro:bit…"
             }
         },
         "timeline": {
@@ -1598,8 +1598,8 @@
                     "explanation": "$~/Huê-èng ia̍h-sī hun-sik su-ji̍p tsu-liāu-liû ê hong-sik./"
                 },
                 "microbit": {
-                    "header": "$?micro:bit",
-                    "explanation": "$?/What a BBC micro:bit's buttons, tilt, and movements say./"
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bit ê àn-kiān, khi-sin, kap tín-tōng kóng siánn./"
                 }
             },
             "mode": {

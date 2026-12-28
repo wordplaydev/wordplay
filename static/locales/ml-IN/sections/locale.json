@@ -462,8 +462,8 @@
             "description": "$~സംവേദനാത്മക കഥകളും വിവരണങ്ങളും."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~മൈക്രോ:ബിറ്റ്",
+            "description": "$~BBC മൈക്രോ:ബിറ്റിന്റെ ബട്ടണുകളും ചരിവും ലൈറ്റുകളും ഉപയോഗിക്കുന്ന പദ്ധതികൾ."
         }
     },
     "system": {

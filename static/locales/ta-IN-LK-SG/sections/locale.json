@@ -395,8 +395,8 @@
             "description": "$~பாடல்கள், இசைக்கருவிகள், மற்றும் தாளத்திற்கு ஏற்ப அசையும் எழுத்துருக்கள்."
         },
         "microbit": {
-            "name": "$?micro:bit",
-            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
+            "name": "$~micro:bit",
+            "description": "$~BBC micro:bit-இன் பொத்தான்கள், சாய்வு, விளக்குகளைப் பயன்படுத்தும் திட்டங்கள்."
         }
     },
     "system": {

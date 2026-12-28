@@ -935,52 +935,52 @@
             }
         },
         "MicroBitButton": {
-            "names": "$?MicroBitButton",
+            "names": "$~ΚουμπίMicroBit",
             "doc": [
-                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
-                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
-                "\\Phrase(MicroBitButton('B') → '')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+                "$~Σου λέω αν ένα κουμπί σε ένα <BBC micro:bit@https://microbit.org> είναι πατημένο, ως @stream από @Boolean.",
+                "Δώσε μου \\'Α'\\ ή \\'Β'\\ για τα δύο κουμπιά μπροστά, ή \\'λογότυπο'\\ για το χρυσό λογότυπο πάνω από τα φωτάκια, που το κρατάς αγγίζοντάς το.",
+                "\\Φράση(MicroBitButton('Β') → '')\\",
+                "Χρειάζομαι ένα micro:bit συνδεδεμένο μέσω Bluetooth, κάτι που το @wordplay ζητά όταν ξεκινά το πρόγραμμά σου. Χωρίς αυτό μένω \\⊥\\, οπότε το πρόγραμμά σου εκτελείται κανονικά."
             ],
             "button": {
-                "names": "$?button",
-                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+                "names": "$~κουμπί",
+                "doc": "$~Ποιο κουμπί να ακούω: \\'Α'\\, \\'Β'\\ ή \\'λογότυπο'\\. Αυτά μένουν στα αγγλικά, όποια @language κι αν γράφεις, επειδή είναι τα ονόματα που είναι τυπωμένα στην πλακέτα."
             }
         },
         "MicroBitTilt": {
-            "names": "$?MicroBitTilt",
+            "names": "$~ΚλίσηMicroBit",
             "doc": [
-                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
-                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
-                "Try moving a @Phrase by tilting the board:",
-                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
-                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+                "$~Σου λέω πόσο γέρνει ένα <BBC micro:bit@https://microbit.org>, ως @stream από @Acceleration.",
+                "Η βαρύτητα τραβά την πλακέτα συνεχώς. Όταν είναι ξαπλωμένη με την όψη προς τα πάνω, το τράβηγμα πηγαίνει ίσια προς τα κάτω μέσα από αυτήν, οπότε είμαι \\Acceleration(0 0 -1)\\. Αν την γείρεις προς το πλάι, μέρος του τραβήγματος πηγαίνει στο /x/. Αν την γείρεις μπροστά ή πίσω, μέρος του πηγαίνει στο /y/.",
+                "Δοκίμασε να κινήσεις ένα @Phrase γέρνοντας την πλακέτα:",
+                "\\κλίση2: MicroBitTilt()\nΦράση('🐟' θέση: Θέση(κλίση2.x · 5m κλίση2.y · 5m))\\",
+                "Αν κουνήσεις την πλακέτα, μπορώ να ξεπεράσω το \\1\\ ή το \\-1\\, γιατί το κούνημα προσθέτει στο τράβηγμα της βαρύτητας.",
+                "Χρειάζομαι ένα micro:bit συνδεδεμένο μέσω Bluetooth, κάτι που το @wordplay ζητά όταν ξεκινά το πρόγραμμά σου. Χωρίς αυτό μένω ξαπλωμένη, οπότε το πρόγραμμά σου εκτελείται κανονικά."
             ]
         },
         "MicroBitGesture": {
-            "names": "$?MicroBitGesture",
+            "names": "$~ΧειρονομίαMicroBit",
             "doc": [
-                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
-                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
-                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
-                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+                "$~Σου λέω την τελευταία χειρονομία που πρόσεξε ένα <BBC micro:bit@https://microbit.org>, ως @stream από @Text.",
+                "Οι χειρονομίες είναι \\'τίναγμα'\\, \\'με το πρόσωπο προς τα πάνω'\\, \\'με το πρόσωπο προς τα κάτω'\\, \\'κλίση αριστερά'\\, \\'κλίση δεξιά'\\, \\'κλίση προς τα πάνω'\\, \\'κλίση προς τα κάτω'\\, \\'ελεύθερη πτώση'\\ και \\'2g'\\, \\'3g'\\, \\'6g'\\ και \\'8g'\\ για ξαφνικά χτυπήματα με αυξανόμενη δύναμη. Μένουν στα αγγλικά, όποια @language κι αν γράφεις, ώστε ένα πρόγραμμα να μπορεί να τις συγκρίνει.",
+                "\\Φράση(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "Χρειάζομαι ένα micro:bit συνδεδεμένο μέσω Bluetooth, κάτι που το @wordplay ζητά όταν ξεκινά το πρόγραμμά σου. Χωρίς αυτό μένω \\'με το πρόσωπο προς τα πάνω'\\, οπότε το πρόγραμμά σου εκτελείται κανονικά."
             ]
         },
         "Acceleration": {
-            "names": "$?Acceleration",
-            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "names": "$~Επιτάχυνση",
+            "doc": "$~Προέρχομαι από το @MicroBitTilt και λέω πόσο δυνατά τραβιέται ένα micro:bit προς καθεμία από τις τρεις κατευθύνσεις του, σε βαρύτητες. Μια πλακέτα ξαπλωμένη με την όψη προς τα πάνω είναι \\Acceleration(0 0 -1)\\.",
             "x": {
-                "names": "$?x",
-                "doc": "$?The pull from side to side: toward the right edge is positive."
+                "names": "$~x",
+                "doc": "$~Το τράβηγμα από πλευρά σε πλευρά: προς τη δεξιά άκρη είναι θετικό."
             },
             "y": {
-                "names": "$?y",
-                "doc": "$?The pull from front to back."
+                "names": "$~y",
+                "doc": "$~Το τράβηγμα από μπροστά προς τα πίσω."
             },
             "z": {
-                "names": "$?z",
-                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+                "names": "$~z",
+                "doc": "$~Το τράβηγμα πάνω και κάτω: \\-1\\ όταν η πλακέτα είναι με την όψη προς τα πάνω, \\1\\ όταν είναι με την όψη προς τα κάτω."
             }
         }
     }

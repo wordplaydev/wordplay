@@ -2260,18 +2260,18 @@
         },
         "MicroBitLights": {
             "doc": [
-                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
-                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
-                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
-                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
-                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+                "$~Main <BBC micro:bit@https://microbit.org> ki 5×5 display ko roshan karta hoon, aur wahi roshniyan @Stage par bhi dikhata hoon, taake aap board ke saath ya uske baghair unhein dekh sakein.",
+                "Mujhe paanch qataarein dein, har qataar mein paanch @Boolean, ⊤ jalti hui roshni ke liye aur ⊥ bujhi hui roshni ke liye:",
+                "\\MicroBitLights(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Jo qataarein ya roshniyan mujhe nahin di jaatin woh bujhi rehti hain. Jab bhi mujhe di gayi qataarein badalti hain, main board ki roshniyan badal deta hoon, is liye @MicroBitButton tasveeron ke darmiyan badal sakta hai:",
+                "\\MicroBitLights(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
             ],
-            "names": ["$?MicroBitLights"],
+            "names": ["$~MicroBitRoshniyan"],
             "rows": {
-                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
-                "names": "$?rows"
+                "doc": "$~Paanch qataarein, har qataar mein paanch roshniyan, ⊤ jalne ke liye aur ⊥ bujhne ke liye.",
+                "names": "$~qataarein"
             },
-            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
+            "defaultDescription": "$~micro:bit ki roshniyan, $#count[$count roshni|$count roshniyan] jal rahi hain, qataar ke hisaab se: $rows"
         }
     }
 }
