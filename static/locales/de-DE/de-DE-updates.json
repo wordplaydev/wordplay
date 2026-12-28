@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~Wir haben ein Problem behoben: Eine Seite, die eine ganze Lektion lang offen blieb, wurde nach und nach immer langsamer.",
         "e058fc7f042a0": "$~Die Seite <Spenden@https://wordplay.dev/donate> zeigt jetzt eine Schätzung, was es jeden Monat kostet, Wordplay am Laufen zu halten. Mit Schiebereglern kannst du sehen, was mehr Klassen kosten würden.",
         "e99994093b652": "$~Wir haben einen Fehler behoben: Ein Chat ohne Nachrichten konnte vorher nicht mit der Tastatur erreicht werden.",
-        "e512be7fb5620": "$~Programme können jetzt die Tasten, die Neigung, die Gesten und die Lichter eines BBC micro:bit über Bluetooth nutzen. Dazu gibt es eine neue micro:bit-Galerie mit Beispielen und \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ und \\MicroBitLights\\ im <Führung@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~Programme können jetzt die Tasten, die Neigung, die Gesten und die Lichter eines BBC micro:bit über Bluetooth nutzen. Dazu gibt es eine neue micro:bit-Galerie mit Beispielen und \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ und \\MicroBitLights\\ im <Führung@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~Du kannst jetzt deinen Code ändern, während dein Programm läuft. So hörst oder siehst du jede Änderung sofort. Außerdem ist der Debug-Modus jetzt wirklich nur zum Lesen da.",
+        "e4b5844c8ad26": "$~Wir haben einen Fehler behoben: E-Mails von Wordplay hatten einen weißen Rahmen, wenn deine Mail-App im dunklen Modus war."
     }
 }

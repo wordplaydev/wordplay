@@ -1153,6 +1153,8 @@
         "e69358457a346": "$~Corrigimos um problema em que uma página deixada aberta durante uma aula inteira ficava cada vez mais lenta.",
         "e058fc7f042a0": "$~A página <Doar@https://wordplay.dev/donate> agora calcula quanto custa por mês manter o Wordplay a funcionar, com controlos deslizantes para ver quanto custariam mais turmas.",
         "e99994093b652": "$~Corrigimos um problema que impedia aceder com o teclado a uma conversa que ainda não tinha mensagens.",
-        "e512be7fb5620": "$~Os programas já podem usar os botões, a inclinação, os gestos e as luzes de uma BBC micro:bit através de Bluetooth, com uma nova galeria de exemplos micro:bit e \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ e \\MicroBitLights\\ no <Guia@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
+        "e512be7fb5620": "$~Os programas já podem usar os botões, a inclinação, os gestos e as luzes de uma BBC micro:bit através de Bluetooth, com uma nova galeria de exemplos micro:bit e \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ e \\MicroBitLights\\ no <Guia@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)",
+        "e85bc193f792d": "$~Tornámos possível alterar o seu código enquanto o programa é executado, para que possa ouvir ou ver cada alteração de imediato, e tornámos o modo de depuração realmente só de leitura.",
+        "e4b5844c8ad26": "$~Corrigimos os emails do Wordplay que mostravam uma moldura branca à volta quando a aplicação de correio está no modo escuro."
     }
 }
