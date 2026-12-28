@@ -487,9 +487,9 @@
     const initialMode = parseModeParam(page.url.searchParams);
 
     /** The current evaluation mode: edit (paused, everything editable), debug
-     * (same pause, read-only, with evaluation state shown), or play (live,
-     * interactive, read-only). Change it only through setUIMode, which keeps
-     * the evaluator in sync. */
+     * (same pause, read-only, with evaluation state shown), or play (live and
+     * interactive; code stays editable, the palette and stage selection don't).
+     * Change it only through setUIMode, which keeps the evaluator in sync. */
     let uiMode = $state<ProjectMode>(initialMode);
 
     /** Whether the page was entered in play mode, in which case the initial
@@ -513,9 +513,15 @@
     const messageRequest = writable<MessageRequest | undefined>(undefined);
     setMessageRequest(messageRequest);
 
-    /** Whether program edits are permitted right now: an editable project, on the
-     * current checkpoint, in edit mode. Debug and play modes are read-only. */
+    /** Whether the palette and stage may edit right now: an editable project, on
+     * the current checkpoint, in edit mode. While playing the stage is the
+     * program's own input surface, so selecting output there would clash. */
     let editableNow = $derived(editableAndCurrent && uiMode === 'edit');
+
+    /** Whether code may be edited right now: in edit and play, so a creator can
+     * change a running program and hear or see it without switching modes. Debug
+     * is read-only, since an edit would discard the step being inspected. */
+    let codeEditableNow = $derived(editableAndCurrent && uiMode !== 'debug');
 
     /** The fullscreen context of the page that this is in. */
     const pageFullscreen = getFullscreen();
@@ -715,6 +721,14 @@
 
     let latestValue = $state<Value | undefined>();
 
+    /** The evaluator an edit built, until it produces a value that isn't an
+     *  exception. Code is editable while playing, and code that throws mid-edit
+     *  is already shown on stage and in the conflicts: it must not throw the
+     *  creator into read-only debug in the middle of typing. A program that ran
+     *  and failed later still does. Declared before the subscription below, which
+     *  builds the first evaluator while this component is still initializing. */
+    let editedEvaluator: Evaluator | undefined;
+
     // When the project changes, create a new evaluator, observe it.
     let staleEvaluator = $state(false);
     /** The project we last built the evaluator from. Used to skip rebuilds
@@ -743,13 +757,13 @@
         // If the project change, but the creator is typing, debounce update after the keyboard idle wait time.
         if ($keyboardEditIdle === IdleKind.Typing) staleEvaluator = true;
         // Otherwise, update immediately.
-        else updateEvaluator(newProject);
+        else updateEvaluator(newProject, true);
     });
 
     // When the keyboard becomes idle, and the evaluator is stale, update it.
     $effect(() => {
         if ($keyboardEditIdle === IdleKind.Idle && staleEvaluator) {
-            updateEvaluator($projectStore);
+            updateEvaluator($projectStore, true);
         }
     });
 
@@ -777,7 +791,7 @@
         );
     }
 
-    function updateEvaluator(newProject: Project) {
+    function updateEvaluator(newProject: Project, edited = false) {
         // The prior is stopped *after* the replacement mirrors it, not before: stop() clears
         // the raw input log, so stopping first left mirror() nothing to replay and every edit
         // restarted the program from the top (and made mirror's carried-supplement
@@ -810,7 +824,11 @@
         lastSeenException = undefined;
 
         // Listen to the evaluator changes to update evaluator-related stores.
-        newEvaluator.observe(updateEvaluatorStores);
+        newEvaluator.observe(() => updateEvaluatorStores());
+
+        // Hold off the play-mode jump to debug until this edit's program has
+        // produced a good value; see updateEvaluatorStores.
+        editedEvaluator = edited ? newEvaluator : undefined;
 
         // Set the evaluator store
         evaluator.set(newEvaluator);
@@ -861,7 +879,14 @@
         const fresh =
             surfaced !== undefined && surfaced.creator !== lastSeenException;
         lastSeenException = surfaced?.creator ?? lastSeenException;
-        if (uiMode === 'play' && exception !== undefined && fresh)
+        if (latest !== undefined && !(latest instanceof ExceptionValue))
+            editedEvaluator = undefined;
+        if (
+            uiMode === 'play' &&
+            exception !== undefined &&
+            fresh &&
+            current !== editedEvaluator
+        )
             setUIMode('debug', 'exception');
     }
 
@@ -3091,9 +3116,8 @@
 
         // Give the mode's subject keyboard focus, so the next keystroke reaches
         // it. Without this, switching to play beside an open editor leaves focus
-        // in the editor's invisible textarea, where a keypress is a source edit
-        // that silently switches back to edit mode (its requestEditable escape
-        // hatch) instead of reaching the stage (#1285). Deferred a tick, since
+        // in the editor's invisible textarea, where a keypress edits the code
+        // instead of reaching the stage (#1285). Deferred a tick, since
         // surfacing may have just expanded a tile that wasn't rendered — and
         // deferred until after the announcement, so the mode reaches the paced
         // live region before the focus change speaks, the same order the perform
@@ -3938,16 +3962,10 @@
                                                 publishPresence={!Layout.isSourceViewID(
                                                     tile.id,
                                                 )}
-                                                editable={editableNow}
+                                                editable={codeEditableNow}
                                                 diff={diffs?.[
                                                     getSourceIndexByID(tile.id)
                                                 ]}
-                                                requestEditable={editableAndCurrent
-                                                    ? () => {
-                                                          setUIMode('edit');
-                                                          return true;
-                                                      }
-                                                    : undefined}
                                                 values={uiMode === 'debug'}
                                                 searchable
                                                 sourceID={tile.id}
@@ -4151,7 +4169,7 @@
                             {/snippet}
                             {#snippet footer()}
                                 {#if tile.kind === TileKind.Source && editable}
-                                    {#if editableNow}<GlyphInserter
+                                    {#if codeEditableNow}<GlyphInserter
                                             sourceID={tile.id}
                                         />{/if}
                                 {/if}
@@ -4177,7 +4195,7 @@
                                             evaluator={$evaluator}
                                             {source}
                                             sourceID={tile.id}
-                                            editable={editableNow}
+                                            editable={codeEditableNow}
                                             conflicts={visibleConflicts}
                                             stepping={uiMode === 'debug'}
                                             caret={$editors.get(tile.id)
