@@ -1,0 +1,37 @@
+🫧
+"Spirit Level"/en
+=== start/en
+¶Is your table flat? Lay your micro:bit on it and watch the bubble, like the
+bubble in a carpenter's level: when it sits inside the small ring, the table is
+level.
+
+A bubble floats away from gravity, so it moves the opposite way to the board's
+tilt: tip the board right and the bubble drifts left. Multiplying by a negative
+number is what turns it around.¶
+
+tilt: MicroBitTilt()
+
+¶Level when the board barely leans either way.¶
+level: (tilt.x.positive() < 0.03) & (tilt.y.positive() < 0.03)
+
+Stage(
+	[
+		Shape(Circle(2m 0m 0m) filled: ⊥)
+		Shape(Circle(0.7m 0m 0m) filled: ⊥)
+		Shape(Circle(0.6m tilt.x · -1.5m tilt.y · -1.5m) color: Color(75% 60 200°))
+		Phrase(
+			level ? 'Level!' 'Not level yet'
+			size: 0.8m
+			wrap: 6m
+			alignment: '|'
+			place: Place(-3m -3.1m)
+		)
+		Phrase(
+			'Lay the board on a table or a shelf. Get the bubble into the small ring.'
+			size: 0.45m
+			wrap: 6m
+			alignment: '|'
+			place: Place(-3m -5.6m)
+		)
+	]
+)

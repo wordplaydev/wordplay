@@ -32,9 +32,35 @@
                   progress: number | undefined;
               }
             | undefined;
+        /** Relabels the primary button, for a gate that does something other than start. */
+        start?:
+            | {
+                  label: LocaleTextAccessor;
+                  tip: LocaleTextAccessor;
+                  testid: string;
+              }
+            | undefined;
+        /** A board was chosen in the browser's picker and is being connected to, which
+         *  takes seconds, so the buttons give way to saying so. */
+        connecting?: boolean;
+        /** Other ways out of the gate, after the primary button. */
+        others?: {
+            label: LocaleTextAccessor;
+            tip: LocaleTextAccessor;
+            action: () => void;
+            testid: string;
+        }[];
     }
 
-    let { warnings, blocks, onstart, downloading }: Props = $props();
+    let {
+        warnings,
+        blocks,
+        onstart,
+        downloading,
+        start,
+        connecting = false,
+        others = [],
+    }: Props = $props();
 
     /** Names the scrolling body via the card's single heading. */
     const uid = $props.id();
@@ -58,6 +84,9 @@
     );
     let hasMusic = $derived(
         warnings.some((warning) => warning.kind === 'music'),
+    );
+    let missingBoard = $derived(
+        warnings.find((warning) => warning.kind === 'microbit-missing'),
     );
     let hasPermission = $derived(
         warnings.some((warning) => warning.kind === 'permission'),
@@ -83,7 +112,11 @@
                   ? (l) => l.musicsafety.warning.header
                   : hasUnmoderated
                     ? (l) => l.moderation.unmoderated.header
-                    : (l) => l.ui.output.permission.title,
+                    : missingBoard?.kind === 'microbit-missing'
+                      ? missingBoard.dropped
+                          ? (l) => l.ui.output.microbit.dropped.header
+                          : (l) => l.ui.output.microbit.missing.header
+                      : (l) => l.ui.output.permission.title,
     );
     let explanation = $derived<LocaleTextsAccessor | undefined>(
         blocked
@@ -220,16 +253,47 @@
 
         <!-- Pinned below the scroll, so the way out of the gate is reachable at
              any output size. -->
-        {#if hasItems && !blocked}
+        {#if hasItems && !blocked && connecting}
             <div class="actions">
-                <Button
-                    tip={(l) => l.ui.output.gate.start.tip}
-                    action={() => onstart()}
-                    background
-                    testid="start-gate-start"
+                <p class="note">
+                    <LocalizedText
+                        path={(l) => l.ui.output.microbit.connecting}
+                    />
+                </p>
+                <div
+                    class="progress"
+                    role="progressbar"
+                    aria-label={$locales.getPrimaryPlainText(
+                        (l) => l.ui.output.microbit.connecting,
+                    )}
                 >
-                    <LocalizedText path={(l) => l.ui.output.gate.start.label} />
-                </Button>
+                    <div class="bar indeterminate" style:width="100%"></div>
+                </div>
+            </div>
+        {:else if hasItems && !blocked}
+            <div class="actions">
+                <div class="control-row buttons">
+                    <Button
+                        tip={start?.tip ?? ((l) => l.ui.output.gate.start.tip)}
+                        action={() => onstart()}
+                        background
+                        testid={start?.testid ?? 'start-gate-start'}
+                    >
+                        <LocalizedText
+                            path={start?.label ??
+                                ((l) => l.ui.output.gate.start.label)}
+                        />
+                    </Button>
+                    {#each others as other (other.testid)}
+                        <Button
+                            tip={other.tip}
+                            action={() => other.action()}
+                            testid={other.testid}
+                        >
+                            <LocalizedText path={other.label} />
+                        </Button>
+                    {/each}
+                </div>
                 {#if hasPermission}
                     <p class="note">
                         <LocalizedText
@@ -342,6 +406,10 @@
         gap: 0.5em;
         /* Never yields room to the scrolling body: this is the way out. */
         flex-shrink: 0;
+    }
+
+    .buttons {
+        justify-content: center;
     }
 
     .explanation {

@@ -628,6 +628,7 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'output.Grid.description': ['rows', 'columns'],
     'output.Group.defaultDescription': ['name', 'layout', 'pose', 'color'],
     'output.Image.defaultDescription': ['description', 'columns', 'rows'],
+    'output.MicroBitLights.defaultDescription': ['#count', 'rows'],
     'output.Music.defaultDescription': ['#tracks', 'tempo'],
     'output.Phrase.defaultDescription': [
         'text',
@@ -802,6 +803,7 @@ export const DECLARED_INPUTS: Readonly<Record<string, readonly string[]>> = {
     'ui.output.drew': ['#count'],
     'ui.output.keypad.action': ['key', 'action'],
     'ui.output.manyChanged': ['#count', 'container', 'example'],
+    'ui.output.microbit.setup.installed': ['name'],
     'ui.output.mode.announce': ['mode'],
     'ui.output.mode.performing': ['number'],
     'ui.output.mode.resuming': ['position'],

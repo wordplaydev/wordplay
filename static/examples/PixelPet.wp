@@ -1,0 +1,28 @@
+🐣
+"Pixel Pet"/en
+=== start/en
+¶A tiny pet that lives on your micro:bit's lights. Pet it by touching the logo,
+shake it to make it dizzy, and lay it face down to put it to sleep.
+
+The pet's mood is one choice made from the board's gesture and its logo, checked
+in order: the first that holds decides.¶
+
+gesture: MicroBitGesture()
+petted: MicroBitButton('logo')
+mood: petted ? 'happy' (gesture = 'shake' ? 'dizzy' (gesture = 'face down' ? 'asleep' 'calm'))
+
+x: ⊤
+o: ⊥
+happy: [[o o o o o] [o x o x o] [o o o o o] [x o o o x] [o x x x o]]
+dizzy: [[x o o o x] [o x o x o] [x o o o x] [o o o o o] [o x x x o]]
+asleep: [[o o o o o] [x x o x x] [o o o o o] [o x x x o] [o o o o o]]
+calm: [[o o o o o] [o x o x o] [o o o o o] [o x x x o] [o o o o o]]
+
+[
+	Phrase(
+		mood = 'happy' ? '🐥' (mood = 'dizzy' ? '😵‍💫' (mood = 'asleep' ? '😴' '🐣'))
+		size: 8m
+		bubble: mood = 'happy' ? 'Cheep!' (mood = 'dizzy' ? 'Whoa…' (mood = 'asleep' ? 'Zzz' ø))
+	)
+	MicroBitLights(mood = 'happy' ? happy (mood = 'dizzy' ? dizzy (mood = 'asleep' ? asleep calm)))
+]

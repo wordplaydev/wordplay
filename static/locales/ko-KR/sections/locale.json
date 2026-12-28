@@ -393,6 +393,10 @@
         "music": {
             "name": "$~음악",
             "description": "$~노래, 악기, 그리고 박자에 맞춰 움직이는 타이포그래피."
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

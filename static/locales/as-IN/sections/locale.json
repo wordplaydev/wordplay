@@ -393,6 +393,10 @@
         "music": {
             "name": "$~সংগীত",
             "description": "$~গান, বাদ্যযন্ত্ৰ, আৰু বীটৰ লগে লগে লৰচৰ কৰা টাইপ'গ্ৰাফী।"
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

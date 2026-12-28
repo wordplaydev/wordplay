@@ -393,6 +393,10 @@
         "music": {
             "name": "$~Âm nhạc",
             "description": "$~Bài hát, nhạc cụ, và chữ nghệ thuật chuyển động theo nhịp."
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

@@ -16,6 +16,8 @@ export type GalleryTexts = {
     music: GalleryText;
     /** Projects using volume, pitch, and video as input, and speech as output */
     av: GalleryText;
+    /** Projects that use a BBC micro:bit's buttons, tilt, gestures, and lights */
+    microbit: GalleryText;
     /** Simple utilities and applications */
     tools: GalleryText;
     /** Interactive stories and narratives */

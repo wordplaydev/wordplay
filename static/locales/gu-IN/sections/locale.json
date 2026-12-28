@@ -387,6 +387,10 @@
         "music": {
             "name": "$~સંગીત",
             "description": "$~ગીતો, વાદ્યો અને ટાઇપોગ્રાફી જે તાલ સાથે ખસે છે."
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

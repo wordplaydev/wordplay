@@ -13,6 +13,7 @@
     import { writable } from 'svelte/store';
     import { DB, locales } from '#db/Database.ts';
     import { consent, refreshConsentFromBrowser } from '#input/permissions.ts';
+    import { MicroBitAskedStore } from '#input/MicroBit/MicroBitSource.ts';
     import {
         setEvaluation,
         type EvaluationContext,
@@ -110,6 +111,11 @@
         ),
     );
 
+    /** The start gate asks for a micro:bit once per page, and holds the program until it has. */
+    const pendingMicroBit = $derived(
+        project.usesMicroBit() && !$MicroBitAskedStore,
+    );
+
     /** Ask the browser whether permissions are already granted, so we can skip the splash. */
     $effect(() => {
         for (const permission of project.getRequiredPermissions()) {
@@ -127,7 +133,8 @@
         evaluator.observe(update);
         // Start now only if there's nothing waiting on user consent or a content
         // warning; otherwise the gate in OutputView starts it once cleared.
-        if (pendingPermissions.size === 0 && !gate.gated) evaluator.start();
+        if (pendingPermissions.size === 0 && !pendingMicroBit && !gate.gated)
+            evaluator.start();
         publish();
     }
 
@@ -142,6 +149,7 @@
         if (
             evaluator !== undefined &&
             pendingPermissions.size === 0 &&
+            !pendingMicroBit &&
             !gate.gated &&
             !evaluator.isStarted()
         ) {

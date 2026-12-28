@@ -76,6 +76,7 @@ function vendorChunk(id) {
     //   colorjs.io        — output colors, which only a running program needs
     //   earcut            — glyph outlines for physics
     //   pitchy, fft.js    — the Pitch() input stream
+    //   @microbit, @capacitor, nrf-intel-hex — the micro:bit streams' board connection
     // Without these excludes, the blanket 'vendor' below overrides the dynamic
     // import and force-loads them eagerly on every route.
     if (
@@ -95,6 +96,9 @@ function vendorChunk(id) {
             'node_modules/earcut/',
             'node_modules/pitchy/',
             'node_modules/fft.js/',
+            'node_modules/@microbit/',
+            'node_modules/@capacitor',
+            'node_modules/nrf-intel-hex/',
         ].some((lazy) => id.includes(lazy))
     )
         return null;

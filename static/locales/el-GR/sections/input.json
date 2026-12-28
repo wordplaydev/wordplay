@@ -933,6 +933,55 @@
                 "names": "$~αναμονή",
                 "doc": "$~Αν το @Scene είναι σταματημένο: περιμένει ένα @Boolean να γίνει αληθές, ή κρατιέται από το @Scene/pause. Αυτό πρέπει να παρακολουθεί μια υπόδειξη /πάτησε οποιοδήποτε πλήκτρο/."
             }
+        },
+        "MicroBitButton": {
+            "names": "$?MicroBitButton",
+            "doc": [
+                "$?I tell you whether a button on a <BBC micro:bit@https://microbit.org> is held, as a @stream of @Boolean.",
+                "Give me \\'A'\\ or \\'B'\\ for the two buttons on the front, or \\'logo'\\ for the gold logo above the lights, which you hold by touching it.",
+                "\\Phrase(MicroBitButton('B') → '')\\",
+                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\⊥\\, so your program still runs."
+            ],
+            "button": {
+                "names": "$?button",
+                "doc": "$?Which button to listen to: \\'A'\\, \\'B'\\, or \\'logo'\\. These stay in English whatever language you write in, because they are the names printed on the board."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$?MicroBitTilt",
+            "doc": [
+                "$?I tell you how a <BBC micro:bit@https://microbit.org> is tilted, as a @stream of @Acceleration.",
+                "Gravity pulls on the board all the time. Lying flat and face up, that pull goes straight down through it, so I'm \\Acceleration(0 0 -1)\\. Tip it sideways and some of the pull moves to /x/; tip it forward or back and some moves to /y/.",
+                "Try moving a @Phrase by tilting the board:",
+                "\\tilt: MicroBitTilt()\nPhrase('🐟' place: Place(tilt.x · 5m tilt.y · 5m))\\",
+                "Shake the board and I can go past \\1\\ or \\-1\\, since shaking adds to gravity's pull.",
+                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay lying flat, so your program still runs."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$?MicroBitGesture",
+            "doc": [
+                "$?I tell you the last gesture a <BBC micro:bit@https://microbit.org> noticed, as a @stream of @Text.",
+                "The gestures are \\'shake'\\, \\'face up'\\, \\'face down'\\, \\'tilt left'\\, \\'tilt right'\\, \\'tilt up'\\, \\'tilt down'\\, \\'freefall'\\, and \\'2g'\\, \\'3g'\\, \\'6g'\\ and \\'8g'\\ for sudden pushes of growing strength. They stay in English whatever language you write in, so a program can compare them.",
+                "\\Phrase(MicroBitGesture() = 'shake' ? '🎉' '🙂')\\",
+                "I need a micro:bit connected over Bluetooth, which @wordplay asks for when your program starts. Without one I stay \\'face up'\\, so your program still runs."
+            ]
+        },
+        "Acceleration": {
+            "names": "$?Acceleration",
+            "doc": "$?I come from @MicroBitTilt and say how strongly a micro:bit is being pulled along each of its three directions, in gravities. A board lying flat and face up is \\Acceleration(0 0 -1)\\.",
+            "x": {
+                "names": "$?x",
+                "doc": "$?The pull from side to side: toward the right edge is positive."
+            },
+            "y": {
+                "names": "$?y",
+                "doc": "$?The pull from front to back."
+            },
+            "z": {
+                "names": "$?z",
+                "doc": "$?The pull up and down: \\-1\\ when the board lies face up, \\1\\ when it lies face down."
+            }
         }
     }
 }

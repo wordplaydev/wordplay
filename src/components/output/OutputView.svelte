@@ -10,6 +10,7 @@
     } from '#components/output/editHandles.ts';
     import type { GateBlock, GateWarning } from '#components/output/gate.ts';
     import SensorMonitor from '#components/output/SensorMonitor.svelte';
+    import MicroBitLightsView from '#components/output/MicroBitLightsView.svelte';
     import { SensorPanelStack } from '#components/output/SensorPanelStack.svelte.ts';
     import StageView from '#components/output/StageView.svelte';
     import StartGate from '#components/output/StartGate.svelte';
@@ -91,6 +92,17 @@
         type BrowserFamily,
         type PermissionName,
     } from '#input/permissions.ts';
+    import {
+        connectMicroBit,
+        declineMicroBit,
+        MicroBitAskedStore,
+        MicroBitDeclinedStore,
+        MicroBitDroppedStore,
+        MicroBitStatusStore,
+        MicroBitLinkingStore,
+        prepareMicroBit,
+        showMicroBitLights,
+    } from '#input/MicroBit/MicroBitSource.ts';
     import Pitch from '#input/Pitch/Pitch.ts';
     import Placement from '#input/Placement/Placement.ts';
     import Pointer from '#input/Pointer/Pointer.ts';
@@ -735,8 +747,34 @@
         })),
     );
 
-    /** All reasons the gate shows: pending permissions plus content warnings. */
-    const gateWarnings = $derived([...permissionWarnings, ...warnings]);
+    /** Whether the project uses a micro:bit and this page hasn't asked for one yet. */
+    const pendingMicroBit = $derived(
+        project.usesMicroBit() && !$MicroBitAskedStore,
+    );
+
+    /** Load the connection library before Start is clicked, so the browser's
+     *  picker opens while the click still counts as a user gesture. */
+    $effect(() => {
+        if (pendingMicroBit) untrack(() => prepareMicroBit());
+    });
+
+    const microBitWarnings = $derived<GateWarning[]>(
+        pendingMicroBit
+            ? [
+                  {
+                      kind: 'microbit',
+                      supported: $MicroBitStatusStore !== 'unsupported',
+                  },
+              ]
+            : [],
+    );
+
+    /** All reasons the gate shows: pending permissions, a board to connect, and content warnings. */
+    const gateWarnings = $derived([
+        ...permissionWarnings,
+        ...microBitWarnings,
+        ...warnings,
+    ]);
 
     /** Show the pre-evaluation gate only before the evaluator has started —
      *  afterwards, permission denial flows through the exception branch, and
@@ -746,6 +784,52 @@
             (gateWarnings.length > 0 || blocks.length > 0),
     );
 
+    /** The program uses a board and none is connected (a guide example that
+     *  played without the gate, a closed picker, or a board that dropped out), so
+     *  the stage is covered with a card saying so until the student connects one
+     *  or chooses to run without. The program keeps running behind it. */
+    const missingMicroBit = $derived<GateWarning | undefined>(
+        interactive &&
+            !needsGate &&
+            !$MicroBitDeclinedStore &&
+            // Kept up while a chosen board connects, so the card can say so.
+            ($MicroBitStatusStore === 'disconnected' ||
+                $MicroBitLinkingStore) &&
+            project.usesMicroBit()
+            ? { kind: 'microbit-missing', dropped: $MicroBitDroppedStore }
+            : undefined,
+    );
+
+    /** Choosing a board closes the browser's picker seconds before it connects, so say it is connecting. */
+    $effect(() => {
+        if (!$MicroBitLinkingStore) return;
+        untrack(() => {
+            if (announce && $announce)
+                $announce(
+                    'microbit',
+                    $locales.getLanguages()[0],
+                    $locales.getPrimaryPlainText(
+                        (l) => l.ui.output.microbit.connecting,
+                    ),
+                );
+        });
+    });
+
+    /** A board dropping out changes nothing a screen reader would otherwise hear, so say so once. */
+    $effect(() => {
+        // Only the drop itself is a dependency; an edit to the project must not say it again.
+        if (!$MicroBitDroppedStore) return;
+        untrack(() => {
+            if (interactive && project.usesMicroBit() && announce && $announce)
+                $announce(
+                    'microbit',
+                    $locales.getLanguages()[0],
+                    $locales.getPrimaryPlainText(
+                        (l) => l.ui.output.microbit.dropped.header,
+                    ),
+                );
+        });
+    });
     /** The camera models still downloading, with a label for the gate. Each
      *  status only loads when the project actually uses that stream, so this is
      *  implicitly scoped to the running project. */
@@ -910,12 +994,25 @@
             : undefined,
     );
 
+    /** Whether the micro:bit setup dialog is open; it is loaded only once asked for. */
+    let settingUpMicroBit = $state(false);
+    const setUpBoard = {
+        label: (l: LocaleText) => l.ui.output.microbit.setup.open.label,
+        tip: (l: LocaleText) => l.ui.output.microbit.setup.open.tip,
+        action: () => (settingUpMicroBit = true),
+        testid: 'microbit-setup-open',
+    };
+
     /** Ask the browser while the click is still a user gesture, since the
      *  stream's own request comes later and WebKit may refuse it unprompted. */
     function handleStart() {
+        // The board's picker is asked for first, since it is the one that
+        // must open inside the click; a program runs on defaults without one.
+        const board = pendingMicroBit ? connectMicroBit() : undefined;
         const pending = [...pendingPermissions];
         if (pending.length === 0) {
-            onacknowledge?.();
+            if (board) board.then(() => onacknowledge?.());
+            else onacknowledge?.();
             return;
         }
         Promise.all(
@@ -2560,6 +2657,14 @@
         }
     });
 
+    // The board shows the first display the stage holds, but only while playing:
+    // a paused stage being scrubbed through its past is a preview, as with speech.
+    let microBitLights = $derived(stageValue?.getMicroBitLights()[0]);
+    $effect(() => {
+        if (interactive && playing && microBitLights !== undefined)
+            showMicroBitLights(microBitLights.matrix);
+    });
+
     // Collect all Say outputs from the stage each evaluation, ignoring blank
     // text so a conditional that evaluates to Say('') stays silent. A `Say` a
     // `Phrase`'s speech bubble carries is spoken alongside them, on the same
@@ -3200,12 +3305,44 @@
                 {/if}
             </div>
         {/if}
-        {#if needsGate || downloading !== undefined}
+        {#if missingMicroBit !== undefined && downloading === undefined}
+            <StartGate
+                warnings={[missingMicroBit]}
+                blocks={[]}
+                connecting={$MicroBitLinkingStore}
+                onstart={() => void connectMicroBit()}
+                start={{
+                    label: (l) => l.ui.output.microbit.retry.label,
+                    tip: (l) => l.ui.output.microbit.retry.tip,
+                    testid: 'microbit-connect',
+                }}
+                others={[
+                    {
+                        label: (l) => l.ui.output.microbit.without.label,
+                        tip: (l) => l.ui.output.microbit.without.tip,
+                        action: declineMicroBit,
+                        testid: 'microbit-without',
+                    },
+                    setUpBoard,
+                ]}
+            />
+        {:else if needsGate || downloading !== undefined}
             <StartGate
                 warnings={needsGate ? gateWarnings : []}
                 blocks={needsGate ? blocks : []}
                 onstart={handleStart}
+                connecting={needsGate &&
+                    pendingMicroBit &&
+                    $MicroBitLinkingStore}
                 {downloading}
+                start={needsGate && pendingMicroBit
+                    ? {
+                          label: (l) => l.ui.output.microbit.start.label,
+                          tip: (l) => l.ui.output.microbit.start.tip,
+                          testid: 'start-gate-start',
+                      }
+                    : undefined}
+                others={needsGate && pendingMicroBit ? [setUpBoard] : []}
             />
             <!-- If there's an exception, show that. -->
         {:else if exception !== undefined}
@@ -3348,8 +3485,13 @@
             </div>
         {/if}
         <!-- Stage controls dock: stream status chips (Hand/Face loading, sensors) + keyboard input -->
-        {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys)}
+        {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream || (interactive && listensForKeys) || (interactive && microBitLights !== undefined)}
             <div class="stage-controls-dock">
+                <!-- In the dock rather than the stage, so it stacks above the corner's
+                     chips and monitors instead of drawing over them. -->
+                {#if interactive && microBitLights !== undefined}
+                    <MicroBitLightsView lights={microBitLights} />
+                {/if}
                 <!-- Corner status chips: Hand/Face loading indicators, sensor monitors -->
                 {#if musicLoadingLabel !== undefined || outlineLabel !== undefined || handLandmarkerStatus.loading || faceLandmarkerStatus.loading || objectDetectorStatus.loading || hasMicrophoneStream || hasCameraStream}
                     <div class="stage-controls-row">
@@ -3487,6 +3629,16 @@
         </form>
     {/if}
 </section>
+
+<!-- Loaded only once asked for, so its USB library reaches no page that never sets up a board. -->
+{#if settingUpMicroBit}
+    {#await import('#components/output/MicroBitSetup.svelte') then { default: MicroBitSetup }}
+        <MicroBitSetup
+            bind:show={settingUpMicroBit}
+            onconnect={(name) => void connectMicroBit(name)}
+        />
+    {/await}
+{/if}
 
 <style>
     /* Sits over the stage so it's reachable however the stage is laid out,

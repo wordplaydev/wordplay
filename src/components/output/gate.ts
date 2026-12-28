@@ -13,6 +13,10 @@ import type { PhotosensitivityRisk } from '#output/PhotosensitivityAnalysis.ts';
  */
 export type GateWarning =
     | { kind: 'permission'; permission: PermissionName }
+    // supported: false ⇒ this browser has no Web Bluetooth, so the project runs without a board.
+    | { kind: 'microbit'; supported: boolean }
+    // A program that uses a board is running without one; dropped ⇒ one was connected and went away.
+    | { kind: 'microbit-missing'; dropped: boolean }
     // moderated: true ⇒ a moderator flagged it; false ⇒ not yet moderated.
     | { kind: 'moderation'; flag: Flag; moderated: boolean }
     | { kind: 'photosensitivity'; risk: PhotosensitivityRisk }
@@ -27,6 +31,14 @@ export function gateItemDescription(
     switch (item.kind) {
         case 'permission':
             return (l) => l.ui.output.permission[item.permission];
+        case 'microbit':
+            return item.supported
+                ? (l) => l.ui.output.microbit.connect
+                : (l) => l.ui.output.microbit.unsupported;
+        case 'microbit-missing':
+            return item.dropped
+                ? (l) => l.ui.output.microbit.dropped.explanation
+                : (l) => l.ui.output.microbit.missing.explanation;
         case 'moderation':
             return (l) => l.moderation.flags[item.flag];
         case 'photosensitivity':
@@ -41,6 +53,10 @@ export function gateItemKey(item: GateWarning | GateBlock): string {
     switch (item.kind) {
         case 'permission':
             return `permission-${item.permission}`;
+        case 'microbit':
+            return 'microbit';
+        case 'microbit-missing':
+            return 'microbit-missing';
         case 'moderation':
             return `moderation-${item.flag}`;
         case 'photosensitivity':
@@ -55,6 +71,9 @@ export function gateItemEmoji(item: GateWarning | GateBlock): string {
     switch (item.kind) {
         case 'permission':
             return item.permission === Permission.Microphone ? '🎤' : '📷';
+        case 'microbit':
+        case 'microbit-missing':
+            return '📶';
         case 'moderation':
             return '⚠️';
         case 'photosensitivity':

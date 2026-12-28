@@ -393,6 +393,10 @@
         "music": {
             "name": "$~সংগীত",
             "description": "$~গান, বাদ্যযন্ত্র, এবং টাইপোগ্রাফি যা তালের সাথে নড়ে।"
+        },
+        "microbit": {
+            "name": "$?micro:bit",
+            "description": "$?Projects that use a BBC micro:bit's buttons, tilt, and lights."
         }
     },
     "system": {

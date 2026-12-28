@@ -2251,6 +2251,21 @@
                 "names": "$~數量"
             },
             "summary": "$~$#count[$count 個輸出]嘅$description"
+        },
+        "MicroBitLights": {
+            "doc": [
+                "$?I light up the 5×5 display on a <BBC micro:bit@https://microbit.org>, and show the same lights on @Stage, so you can see them with or without a board.",
+                "Give me five rows of five @Boolean, ⊤ for a light that's on and ⊥ for one that's off:",
+                "\\MicroBitLights([\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊤ ⊥ ⊤ ⊥]\n[⊥ ⊥ ⊥ ⊥ ⊥]\n[⊤ ⊥ ⊥ ⊥ ⊤]\n[⊥ ⊤ ⊤ ⊤ ⊥]\n])\\",
+                "Rows or lights I'm not given are off. I change the board's lights whenever the rows I'm given change, so a @MicroBitButton can switch between pictures:",
+                "\\MicroBitLights(MicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]])\\"
+            ],
+            "names": ["$?MicroBitLights"],
+            "rows": {
+                "doc": "$?Five rows of five lights, ⊤ for on and ⊥ for off.",
+                "names": "$?rows"
+            },
+            "defaultDescription": "$?micro:bit lights, $#count[$count light|$count lights] on, by row: $rows"
         }
     }
 }

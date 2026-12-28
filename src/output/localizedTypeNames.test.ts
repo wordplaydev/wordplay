@@ -35,13 +35,13 @@ function stageContentType(locale: LocaleText) {
 
 test('Stage declares its content in the project language', () => {
     expect(stageContentType(es)).toBe(
-        '[Frase|Figura|Imagen|Grupo|decir|Música]',
+        '[Frase|Figura|Imagen|Grupo|decir|Música|MicroBitLights]',
     );
 });
 
 test('en-US basis types are unchanged', () => {
     expect(stageContentType(DefaultLocale)).toBe(
-        '[Phrase|Shape|Image|Group|Say|Music]',
+        '[Phrase|Shape|Image|Group|Say|Music|MicroBitLights]',
     );
 });
 

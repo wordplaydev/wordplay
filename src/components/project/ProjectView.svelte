@@ -103,6 +103,7 @@
         type ArrangementType,
     } from '#db/settings/Arrangement.ts';
     import { consent, refreshConsentFromBrowser } from '#input/permissions.ts';
+    import { MicroBitAskedStore } from '#input/MicroBit/MicroBitSource.ts';
     import type Locale from '#locale/Locale.ts';
     import { withoutAnnotations } from '#locale/withoutAnnotations.ts';
     import Evaluate from '#nodes/Evaluate.ts';
@@ -1681,6 +1682,11 @@
         ),
     );
 
+    /** The start gate asks for a micro:bit once per page, and holds the program until it has. */
+    const pendingMicroBit = $derived(
+        project.usesMicroBit() && !$MicroBitAskedStore,
+    );
+
     /** When the project's required permissions change, see if the browser already granted them. */
     $effect(() => {
         for (const permission of requiredPermissions) {
@@ -1793,6 +1799,7 @@
     let updateTimer = $state<NodeJS.Timeout | undefined>(undefined);
     $effect(() => {
         if (pendingPermissions.size > 0) return;
+        if (pendingMicroBit) return;
         if (gate.gated) return;
         if (!$evaluator.isStarted()) {
             $evaluator.start();
