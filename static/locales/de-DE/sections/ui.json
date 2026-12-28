@@ -919,6 +919,47 @@
             "outline": {
                 "loading": "$~Ich warte auf die Buchstabenformen, bevor sich etwas bewegt…",
                 "boxes": "$~Die Buchstabenformen konnten nicht geladen werden. Darum stoßen diese Wörter wie Kästen an andere Dinge."
+            },
+            "microbit": {
+                "connect": "$~ein BBC micro:bit, das dein Browser dich auswählen lässt",
+                "unsupported": "$~ein BBC micro:bit, mit dem sich dieser Browser nicht verbinden kann, deshalb läuft das Projekt ohne eins",
+                "missing": {
+                    "header": "$~Kein micro:bit verbunden",
+                    "explanation": "$~Dieses Projekt nutzt ein BBC micro:bit. Solange keins verbunden ist, tut es so, als läge ein Board flach und unberührt da, und zeigt die Lichter des Boards auf der Bühne."
+                },
+                "dropped": {
+                    "header": "$~Dein micro:bit wurde getrennt",
+                    "explanation": "$~Vielleicht ist die Batterie leer oder das Board ist zu weit weg. Das Projekt behält das Letzte, was das Board gesendet hat, bis es wieder da ist."
+                },
+                "retry": {
+                    "label": "$~Verbinden",
+                    "tip": "$~Wähle ein micro:bit zum Verbinden über Bluetooth"
+                },
+                "without": {
+                    "label": "$~Ohne fortfahren",
+                    "tip": "$~Weiterlaufen, als läge ein Board flach da"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Ein Board einrichten",
+                        "tip": "$~Wordplay über USB auf einem micro:bit installieren, damit es sich verbinden kann"
+                    },
+                    "header": "$~Ein micro:bit einrichten",
+                    "explanation": "$~Stecke dein micro:bit mit einem USB-Kabel an diesen Computer an und wähle es dann aus. Wordplay installiert, was das Board für die Verbindung über Bluetooth braucht. Das dauert etwa 15 Sekunden. Danach nennt Wordplay dir den Namen des Boards, damit du es beim Verbinden findest.",
+                    "choose": {
+                        "label": "$~Board auswählen",
+                        "tip": "$~Wähle das micro:bit, das per USB angeschlossen ist"
+                    },
+                    "installing": "$~Installation läuft. Lass das Board angeschlossen.",
+                    "installed": "$~Fertig! Dieses Board heißt *$name*. Wähle beim Verbinden *BBC micro:bit [$name]*. Du kannst es zuerst abstecken und mit einer Batterie betreiben.",
+                    "failed": "$~Das hat nicht geklappt. Stecke das Board ab, stecke es wieder an und versuche es noch einmal.",
+                    "unsupported": "$~Dieser Browser kann ein Board nicht über USB erreichen. Probiere Chrome oder Edge auf einem Computer."
+                },
+                "start": {
+                    "label": "$~Verbinden und starten",
+                    "tip": "$~Wähle ein micro:bit zum Verbinden über Bluetooth und starte dann das Projekt"
+                },
+                "connecting": "$~Verbindung zu deinem micro:bit wird hergestellt…"
             }
         },
         "timeline": {
@@ -1065,6 +1106,10 @@
                 "text": {
                     "header": "$~Text",
                     "explanation": "$~/Text aus dem Web und die Formen von Buchstaben./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Was die Tasten, die Neigung und die Bewegungen eines BBC micro:bit sagen./"
                 }
             },
             "how": {

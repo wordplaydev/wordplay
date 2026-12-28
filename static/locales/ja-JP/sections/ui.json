@@ -934,6 +934,47 @@
             "outline": {
                 "loading": "$~動き出す前に、文字の形を待っています…",
                 "boxes": "$~文字の形をダウンロードできなかったので、これらの言葉は箱のようなものとしてぶつかります。"
+            },
+            "microbit": {
+                "connect": "$~BBC micro:bit（ブラウザーが選ぶように聞いてきます）",
+                "unsupported": "$~BBC micro:bit（このブラウザーでは接続できないので、プロジェクトはボードなしで動きます）",
+                "missing": {
+                    "header": "$~micro:bit がつながっていません",
+                    "explanation": "$~このプロジェクトは BBC micro:bit を使います。つながるまでは、ボードが平らな場所に置かれて、さわられていないものとして動きます。ボードのライトはステージに表示されます。"
+                },
+                "dropped": {
+                    "header": "$~micro:bit の接続が切れました",
+                    "explanation": "$~電池が切れたか、はなれすぎたのかもしれません。ボードがもどるまで、プロジェクトはボードが最後に伝えた内容を使い続けます。"
+                },
+                "retry": {
+                    "label": "$~接続",
+                    "tip": "$~Bluetooth で接続する micro:bit を選びます"
+                },
+                "without": {
+                    "label": "$~ボードなしで実行",
+                    "tip": "$~ボードが平らに置かれているものとして動かし続けます"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~ボードをセットアップ",
+                        "tip": "$~USB で micro:bit に Wordplay をインストールして、接続できるようにします"
+                    },
+                    "header": "$~micro:bit をセットアップ",
+                    "explanation": "$~USB ケーブルで micro:bit をこのコンピューターにつなぎ、選んでください。Wordplay が、ボードが Bluetooth で通信するために必要なものをインストールします。約15秒かかります。そのあと、ボードの名前をお知らせします。接続するときの目印になります。",
+                    "choose": {
+                        "label": "$~ボードを選ぶ",
+                        "tip": "$~USB でつないだ micro:bit を選びます"
+                    },
+                    "installing": "$~インストール中です。ボードをつないだままにしてください。",
+                    "installed": "$~できました！このボードの名前は *$name* です。接続するときは *BBC micro:bit [$name]* を選んでください。USB をぬいて、電池で動かしてもかまいません。",
+                    "failed": "$~うまくいきませんでした。ボードを一度ぬいて、もう一度つないで、やり直してください。",
+                    "unsupported": "$~このブラウザーでは USB でボードに接続できません。コンピューターの Chrome か Edge を使ってみてください。"
+                },
+                "start": {
+                    "label": "$~接続して開始",
+                    "tip": "$~Bluetooth で接続する micro:bit を選んで、プロジェクトを開始します"
+                },
+                "connecting": "$~micro:bit に接続しています…"
             }
         },
         "timeline": {
@@ -1080,6 +1121,10 @@
                 "text": {
                     "header": "$~テキスト",
                     "explanation": "$~/ウェブのテキストと、文字のかたち/"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bitのボタン、かたむき、動きがつたえること。/"
                 }
             },
             "how": {

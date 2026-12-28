@@ -393,6 +393,10 @@
         "music": {
             "name": "$~موسيقى",
             "description": "$~أغانٍ وآلات وطباعة تتحرّك مع الإيقاع."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~مشاريع تستخدم أزرار BBC micro:bit وميلانه وأضواءه."
         }
     },
     "system": {

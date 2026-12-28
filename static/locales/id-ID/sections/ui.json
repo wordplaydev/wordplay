@@ -1192,6 +1192,47 @@
             "outline": {
                 "loading": "$~Menunggu bentuk huruf sebelum ada yang bergerak…",
                 "boxes": "$~Bentuk huruf gagal diunduh, jadi kata-kata ini menabrak benda seperti kotak."
+            },
+            "microbit": {
+                "connect": "$~sebuah BBC micro:bit, yang akan diminta oleh peramban Anda untuk dipilih",
+                "unsupported": "$~sebuah BBC micro:bit, yang tidak dapat disambungkan oleh peramban ini, jadi proyek akan berjalan tanpanya",
+                "missing": {
+                    "header": "$~Tidak ada micro:bit yang tersambung",
+                    "explanation": "$~Proyek ini memakai BBC micro:bit. Sebelum ada yang tersambung, proyek bertindak seolah-olah papan tergeletak datar dan tidak disentuh, lalu menampilkan lampu papan di panggung."
+                },
+                "dropped": {
+                    "header": "$~micro:bit Anda terputus",
+                    "explanation": "$~Mungkin baterainya habis atau papan terlalu jauh. Proyek menyimpan pesan terakhir dari papan sampai papan tersambung lagi."
+                },
+                "retry": {
+                    "label": "$~Sambungkan",
+                    "tip": "$~Pilih micro:bit untuk disambungkan lewat Bluetooth"
+                },
+                "without": {
+                    "label": "$~Jalankan tanpa papan",
+                    "tip": "$~Tetap berjalan seolah-olah papan tergeletak datar"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Siapkan papan",
+                        "tip": "$~Pasang Wordplay di micro:bit lewat USB, supaya bisa tersambung"
+                    },
+                    "header": "$~Siapkan micro:bit",
+                    "explanation": "$~Colokkan micro:bit ke komputer ini dengan kabel USB, lalu pilih. Wordplay memasang yang dibutuhkan papan untuk berbicara lewat Bluetooth. Ini memakan waktu sekitar 15 detik. Setelah itu, Wordplay memberi tahu nama papan, supaya Anda bisa menemukannya saat menyambungkan.",
+                    "choose": {
+                        "label": "$~Pilih papan",
+                        "tip": "$~Pilih micro:bit yang dicolokkan lewat USB"
+                    },
+                    "installing": "$~Sedang memasang. Biarkan papan tetap tercolok.",
+                    "installed": "$~Selesai! Papan ini bernama *$name*. Saat menyambungkan, pilih *BBC micro:bit [$name]*. Anda boleh mencabutnya dan menyalakannya dengan baterai lebih dulu.",
+                    "failed": "$~Itu tidak berhasil. Cabut papan, colokkan lagi, lalu coba sekali lagi.",
+                    "unsupported": "$~Peramban ini tidak dapat menjangkau papan lewat USB. Coba Chrome atau Edge di komputer."
+                },
+                "start": {
+                    "label": "$~Sambungkan dan mulai",
+                    "tip": "$~Pilih micro:bit untuk disambungkan lewat Bluetooth, lalu mulai proyek"
+                },
+                "connecting": "$~Menyambungkan ke micro:bit Anda…"
             }
         },
         "timeline": {
@@ -1346,6 +1387,10 @@
                 "text": {
                     "header": "$~Teks",
                     "explanation": "$~/Teks dari web, dan bentuk huruf./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Apa kata tombol, kemiringan, dan gerakan BBC micro:bit./"
                 }
             },
             "mode": {

@@ -937,6 +937,55 @@
                 "names": "$~aAguardar",
                 "doc": "$~Se o @Scene está parado: à espera que um @Boolean se torne verdadeiro, ou retido por @Scene/pause. É isto que uma dica de /prima qualquer tecla/ deve observar."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~BotãoMicroBit",
+            "doc": [
+                "$~Eu digo se um botão de uma <BBC micro:bit@https://microbit.org> está premido, como um @stream de @Boolean.",
+                "Dê-me \\'A'\\ ou \\'B'\\ para os dois botões da frente, ou \\'logótipo'\\ para o logótipo dourado por cima das luzes, que se prime ao tocar-lhe.",
+                "\\Frase(BotãoMicroBit('B') → '')\\",
+                "Preciso de uma micro:bit ligada por Bluetooth, que o @wordplay pede quando o seu programa começa. Sem uma, fico \\⊥\\, por isso o seu programa continua a funcionar."
+            ],
+            "button": {
+                "names": "$~botão",
+                "doc": "$~Qual o botão a ouvir: \\'A'\\, \\'B'\\ ou \\'logótipo'\\. Estes ficam em inglês, seja qual for o @language em que escreve, porque são os nomes impressos na placa."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~InclinaçãoMicroBit",
+            "doc": [
+                "$~Eu digo como uma <BBC micro:bit@https://microbit.org> está inclinada, como um @stream de @Acceleration.",
+                "A gravidade puxa a placa o tempo todo. Deitada e virada para cima, essa força passa a direito por ela, por isso sou \\Aceleração(0 0 -1)\\. Se inclinar a placa para o lado, parte da força passa para /x/; se a inclinar para a frente ou para trás, parte passa para /y/.",
+                "Experimente mover um @Phrase ao inclinar a placa:",
+                "\\inclinar2: InclinaçãoMicroBit()\nFrase('🐟' local: Local(inclinar2.x · 5m inclinar2.y · 5m))\\",
+                "Se abanar a placa, posso passar de \\1\\ ou de \\-1\\, porque abanar soma-se à força da gravidade.",
+                "Preciso de uma micro:bit ligada por Bluetooth, que o @wordplay pede quando o seu programa começa. Sem uma, fico deitada na horizontal, por isso o seu programa continua a funcionar."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~GestoMicroBit",
+            "doc": [
+                "$~Eu digo o último gesto que uma <BBC micro:bit@https://microbit.org> notou, como um @stream de @Text.",
+                "Os gestos são \\'abanar'\\, \\'virado para cima'\\, \\'virado para baixo'\\, \\'inclinar para a esquerda'\\, \\'inclinar para a direita'\\, \\'inclinar para cima'\\, \\'inclinar para baixo'\\, \\'queda livre'\\ e \\'2g'\\, \\'3g'\\, \\'6g'\\ e \\'8g'\\ para empurrões repentinos de força crescente. Ficam em inglês, seja qual for o @language em que escreve, para que um programa os possa comparar.",
+                "\\Frase(GestoMicroBit() = 'shake' ? '🎉' '🙂')\\",
+                "Preciso de uma micro:bit ligada por Bluetooth, que o @wordplay pede quando o seu programa começa. Sem uma, fico \\'virado para cima'\\, por isso o seu programa continua a funcionar."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Aceleração",
+            "doc": "$~Venho de @MicroBitTilt e digo com que força uma micro:bit está a ser puxada em cada uma das suas três direções, em gravidades. Uma placa deitada e virada para cima é \\Aceleração(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~A força de um lado para o outro: para a borda direita é positiva."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~A força da frente para trás."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~A força de cima para baixo: \\-1\\ quando a placa está virada para cima, \\1\\ quando está virada para baixo."
+            }
         }
     }
 }

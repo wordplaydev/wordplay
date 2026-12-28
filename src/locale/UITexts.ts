@@ -1592,6 +1592,54 @@ type UITexts = {
             /** [plain] Chip shown when an instrument's recordings couldn't load and it will sound synthesized */
             synthesized: Template<['instruments']>;
         };
+        /** Asking for a BBC micro:bit, for projects that use one */
+        microbit: {
+            /** [plain] Start gate item for a project that uses a BBC micro:bit; the browser will then ask which board to connect */
+            connect: string;
+            /** [plain] Start gate item for a project that uses a BBC micro:bit, in a browser that can't connect to one */
+            unsupported: string;
+            /** The card over the stage while a project that reads a BBC micro:bit runs with none connected */
+            missing: {
+                /** [plain] The card's heading */
+                header: string;
+                /** [formatted] What is happening and what the project does meanwhile */
+                explanation: FormattedText;
+            };
+            /** The same card after a connected BBC micro:bit stops answering */
+            dropped: {
+                /** [plain] The card's heading */
+                header: string;
+                /** [formatted] What is happening and what the project does meanwhile */
+                explanation: FormattedText;
+            };
+            /** The start gate's button for a project that uses a BBC micro:bit: asks the browser for a board, then starts */
+            start: ButtonText;
+            /** The card's button that asks the browser for a BBC micro:bit */
+            retry: ButtonText;
+            /** The card's button that keeps the project running without a BBC micro:bit */
+            without: ButtonText;
+            /** [plain] Shown on the start gate and the card after a board is chosen in the browser's picker, while the connection is made */
+            connecting: string;
+            /** Setting up a BBC micro:bit over USB: installing Wordplay's firmware and remembering the board's name */
+            setup: {
+                /** The button on the card and the start gate that opens setup */
+                open: ButtonText;
+                /** [plain] The setup dialog's heading */
+                header: string;
+                /** [formatted] What setup does and what to plug in */
+                explanation: FormattedText;
+                /** The button that opens the browser's USB picker and installs */
+                choose: ButtonText;
+                /** [plain] Shown beside the progress bar while installing; the board must stay plugged in */
+                installing: string;
+                /** [formatted] Shown once installed; $name is the board's five-letter Bluetooth name, which the browser's picker shows in brackets after "BBC micro:bit" */
+                installed: Template<['name']>;
+                /** [plain] Shown when installing failed */
+                failed: string;
+                /** [plain] Shown in a browser that can't reach a board over USB */
+                unsupported: string;
+            };
+        };
         /** Chips explaining why output that collides by its letter shapes
          *  hasn't started moving, or why it collides by boxes instead */
         outline: {

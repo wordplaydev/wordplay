@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Humne Safari mein ek masla theek kiya jis mein sign in karte hi doosra page kholne se aap ke mansoobe aap ki device par mehfooz hona band ho sakte the.",
         "e69358457a346": "$~Humne ek masla theek kar diya hai, jis mein poore sabaq tak khuli chhoori hui page dheere dheere sust ho jaati thi.",
         "e058fc7f042a0": "$~<Atiya dein@https://wordplay.dev/donate> page ab andaaza lagata hai ke Wordplay ko chalaane mein har maheene kitna kharcha aata hai. Slider se aap dekh sakte hain ke mazeed jamaaton ka kharcha kitna hoga.",
-        "e99994093b652": "$~Hamne ek masla theek kiya: jis chat mein abhi koi paighaam nahin tha, woh keyboard se khulti nahin thi."
+        "e99994093b652": "$~Hamne ek masla theek kiya: jis chat mein abhi koi paighaam nahin tha, woh keyboard se khulti nahin thi.",
+        "e512be7fb5620": "$~Ab programs Bluetooth ke zariye BBC micro:bit ke buttons, jhukaao, ishaaron aur lights istemaal kar sakte hain. Misaalon ki ek nayi micro:bit numaish gah bhi hai, aur <Rehnuma@https://wordplay.dev/guide> mein \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ aur \\MicroBitLights\\ maujood hain. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

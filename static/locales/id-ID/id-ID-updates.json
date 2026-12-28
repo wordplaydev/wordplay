@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Kami memperbaiki masalah di Safari ketika membuka halaman lain tepat setelah masuk bisa membuat proyekmu berhenti tersimpan di perangkatmu.",
         "e69358457a346": "$~Kami memperbaiki masalah ketika halaman yang dibiarkan terbuka selama satu pelajaran penuh perlahan menjadi semakin lambat.",
         "e058fc7f042a0": "$~Halaman <Menyumbangkan@https://wordplay.dev/donate> sekarang memperkirakan biaya setiap bulan untuk menjaga Wordplay tetap berjalan, dengan penggeser untuk melihat berapa biaya jika ada lebih banyak kelas.",
-        "e99994093b652": "$~Kami memperbaiki masalah ketika obrolan yang belum punya pesan tidak bisa dijangkau dengan papan ketik."
+        "e99994093b652": "$~Kami memperbaiki masalah ketika obrolan yang belum punya pesan tidak bisa dijangkau dengan papan ketik.",
+        "e512be7fb5620": "$~Program sekarang bisa memakai tombol, kemiringan, gerakan, dan lampu BBC micro:bit lewat Bluetooth, dengan galeri contoh micro:bit yang baru serta \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, dan \\MicroBitLights\\ di <Memandu@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

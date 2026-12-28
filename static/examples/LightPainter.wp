@@ -1,0 +1,44 @@
+🖌️
+"Light Painter"/en
+=== start/en
+¶Paint pictures on your micro:bit's lights. Button A moves the cursor right,
+button B moves it down, and touching the logo turns the light under it on or
+off. On the stage the cursor is the orange light; on the board it blinks.
+
+The painting is a list of twenty-five lights, one row after another. Changing
+one light makes a new list with that light replaced, and the board and the stage
+both draw from it.¶
+
+a: MicroBitButton('A')
+b: MicroBitButton('B')
+logo: MicroBitButton('logo')
+
+¶Where the cursor is, wrapping back to the start at each edge.¶
+column: 1 … ∆ a … a ? (column % 5) + 1 column
+row: 1 … ∆ b … b ? (row % 5) + 1 row
+spot: ((row - 1) · 5) + column
+
+o: ⊥
+painting: [o o o o o o o o o o o o o o o o o o o o o o o o o] … ∆ logo … logo ? painting.replace(spot ~painting[spot]) painting
+
+¶The board's lights can only be on or off, so there the cursor blinks, slowly
+enough to tell from a painted light.¶
+blink: ((Time(600ms) ÷ 600ms).roundDown() % 2) = 0
+cells: [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25]
+shown: cells.translate(ƒ(index•#) (index = spot) & blink ? ~painting[index] painting[index])
+
+[
+	Group(
+		Stack('|' 0.6m)
+		[
+			Group(
+				Grid(5 5 0.2m)
+				cells.translate(
+					ƒ(index•#) Phrase(painting[index] ? '●' '○' size: 1m color: (index = spot) ? Color(60% 90 40°) ø)
+				)
+			)
+			Phrase('A moves right, B moves down, the logo paints.' size: 0.45m wrap: 6m alignment: '|')
+		]
+	)
+	MicroBitLights([1 2 3 4 5].translate(ƒ(r•#) shown.subsequence(((r - 1) · 5) + 1 r · 5)))
+]

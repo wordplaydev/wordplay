@@ -2257,6 +2257,21 @@
                 "names": "$~jumlah"
             },
             "summary": "$~$description dari $#count[$count keluaran]"
+        },
+        "MicroBitLights": {
+            "doc": [
+                "$~Aku menyalakan layar 5×5 pada <BBC micro:bit@https://microbit.org>, dan menampilkan lampu yang sama di @Stage, jadi kamu bisa melihatnya dengan atau tanpa papan.",
+                "Berikan aku lima baris yang masing-masing berisi lima @Boolean, ⊤ untuk lampu yang menyala dan ⊥ untuk lampu yang mati:",
+                "\\LampuMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Baris atau lampu yang tidak kamu berikan akan mati. Aku mengubah lampu pada papan setiap kali baris yang kuterima berubah, jadi sebuah @MicroBitButton bisa berganti-ganti gambar:",
+                "\\LampuMicroBit(\n\tTombolMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+            ],
+            "names": ["$~LampuMicroBit"],
+            "rows": {
+                "doc": "$~Lima baris yang masing-masing berisi lima lampu, ⊤ untuk menyala dan ⊥ untuk mati.",
+                "names": "$~baris"
+            },
+            "defaultDescription": "$~Lampu micro:bit, $#count[$count lampu] menyala, per baris: $rows"
         }
     }
 }

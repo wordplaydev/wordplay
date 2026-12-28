@@ -1197,6 +1197,47 @@
             "outline": {
                 "loading": "$~Naghihintay sa hugis ng mga titik bago gumalaw ang anumang bagay…",
                 "boxes": "$~Hindi na-download ang hugis ng mga titik, kaya ang mga salitang ito ay tumatama sa mga bagay na parang mga kahon."
+            },
+            "microbit": {
+                "connect": "$~isang BBC micro:bit, na hihilingin ng iyong browser na piliin mo",
+                "unsupported": "$~isang BBC micro:bit, na hindi makakakonekta ang browser na ito, kaya tatakbo ang proyekto nang wala nito",
+                "missing": {
+                    "header": "$~Walang nakakonektang micro:bit",
+                    "explanation": "$~Gumagamit ang proyektong ito ng BBC micro:bit. Hangga't walang nakakonekta, kikilos ito na parang nakahiga at walang humahawak ang board, at ipapakita sa entablado ang mga ilaw ng board."
+                },
+                "dropped": {
+                    "header": "$~Nadiskonekta ang iyong micro:bit",
+                    "explanation": "$~Maaaring naubusan ito ng baterya o lumayo nang sobra. Itatago ng proyekto ang huling sinabi ng board hanggang sa bumalik ito."
+                },
+                "retry": {
+                    "label": "$~Kumonekta",
+                    "tip": "$~Pumili ng micro:bit na ikokonekta sa pamamagitan ng Bluetooth"
+                },
+                "without": {
+                    "label": "$~Tumakbo nang wala",
+                    "tip": "$~Magpatuloy sa pagtakbo na parang nakahiga ang board"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Mag-set up ng board",
+                        "tip": "$~Ilagay ang Wordplay sa isang micro:bit sa pamamagitan ng USB, para makakonekta ito"
+                    },
+                    "header": "$~Mag-set up ng micro:bit",
+                    "explanation": "$~Isaksak ang iyong micro:bit sa computer na ito gamit ang USB cable, pagkatapos ay piliin ito. Ilalagay ng Wordplay ang kailangan ng board para makipag-usap sa pamamagitan ng Bluetooth, na tumatagal nang mga 15 segundo, at pagkatapos ay sasabihin nito ang pangalan ng board, para mahanap mo ito kapag kumokonekta ka.",
+                    "choose": {
+                        "label": "$~Pumili ng board",
+                        "tip": "$~Piliin ang micro:bit na nakasaksak sa USB"
+                    },
+                    "installing": "$~Nag-i-install. Panatilihing nakasaksak ang board.",
+                    "installed": "$~Tapos na! Ang pangalan ng board na ito ay *$name*. Kapag kumonekta ka, piliin ang *BBC micro:bit [$name]*. Maaari mo muna itong tanggalin sa saksakan at pagaganahin gamit ang baterya.",
+                    "failed": "$~Hindi ito gumana. Tanggalin ang board sa saksakan, isaksak itong muli, at subukan ulit.",
+                    "unsupported": "$~Hindi maaabot ng browser na ito ang board sa pamamagitan ng USB. Subukan ang Chrome o Edge sa isang computer."
+                },
+                "start": {
+                    "label": "$~Kumonekta at simulan",
+                    "tip": "$~Pumili ng micro:bit na ikokonekta sa pamamagitan ng Bluetooth, pagkatapos ay simulan ang proyekto"
+                },
+                "connecting": "$~Kumokonekta sa iyong micro:bit…"
             }
         },
         "timeline": {
@@ -1343,6 +1384,10 @@
                 "text": {
                     "header": "$~Teksto",
                     "explanation": "$~/Teksto mula sa web, at ang mga hugis ng mga letra./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Ang sinasabi ng mga button, pagkiling, at galaw ng isang BBC micro:bit./"
                 }
             },
             "mode": {

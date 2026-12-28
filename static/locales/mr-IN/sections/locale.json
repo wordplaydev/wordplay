@@ -387,6 +387,10 @@
         "music": {
             "name": "$~संगीत",
             "description": "$~गाणी, वाद्ये, आणि तालावर हलणारी अक्षरमांडणी."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~BBC micro:bit ची बटणे, झुकाव आणि दिवे वापरणारे प्रकल्प."
         }
     },
     "system": {

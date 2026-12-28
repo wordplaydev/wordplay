@@ -225,6 +225,27 @@ test('changed says nothing when nothing changed', () => {
     ).toBeUndefined();
 });
 
+test('changed reports a new picture on the micro:bit lights', () => {
+    const before = outputs(`MicroBitLights([[⊤ ⊥ ⊥ ⊥ ⊥]])`);
+    const after = outputs(`MicroBitLights([[⊥ ⊥ ⊥ ⊥ ⊤]])`);
+    const description = describedChangedOutput(
+        DefaultLocales,
+        new Map(),
+        byName(after),
+        byName(before),
+    );
+    // Same count of lights, so only the rows tell the two pictures apart.
+    expect(description).toContain('by row: 5');
+    expect(
+        describedChangedOutput(
+            DefaultLocales,
+            new Map(),
+            byName(before),
+            byName(after),
+        ),
+    ).toContain('by row: 1');
+});
+
 test('changed skips a Say', () => {
     const before = outputs(`Stage([Say('one')])`);
     const after = outputs(`Stage([Say('two')])`);

@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~我们修复了 Safari 里的一个问题：登录后马上打开另一个页面，可能会让你的项目无法保存在你的设备上。",
         "e69358457a346": "$~我们修复了一个问题：页面在整节课中一直开着，会越来越慢。",
         "e058fc7f042a0": "$~<捐赠@https://wordplay.dev/donate>页面现在会估算每个月维持 Wordplay 运行需要多少费用，还有滑块可以查看更多班级会增加多少费用。",
-        "e99994093b652": "$~我们修复了一个问题：还没有消息的聊天，之前无法用键盘访问。"
+        "e99994093b652": "$~我们修复了一个问题：还没有消息的聊天，之前无法用键盘访问。",
+        "e512be7fb5620": "$~程序现在可以通过蓝牙使用 BBC micro:bit 的按钮、倾斜、手势和灯光，还新增了 micro:bit 示例作品库，并在<指南@https://wordplay.dev/guide>中加入了 \\MicroBitButton\\、\\MicroBitTilt\\、\\MicroBitGesture\\ 和 \\MicroBitLights\\。（<1515@https://github.com/wordplaydev/wordplay/issues/1515>）"
     }
 }

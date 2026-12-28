@@ -416,6 +416,25 @@ export function getExampleGalleries(locales: Locales): Gallery[] {
             locales,
         ),
         createGallery(
+            'MicroBit',
+            Object.fromEntries(
+                locale.map((l) => [localeToString(l), l.gallery.microbit]),
+            ),
+            [
+                'HungryLadybug',
+                'ShakeDice',
+                'RockPaperScissors',
+                'Clicker',
+                'SpiritLevel',
+                'PixelPet',
+                'QuickDraw',
+                'SteadyHand',
+                'TiltTones',
+                'LightPainter',
+            ],
+            locales,
+        ),
+        createGallery(
             'Stories',
             Object.fromEntries(
                 locale.map((l) => [localeToString(l), l.gallery.stories]),

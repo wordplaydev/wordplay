@@ -2257,6 +2257,21 @@
                 "names": "$~ginti"
             },
             "summary": "$~$#count[$count output|$count outputs] ka $description"
+        },
+        "MicroBitLights": {
+            "doc": [
+                "$~Main <BBC micro:bit@https://microbit.org> ki 5×5 display ko roshan karta hoon, aur wahi roshniyan @Stage par bhi dikhata hoon, taake aap board ke saath ya uske baghair unhein dekh sakein.",
+                "Mujhe paanch qataarein dein, har qataar mein paanch @Boolean, ⊤ jalti hui roshni ke liye aur ⊥ bujhi hui roshni ke liye:",
+                "\\MicroBitRoshniyan(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Jo qataarein ya roshniyan mujhe nahin di jaatin woh bujhi rehti hain. Jab bhi mujhe di gayi qataarein badalti hain, main board ki roshniyan badal deta hoon, is liye @MicroBitButton tasveeron ke darmiyan badal sakta hai:",
+                "\\MicroBitRoshniyan(\n\tMicroBitButton('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+            ],
+            "names": ["$~MicroBitRoshniyan"],
+            "rows": {
+                "doc": "$~Paanch qataarein, har qataar mein paanch roshniyan, ⊤ jalne ke liye aur ⊥ bujhne ke liye.",
+                "names": "$~qataarein"
+            },
+            "defaultDescription": "$~micro:bit ki roshniyan, $#count[$count roshni|$count roshniyan] jal rahi hain, qataar ke hisaab se: $rows"
         }
     }
 }

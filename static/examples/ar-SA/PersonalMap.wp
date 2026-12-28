@@ -29,7 +29,7 @@ single run for the speech bubble to wrap however it likes.¶/en
 	أسطر.الطول() < 2 ? أسطر[1]
 		أسطر.تسلسلفرعي(2).مدمج(
 			أسطر[1]
-			ƒ(تسارع التالي2) تسارع + `` + التالي2
+			ƒ(تراكم التالي2) تراكم + `` + التالي2
 		)
 
 ¶This 'otherwise' checks the name of the collided object

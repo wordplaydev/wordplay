@@ -915,6 +915,47 @@
             "outline": {
                 "loading": "$~J'attends les formes des lettres avant de faire bouger quoi que ce soit…",
                 "boxes": "$~Les formes des lettres n'ont pas été téléchargées, donc ces mots se heurtent comme des boîtes."
+            },
+            "microbit": {
+                "connect": "$~une carte BBC micro:bit, que ton navigateur te demandera de choisir",
+                "unsupported": "$~une carte BBC micro:bit, à laquelle ce navigateur ne peut pas se connecter, donc le projet fonctionnera sans carte",
+                "missing": {
+                    "header": "$~Aucune micro:bit connectée",
+                    "explanation": "$~Ce projet utilise une carte BBC micro:bit. Tant qu'aucune n'est connectée, il fait comme si une carte était posée à plat, sans que personne la touche, et il montre les lumières de la carte sur la scène."
+                },
+                "dropped": {
+                    "header": "$~Ta micro:bit s'est déconnectée",
+                    "explanation": "$~Sa batterie est peut-être vide, ou elle est trop loin. Le projet garde le dernier message de la carte jusqu'à son retour."
+                },
+                "retry": {
+                    "label": "$~Connecter",
+                    "tip": "$~Choisis une micro:bit à connecter par Bluetooth"
+                },
+                "without": {
+                    "label": "$~Continuer sans carte",
+                    "tip": "$~Continuer comme si une carte était posée à plat"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Préparer une carte",
+                        "tip": "$~Installe Wordplay sur une micro:bit par USB, pour qu'elle puisse se connecter"
+                    },
+                    "header": "$~Préparer une micro:bit",
+                    "explanation": "$~Branche ta micro:bit à cet ordinateur avec un câble USB, puis choisis-la. Wordplay installe ce dont la carte a besoin pour communiquer par Bluetooth, ce qui prend environ 15 secondes. Ensuite, il te donne le nom de la carte pour que tu puisses la trouver au moment de te connecter.",
+                    "choose": {
+                        "label": "$~Choisir la carte",
+                        "tip": "$~Choisis la micro:bit branchée par USB"
+                    },
+                    "installing": "$~Installation en cours. Laisse la carte branchée.",
+                    "installed": "$~C'est fait ! Cette carte s'appelle *$name*. Quand tu te connectes, choisis *BBC micro:bit [$name]*. Tu peux d'abord la débrancher et l'alimenter avec une pile.",
+                    "failed": "$~Ça n'a pas marché. Débranche la carte, rebranche-la, puis essaie encore.",
+                    "unsupported": "$~Ce navigateur ne peut pas joindre une carte par USB. Essaie Chrome ou Edge sur un ordinateur."
+                },
+                "start": {
+                    "label": "$~Connecter et commencer",
+                    "tip": "$~Choisis une micro:bit à connecter par Bluetooth, puis lance le projet"
+                },
+                "connecting": "$~Connexion à ta micro:bit…"
             }
         },
         "timeline": {
@@ -1061,6 +1102,10 @@
                 "text": {
                     "header": "$~Texte",
                     "explanation": "$~/Du texte venant du web, et les formes des lettres./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Ce que disent les boutons, l'inclinaison et les mouvements d'une BBC micro:bit./"
                 }
             },
             "how": {

@@ -393,6 +393,10 @@
         "music": {
             "name": "$~音楽",
             "description": "$~歌、楽器、そしてビートに合わせて動くタイポグラフィ。"
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~BBC micro:bit のボタン、かたむき、ライトを使うプロジェクト。"
         }
     },
     "system": {

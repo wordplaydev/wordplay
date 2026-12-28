@@ -933,6 +933,55 @@
                 "names": "$~y",
                 "doc": "$~Tùi y tsuh ê hong-hiòng kap li̍k-tō."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~MicroBitÀnniú",
+            "doc": [
+                "$~Guá kā lí kóng <BBC micro:bit@https://microbit.org> téng-bīn ê àn-kiān ū-ná-bô teh àn, tsò @stream ê @Boolean.",
+                "Kā guá \\'A'\\ á-sī \\'B'\\, tse sī tsîng-bīn nn̄g-ê àn-kiān; á-sī \\'logo'\\, tse sī tēng-tsiūnn-bīn ê kim-sik logo, lí iōng ਹੱਥ-tshiùnn tshuh-tio̍h ū-ê àn.",
+                "\\Kù(MicroBitÀnniú('B') → '')\\",
+                "Guá su-iàu ǹg Bluetooth liân-tio̍h ê micro:bit, lí ê tsheng-sik khai-sí ê sî @wordplay ē mn̄g. Nā-bô ê tong, guá tō \\⊥\\, lí ê tsheng-sik iû-sī ē tsiàu-tsíng."
+            ],
+            "button": {
+                "names": "$~ànniú",
+                "doc": "$~Beh thiann tó tsi̍t-ê àn-kiān: \\'A'\\, \\'B'\\, á-sī \\'logo'\\. Bô-lūn lí iōng tó tsi̍t-ê @language siá, kāng-khuán lóng iōng Eng-bûn, in sī ìn tī pan-tsiūnn ê miâ."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~MicroBitKhi",
+            "doc": [
+                "$~Guá kā lí kóng <BBC micro:bit@https://microbit.org> khi-sin ê tōo-sòo, tsò @stream ê @Acceleration.",
+                "Tsiong-lik sî-sî teh lia̍h pan-á. Pênn-pênn khìnn-tsāi, bīn-hiòng-téng ê sî, hit-ê lia̍h-lik ti̍t-ti̍t uì pan-á hiòng-lo̍h, in-tsú guá sī \\Kasoktōo(0 0 -1)\\. Pan-á khi-sin tsit-pinn, bô-hūn lia̍h-lik tō suá khì /x/; hiòng-tsîng á-sī hiòng-āu khi-sin, bô-hūn tō suá khì /y/.",
+                "Khuànn-māi iōng khi-sin pan-á lâi suá-tōng @Phrase:",
+                "\\tilt: MicroBitKhi()\nKù('🐟' uītì: Uītì(tilt.x · 5m tilt.y · 5m))\\",
+                "Nā-sī iô pan-á, guá ē tshut-khì \\1\\ á-sī \\-1\\, in-uī iô ē ke-thiam tsiong-lik ê lia̍h-lik.",
+                "Guá su-iàu ǹg Bluetooth liân-tio̍h ê micro:bit, lí ê tsheng-sik khai-sí ê sî @wordplay ē mn̄g. Nā-bô ê tong, guá tō pênn-pênn khìnn-tsāi, lí ê tsheng-sik iû-sī ē tsiàu-tsíng."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~MicroBitTshiúsè",
+            "doc": [
+                "$~Guá kā lí kóng <BBC micro:bit@https://microbit.org> siōng-āu hoat-hiān ê tōng-tsok, tsò @stream ê @Text.",
+                "Tōng-tsok ū \\'iô'\\, \\'bīn hiòng-téng'\\, \\'bīn hiòng-ē'\\, \\'hiòng tò-pîng khi'\\, \\'hiòng tsiàⁿ-pîng khi'\\, \\'hiòng téng khi'\\, \\'hiòng ē khi'\\, \\'ká-lo̍h'\\, kap \\'2g'\\, \\'3g'\\, \\'6g'\\ kap \\'8g'\\, tse sī lik-tōo tsiām-tsiām khah tuā ê tsi̍t-sî-á tshiúnn-tshiòng. In lóng iōng Eng-bûn, bô-lūn lí iōng tó tsi̍t-ê @language siá, án-ne tsheng-sik tsiah ē-tàng pí-phēnn.",
+                "\\Kù(MicroBitTshiúsè() = 'shake' ? '🎉' '🙂')\\",
+                "Guá su-iàu ǹg Bluetooth liân-tio̍h ê micro:bit, lí ê tsheng-sik khai-sí ê sî @wordplay ē mn̄g. Nā-bô ê tong, guá tō \\'bīn hiòng-téng'\\, lí ê tsheng-sik iû-sī ē tsiàu-tsíng."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Kasoktōo",
+            "doc": "$~Guá lâi-tsū @MicroBitTilt, kóng micro:bit tsāi-sann-ê hong-hiòng tsi̍t-ê tsi̍t-ê, hōo kuí-ê tsiong-lik pàng-sing. Pênn-pênn khìnn-tsāi, bīn-hiòng-téng ê pan-á sī \\Kasoktōo(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~Tsóo-iū ê lia̍h-lik: hiòng-tsiànn-pinn ê pinn sī tsìng-ê."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~Uì tsîng-bīn kàu āu-bīn ê lia̍h-lik."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~Téng-lo̍h ê lia̍h-lik: pan-á bīn-hiòng-téng sî sī \\-1\\, bīn-hiòng-lo̍h sî sī \\1\\."
+            }
         }
     }
 }

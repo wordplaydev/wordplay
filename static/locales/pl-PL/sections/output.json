@@ -2257,6 +2257,21 @@
                 "names": "$~liczba"
             },
             "summary": "$~$description z $#count[$count wyjścia|$count wyjść|$count wyjść|$count wyjścia]"
+        },
+        "MicroBitLights": {
+            "doc": [
+                "$~Zapalam wyświetlacz 5×5 na <BBC micro:bit@https://microbit.org> i pokazuję te same światełka na @Stage, więc możesz je zobaczyć z płytką lub bez niej.",
+                "Podaj mi pięć rzędów po pięć @Boolean, ⊤ dla światełka włączonego i ⊥ dla wyłączonego:",
+                "\\ŚwiatłaMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Rzędy lub światełka, których nie dostanę, są wyłączone. Zmieniam światełka na płytce za każdym razem, gdy zmienią się podane rzędy, więc @MicroBitButton może przełączać się między obrazkami:",
+                "\\ŚwiatłaMicroBit(\n\tPrzyciskMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+            ],
+            "names": ["$~ŚwiatłaMicroBit"],
+            "rows": {
+                "doc": "$~Pięć rzędów po pięć światełek, ⊤ dla włączonego i ⊥ dla wyłączonego.",
+                "names": "$~wiersze"
+            },
+            "defaultDescription": "$~światełka micro:bita, włączone: $#count[$count światełko|$count światełka|$count światełek|$count światełka], według rzędów: $rows"
         }
     }
 }

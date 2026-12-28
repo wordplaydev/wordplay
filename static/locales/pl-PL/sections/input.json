@@ -940,6 +940,55 @@
                 "names": "$~czekanie",
                 "doc": "$~Czy @Scene jest zatrzymany: czeka, aż @Boolean stanie się prawdą, albo jest wstrzymany przez @Scene/pause. Tego właśnie powinna pilnować podpowiedź /naciśnij dowolny klawisz/."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~PrzyciskMicroBit",
+            "doc": [
+                "$~Mówię ci, czy przycisk na <BBC micro:bit@https://microbit.org> jest wciśnięty, jako @stream z @Boolean.",
+                "Podaj mi \\'A'\\ albo \\'B'\\ dla dwóch przycisków z przodu albo \\'logo'\\ dla złotego logo nad światełkami, które przytrzymujesz dotykiem.",
+                "\\Fraza(PrzyciskMicroBit('B') → '')\\",
+                "Potrzebuję micro:bita połączonego przez Bluetooth, o co @wordplay prosi, gdy twój program się zaczyna. Bez niego zostaję \\⊥\\, więc twój program nadal działa."
+            ],
+            "button": {
+                "names": "$~przycisk",
+                "doc": "$~Którego przycisku słuchać: \\'A'\\, \\'B'\\ albo \\'logo'\\. Te nazwy zostają po angielsku, niezależnie od tego, w jakim @language piszesz, bo są to nazwy wydrukowane na płytce."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~PrzechylenieMicroBit",
+            "doc": [
+                "$~Mówię ci, jak przechylona jest <BBC micro:bit@https://microbit.org>, jako @stream z @Acceleration.",
+                "Grawitacja cały czas ciągnie płytkę. Gdy leży płasko, ekranem do góry, to przyciąganie biegnie prosto w dół przez płytkę, więc mam \\Przyspieszenie(0 0 -1)\\. Przechyl ją na bok, a część przyciągania przejdzie na /x/; przechyl ją do przodu lub do tyłu, a część przejdzie na /y/.",
+                "Spróbuj poruszać @Phrase przez przechylanie płytki:",
+                "\\przechył: PrzechylenieMicroBit()\nFraza('🐟' miejsce: Miejsce(przechył.x · 5m przechył.y · 5m))\\",
+                "Potrząśnij płytką, a mogę przekroczyć \\1\\ albo \\-1\\, bo potrząsanie dodaje się do przyciągania grawitacji.",
+                "Potrzebuję micro:bita połączonego przez Bluetooth, o co @wordplay prosi, gdy twój program się zaczyna. Bez niego zostaję w pozycji płaskiej, więc twój program nadal działa."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~GestMicroBit",
+            "doc": [
+                "$~Mówię ci, jaki ostatni gest zauważyła <BBC micro:bit@https://microbit.org>, jako @stream z @Text.",
+                "Te gesty to \\'potrząśnięcie'\\, \\'ekranem do góry'\\, \\'ekranem do dołu'\\, \\'przechył w lewo'\\, \\'przechył w prawo'\\, \\'przechył do góry'\\, \\'przechył w dół'\\, \\'swobodny spadek'\\ i \\'2g'\\, \\'3g'\\, \\'6g'\\ oraz \\'8g'\\ dla nagłych szturchnięć o rosnącej sile. Zostają po angielsku, niezależnie od tego, w jakim @language piszesz, więc program może je porównywać.",
+                "\\Fraza(GestMicroBit() = 'shake' ? '🎉' '🙂')\\",
+                "Potrzebuję micro:bita połączonego przez Bluetooth, o co @wordplay prosi, gdy twój program się zaczyna. Bez niego zostaję \\'ekranem do góry'\\, więc twój program nadal działa."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Przyspieszenie",
+            "doc": "$~Pochodzę z @MicroBitTilt i mówię, jak mocno micro:bit jest ciągnięty wzdłuż każdego z trzech kierunków, w jednostkach grawitacji. Płytka leżąca płasko, ekranem do góry, ma \\Przyspieszenie(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~Przyciąganie z boku na bok: w stronę prawej krawędzi jest dodatnie."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~Przyciąganie z przodu do tyłu."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~Przyciąganie w górę i w dół: \\-1\\, gdy płytka leży ekranem do góry, \\1\\, gdy leży ekranem do dołu."
+            }
         }
     }
 }

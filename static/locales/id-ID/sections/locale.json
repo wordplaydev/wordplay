@@ -387,6 +387,10 @@
         "music": {
             "name": "$~Musik",
             "description": "$~Lagu, alat musik, dan tipografi yang bergerak mengikuti ketukan."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Proyek yang memakai tombol, kemiringan, dan lampu BBC micro:bit."
         }
     },
     "system": {

@@ -393,6 +393,10 @@
         "music": {
             "name": "$~Şarkılar, çalgılar ve ritme göre hareket eden tipografi.",
             "description": "$~Ritme göre hareket eden şarkılar, enstrümanlar ve tipografi."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~BBC micro:bit'in düğmelerini, eğimini ve ışıklarını kullanan projeler."
         }
     },
     "system": {

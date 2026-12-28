@@ -26,6 +26,7 @@ import type { Effect } from '#output/Effect/Effect.ts';
 import { toEffects } from '#output/Effect/toEffect.ts';
 import Group from '#output/Output/Group.ts';
 import Music from '#output/Music/Music.ts';
+import MicroBitLights from '#output/MicroBit/MicroBitLights.ts';
 import Output, { DefaultStyle } from '#output/Output/Output.ts';
 import Place from '#output/Place/Place.ts';
 import Pose, { DefinitePose } from '#output/animation/Pose.ts';
@@ -229,6 +230,17 @@ export default class Stage extends Output {
             if (child instanceof Group) says.push(...child.getBubbleSays());
         }
         return says;
+    }
+
+    /** Every micro:bit display in the content, recursively, in source order. */
+    getMicroBitLights(): MicroBitLights[] {
+        const lights: MicroBitLights[] = [];
+        for (const child of this.content) {
+            if (child instanceof MicroBitLights) lights.push(child);
+            else if (child instanceof Group)
+                lights.push(...child.getMicroBitLights());
+        }
+        return lights;
     }
 
     /** All the music in the content, in source order. Like getSays, this

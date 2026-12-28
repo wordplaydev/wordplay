@@ -387,6 +387,10 @@
         "music": {
             "name": "$~音乐",
             "description": "$~随节拍舞动的歌曲、乐器和字体排版。"
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~使用 BBC micro:bit 的按钮、倾斜和灯光的项目。"
         }
     },
     "system": {

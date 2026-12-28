@@ -1190,6 +1190,47 @@
             "outline": {
                 "loading": "$~A aguardar pelas formas das letras antes de qualquer coisa se mover…",
                 "boxes": "$~As formas das letras não foram transferidas, por isso estas palavras batem nas coisas como se fossem caixas."
+            },
+            "microbit": {
+                "connect": "$~uma BBC micro:bit, que o navegador vai pedir para escolher",
+                "unsupported": "$~uma BBC micro:bit, à qual este navegador não se consegue ligar, por isso o projeto vai funcionar sem uma",
+                "missing": {
+                    "header": "$~Nenhuma micro:bit ligada",
+                    "explanation": "$~Este projeto usa uma BBC micro:bit. Enquanto não houver uma ligada, atua como se a placa estivesse deitada e sem ser tocada, e mostra as luzes da placa no palco."
+                },
+                "dropped": {
+                    "header": "$~A sua micro:bit desligou-se",
+                    "explanation": "$~Pode ter ficado sem bateria ou fora de alcance. O projeto guarda a última coisa que a placa disse até ela voltar."
+                },
+                "retry": {
+                    "label": "$~Ligar",
+                    "tip": "$~Escolher uma micro:bit para ligar por Bluetooth"
+                },
+                "without": {
+                    "label": "$~Executar sem placa",
+                    "tip": "$~Continuar a executar como se a placa estivesse deitada"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Preparar uma placa",
+                        "tip": "$~Instalar o Wordplay numa micro:bit por USB, para que se possa ligar"
+                    },
+                    "header": "$~Preparar uma micro:bit",
+                    "explanation": "$~Ligue a sua micro:bit a este computador com um cabo USB e depois escolha-a. O Wordplay instala o que a placa precisa para comunicar por Bluetooth, o que demora cerca de 15 segundos, e depois diz-lhe o nome da placa, para a poder encontrar quando se ligar.",
+                    "choose": {
+                        "label": "$~Escolher placa",
+                        "tip": "$~Escolher a micro:bit ligada por USB"
+                    },
+                    "installing": "$~A instalar. Mantenha a placa ligada.",
+                    "installed": "$~Pronto! Esta placa chama-se *$name*. Quando se ligar, escolha *BBC micro:bit [$name]*. Pode desligá-la e alimentá-la primeiro com uma bateria.",
+                    "failed": "$~Não funcionou. Desligue a placa, volte a ligá-la e tente outra vez.",
+                    "unsupported": "$~Este navegador não consegue aceder a uma placa por USB. Experimente o Chrome ou o Edge num computador."
+                },
+                "start": {
+                    "label": "$~Ligar e iniciar",
+                    "tip": "$~Escolher uma micro:bit para ligar por Bluetooth e depois iniciar o projeto"
+                },
+                "connecting": "$~A ligar à sua micro:bit…"
             }
         },
         "timeline": {
@@ -1336,6 +1377,10 @@
                 "text": {
                     "header": "$~Texto",
                     "explanation": "$~/Texto da web e as formas das letras./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/O que dizem os botões, a inclinação e os movimentos de uma BBC micro:bit./"
                 }
             },
             "mode": {

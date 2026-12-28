@@ -1,0 +1,37 @@
+✋
+"Steady Hand"/en
+=== start/en
+¶Hold your micro:bit flat, on your open hand, for as long as you can. When
+it tilts, the round ends; press button A, to start again.
+
+@MicroBitTilt is near zero while the board lies flat, so the round ends once
+either direction passes a small limit.¶
+
+tilt: MicroBitTilt()
+again: MicroBitButton('A')
+now: Time(100ms)
+steady: (tilt.x.positive() < 0.15) & (tilt.y.positive() < 0.15)
+
+¶When the round started, and when it ended, if it has.¶
+startedAt: now … ∆ again … again ? now startedAt
+endedAt: ø … (∆ now) | (∆ again) … again ? ø ((endedAt = ø) & ~steady ? now endedAt)
+held: ((endedAt ?? now) - startedAt) → #s
+
+¶What to say, and what the board shows: a dot while the round lasts, a cross once it ends.¶
+message: endedAt = ø ? 'Hold the board flat on your hand. Tilt it and the round ends!' 'You tilted it! Press A to try again.'
+x: ⊤
+o: ⊥
+dot: [[o o o o o] [o o o o o] [o o x o o] [o o o o o] [o o o o o]]
+cross: [[x o o o x] [o x o x o] [o o x o o] [o x o x o] [x o o o x]]
+
+[
+	Group(
+		Stack('|' 0.5m)
+		[
+			Phrase(endedAt = ø ? '✋' '💥' size: 4m)
+			Phrase('\held\' size: 1.5m)
+			Phrase(message size: 0.5m wrap: 6m alignment: '|')
+		]
+	)
+	MicroBitLights(endedAt = ø ? dot cross)
+]

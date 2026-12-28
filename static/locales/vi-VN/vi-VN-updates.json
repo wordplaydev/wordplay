@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Chúng tôi đã sửa lỗi trên Safari khiến việc mở một trang khác ngay sau khi đăng nhập có thể làm các dự án của bạn không được lưu trên thiết bị.",
         "e69358457a346": "$~Chúng tôi đã sửa một lỗi khiến trang bị mở suốt cả bài học chạy chậm dần.",
         "e058fc7f042a0": "$~Trang <Quyên tặng@https://wordplay.dev/donate> giờ đây ước tính chi phí mỗi tháng để giữ cho Wordplay hoạt động, kèm các thanh trượt để xem thêm nhiều lớp học sẽ tốn bao nhiêu.",
-        "e99994093b652": "$~Chúng tôi đã sửa một lỗi khiến cuộc trò chuyện chưa có tin nhắn nào không thể truy cập được bằng bàn phím."
+        "e99994093b652": "$~Chúng tôi đã sửa một lỗi khiến cuộc trò chuyện chưa có tin nhắn nào không thể truy cập được bằng bàn phím.",
+        "e512be7fb5620": "$~Các chương trình giờ đây có thể dùng các nút bấm, độ nghiêng, cử chỉ và đèn của BBC micro:bit qua Bluetooth. Có thêm phòng trưng bày micro:bit với các ví dụ, cùng \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\ và \\MicroBitLights\\ trong <Hướng dẫn@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

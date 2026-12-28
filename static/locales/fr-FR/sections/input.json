@@ -940,6 +940,55 @@
                 "names": "$~enAttente",
                 "doc": "$~Si le @Scene est arrêté : en attente qu'un @Boolean devienne vrai, ou retenu par @Scene/pause. C'est ce qu'une astuce /appuie sur une touche/ doit surveiller."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~BoutonMicroBit",
+            "doc": [
+                "$~Je te dis si un bouton d'une <BBC micro:bit@https://microbit.org> est maintenu enfoncé, sous la forme d'un @stream de @Boolean.",
+                "Donne-moi \\'A'\\ ou \\'B'\\ pour les deux boutons de la face avant, ou \\'logo'\\ pour le logo doré au-dessus des lumières, que tu maintiens en le touchant.",
+                "\\Phrase(BoutonMicroBit('B') → '')\\",
+                "J'ai besoin d'une micro:bit connectée par Bluetooth, que @wordplay demande quand ton programme démarre. Sans elle, je reste \\⊥\\, et ton programme fonctionne quand même."
+            ],
+            "button": {
+                "names": "$~bouton",
+                "doc": "$~Le bouton à écouter : \\'A'\\, \\'B'\\ ou \\'logo'\\. Ces noms restent en anglais, quelle que soit la @language dans laquelle tu écris, car ce sont les noms imprimés sur la carte."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~InclinaisonMicroBit",
+            "doc": [
+                "$~Je te dis comment une <BBC micro:bit@https://microbit.org> est inclinée, sous la forme d'un @stream de @Acceleration.",
+                "La gravité tire sur la carte en permanence. Quand elle est posée à plat, face vers le haut, cette force traverse la carte tout droit vers le bas, donc je suis \\Accélération(0 0 -1)\\. Penche-la sur le côté et une partie de la force passe sur /x/ ; penche-la vers l'avant ou vers l'arrière et une partie passe sur /y/.",
+                "Essaie de déplacer un @Phrase en inclinant la carte :",
+                "\\incliner2: InclinaisonMicroBit()\nPhrase('🐟' lieu: Lieu(incliner2.x · 5m incliner2.y · 5m))\\",
+                "Secoue la carte et je peux dépasser \\1\\ ou \\-1\\, car secouer s'ajoute à la force de la gravité.",
+                "J'ai besoin d'une micro:bit connectée par Bluetooth, que @wordplay demande quand ton programme démarre. Sans elle, je reste à plat, et ton programme fonctionne quand même."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~GesteMicroBit",
+            "doc": [
+                "$~Je te dis le dernier geste remarqué par une <BBC micro:bit@https://microbit.org>, sous la forme d'un @stream de @Text.",
+                "Les gestes sont \\'secouer'\\, \\'face vers le haut'\\, \\'face vers le bas'\\, \\'incliner à gauche'\\, \\'incliner à droite'\\, \\'incliner vers le haut'\\, \\'incliner vers le bas'\\, \\'chute libre'\\ et \\'2g'\\, \\'3g'\\, \\'6g'\\ et \\'8g'\\ pour des secousses soudaines de plus en plus fortes. Ils restent en anglais, quelle que soit la @language dans laquelle tu écris, pour qu'un programme puisse les comparer.",
+                "\\Phrase(GesteMicroBit() = 'shake' ? '🎉' '🙂')\\",
+                "J'ai besoin d'une micro:bit connectée par Bluetooth, que @wordplay demande quand ton programme démarre. Sans elle, je reste \\'face vers le haut'\\, et ton programme fonctionne quand même."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Accélération",
+            "doc": "$~Je viens de @MicroBitTilt et je dis avec quelle force une micro:bit est tirée selon chacune de ses trois directions, en gravités. Une carte posée à plat, face vers le haut, est \\Accélération(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~La force d'un côté à l'autre : vers le bord droit, elle est positive."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~La force de l'avant vers l'arrière."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~La force de haut en bas : \\-1\\ quand la carte est face vers le haut, \\1\\ quand elle est face vers le bas."
+            }
         }
     }
 }

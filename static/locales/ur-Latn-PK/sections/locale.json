@@ -461,6 +461,10 @@
         "stories": {
             "name": "$~Kahaaniyan",
             "description": "$~Interactive kahaaniyan aur dastaanein."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Woh mansoobay jo BBC micro:bit ke buttons, jhukaao aur lights istemaal karte hain."
         }
     },
     "system": {

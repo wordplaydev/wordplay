@@ -393,6 +393,10 @@
         "music": {
             "name": "$~Musik",
             "description": "$~Låtar, instrument och typografi som rör sig till takten."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Projekt som använder knapparna, lutningen och lamporna på en BBC micro:bit."
         }
     },
     "system": {

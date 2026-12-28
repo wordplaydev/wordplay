@@ -1396,6 +1396,47 @@
             "outline": {
                 "loading": "$~Teh tán jī-hîng ê hîng-tsōng, tsiah ē ū tōng-tsok…",
                 "boxes": "$~Jī-hîng ê hîng-tsōng bô the̍h-lâi, in-uī án-nī tsiah-ê jī tuì tiûⁿ-iūⁿ-á khah-kā."
+            },
+            "microbit": {
+                "connect": "$~tsi̍t-ê BBC micro:bit, lí ê liû-lám-khì ē tsiàu lí kéng",
+                "unsupported": "$~tsi̍t-ê BBC micro:bit, tsit-ê liû-lám-khì liân bē tio̍h, só-í tsuan-àn ē bô ēng i tō tsiảh-kiânn",
+                "missing": {
+                    "header": "$~Bô liân-kiat micro:bit",
+                    "explanation": "$~Tsit-ê tsuan-àn ē ēng tsi̍t-ê BBC micro:bit. Tī iáu-bē liân-kiat in-tsìn, i ē án-ni khòaⁿ: pān-tsú pênn-pênn thǹg tsit-pinn, bô lâng bak. Pān-tsú ê tēnn-á ē tī bú-tâi hián-sī."
+                },
+                "dropped": {
+                    "header": "$~Lí ê micro:bit tuàn-suànn ah",
+                    "explanation": "$~Khó-lêng tiān-tī bô-tiān, á-sī lī-tit siuⁿ-hn̂g. Tsuan-àn ē sàu-khuànn pān-tsú siāng-āu kóng ê uē, tán i tńg-lâi."
+                },
+                "retry": {
+                    "label": "$~Liân-kiat",
+                    "tip": "$~Kéng tsi̍t-ê micro:bit, ēng Bluetooth liân-kiat"
+                },
+                "without": {
+                    "label": "$~Bô i tō tsiảh-kiânn",
+                    "tip": "$~Kè-sio̍k kiânn, tshiūⁿ pān-tsú pênn-pênn thǹg"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Sèng-tī pān-tsú",
+                        "tip": "$~Ēng USB tī micro:bit ê pān-tsú ǹg Wordplay, án-ni tsiah ē-sái liân-kiat"
+                    },
+                    "header": "$~Sèng-tī micro:bit",
+                    "explanation": "$~Ēng USB-sòaⁿ kā lí ê micro:bit chah kàu tsit-ê tiān-náu, tsiah kéng i. Wordplay ē kā pān-tsú ǹg hó ēng Bluetooth kóng-uē ê tāi-tsì, tsit-ê tāi-tsì tsiok-kài 15 miáu, soah-lâi ē kā lí kóng pān-tsú ê miâ, lí liân-kiat ê sî tsiah tshuē ē tio̍h.",
+                    "choose": {
+                        "label": "$~Kéng pān-tsú",
+                        "tip": "$~Kéng ēng USB chah-tiâu ê micro:bit"
+                    },
+                    "installing": "$~Teh ǹg. Pān-tsú iáu-m̄-thang pàng-khui.",
+                    "installed": "$~Ǹg-hó ah! Tsit-ê pān-tsú ê miâ sī *$name*. Liân-kiat ê sî, kéng *BBC micro:bit [$name]*. Lí ē-sái seng pàng-khui USB, ēng tiān-tī kā i kiong-tiān.",
+                    "failed": "$~Bô sêng-kong. Kā pān-tsú pàng-khui, koh chah-tiâu, koh-tsi̍t-pái khòaⁿ māi.",
+                    "unsupported": "$~Tsit-ê liû-lám-khì ēng USB liân bē tio̍h pān-tsú. Tshi̍h-khòaⁿ-māi tī tiān-náu ēng Chrome á-sī Edge."
+                },
+                "start": {
+                    "label": "$~Liân-kiat, tsiah khai-sí",
+                    "tip": "$~Kéng tsi̍t-ê micro:bit, ēng Bluetooth liân-kiat, tsiah khai-sí tsuan-àn"
+                },
+                "connecting": "$~Teh liân-kiat lí ê micro:bit…"
             }
         },
         "timeline": {
@@ -1555,6 +1596,10 @@
                 "reactions": {
                     "header": "$~Hóo-ìng",
                     "explanation": "$~/Huê-èng ia̍h-sī hun-sik su-ji̍p tsu-liāu-liû ê hong-sik./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bit ê àn-kiān, khi-sin, kap tín-tōng kóng siánn./"
                 }
             },
             "mode": {

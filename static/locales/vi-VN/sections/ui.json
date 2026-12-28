@@ -1192,6 +1192,47 @@
             "outline": {
                 "loading": "$~Đang chờ hình dạng của các chữ cái trước khi mọi thứ di chuyển…",
                 "boxes": "$~Hình dạng của các chữ cái không tải xuống được, nên những từ này va vào mọi thứ như những chiếc hộp."
+            },
+            "microbit": {
+                "connect": "$~một BBC micro:bit, mà trình duyệt sẽ yêu cầu bạn chọn",
+                "unsupported": "$~một BBC micro:bit, mà trình duyệt này không thể kết nối, nên dự án sẽ chạy mà không có nó",
+                "missing": {
+                    "header": "$~Chưa kết nối micro:bit",
+                    "explanation": "$~Dự án này dùng một BBC micro:bit. Cho đến khi có một bo mạch được kết nối, dự án chạy như thể bo mạch đang nằm phẳng và không bị chạm vào, và hiện đèn của bo mạch trên sân khấu."
+                },
+                "dropped": {
+                    "header": "$~micro:bit của bạn đã ngắt kết nối",
+                    "explanation": "$~Có thể nó đã hết pin hoặc ở quá xa. Dự án giữ lại thông tin cuối cùng mà bo mạch gửi cho đến khi nó quay lại."
+                },
+                "retry": {
+                    "label": "$~Kết nối",
+                    "tip": "$~Chọn một micro:bit để kết nối qua Bluetooth"
+                },
+                "without": {
+                    "label": "$~Chạy khi không có",
+                    "tip": "$~Tiếp tục chạy như thể bo mạch đang nằm phẳng"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Cài đặt một bo mạch",
+                        "tip": "$~Cài Wordplay lên micro:bit qua USB để nó có thể kết nối"
+                    },
+                    "header": "$~Cài đặt một micro:bit",
+                    "explanation": "$~Cắm micro:bit vào máy tính này bằng dây USB, rồi chọn nó. Wordplay sẽ cài những thứ bo mạch cần để nói chuyện qua Bluetooth. Việc này mất khoảng 15 giây. Sau đó Wordplay cho bạn biết tên của bo mạch để bạn tìm thấy nó khi kết nối.",
+                    "choose": {
+                        "label": "$~Chọn bo mạch",
+                        "tip": "$~Chọn micro:bit đang cắm qua USB"
+                    },
+                    "installing": "$~Đang cài đặt. Hãy giữ bo mạch cắm vào máy.",
+                    "installed": "$~Xong rồi! Bo mạch này tên là *$name*. Khi kết nối, hãy chọn *BBC micro:bit [$name]*. Bạn có thể rút nó ra và cấp nguồn bằng pin trước.",
+                    "failed": "$~Không thành công. Hãy rút bo mạch ra, cắm lại và thử lần nữa.",
+                    "unsupported": "$~Trình duyệt này không thể kết nối với bo mạch qua USB. Hãy thử Chrome hoặc Edge trên máy tính."
+                },
+                "start": {
+                    "label": "$~Kết nối và bắt đầu",
+                    "tip": "$~Chọn một micro:bit để kết nối qua Bluetooth, rồi bắt đầu dự án"
+                },
+                "connecting": "$~Đang kết nối với micro:bit của bạn…"
             }
         },
         "timeline": {
@@ -1338,6 +1379,10 @@
                 "text": {
                     "header": "$~Văn bản",
                     "explanation": "$~/Văn bản từ mạng, và hình dạng của các chữ cái./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Các nút bấm, độ nghiêng và chuyển động của BBC micro:bit cho biết điều gì./"
                 }
             },
             "mode": {

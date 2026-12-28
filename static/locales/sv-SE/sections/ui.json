@@ -939,6 +939,47 @@
             "outline": {
                 "loading": "$~Väntar på bokstävernas former innan något rör sig…",
                 "boxes": "$~Bokstävernas former laddades inte ner, så orden krockar med saker som om de vore lådor."
+            },
+            "microbit": {
+                "connect": "$~en BBC micro:bit, som din webbläsare ber dig välja",
+                "unsupported": "$~en BBC micro:bit, som den här webbläsaren inte kan ansluta till, så projektet körs utan en",
+                "missing": {
+                    "header": "$~Ingen micro:bit är ansluten",
+                    "explanation": "$~Det här projektet använder en BBC micro:bit. Tills en är ansluten beter det sig som om kortet låg platt och orört, och visar kortets lampor på scenen."
+                },
+                "dropped": {
+                    "header": "$~Din micro:bit kopplades från",
+                    "explanation": "$~Batteriet kan ha tagit slut eller så kan den vara utom räckhåll. Projektet behåller det sista kortet sa tills det är tillbaka."
+                },
+                "retry": {
+                    "label": "$~Anslut",
+                    "tip": "$~Välj en micro:bit att ansluta till med Bluetooth"
+                },
+                "without": {
+                    "label": "$~Kör utan",
+                    "tip": "$~Fortsätt köra som om ett kort låg platt"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Gör i ordning ett kort",
+                        "tip": "$~Installera Wordplay på en micro:bit via USB, så att den kan ansluta"
+                    },
+                    "header": "$~Gör i ordning en micro:bit",
+                    "explanation": "$~Koppla din micro:bit till den här datorn med en USB-sladd och välj den sedan. Wordplay installerar det kortet behöver för att prata via Bluetooth. Det tar ungefär 15 sekunder. Sedan får du veta kortets namn, så att du kan hitta det när du ansluter.",
+                    "choose": {
+                        "label": "$~Välj kort",
+                        "tip": "$~Välj den micro:bit som är ansluten med USB"
+                    },
+                    "installing": "$~Installerar. Låt kortet sitta kvar i sladden.",
+                    "installed": "$~Klart! Det här kortet heter *$name*. När du ansluter, välj *BBC micro:bit [$name]*. Du kan koppla ur det och ge det ström med ett batteri först.",
+                    "failed": "$~Det gick inte. Koppla ur kortet, sätt i det igen och försök på nytt.",
+                    "unsupported": "$~Den här webbläsaren kan inte nå ett kort via USB. Prova Chrome eller Edge på en dator."
+                },
+                "start": {
+                    "label": "$~Anslut och starta",
+                    "tip": "$~Välj en micro:bit att ansluta till med Bluetooth och starta sedan projektet"
+                },
+                "connecting": "$~Ansluter till din micro:bit…"
             }
         },
         "timeline": {
@@ -1085,6 +1126,10 @@
                 "text": {
                     "header": "$~Text",
                     "explanation": "$~/Text från webben, och bokstävernas former./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Vad knapparna, lutningen och rörelserna på en BBC micro:bit berättar./"
                 }
             },
             "how": {

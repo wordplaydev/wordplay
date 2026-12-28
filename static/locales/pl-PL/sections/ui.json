@@ -934,6 +934,47 @@
             "outline": {
                 "loading": "$~Czekam na kształty liter, zanim cokolwiek się ruszy…",
                 "boxes": "$~Kształty liter się nie pobrały, więc te słowa zderzają się z rzeczami jak pudełka."
+            },
+            "microbit": {
+                "connect": "$~płytka BBC micro:bit, którą wybierzesz, gdy przeglądarka o to poprosi",
+                "unsupported": "$~płytka BBC micro:bit, z którą ta przeglądarka nie może się połączyć, więc projekt będzie działać bez niej",
+                "missing": {
+                    "header": "$~Nie połączono żadnej płytki micro:bit",
+                    "explanation": "$~Ten projekt używa płytki BBC micro:bit. Dopóki żadna nie jest połączona, działa tak, jakby płytka leżała płasko i nikt jej nie dotykał, a diody płytki pokazuje na scenie."
+                },
+                "dropped": {
+                    "header": "$~Twoja płytka micro:bit się rozłączyła",
+                    "explanation": "$~Mogła rozładować się bateria albo płytka jest za daleko. Projekt zachowuje ostatnią rzecz, którą przesłała płytka, dopóki nie wróci."
+                },
+                "retry": {
+                    "label": "$~Połącz",
+                    "tip": "$~Wybierz płytkę micro:bit, z którą chcesz się połączyć przez Bluetooth"
+                },
+                "without": {
+                    "label": "$~Uruchom bez płytki",
+                    "tip": "$~Działaj dalej tak, jakby płytka leżała płasko"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Przygotuj płytkę",
+                        "tip": "$~Zainstaluj Wordplay na płytce micro:bit przez USB, żeby mogła się połączyć"
+                    },
+                    "header": "$~Przygotuj płytkę micro:bit",
+                    "explanation": "$~Podłącz płytkę micro:bit do tego komputera kablem USB, a potem ją wybierz. Wordplay instaluje to, czego płytka potrzebuje do rozmowy przez Bluetooth. Trwa to około 15 sekund. Potem podaje nazwę płytki, żebyś mógł ją znaleźć podczas łączenia.",
+                    "choose": {
+                        "label": "$~Wybierz płytkę",
+                        "tip": "$~Wybierz płytkę micro:bit podłączoną przez USB"
+                    },
+                    "installing": "$~Trwa instalacja. Nie odłączaj płytki.",
+                    "installed": "$~Gotowe! Ta płytka nazywa się *$name*. Podczas łączenia wybierz *BBC micro:bit [$name]*. Możesz ją najpierw odłączyć i zasilać z baterii.",
+                    "failed": "$~To się nie udało. Odłącz płytkę, podłącz ją znowu i spróbuj jeszcze raz.",
+                    "unsupported": "$~Ta przeglądarka nie może połączyć się z płytką przez USB. Spróbuj Chrome lub Edge na komputerze."
+                },
+                "start": {
+                    "label": "$~Połącz i zacznij",
+                    "tip": "$~Wybierz płytkę micro:bit, z którą chcesz się połączyć przez Bluetooth, a potem uruchom projekt"
+                },
+                "connecting": "$~Łączenie z Twoją płytką micro:bit…"
             }
         },
         "timeline": {
@@ -1080,6 +1121,10 @@
                 "text": {
                     "header": "$~Tekst",
                     "explanation": "$~/Tekst z internetu i kształty liter./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Co mówią przyciski, przechylenie i ruchy BBC micro:bit./"
                 }
             },
             "how": {

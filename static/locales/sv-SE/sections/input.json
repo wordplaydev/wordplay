@@ -929,6 +929,55 @@
                 "names": "$~väntar",
                 "doc": "$~Om @Scene är stoppad: väntar på att ett @Boolean ska bli sant, eller hålls av @Scene/pause. Det är detta ett /tryck på valfri tangent/-tips bör bevaka."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~MicroBitKnapp",
+            "doc": [
+                "$~Jag talar om om en knapp på en <BBC micro:bit@https://microbit.org> hålls ner, som ett @stream av @Boolean.",
+                "Ge mig \\'A'\\ eller \\'B'\\ för de två knapparna på framsidan, eller \\'logotyp'\\ för den gyllene logotypen ovanför lamporna, som du håller genom att röra vid den.",
+                "\\Fras(MicroBitKnapp('B') → '')\\",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag \\⊥\\, så ditt program fortsätter ändå att köras."
+            ],
+            "button": {
+                "names": "$~knapp",
+                "doc": "$~Vilken knapp du vill lyssna på: \\'A'\\, \\'B'\\ eller \\'logotyp'\\. De skrivs alltid på engelska, oavsett vilket @language du skriver på, eftersom det är namnen som står tryckta på kortet."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~MicroBitLutning",
+            "doc": [
+                "$~Jag talar om hur en <BBC micro:bit@https://microbit.org> lutar, som ett @stream av @Acceleration.",
+                "Tyngdkraften drar i kortet hela tiden. När kortet ligger platt med framsidan upp går dragningen rakt ner genom det, så jag är \\Acceleration(0 0 -1)\\. Luta det åt sidan, så flyttas en del av dragningen till /x/. Luta det framåt eller bakåt, så flyttas en del till /y/.",
+                "Prova att flytta en @Phrase genom att luta kortet:",
+                "\\luta2: MicroBitLutning()\nFras('🐟' plats: Plats(luta2.x · 5m luta2.y · 5m))\\",
+                "Skaka kortet, så kan jag gå förbi \\1\\ eller \\-1\\, eftersom skakningen lägger till något på tyngdkraftens dragning.",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag liggande platt, så ditt program fortsätter ändå att köras."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~MicroBitGest",
+            "doc": [
+                "$~Jag talar om den senaste gesten som en <BBC micro:bit@https://microbit.org> märkte, som ett @stream av @Text.",
+                "Gesterna är \\'skaka'\\, \\'med framsidan uppåt'\\, \\'med framsidan nedåt'\\, \\'luta åt vänster'\\, \\'luta åt höger'\\, \\'luta uppåt'\\, \\'luta nedåt'\\, \\'fritt fall'\\ och \\'2g'\\, \\'3g'\\, \\'6g'\\ och \\'8g'\\ för plötsliga knuffar som blir allt starkare. De skrivs alltid på engelska, oavsett vilket @language du skriver på, så att ett program kan jämföra dem.",
+                "\\Fras(MicroBitGest() = 'shake' ? '🎉' '🙂')\\",
+                "Jag behöver en micro:bit som är ansluten med Bluetooth. @wordplay frågar efter den när ditt program startar. Utan en micro:bit förblir jag \\'med framsidan uppåt'\\, så ditt program fortsätter ändå att köras."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Acceleration",
+            "doc": "$~Jag kommer från @MicroBitTilt och berättar hur starkt en micro:bit dras längs var och en av sina tre riktningar, mätt i gravitationer. Ett kort som ligger platt med framsidan upp är \\Acceleration(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~Dragningen från sida till sida: mot högerkanten är positivt."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~Dragningen från fram till bak."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~Dragningen uppåt och nedåt: \\-1\\ när kortet ligger med framsidan upp, \\1\\ när det ligger med framsidan ner."
+            }
         }
     }
 }

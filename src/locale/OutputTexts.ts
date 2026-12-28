@@ -249,6 +249,13 @@ type OutputTexts = {
         /** [formatted] A description of the say for screen readers. $1: the text to speak */
         defaultDescription: Template<['text']>;
     };
+    /** The BBC micro:bit's 5×5 display of lights */
+    MicroBitLights: NameAndDoc & {
+        /** Five rows of five lights, each on or off */
+        rows: NameAndDoc;
+        /** [formatted] A description of the lights for screen readers. $count: how many are on; $rows: the lit columns in each row */
+        defaultDescription: Template<['#count', 'rows']>;
+    };
     /** A musical score: one or more tracks played together at a tempo, in a key, against a scale */
     Music: NameAndDoc & {
         /** One track, or a list of tracks played together */

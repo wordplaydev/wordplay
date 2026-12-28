@@ -939,6 +939,47 @@
             "outline": {
                 "loading": "$~Hiçbir şey hareket etmeden önce harf şekilleri bekleniyor…",
                 "boxes": "$~Harf şekilleri indirilemedi, bu yüzden bu sözcükler nesnelere kutular gibi çarpıyor."
+            },
+            "microbit": {
+                "connect": "$~bir BBC micro:bit; tarayıcın bunu seçmeni isteyecek",
+                "unsupported": "$~bir BBC micro:bit; bu tarayıcı ona bağlanamaz, bu yüzden proje onsuz çalışacak",
+                "missing": {
+                    "header": "$~Bağlı micro:bit yok",
+                    "explanation": "$~Bu proje bir BBC micro:bit kullanıyor. Biri bağlanana kadar, kart düz duruyormuş ve ona dokunulmuyormuş gibi davranır ve kartın ışıklarını sahnede gösterir."
+                },
+                "dropped": {
+                    "header": "$~micro:bit bağlantın koptu",
+                    "explanation": "$~Pili bitmiş olabilir ya da menzil dışına çıkmış olabilir. Kart geri gelene kadar proje, kartın söylediği son şeyi tutar."
+                },
+                "retry": {
+                    "label": "$~Bağlan",
+                    "tip": "$~Bluetooth ile bağlanmak için bir micro:bit seç"
+                },
+                "without": {
+                    "label": "$~Onsuz çalıştır",
+                    "tip": "$~Kart düz duruyormuş gibi çalışmaya devam et"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Kart kur",
+                        "tip": "$~Bağlanabilmesi için Wordplay'i USB ile bir micro:bit'e yükle"
+                    },
+                    "header": "$~Bir micro:bit kur",
+                    "explanation": "$~micro:bit'ini USB kablosuyla bu bilgisayara tak, sonra onu seç. Wordplay, kartın Bluetooth ile konuşması için gereken şeyleri yükler. Bu yaklaşık 15 saniye sürer. Sonra sana kartın adını söyler, böylece bağlanırken onu bulabilirsin.",
+                    "choose": {
+                        "label": "$~Kart seç",
+                        "tip": "$~USB ile takılı olan micro:bit'i seç"
+                    },
+                    "installing": "$~Yükleniyor. Kartı takılı bırak.",
+                    "installed": "$~Tamam! Bu kartın adı *$name*. Bağlanırken *BBC micro:bit [$name]* seçeneğini seç. Önce kartı çıkarıp pille çalıştırabilirsin.",
+                    "failed": "$~Bu işe yaramadı. Kartı çıkar, tekrar tak ve yeniden dene.",
+                    "unsupported": "$~Bu tarayıcı USB ile bir karta ulaşamaz. Bilgisayarda Chrome ya da Edge dene."
+                },
+                "start": {
+                    "label": "$~Bağlan ve başlat",
+                    "tip": "$~Bluetooth ile bağlanmak için bir micro:bit seç, sonra projeyi başlat"
+                },
+                "connecting": "$~micro:bit'ine bağlanılıyor…"
             }
         },
         "timeline": {
@@ -1085,6 +1126,10 @@
                 "text": {
                     "header": "$~Metin",
                     "explanation": "$~/Webden gelen metin ve harflerin şekilleri./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Bir BBC micro:bit'in düğmeleri, eğimi ve hareketleri neler söylüyor./"
                 }
             },
             "how": {

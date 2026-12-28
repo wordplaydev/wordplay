@@ -393,6 +393,10 @@
         "music": {
             "name": "$~Música",
             "description": "$~Canciones, instrumentos y tipografía que se mueve al ritmo."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Proyectos que usan los botones, la inclinación y las luces de una BBC micro:bit."
         }
     },
     "system": {

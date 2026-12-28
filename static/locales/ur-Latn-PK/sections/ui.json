@@ -1388,6 +1388,47 @@
             "outline": {
                 "loading": "$~Kuch bhi hilne se pehle huroof ki shaklon ka intezaar hai…",
                 "boxes": "$~Huroof ki shaklein download nahin huin, is liye yeh alfaaz cheezon se dibbon ki tarah takraate hain."
+            },
+            "microbit": {
+                "connect": "$~ek BBC micro:bit, jise chunne ke liye aapka browser aap se poochhega",
+                "unsupported": "$~ek BBC micro:bit, jis se yeh browser juda nahin ho sakta, is liye mansooba iske bagair chalega",
+                "missing": {
+                    "header": "$~Koi micro:bit juda nahin hai",
+                    "explanation": "$~Yeh mansooba ek BBC micro:bit istemaal karta hai. Jab tak koi juda nahin hota, yeh aise chalta hai jaise board sapat para ho aur kisi ne chhua na ho, aur board ki lights stage par dikhata hai."
+                },
+                "dropped": {
+                    "header": "$~Aapka micro:bit juda nahin raha",
+                    "explanation": "$~ho sakta hai iski battery khatam ho gayi ho ya yeh bohat door chala gaya ho. Wapas aane tak mansooba board ki aakhri baat yaad rakhta hai."
+                },
+                "retry": {
+                    "label": "$~Judein",
+                    "tip": "$~Bluetooth se judne ke liye ek micro:bit chunein"
+                },
+                "without": {
+                    "label": "$~Iske bagair chalayein",
+                    "tip": "$~Aise chalte rahein jaise board sapat para ho"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Board taiyaar karein",
+                        "tip": "$~USB se micro:bit par Wordplay install karein, taake woh juda ho sake"
+                    },
+                    "header": "$~micro:bit taiyaar karein",
+                    "explanation": "$~Apna micro:bit USB cable se is computer mein lagayein, phir usay chunein. Wordplay woh cheezein install karta hai jo board ko Bluetooth par baat karne ke liye chahiye, jis mein takreeban 15 second lagte hain, phir aap ko board ka naam batata hai, taake judte waqt aap usay pehchaan saken.",
+                    "choose": {
+                        "label": "$~Board chunein",
+                        "tip": "$~USB se laga hua micro:bit chunein"
+                    },
+                    "installing": "$~Install ho raha hai. Board ko laga rehne dein.",
+                    "installed": "$~Ho gaya! Is board ka naam *$name* hai. Judte waqt *BBC micro:bit [$name]* chunein. Aap ise nikaal kar pehle battery se chala sakte hain.",
+                    "failed": "$~Yeh kaam nahin kiya. Board ko nikaalein, dobara lagayein, aur phir koshish karein.",
+                    "unsupported": "$~Yeh browser USB se board tak nahin pahunch sakta. Computer par Chrome ya Edge istemaal karein."
+                },
+                "start": {
+                    "label": "$~Judein aur shuru karein",
+                    "tip": "$~Bluetooth se judne ke liye ek micro:bit chunein, phir mansooba shuru karein"
+                },
+                "connecting": "$~Aapke micro:bit se judne ki koshish ho rahi hai…"
             }
         },
         "timeline": {
@@ -1547,6 +1588,10 @@
                 "reactions": {
                     "header": "$~Reactions",
                     "explanation": "$~/Kisi input dhaara par jawab dene ya usay jaanchne ke tareeqay./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bit ke buttons, jhukaao aur harkat kya batate hain./"
                 }
             },
             "mode": {

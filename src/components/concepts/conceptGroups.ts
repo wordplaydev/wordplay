@@ -243,6 +243,16 @@ export function getConceptGroups(
                 ),
             },
             {
+                header: (l) => l.ui.docs.header.microbit,
+                concepts: definedBy(
+                    inputs.MicroBitButton,
+                    inputs.MicroBitTilt,
+                    outputs.Acceleration,
+                    inputs.MicroBitGesture,
+                    outputs.MicroBitLights,
+                ),
+            },
+            {
                 header: (l) => l.ui.docs.header.scenes,
                 concepts: definedBy(
                     inputs.Scene,

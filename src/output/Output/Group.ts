@@ -17,6 +17,7 @@ import Arrangement from '#output/Arrangement/Arrangement.ts';
 import type Color from '#output/Color/Color.ts';
 import Matter, { toMatter } from '#output/physics/Matter.ts';
 import Music from '#output/Music/Music.ts';
+import MicroBitLights from '#output/MicroBit/MicroBitLights.ts';
 import Output, { DefaultStyle } from '#output/Output/Output.ts';
 import type Place from '#output/Place/Place.ts';
 import type Pose from '#output/animation/Pose.ts';
@@ -216,6 +217,17 @@ export default class Group extends Output {
             if (child instanceof Group) says.push(...child.getBubbleSays());
         }
         return says;
+    }
+
+    /** Every micro:bit display in the content, recursively, in source order. */
+    getMicroBitLights(): MicroBitLights[] {
+        const lights: MicroBitLights[] = [];
+        for (const child of this.content) {
+            if (child instanceof MicroBitLights) lights.push(child);
+            else if (child instanceof Group)
+                lights.push(...child.getMicroBitLights());
+        }
+        return lights;
     }
 
     /** All the music in the content, recursively, in source order. */

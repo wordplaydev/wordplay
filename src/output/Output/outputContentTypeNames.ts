@@ -12,5 +12,6 @@ export function getOutputContentTypeNames(locales: Locales) {
         getTypeName(locales, (l) => l.output.Group.names),
         getTypeName(locales, (l) => l.output.Say.names),
         getTypeName(locales, (l) => l.output.Music.names),
+        getTypeName(locales, (l) => l.output.MicroBitLights.names),
     ].join('|');
 }

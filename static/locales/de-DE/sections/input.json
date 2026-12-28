@@ -933,6 +933,55 @@
                 "names": "$~wartend",
                 "doc": "$~Ob die @Scene angehalten ist: wartend, bis eine @Boolean wahr wird, oder festgehalten durch @Scene/pause. Genau das sollte ein Hinweis wie /drücke eine beliebige Taste/ beobachten."
             }
+        },
+        "MicroBitButton": {
+            "names": "$~MicroBitTaste",
+            "doc": [
+                "$~Ich sage dir, ob eine Taste an einem <BBC micro:bit@https://microbit.org> gehalten wird, als @stream von @Boolean.",
+                "Gib mir \\'A'\\ oder \\'B'\\ für die zwei Tasten auf der Vorderseite oder \\'Logo'\\ für das goldene Logo über den Lichtern, das du durch Berühren hältst.",
+                "\\Phrase(MicroBitTaste('B') → '')\\",
+                "Ich brauche einen micro:bit, der über Bluetooth verbunden ist. @wordplay fragt danach, wenn dein Programm startet. Ohne einen bleibe ich \\⊥\\, damit dein Programm trotzdem läuft."
+            ],
+            "button": {
+                "names": "$~Taste",
+                "doc": "$~Auf welche Taste gehört wird: \\'A'\\, \\'B'\\ oder \\'Logo'\\. Diese bleiben auf Englisch, egal in welcher @language du schreibst, denn so heißen sie auf der Platine."
+            }
+        },
+        "MicroBitTilt": {
+            "names": "$~MicroBitNeigung",
+            "doc": [
+                "$~Ich sage dir, wie ein <BBC micro:bit@https://microbit.org> geneigt ist, als @stream von @Acceleration.",
+                "Die Schwerkraft zieht die ganze Zeit an der Platine. Liegt sie flach und mit der Vorderseite nach oben, zieht sie gerade nach unten durch sie hindurch, also bin ich \\Beschleunigung(0 0 -1)\\. Kippst du sie zur Seite, geht ein Teil des Zugs zu /x/. Kippst du sie nach vorn oder hinten, geht ein Teil zu /y/.",
+                "Versuche, ein @Phrase durch Neigen der Platine zu bewegen:",
+                "\\neigen2: MicroBitNeigung()\nPhrase('🐟' Ort: Ort(neigen2.x · 5m neigen2.y · 5m))\\",
+                "Schüttelst du die Platine, kann ich über \\1\\ oder \\-1\\ hinausgehen, weil das Schütteln den Zug der Schwerkraft verstärkt.",
+                "Ich brauche einen micro:bit, der über Bluetooth verbunden ist. @wordplay fragt danach, wenn dein Programm startet. Ohne einen bleibe ich flach liegend, damit dein Programm trotzdem läuft."
+            ]
+        },
+        "MicroBitGesture": {
+            "names": "$~MicroBitGeste",
+            "doc": [
+                "$~Ich sage dir, welche Geste ein <BBC micro:bit@https://microbit.org> zuletzt bemerkt hat, als @stream von @Text.",
+                "Die Gesten sind \\'schütteln'\\, \\'Vorderseite oben'\\, \\'Vorderseite unten'\\, \\'nach links neigen'\\, \\'nach rechts neigen'\\, \\'nach oben neigen'\\, \\'nach unten neigen'\\, \\'freier Fall'\\ und \\'2g'\\, \\'3g'\\, \\'6g'\\ und \\'8g'\\ für plötzliche Stöße mit wachsender Stärke. Sie bleiben auf Englisch, egal in welcher @language du schreibst, damit ein Programm sie vergleichen kann.",
+                "\\Phrase(MicroBitGeste() = 'shake' ? '🎉' '🙂')\\",
+                "Ich brauche einen micro:bit, der über Bluetooth verbunden ist. @wordplay fragt danach, wenn dein Programm startet. Ohne einen bleibe ich \\'Vorderseite oben'\\, damit dein Programm trotzdem läuft."
+            ]
+        },
+        "Acceleration": {
+            "names": "$~Beschleunigung",
+            "doc": "$~Ich komme von @MicroBitTilt und sage, wie stark ein micro:bit entlang seiner drei Richtungen gezogen wird, in Gravitationseinheiten. Eine Platine, die flach und mit der Vorderseite nach oben liegt, ist \\Beschleunigung(0 0 -1)\\.",
+            "x": {
+                "names": "$~x",
+                "doc": "$~Der Zug von einer Seite zur anderen: Zum rechten Rand hin ist er positiv."
+            },
+            "y": {
+                "names": "$~y",
+                "doc": "$~Der Zug von vorn nach hinten."
+            },
+            "z": {
+                "names": "$~z",
+                "doc": "$~Der Zug nach oben und unten: \\-1\\, wenn die Platine mit der Vorderseite nach oben liegt, \\1\\, wenn sie mit der Vorderseite nach unten liegt."
+            }
         }
     }
 }

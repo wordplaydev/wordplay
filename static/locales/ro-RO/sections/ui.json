@@ -1192,6 +1192,47 @@
             "outline": {
                 "loading": "$~Se așteaptă formele literelor înainte să se miște ceva…",
                 "boxes": "$~Formele literelor nu s-au descărcat, așa că aceste cuvinte se lovesc de lucruri ca niște cutii."
+            },
+            "microbit": {
+                "connect": "$~un BBC micro:bit, pe care browserul îți va cere să îl alegi",
+                "unsupported": "$~un BBC micro:bit, la care acest browser nu se poate conecta, așa că proiectul va rula fără el",
+                "missing": {
+                    "header": "$~Niciun micro:bit conectat",
+                    "explanation": "$~Acest proiect folosește un BBC micro:bit. Până când se conectează unul, proiectul se poartă ca și cum placa ar sta culcată și neatinsă, și arată luminile plăcii pe scenă."
+                },
+                "dropped": {
+                    "header": "$~Micro:bit-ul tău s-a deconectat",
+                    "explanation": "$~Poate că i s-a terminat bateria sau a ieșit din raza de acțiune. Proiectul păstrează ultimul lucru transmis de placă până când revine."
+                },
+                "retry": {
+                    "label": "$~Conectează",
+                    "tip": "$~Alege un micro:bit la care să te conectezi prin Bluetooth"
+                },
+                "without": {
+                    "label": "$~Rulează fără",
+                    "tip": "$~Continuă să rulezi ca și cum placa ar sta culcată"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~Pregătește o placă",
+                        "tip": "$~Instalează Wordplay pe un micro:bit prin USB, ca să se poată conecta"
+                    },
+                    "header": "$~Pregătește un micro:bit",
+                    "explanation": "$~Conectează micro:bit-ul la acest calculator cu un cablu USB, apoi alege-l. Wordplay instalează ce are nevoie placa pentru a comunica prin Bluetooth, ceea ce durează cam 15 secunde, apoi îți spune numele plăcii, ca să o poți găsi când te conectezi.",
+                    "choose": {
+                        "label": "$~Alege placa",
+                        "tip": "$~Alege micro:bit-ul conectat prin USB"
+                    },
+                    "installing": "$~Se instalează. Lasă placa conectată.",
+                    "installed": "$~Gata! Această placă se numește *$name*. Când te conectezi, alege *BBC micro:bit [$name]*. O poți deconecta și o poți alimenta mai întâi cu o baterie.",
+                    "failed": "$~Nu a mers. Deconectează placa, conecteaz-o la loc și încearcă din nou.",
+                    "unsupported": "$~Acest browser nu poate ajunge la o placă prin USB. Încearcă Chrome sau Edge pe un calculator."
+                },
+                "start": {
+                    "label": "$~Conectează și pornește",
+                    "tip": "$~Alege un micro:bit la care să te conectezi prin Bluetooth, apoi pornește proiectul"
+                },
+                "connecting": "$~Se conectează la micro:bit-ul tău…"
             }
         },
         "timeline": {
@@ -1346,6 +1387,10 @@
                 "text": {
                     "header": "$~Text",
                     "explanation": "$~/Text de pe internet și formele literelor./"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/Ce spun butoanele, înclinarea și mișcările unui BBC micro:bit./"
                 }
             },
             "mode": {

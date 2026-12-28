@@ -29,7 +29,7 @@ single run for the speech bubble to wrap however it likes.¶/en
 	লাইন.দৈর্ঘ্য() < 2 ? লাইন[1]
 		লাইন.উপঅনুক্রম(2).সম্মিলিত(
 			লাইন[1]
-			ƒ(ত্বরণ পরবর্তী2) ত্বরণ + `` + পরবর্তী2
+			ƒ(সঞ্চিত পরবর্তী2) সঞ্চিত + `` + পরবর্তী2
 		)
 
 ¶This 'otherwise' checks the name of the collided object

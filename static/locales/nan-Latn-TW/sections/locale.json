@@ -461,6 +461,10 @@
         "stories": {
             "name": "$~Kó-tsāi",
             "description": "$~Ē-sái hù-tāi-tong ê kó-tsāi kap kó-sū."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Ēng BBC micro:bit ê àn-khóo, khi-kheh kap tēnn-á ê tsuan-àn."
         }
     },
     "system": {

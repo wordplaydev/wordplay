@@ -134,6 +134,30 @@ export const Cues: Record<CueEvent, CueSpec> = {
         floorMs: 0,
         haptic: 8,
     },
+    // A board's buttons are the button cue a fifth higher, so they read as
+    // the same kind of act from a different hand.
+    microbitbutton: {
+        source: 'tone',
+        hz: 2617,
+        bend: 1,
+        ms: 42,
+        pulses: 1,
+        gain: 0.18,
+        floorMs: 0,
+        haptic: 8,
+    },
+    // A gesture is something the board noticed rather than a press, so it
+    // falls rather than sitting on one pitch.
+    microbitgesture: {
+        source: 'tone',
+        hz: 2311,
+        bend: 0.79,
+        ms: 48,
+        pulses: 2,
+        gain: 0.16,
+        floorMs: 120,
+        haptic: 10,
+    },
     choice: {
         source: 'tone',
         hz: 1901,
@@ -190,6 +214,17 @@ export const Cues: Record<CueEvent, CueSpec> = {
 
     // Sensors — the world, not the creator. Noise rather than pitch, since
     // these arrive every frame and a pitched cue at that rate is a drone.
+    // Tilt arrives fifty times a second, so it is a sensor's noise, capped.
+    microbittilt: {
+        source: 'noise',
+        hz: 2203,
+        bend: 1,
+        ms: 44,
+        pulses: 1,
+        gain: 0.1,
+        floorMs: 300,
+        haptic: 0,
+    },
     camera: {
         source: 'noise',
         hz: 1601,

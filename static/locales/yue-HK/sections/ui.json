@@ -1381,6 +1381,47 @@
             "outline": {
                 "loading": "$~等緊字母形狀，之後先會郁動…",
                 "boxes": "$~字母形狀冇下載到，所以啲字會當做箱仔咁撞嘢。"
+            },
+            "microbit": {
+                "connect": "$~一塊 BBC micro:bit，你嘅瀏覽器會叫你揀",
+                "unsupported": "$~一塊 BBC micro:bit，呢個瀏覽器連唔到，所以專案會喺冇板嘅情況下運行",
+                "missing": {
+                    "header": "$~未有連接 micro:bit",
+                    "explanation": "$~呢個專案用一塊 BBC micro:bit。喺連接之前，專案會當成塊板平放住、冇人掂過，並且喺舞台上顯示塊板嘅燈。"
+                },
+                "dropped": {
+                    "header": "$~你嘅 micro:bit 斷咗線",
+                    "explanation": "$~可能係冇電或者行得太遠。專案會保留塊板最後講嘅嘢，直至佢返嚟。"
+                },
+                "retry": {
+                    "label": "$~連接",
+                    "tip": "$~揀一塊 micro:bit 用藍牙連接"
+                },
+                "without": {
+                    "label": "$~冇板都繼續",
+                    "tip": "$~當成塊板平放住繼續運行"
+                },
+                "setup": {
+                    "open": {
+                        "label": "$~設定一塊板",
+                        "tip": "$~用 USB 喺 micro:bit 安裝 Wordplay，咁佢就可以連接"
+                    },
+                    "header": "$~設定 micro:bit",
+                    "explanation": "$~用 USB 線將你嘅 micro:bit 插入呢部電腦，然後揀佢。Wordplay 會安裝塊板用藍牙通訊所需嘅嘢，大約要 15 秒，之後會話你知塊板嘅名稱，等你連接嗰陣可以搵到佢。",
+                    "choose": {
+                        "label": "$~揀板",
+                        "tip": "$~揀用 USB 插住嘅 micro:bit"
+                    },
+                    "installing": "$~安裝緊。請保持塊板插住。",
+                    "installed": "$~搞掂！呢塊板叫做 *$name*。連接嗰陣，請揀 *BBC micro:bit [$name]*。你可以先拔走佢，改用電池供電。",
+                    "failed": "$~唔成功。請拔走塊板，再插返入去，然後再試一次。",
+                    "unsupported": "$~呢個瀏覽器用 USB 連唔到塊板。請喺電腦用 Chrome 或者 Edge 試吓。"
+                },
+                "start": {
+                    "label": "$~連接並開始",
+                    "tip": "$~揀一塊 micro:bit 用藍牙連接，然後開始專案"
+                },
+                "connecting": "$~連接緊你嘅 micro:bit…"
             }
         },
         "timeline": {
@@ -1540,6 +1581,10 @@
                 "reactions": {
                     "header": "$~反應",
                     "explanation": "$~/對輸入串流作出反應或者分析嘅方法。/"
+                },
+                "microbit": {
+                    "header": "$~micro:bit",
+                    "explanation": "$~/BBC micro:bit 嘅按鈕、傾斜同動作講啲乜。/"
                 }
             },
             "mode": {

@@ -460,6 +460,10 @@
         "stories": {
             "name": "$~Історії",
             "description": "$~Інтерактивні історії та оповідання."
+        },
+        "microbit": {
+            "name": "$~micro:bit",
+            "description": "$~Проєкти, що використовують кнопки, нахил і світлодіоди BBC micro:bit."
         }
     },
     "system": {

@@ -1152,6 +1152,7 @@
         "e33aa8b176cc6": "$~Inayos namin ang problema sa Safari kung saan ang pagbukas ng ibang pahina kaagad pagkatapos mag-sign in ay maaaring pumigil sa pag-save ng iyong mga proyekto sa iyong device.",
         "e69358457a346": "$~Inayos namin ang isang problema kung saan ang isang pahinang iniwang bukas sa buong aralin ay unti-unting bumagal.",
         "e058fc7f042a0": "$~Ang pahina ng <Mag-donate@https://wordplay.dev/donate> ay may tantiya na ngayon kung magkano ang gastos bawat buwan para mapanatiling gumagana ang Wordplay, at may mga slider para makita kung magkano ang magagastos kapag dumami pa ang mga klase.",
-        "e99994093b652": "$~Inayos namin ang problema kung saan hindi mapuntahan gamit ang keyboard ang isang chat na wala pang mensahe."
+        "e99994093b652": "$~Inayos namin ang problema kung saan hindi mapuntahan gamit ang keyboard ang isang chat na wala pang mensahe.",
+        "e512be7fb5620": "$~Magagamit na ng mga programa ang mga button, pagkiling, mga galaw, at mga ilaw ng BBC micro:bit sa pamamagitan ng Bluetooth. May bago na ring gallery ng mga halimbawa para sa micro:bit, at \\MicroBitButton\\, \\MicroBitTilt\\, \\MicroBitGesture\\, at \\MicroBitLights\\ sa <Gabay@https://wordplay.dev/guide>. (<1515@https://github.com/wordplaydev/wordplay/issues/1515>)"
     }
 }

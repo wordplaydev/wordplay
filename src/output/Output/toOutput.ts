@@ -22,6 +22,7 @@ import type Sequence from '#output/animation/Sequence.ts';
 import { toSequence } from '#output/animation/Sequence.ts';
 import { toMusic } from '#output/Music/Music.ts';
 import { toSay } from '#output/Output/Say.ts';
+import { toMicroBitLights } from '#output/MicroBit/MicroBitLights.ts';
 import { toImage } from '#output/Output/Image.ts';
 import { toShape } from '#output/Output/Shape/Shape.ts';
 import { toStack } from '#output/Arrangement/Stack.ts';
@@ -55,6 +56,8 @@ export function toOutput(
             return toSay(project, value, namer);
         case project.shares.output.Music:
             return toMusic(project, value, namer);
+        case project.shares.output.MicroBitLights:
+            return toMicroBitLights(project, value, namer);
     }
     return undefined;
 }

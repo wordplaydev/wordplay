@@ -2257,6 +2257,21 @@
                 "names": "$~număr"
             },
             "summary": "$~$description pentru $#count[$count ieșire|$count ieșiri|$count de ieșiri]"
+        },
+        "MicroBitLights": {
+            "doc": [
+                "$~Aprind afișajul 5×5 de pe un <BBC micro:bit@https://microbit.org> și arăt aceleași lumini pe @Stage, ca să le poți vedea cu sau fără placă.",
+                "Dă-mi cinci rânduri de câte cinci @Boolean, ⊤ pentru o lumină aprinsă și ⊥ pentru una stinsă:",
+                "\\LuminiMicroBit(\n\t[\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊤ ⊥ ⊤ ⊥]\n\t\t[⊥ ⊥ ⊥ ⊥ ⊥]\n\t\t[⊤ ⊥ ⊥ ⊥ ⊤]\n\t\t[⊥ ⊤ ⊤ ⊤ ⊥]\n\t]\n)\\",
+                "Rândurile sau luminile pe care nu le primesc sunt stinse. Schimb luminile plăcii de fiecare dată când se schimbă rândurile primite, așa că o @MicroBitButton poate trece de la o imagine la alta:",
+                "\\LuminiMicroBit(\n\tButonMicroBit('A') ? [[⊤ ⊤ ⊤ ⊤ ⊤]] [[⊥ ⊥ ⊥ ⊥ ⊥]]\n)\\"
+            ],
+            "names": ["$~LuminiMicroBit"],
+            "rows": {
+                "doc": "$~Cinci rânduri de câte cinci lumini, ⊤ pentru aprins și ⊥ pentru stins.",
+                "names": "$~rânduri"
+            },
+            "defaultDescription": "$~lumini micro:bit, $#count[$count lumină|$count lumini|$count de lumini] aprinse, pe rânduri: $rows"
         }
     }
 }
