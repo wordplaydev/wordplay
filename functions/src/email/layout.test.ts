@@ -5,6 +5,7 @@ import {
     renderEmail,
     type EmailMessage,
 } from './layout.js';
+import { Light } from './theme.js';
 
 /**
  * Conventions the template has to keep, each closing a class rather than a
@@ -207,6 +208,32 @@ describe('dark mode reaches every color it needs to', () => {
         expect(
             stranded,
             'these declare a color the dark palette can never override',
+        ).toEqual([]);
+    });
+
+    test('every element painting the light ground carries one of them', () => {
+        // The full-width wrapper painted white with no class, so in a client
+        // that honors dark mode the card sat black inside a white frame. The
+        // button's cells are gold in both schemes and paint no page ground.
+        const body = html.slice(html.indexOf('</style>'));
+        const stranded = [
+            ...body.matchAll(
+                new RegExp(
+                    `<\\w+[^>]*background-color:${Light.background}[^>]*>`,
+                    'g',
+                ),
+            ),
+        ]
+            .filter((match) => {
+                const classes = match[0].match(/class="([^"]*)"/)?.[1] ?? '';
+                return !classes
+                    .split(/\s+/)
+                    .some((name) => overridden.includes(name));
+            })
+            .map((match) => match[0].slice(0, 90));
+        expect(
+            stranded,
+            'these paint a light ground the dark palette can never override',
         ).toEqual([]);
     });
 
