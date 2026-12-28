@@ -6,6 +6,10 @@ These notes are publicly posted in [production](https://wordplay.dev/updates), s
 
 ## Unreleased
 
+### Fixed
+
+- 🌙 We fixed emails from Wordplay showing a white frame around them when your mail app is in dark mode.
+
 ## 0.49.0 - 2026-12-27
 
 ### Added

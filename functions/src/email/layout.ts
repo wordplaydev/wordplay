@@ -128,7 +128,7 @@ function blockHTML(block: EmailBlock, scheme: EmailScheme): string {
             // box, and an opaque one clipped the top of whatever followed. The
             // cell behind it declares the ground, which is what the
             // dark-inversion rule actually needs.
-            return `<h1 class="wp-h wp-text" style="${fontRule('16pt', foreground, '700')};padding-bottom:18px">${escape(block.text)}</h1>`;
+            return `<h1 class="wp-h" style="${fontRule('16pt', foreground, '700')};padding-bottom:18px">${escape(block.text)}</h1>`;
         case 'paragraph':
             return `<p class="wp-text" style="${fontRule(FontSize, foreground)};background-color:${background};padding-bottom:16px">${escape(block.text)}</p>`;
         case 'note':
@@ -199,6 +199,7 @@ export function renderEmail(message: EmailMessage): {
 @media (prefers-color-scheme: dark) {
   .wp-page { background-color: ${Dark.background} !important; }
   .wp-body { background-color: ${Dark.background} !important; }
+  .wp-h { color: ${Dark.foreground} !important; }
   .wp-text, .wp-mark { background-color: ${Dark.background} !important; color: ${Dark.foreground} !important; }
   .wp-dim { background-color: ${Dark.background} !important; color: ${Dark.dimmed} !important; }
   .wp-link { color: ${Dark.link} !important; }
@@ -220,7 +221,7 @@ export function renderEmail(message: EmailMessage): {
 </head>
 <body class="wp-page" style="margin:0;padding:0;background-color:${Light.background}">
 <div style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;color:transparent">${escape(message.preheader)}${PreheaderPadding}</div>
-<table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:${Light.background}"><tr><td align="center" style="padding:24px 16px">
+<table class="wp-page" role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="background-color:${Light.background}"><tr><td class="wp-page" align="center" style="background-color:${Light.background};padding:24px 16px">
 <!--[if mso]><table role="presentation" border="0" cellpadding="0" cellspacing="0" width="${BodyWidth}"><tr><td><![endif]-->
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="${BodyWidth}" style="width:100%;max-width:${BodyWidth}px;text-align:${dir === 'rtl' ? 'right' : 'left'}">
 <tr><td class="wp-body" style="background-color:${Light.background};padding-bottom:16px">
