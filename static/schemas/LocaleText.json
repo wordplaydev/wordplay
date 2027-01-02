@@ -7380,7 +7380,7 @@
                         },
                         "ConceptLink": {
                             "additionalProperties": false,
-                            "description": "A link in `Markup` or plain text, e.g., ` ¶Check out",
+                            "description": "A link in `Markup` or plain text, e.g., ` ¶Check out @WebLink¶ `. The base `description` covers a documented concept; `kind` holds the description for each other thing a reference can resolve to. Description input: $concept.",
                             "properties": {
                                 "description": {
                                     "$ref": "#/definitions/Template%3C%5B%22concept%22%5D%3E",

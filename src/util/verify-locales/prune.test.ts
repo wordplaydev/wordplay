@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { must } from '#util/nullable.ts';
 import { removeJsonKey, removeProperty } from '#util/verify-locales/prune.ts';
 

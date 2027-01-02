@@ -3,7 +3,7 @@ import { isRecord } from '#util/guards.ts';
 import { messageOf } from '#util/guards.ts';
 import fs from 'fs';
 import path from 'path';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { findUnusedKeys } from '#util/verify-locales/findUnusedKeys.ts';
 import writeFormatted from '#util/verify-locales/writeFormatted.ts';
 import { DefaultLocale } from '#util/verify-locales/LocaleSchema.ts';
