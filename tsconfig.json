@@ -3,6 +3,8 @@
     // scripts/ is here so build/seed tooling is type-checked too; it used to be
     // invisible to the check.
     "include": ["src", "tests", "scripts", "vite.config.js"],
+    // TypeScript 7 reads .svelte files only through a content mapper.
+    "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
     "compilerOptions": {
         "noUnusedLocals": true,
         "sourceMap": true,

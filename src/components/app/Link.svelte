@@ -80,16 +80,18 @@
     // at static assets, which live outside the locale tree, and an address to
     // write to is not a path at all.
     let href = $derived.by(() => {
+        // Widened to string: narrowing or templating every AppPath is a union TypeScript 7 refuses to build.
+        const path: string = to;
         if (
             download ||
             external ||
-            to.startsWith('http') ||
-            to.startsWith('mailto:')
+            path.startsWith('http') ||
+            path.startsWith('mailto:')
         )
-            return to;
+            return path;
         const locale = page.params.locale;
-        if (!locale) return to;
-        return `/${locale}${to === '/' ? '' : to}`;
+        if (!locale) return path;
+        return `/${locale}${path === '/' ? '' : path}`;
     });
 
     // Where this link stands relative to the page being viewed. The logic is in

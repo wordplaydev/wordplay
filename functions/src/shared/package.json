@@ -9,6 +9,6 @@
     "license": "ISC",
     "description": "",
     "devDependencies": {
-        "typescript": "^5"
+        "typescript": "^7.1.2"
     }
 }

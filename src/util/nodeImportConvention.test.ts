@@ -13,7 +13,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve } from 'node:path';
 import type Node from '#nodes/Node.ts';
-import ts from 'typescript';
+import ts from '@typescript/typescript6';
 import { expect, test } from 'vitest';
 
 /** The only files that mean the DOM `Node`; they must not bind a `Node` of their own, or the DOM meaning would no longer hold. */
